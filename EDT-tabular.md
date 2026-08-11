@@ -1,6 +1,9 @@
 # EDT — Proyecto Final Arquitectura y Construcción Solventa (formato árbol)
+<img width="8082" height="1704" alt="EDT-arbol" src="https://github.com/user-attachments/assets/8bc8a669-e776-42a3-946c-9f5205784d69" />
 
-Misma EDT publicada en `EDT-arbol.puml` / `EDT-arbol.png` / `EDT-arbol.svg`, en formato de texto.
+
+
+# EDT — Proyecto Final Arquitectura y Construcción Solventa (formato Tabular)
 
 ```
 Proyecto Final - Arquitectura y Construcción Solventa
