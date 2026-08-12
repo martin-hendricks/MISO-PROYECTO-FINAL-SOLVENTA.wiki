@@ -1,10 +1,6 @@
 ## 📚 Solventa Wiki
 
 - [🏠 Inicio](Home)
-- [📐 EDT](EDT-tabular)
-- [📋 Hoja de trabajo](Hoja-de-trabajo)
-- [🧪 Estrategia de pruebas](Estrategia-de-pruebas)
-- [🏗️ Visión de arquitectura](Vision-de-arquitectura)
 - [📄 Proyecto PDF](files/MISW4501-202614-Proyecto.pdf)
 
 ---
@@ -14,7 +10,16 @@
 - [🤝 Acuerdos del equipo](Home#-acuerdos-del-equipo)
 - [🚀 Metodología DAD-Scrum](Home#-metodología-de-trabajo-dad-scrum-híbrido)
 
-### 📐 EDT
+---
+
+## 📅 Semana 1
+> Épicas y features · Acta de constitución · Board · Showcase
+
+---
+
+## 📅 Semana 2
+
+### 📐 Documento del alcance (EDT)
 - [🌳 Formato árbol](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-árbol)
 - [📋 Formato tabular](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-tabular)
 
@@ -40,6 +45,8 @@
 - [Modelo de dominio](Vision-de-arquitectura#modelo-de-dominio)
 - [Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes)
 - [Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue)
+
+---
 
 ### 📎 Documentos
 - [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
