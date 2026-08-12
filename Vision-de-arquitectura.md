@@ -14,9 +14,21 @@
 
 ## Riesgos
 
+| Riesgos identificados |
+| --- |
+| • Pérdida de clientes a manos de la competencia si la cotización/emisión no es casi instantánea.<br/>• Degradación o caída de Open Finance / Open Data que impida cotizar y perfilar dentro del presupuesto de latencia.<br/>• Incumplimiento de habeas data o de estándares de Finanzas Abiertas (consentimiento, auditoría, Superfinanciera).<br/>• Indisponibilidad en venta o pago de siniestros que erosione la confianza 24/7 del cliente.<br/>• Incapacidad de absorber picos (campañas 100×, originación hipotecaria, eventos paramétricos) sin degradar el servicio.<br/>• Retraso en el alta de socios embebidos o en nuevos ramos/países por acoplamiento de la arquitectura. |
+
 ## Restricciones de negocio y tecnología
 
+| Restricciones de Negocio | Restricciones de Tecnología |
+| --- | --- |
+| • Solventa nace en 2026 como greenfield: no hay sistemas heredados y el diseño parte desde cero.<br/>• El equipo es reducido y debe poder crecer con el negocio; la complejidad organizacional aumenta con la escala.<br/>• Gran parte del valor de negocio depende de integraciones externas (Open Finance, Open Data, KYC, pagos, socios) fuera del control de Solventa.<br/>• Debe operar bajo Ley 1581 (habeas data), Decreto 1297 de 2022 y Circular Externa 004 de 2024 de la Superfinanciera; la regulación de Finanzas Abiertas sigue madurando.<br/>• El producto debe entregarse con cliente web y cliente móvil, y habilitar distribución embebida vía API a 30+ socios. | • Infraestructura nube primero: elástica, multi-zona y con posibilidad multi-región.<br/>• La arquitectura debe asumir fallos y latencia de terceros (timeouts, reintentos, circuit breakers, caché y degradación elegante).<br/>• Seguridad y privacidad by design: cifrado, tokenización de PII, consentimiento auditable y PCI-DSS en pagos.<br/>• Clientes web y móvil con propósitos distintos; el móvil exige capacidades nativas (cámara, biometría, push, geo y modo offline).<br/>• El estilo arquitectónico no está prescrito, pero debe sostener latencia, escalabilidad, disponibilidad, seguridad, facilidad de modificación e integración. |
+
 ## Esfuerzo estimado para construir la aplicación
+
+| Esfuerzo Estimado<br/>(Horas / Hombre) |
+| --- |
+| • 8 semanas de planeación / arquitectura (4 personas full stack + arquitectos, ~15 h/sem) -> 480 h/Hombre<br/>• 8 semanas de implementación del MVP con las funcionalidades prioritarias (4 personas full stack + arquitectos, ~15 h/sem) -> 480 h/Hombre<br/>• Total del ciclo (16 semanas) -> 960 h/Hombre |
 
 ## Modelo de contexto
 
