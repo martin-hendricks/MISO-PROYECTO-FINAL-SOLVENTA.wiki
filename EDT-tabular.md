@@ -3,7 +3,7 @@
 > La imagen es muy ancha para verse completa en la página. Haz clic sobre ella para abrirla a tamaño completo con zoom/scroll en el visor de GitHub.
 
 <a href="https://github.com/user-attachments/assets/8bc8a669-e776-42a3-946c-9f5205784d69" target="_blank">
-<img width="8082" height="1704" alt="EDT-arbol" src="https://github.com/user-attachments/assets/8bc8a669-e776-42a3-946c-9f5205784d69" />
+<img src="[URL_DE_TU_IMAGEN](https://github.com/user-attachments/assets/8bc8a669-e776-42a3-946c-9f5205784d69)" width="600" alt="EDT Arbol">
 </a>
 
 
