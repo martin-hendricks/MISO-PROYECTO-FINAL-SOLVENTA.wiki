@@ -1,15 +1,15 @@
-## Solventa Wiki
+## 📚 Solventa Wiki
 
-- [Inicio](Home)
-- [EDT](EDT-tabular)
+- [🏠 Inicio](Home)
+- [📐 EDT](EDT-tabular)
 
 ---
 
-### Inicio
-- [Integrantes](Home#integrantes-del-grupo)
-- [Acuerdos del equipo](Home#️-acuerdos-del-equipo)
-- [Metodología DAD-Scrum](Home#-metodología-de-trabajo-dad-scrum-híbrido)
+### 🏠 Inicio
+- [👥 Integrantes](Home#-integrantes-del-grupo)
+- [🤝 Acuerdos del equipo](Home#-acuerdos-del-equipo)
+- [🚀 Metodología DAD-Scrum](Home#-metodología-de-trabajo-dad-scrum-híbrido)
 
-### EDT
-- [Formato árbol](EDT-tabular#edt--proyecto-final-arquitectura-y-construcción-solventa-formato-árbol)
-- [Formato tabular](EDT-tabular#edt--proyecto-final-arquitectura-y-construcción-solventa-formato-tabular)
+### 📐 EDT
+- [🌳 Formato árbol](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-árbol)
+- [📋 Formato tabular](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-tabular)
