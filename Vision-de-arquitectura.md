@@ -2,7 +2,15 @@
 
 ## Problema de negocio a resolver
 
+| Problema a resolver |
+| --- |
+| Solventa es una aseguradora digital (insurtech) que nace en 2026 sin sistemas heredados: una “fintech de seguros” concebida desde cero sobre la nube y sobre el ecosistema de Finanzas Abiertas (Open Finance) y Datos Abiertos (Open Data), con sede en Bogotá y expansión planeada a México, Chile y Perú.<br/><br/>Solventa desea construir una plataforma integral (web, móvil y API) que le permita cotizar, suscribir, emitir y pagar siniestros de forma casi instantánea, embebiendo seguros en el punto de necesidad del cliente e integrándose de manera confiable y segura con Open Finance, Open Data y socios de distribución. |
+
 ## Objetivos de los stakeholders
+
+| Objetivos de los Stakeholders |
+| --- |
+| • Alcanzar 5 millones de pólizas activas en 36 meses, con cotización, suscripción y emisión casi instantáneas sobre Open Finance y Open Data.<br/>• Integrar 30+ socios de distribución (bancos, aerolíneas, e-commerce, fintech y retail) mediante seguro embebido vía API.<br/>• Automatizar el pago de siniestros de bajo monto y paramétricos, reduciendo tiempos de atención y mejorando la experiencia 24/7 del cliente.<br/>• Posicionarse como la aseguradora digital de referencia en Finanzas Abiertas en Colombia, con expansión a México, Chile y Perú. |
 
 ## Riesgos
 
