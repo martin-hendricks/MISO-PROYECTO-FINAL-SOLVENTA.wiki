@@ -3,14 +3,8 @@
 > La imagen es muy ancha para verse completa en la página. Haz clic sobre ella para abrirla a tamaño completo con zoom/scroll en el visor de GitHub.
 
 <a href="https://github.com/user-attachments/assets/8bc8a669-e776-42a3-946c-9f5205784d69" target="_blank">
-<img src="https://github.com/user-attachments/assets/8bc8a669-e776-42a3-946c-9f5205784d69" width="600" alt="EDT Arbol">
-</a>
-
-<div style="overflow-x: auto; max-width: 100%;">
   <img src="https://github.com/user-attachments/assets/8bc8a669-e776-42a3-946c-9f5205784d69" style="max-width: none;" alt="EDT Arbol">
-</div>
-
-
+</a>
 
 # 📋 EDT — Proyecto Final Arquitectura y Construcción Solventa (formato Tabular)
 
