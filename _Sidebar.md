@@ -2,6 +2,7 @@
 
 - [🏠 Inicio](Home)
 - [📐 EDT](EDT-tabular)
+- [📄 Proyecto PDF](files/MISW4501-202614-Proyecto.pdf)
 
 ---
 
@@ -13,3 +14,6 @@
 ### 📐 EDT
 - [🌳 Formato árbol](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-árbol)
 - [📋 Formato tabular](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-tabular)
+
+### 📎 Documentos
+- [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
