@@ -1,4 +1,4 @@
-# EDT — Proyecto Final Arquitectura y Construcción Solventa (formato árbol)
+# 🌳 EDT — Proyecto Final Arquitectura y Construcción Solventa (formato árbol)
 
 > La imagen es muy ancha para verse completa en la página. Haz clic sobre ella para abrirla a tamaño completo con zoom/scroll en el visor de GitHub.
 
@@ -8,7 +8,7 @@
 
 
 
-# EDT — Proyecto Final Arquitectura y Construcción Solventa (formato Tabular)
+# 📋 EDT — Proyecto Final Arquitectura y Construcción Solventa (formato Tabular)
 
 ```
 Proyecto Final - Arquitectura y Construcción Solventa

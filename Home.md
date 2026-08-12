@@ -1,5 +1,5 @@
 
-## Integrantes del grupo
+## 👥 Integrantes del grupo
 
 | Nombre | Correo |
 |--------|--------|
