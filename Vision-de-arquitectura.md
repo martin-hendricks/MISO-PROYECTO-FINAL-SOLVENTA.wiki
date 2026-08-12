@@ -29,69 +29,78 @@
 | **Vista** | Contexto |
 | **Modelo** | Contexto |
 
+**Convención**
+
+| | |
+|---|---|
+| 🟩 Sistema a diseñar | Solventa |
+| 🟨 Canal | Cliente web, cliente móvil, API embebida |
+| 🟦 Sistema externo | Open Finance, Open Data, KYC, pagos, firma, IoT, reaseguro, estándares |
+| 👤 Actor | Usuarios de cada canal y autoridades |
+
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 20, "rankSpacing": 50}}}%%
 flowchart LR
-    %% ===== Actores (izquierda) =====
-    subgraph ACT["Actores"]
-        direction TB
-        Cliente(["👤<br/>Cliente asegurado"])
-        Asesor(["👤<br/>Asesor / Operaciones"])
-        Socio(["👤<br/>Socio de distribución"])
-        Perito(["👤<br/>Peritos / talleres / prestadores"])
-        Regulador(["👤<br/>Superfinanciera"])
-        ProteccionDatos(["👤<br/>Autoridad de protección de datos"])
-    end
+    %% Actores
+    Cliente(["Cliente asegurado"])
+    Asesor(["Asesor / Operaciones"])
+    Socio(["Socio de distribución"])
+    Perito(["Peritos / talleres / prestadores"])
+    Regulador(["Superfinanciera"])
+    ProteccionDatos(["Autoridad de protección de datos"])
 
-    %% ===== Sistema a diseñar (centro) =====
-    Solventa["Solventa<br/>─────────────────<br/>Aseguradora digital<br/>Web · Móvil · API<br/>Open Finance / Open Data"]
+    %% Canales (web y móvil tienen actores distintos)
+    Web["Cliente web<br/>Gestión completa"]
+    Movil["Cliente móvil<br/>Autoservicio en movilidad"]
+    API["API embebida<br/>Socios / terceros"]
 
-    %% ===== Sistemas externos (derecha) =====
-    subgraph EXT["Sistemas externos"]
-        direction TB
-        OpenFinance["Open Finance<br/>Bancos y agregadores"]
-        OpenData["Open Data<br/>Clima, geo, movilidad"]
-        KYC["KYC / AML / Identidad"]
-        Pagos["Pasarelas y redes de pago"]
-        Firma["Firma electrónica<br/>y notificación"]
-        IoT["Telemetría / IoT"]
-        Reaseguro["Reaseguradoras"]
-        ACORD["Estándares del sector<br/>(p. ej. ACORD)"]
-    end
+    %% Sistema a diseñar
+    Solventa["Solventa<br/>Aseguradora digital<br/>Open Finance / Open Data"]
 
-    %% ===== Convención =====
-    subgraph CONV["Convención"]
-        direction TB
-        L1["Sistema a diseñar"]
-        L2["Sistema externo"]
-        L3(["👤 Actor"])
-    end
+    %% Sistemas externos
+    OpenFinance["Open Finance<br/>Bancos y agregadores"]
+    OpenData["Open Data<br/>Clima, geo, movilidad"]
+    KYC["KYC / AML / Identidad"]
+    Pagos["Pasarelas y redes de pago"]
+    Firma["Firma electrónica<br/>y notificación"]
+    IoT["Telemetría / IoT"]
+    Reaseguro["Reaseguradoras"]
+    ACORD["Estándares del sector<br/>(p. ej. ACORD)"]
 
-    %% Actores → Solventa
-    Cliente -.->|Compra, pólizas, siniestros| Solventa
-    Asesor -.->|Gestión y back-office| Solventa
-    Socio -.->|Cotización / emisión embebida| Solventa
-    Perito -.->|Evaluación y atención de siniestros| Solventa
-    Solventa -.->|Reportes, solvencia| Regulador
-    Solventa -.->|Habeas data / consentimiento| ProteccionDatos
+    %% Actores → canales (según propósito del caso)
+    Cliente -->|Escritorio: compra y gestión de pólizas| Web
+    Cliente -->|Siniestro con evidencia, push, biometría, geo| Movil
+    Asesor -->|Venta asistida y back-office| Web
+    Socio -->|Back-office de socios y tableros| Web
+    Socio -->|Cotización / emisión embebida| API
+    Perito -->|Evaluación y atención de siniestros| Web
+    Regulador -->|Reportes, solvencia| Solventa
+    ProteccionDatos -->|Habeas data / consentimiento| Solventa
 
-    %% Solventa → Sistemas externos
-    Solventa -.->|Datos financieros consentidos| OpenFinance
-    Solventa -.->|Enriquecimiento de riesgo| OpenData
-    Solventa -.->|Verificación e onboarding| KYC
-    Solventa -.->|Cobro de primas / indemnizaciones| Pagos
-    Solventa -.->|Emisión legal y avisos| Firma
-    Solventa -.->|Eventos paramétricos / uso| IoT
-    Solventa -.->|Cesión de riesgo y reportes| Reaseguro
-    Solventa -.->|Intercambio estandarizado| ACORD
+    %% Canales → plataforma
+    Web --> Solventa
+    Movil --> Solventa
+    API --> Solventa
 
-    %% Estilos (alineados a la convención del modelo de referencia)
+    %% Plataforma → externos
+    Solventa -->|Datos financieros consentidos| OpenFinance
+    Solventa -->|Enriquecimiento de riesgo| OpenData
+    Solventa -->|Verificación e onboarding| KYC
+    Solventa -->|Cobro de primas / indemnizaciones| Pagos
+    Solventa -->|Emisión legal y avisos| Firma
+    Solventa -->|Eventos paramétricos / uso| IoT
+    Solventa -->|Cesión de riesgo y reportes| Reaseguro
+    Solventa -->|Intercambio estandarizado| ACORD
+
     classDef system fill:#D4F7D4,stroke:#2E7D32,color:#1B5E20,stroke-width:1.5px
+    classDef channel fill:#FFF8E1,stroke:#F9A825,color:#7D6608,stroke-width:1.5px
     classDef ext fill:#C0E8FF,stroke:#1565C0,color:#0D47A1,stroke-width:1.5px
     classDef actor fill:#FFFFFF,stroke:#424242,color:#212121,stroke-width:1.5px
 
-    class Solventa,L1 system
-    class OpenFinance,OpenData,KYC,Pagos,Firma,IoT,Reaseguro,ACORD,L2 ext
-    class Cliente,Asesor,Socio,Perito,Regulador,ProteccionDatos,L3 actor
+    class Solventa system
+    class Web,Movil,API channel
+    class OpenFinance,OpenData,KYC,Pagos,Firma,IoT,Reaseguro,ACORD ext
+    class Cliente,Asesor,Socio,Perito,Regulador,ProteccionDatos actor
 ```
 
 ## Modelo de dominio
