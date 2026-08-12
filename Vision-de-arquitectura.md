@@ -36,71 +36,96 @@
 | 🟩 Sistema a diseñar | Solventa |
 | 🟨 Canal | Cliente web, cliente móvil, API embebida |
 | 🟦 Sistema externo | Open Finance, Open Data, KYC, pagos, firma, IoT, reaseguro, estándares |
-| 👤 Actor | Usuarios de cada canal y autoridades |
+| 👤 Actor | Un nodo por rol × canal (evita cruces) |
+
+**Actores por canal**
+
+| Canal | Actores | Uso principal |
+|---|---|---|
+| Cliente web | Asesor / Operaciones, Socio, Peritos, Cliente (escritorio) | Gestión completa y back-office |
+| Cliente móvil | Cliente asegurado | Autoservicio: siniestro con evidencia, push, biometría, geo |
+| API embebida | Socio de distribución | Cotización / emisión en canal del tercero |
+
+### Actores, canales y plataforma
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 20, "rankSpacing": 50}}}%%
-flowchart LR
-    %% Actores
-    Cliente(["Cliente asegurado"])
+%%{init: {"flowchart": {"htmlLabels": true, "curve": "linear", "nodeSpacing": 35, "rankSpacing": 55}}}%%
+flowchart TB
+    %% Un actor por arista → sin abanicos que se cruzan
     Asesor(["Asesor / Operaciones"])
-    Socio(["Socio de distribución"])
-    Perito(["Peritos / talleres / prestadores"])
+    Perito(["Peritos / talleres"])
+    ClienteWeb(["Cliente asegurado<br/>escritorio"])
+    SocioWeb(["Socio de distribución<br/>back-office"])
+    ClienteMov(["Cliente asegurado<br/>movilidad"])
+    SocioAPI(["Socio de distribución<br/>embebido"])
     Regulador(["Superfinanciera"])
-    ProteccionDatos(["Autoridad de protección de datos"])
+    ProteccionDatos(["Autoridad de datos"])
 
-    %% Canales (web y móvil tienen actores distintos)
-    Web["Cliente web<br/>Gestión completa"]
-    Movil["Cliente móvil<br/>Autoservicio en movilidad"]
-    API["API embebida<br/>Socios / terceros"]
+    Web["Cliente web"]
+    Movil["Cliente móvil"]
+    API["API embebida"]
+    Solventa["Solventa<br/>Aseguradora digital"]
 
-    %% Sistema a diseñar
-    Solventa["Solventa<br/>Aseguradora digital<br/>Open Finance / Open Data"]
+    %% Columna web
+    Asesor -->|Venta asistida / back-office| Web
+    Perito -->|Evaluación de siniestros| Web
+    ClienteWeb -->|Compra y gestión de pólizas| Web
+    SocioWeb -->|Tableros y administración| Web
 
-    %% Sistemas externos
-    OpenFinance["Open Finance<br/>Bancos y agregadores"]
-    OpenData["Open Data<br/>Clima, geo, movilidad"]
-    KYC["KYC / AML / Identidad"]
-    Pagos["Pasarelas y redes de pago"]
-    Firma["Firma electrónica<br/>y notificación"]
-    IoT["Telemetría / IoT"]
-    Reaseguro["Reaseguradoras"]
-    ACORD["Estándares del sector<br/>(p. ej. ACORD)"]
+    %% Columna móvil
+    ClienteMov -->|Siniestro, push, biometría, geo| Movil
 
-    %% Actores → canales (según propósito del caso)
-    Cliente -->|Escritorio: compra y gestión de pólizas| Web
-    Cliente -->|Siniestro con evidencia, push, biometría, geo| Movil
-    Asesor -->|Venta asistida y back-office| Web
-    Socio -->|Back-office de socios y tableros| Web
-    Socio -->|Cotización / emisión embebida| API
-    Perito -->|Evaluación y atención de siniestros| Web
-    Regulador -->|Reportes, solvencia| Solventa
-    ProteccionDatos -->|Habeas data / consentimiento| Solventa
+    %% Columna API
+    SocioAPI -->|Cotización / emisión| API
 
     %% Canales → plataforma
     Web --> Solventa
     Movil --> Solventa
     API --> Solventa
 
-    %% Plataforma → externos
-    Solventa -->|Datos financieros consentidos| OpenFinance
-    Solventa -->|Enriquecimiento de riesgo| OpenData
-    Solventa -->|Verificación e onboarding| KYC
-    Solventa -->|Cobro de primas / indemnizaciones| Pagos
-    Solventa -->|Emisión legal y avisos| Firma
-    Solventa -->|Eventos paramétricos / uso| IoT
-    Solventa -->|Cesión de riesgo y reportes| Reaseguro
-    Solventa -->|Intercambio estandarizado| ACORD
+    %% Autoridades → plataforma
+    Regulador -->|Reportes / solvencia| Solventa
+    ProteccionDatos -->|Habeas data / consentimiento| Solventa
 
     classDef system fill:#D4F7D4,stroke:#2E7D32,color:#1B5E20,stroke-width:1.5px
     classDef channel fill:#FFF8E1,stroke:#F9A825,color:#7D6608,stroke-width:1.5px
-    classDef ext fill:#C0E8FF,stroke:#1565C0,color:#0D47A1,stroke-width:1.5px
     classDef actor fill:#FFFFFF,stroke:#424242,color:#212121,stroke-width:1.5px
 
     class Solventa system
     class Web,Movil,API channel
+    class Asesor,Perito,ClienteWeb,SocioWeb,ClienteMov,SocioAPI,Regulador,ProteccionDatos actor
+```
+
+### Integraciones externas
+
+```mermaid
+%%{init: {"flowchart": {"htmlLabels": true, "curve": "linear", "nodeSpacing": 30, "rankSpacing": 60}}}%%
+flowchart LR
+    Solventa["Solventa<br/>Aseguradora digital"]
+
+    OpenFinance["Open Finance"]
+    OpenData["Open Data"]
+    KYC["KYC / AML"]
+    Pagos["Pasarelas de pago"]
+    Firma["Firma / notificación"]
+    IoT["Telemetría / IoT"]
+    Reaseguro["Reaseguradoras"]
+    ACORD["Estándares sector"]
+
+    Solventa -->|Datos financieros consentidos| OpenFinance
+    Solventa -->|Enriquecimiento de riesgo| OpenData
+    Solventa -->|Verificación / onboarding| KYC
+    Solventa -->|Primas / indemnizaciones| Pagos
+    Solventa -->|Emisión legal y avisos| Firma
+    Solventa -->|Eventos paramétricos| IoT
+    Solventa -->|Cesión de riesgo| Reaseguro
+    Solventa -->|Intercambio estandarizado| ACORD
+
+    classDef system fill:#D4F7D4,stroke:#2E7D32,color:#1B5E20,stroke-width:1.5px
+    classDef ext fill:#C0E8FF,stroke:#1565C0,color:#0D47A1,stroke-width:1.5px
+
+    class Solventa system
     class OpenFinance,OpenData,KYC,Pagos,Firma,IoT,Reaseguro,ACORD ext
-    class Cliente,Asesor,Socio,Perito,Regulador,ProteccionDatos actor
 ```
 
 ## Modelo de dominio
