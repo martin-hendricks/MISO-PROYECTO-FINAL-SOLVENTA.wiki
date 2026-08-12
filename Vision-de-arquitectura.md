@@ -24,7 +24,7 @@
 |---|---|
 | **Proyecto** | Solventa — Aseguradora digital |
 | **ID** | VC-001 |
-| **Elaboración** | John Guerrero, Mauricio Rodriguez, Juan Acevedo, Martin Romero |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
 | **Versión** | 1.0 |
 | **Vista** | Contexto |
 | **Modelo** | Contexto |
