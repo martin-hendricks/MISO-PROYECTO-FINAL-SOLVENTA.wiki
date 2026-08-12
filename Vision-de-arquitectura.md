@@ -305,7 +305,7 @@ Pago "0..*" --> "0..1" MedioPago : utiliza
 | Cuadrado en el borde | **Puerto** de conexión |
 | Círculo (lollipop) | Interfaz **provista** |
 | Semicírculo (socket) | Interfaz **requerida** |
-| BFF | Un backend por experiencia: web, móvil y API embebida |
+| Paquete | Agrupación: clientes, BFF, dominio, riesgo/soporte, externos |
 
 Cobertura de capacidades del caso (PDF):
 
@@ -323,265 +323,193 @@ Cobertura de capacidades del caso (PDF):
 | Firma electrónica y notificación | Firma y notificación |
 | Reaseguro y estándares ACORD | Reaseguro / ACORD |
 
-Cada ensamblaje une **un** consumidor con **un** proveedor.
+Cada ensamblaje une **un** consumidor con **un** proveedor. Cada componente aparece **una sola vez**, agrupado por color de izquierda a derecha: clientes → BFF → dominio → riesgo/soporte → externos.
 
-### Canales y BFF
+GitHub Wiki no renderiza `plantuml`; la imagen es el diagrama generado y el fuente queda debajo.
+
+![Visión parcial – Modelo de componentes](images/componentes-solventa.png)
 
 ```plantuml
 @startuml
 left to right direction
 skinparam componentStyle uml2
 skinparam shadowing false
-skinparam nodesep 35
-skinparam ranksep 70
+skinparam nodesep 30
+skinparam ranksep 60
 skinparam backgroundColor #FFFFFF
 skinparam port {
   backgroundColor #FFFFFF
   borderColor #212121
 }
 skinparam package {
-  BorderColor #90A4AE
-  FontSize 12
+  FontSize 13
+  BorderColor #78909C
 }
 
-title Visión parcial – Canales y BFF
+title Visión parcial – Modelo de componentes
 
 package "Clientes" #FFF5F7 {
-  component "Cliente web" as Web <<component>> #F8BBD0 {
+  component "Cliente web" as Web #F8BBD0 {
     portout " " as webOut
   }
-  component "Cliente móvil" as Movil <<component>> #F8BBD0 {
+  component "Cliente móvil" as Movil #F8BBD0 {
     portout " " as movilOut
   }
-  component "API embebida\n(socio)" as Socio <<component>> #F8BBD0 {
+  component "API embebida" as Socio #F8BBD0 {
     portout " " as socioOut
   }
 }
 
-package "BFF por plataforma" #FCE4EC {
-  component "BFF Web" as BFFWeb <<component>> #F48FB1 {
+package "BFF" #FCE4EC {
+  component "BFF Web" as BFFWeb #F48FB1 {
     portin " " as bffWebIn
+    portout " " as bffWebOut
   }
-  component "BFF Móvil" as BFFMovil <<component>> #F48FB1 {
+  component "BFF Móvil" as BFFMovil #F48FB1 {
     portin " " as bffMovilIn
+    portout " " as bffMovilOut
   }
-  component "BFF Socios" as BFFSocios <<component>> #F48FB1 {
+  component "BFF Socios" as BFFSocios #F48FB1 {
     portin " " as bffSocioIn
+    portout " " as bffSocioOut
+  }
+}
+
+package "Dominio" #FFFDE7 {
+  component "Cotización" as Cot #FFF59D {
+    portin " " as cotIn
+    portout " " as cotEmi
+    portout " " as cotPer
+  }
+  component "Suscripción" as Sus #C8E6C9 {
+    portout " " as susId
+  }
+  component "Siniestros" as Sin #E1BEE7 {
+    portin " " as sinIn
+    portout " " as sinPago
+    portout " " as sinFra
+    portout " " as sinEvt
+  }
+  component "Pólizas" as Pol #B3E5FC {
+    portin " " as polEmi
+    portout " " as polFir
+    portout " " as polCes
+  }
+  component "Pagos" as Pag #BBDEFB {
+    portin " " as pagIn
+    portout " " as pagCob
+  }
+}
+
+package "Riesgo y soporte" #F3E5F5 {
+  component "Perfilamiento" as Per #CE93D8 {
+    portin " " as perIn
+    portout " " as perDat
+  }
+  component "Identidad y consentimiento" as Id #F8BBD0 {
+    portin " " as idIn
+    portout " " as idKyc
+  }
+  component "Fraude y analítica" as Fra #A5D6A7 {
+    portin " " as fraIn
+  }
+  component "Firma y notificación" as Fir #FFE082 {
+    portin " " as firIn
+  }
+}
+
+package "Externos" #FFF3E0 {
+  component "Open Finance / Open Data" as OF #FFCC80 {
+    portout " " as ofOut
+  }
+  component "KYC / AML" as KYC #90CAF9 {
+    portout " " as kycOut
+  }
+  component "Pasarela de pagos" as PSP #90CAF9 {
+    portout " " as pspOut
+  }
+  component "IoT / clima / vuelos" as IoT #FFCC80 {
+    portout " " as iotOut
+  }
+  component "Reaseguro / ACORD" as Rea #FFCC80 {
+    portout " " as reaOut
   }
 }
 
 interface "IBFFWeb" as IBFFWeb
 interface "IBFFMovil" as IBFFMovil
-interface "IAPIEmbebida" as IAPIEmbebida
+interface "IAPIEmbebida" as IAPI
+interface "ICotizacion" as ICot
+interface "ISiniestro" as ISinIf
+interface "IEmision" as IEmi
+interface "IPago" as IPago
+interface "IPerfilRiesgo" as IPerfil
+interface "IIdentidad" as IId
+interface "IFraude" as IFra
+interface "IFirma" as IFir
+interface "IDatosConsentidos" as IDat
+interface "IVerificacionKYC" as IKYC
+interface "ICobroDesembolso" as ICob
+interface "IEventoParametrico" as IEvt
+interface "ICesionReaseguro" as ICes
+
+Web -[hidden]right- BFFWeb
+BFFWeb -[hidden]right- Cot
+Cot -[hidden]right- Per
+Per -[hidden]right- OF
+
+Web -[hidden]down- Movil
+Movil -[hidden]down- Socio
+BFFWeb -[hidden]down- BFFMovil
+BFFMovil -[hidden]down- BFFSocios
+Cot -[hidden]down- Sus
+Sus -[hidden]down- Sin
+Sin -[hidden]down- Pol
+Pol -[hidden]down- Pag
+Per -[hidden]down- Id
+Id -[hidden]down- Fra
+Fra -[hidden]down- Fir
+OF -[hidden]down- KYC
+KYC -[hidden]down- PSP
+PSP -[hidden]down- IoT
+IoT -[hidden]down- Rea
 
 webOut -right-( IBFFWeb
 bffWebIn -left- IBFFWeb
-
 movilOut -right-( IBFFMovil
 bffMovilIn -left- IBFFMovil
+socioOut -right-( IAPI
+bffSocioIn -left- IAPI
 
-socioOut -right-( IAPIEmbebida
-bffSocioIn -left- IAPIEmbebida
+bffWebOut -right-( ICot
+cotIn -left- ICot
+bffSocioOut -right-( ICot
+bffMovilOut -right-( ISinIf
+sinIn -left- ISinIf
 
-@enduml
-```
+cotEmi -right-( IEmi
+polEmi -left- IEmi
+sinPago -right-( IPago
+pagIn -left- IPago
+cotPer -right-( IPerfil
+perIn -left- IPerfil
+susId -right-( IId
+idIn -left- IId
+sinFra -right-( IFra
+fraIn -left- IFra
+polFir -right-( IFir
+firIn -left- IFir
 
-### Núcleo comercial
-
-La **capa BFF** agrupa BFF Web, BFF Móvil y BFF Socios.
-
-```plantuml
-@startuml
-left to right direction
-skinparam componentStyle uml2
-skinparam shadowing false
-skinparam nodesep 40
-skinparam ranksep 65
-skinparam backgroundColor #FFFFFF
-skinparam port {
-  backgroundColor #FFFFFF
-  borderColor #212121
-}
-skinparam package {
-  BorderColor #90A4AE
-  FontSize 12
-}
-
-title Visión parcial – Núcleo comercial
-
-package "Experiencia" #FCE4EC {
-  component "Capa BFF\n(Web / Móvil / Socios)" as BFF <<component>> #F48FB1 {
-    portout " " as bffOut
-  }
-}
-
-package "Comercial" #FFFDE7 {
-  component "Cotización" as Cotizacion <<component>> #FFF59D {
-    portin " " as cotLeft
-    portout " " as cotRight
-    portout " " as cotEmision
-  }
-  component "Suscripción" as Suscripcion <<component>> #C8E6C9 {
-    portout " " as susPerfil
-    portout " " as susId
-  }
-  component "Pólizas" as Polizas <<component>> #B3E5FC {
-    portin " " as polIn
-  }
-}
-
-package "Riesgo e identidad" #F3E5F5 {
-  component "Perfilamiento" as Perfilamiento <<component>> #E1BEE7 {
-    portin " " as perfilIn
-    portin " " as perfilSus
-    portout " " as perfilDatos
-  }
-  component "Identidad y\nconsentimiento" as Identidad <<component>> #F8BBD0 {
-    portin " " as idIn
-    portout " " as idExt
-  }
-}
-
-package "Externos" #E3F2FD {
-  component "Open Finance /\nOpen Data" as OpenX <<component>> #FFCC80 {
-    portout " " as openOut
-  }
-  component "KYC / AML" as KYC <<component>> #BBDEFB {
-    portout " " as kycOut
-  }
-}
-
-interface "ICotizacion" as ICotizacion
-interface "IEmision" as IEmision
-interface "IPerfilRiesgo" as IPerfil
-interface "IPerfilSuscripcion" as IPerfilSus
-interface "IIdentidad" as IIdentidad
-interface "IDatosConsentidos" as IDatos
-interface "IVerificacionKYC" as IKYC
-
-bffOut -right-( ICotizacion
-cotLeft -left- ICotizacion
-
-cotEmision -right-( IEmision
-polIn -left- IEmision
-
-cotRight -right-( IPerfil
-perfilIn -left- IPerfil
-
-susPerfil -right-( IPerfilSus
-perfilSus -left- IPerfilSus
-
-susId -right-( IIdentidad
-idIn -left- IIdentidad
-
-perfilDatos -right-( IDatos
-openOut -left- IDatos
-
-idExt -right-( IKYC
+perDat -right-( IDat
+ofOut -left- IDat
+idKyc -right-( IKYC
 kycOut -left- IKYC
-
-@enduml
-```
-
-### Operación, siniestros e integraciones
-
-```plantuml
-@startuml
-left to right direction
-skinparam componentStyle uml2
-skinparam shadowing false
-skinparam nodesep 40
-skinparam ranksep 65
-skinparam backgroundColor #FFFFFF
-skinparam port {
-  backgroundColor #FFFFFF
-  borderColor #212121
-}
-skinparam package {
-  BorderColor #90A4AE
-  FontSize 12
-}
-
-title Visión parcial – Operación e integraciones
-
-package "Experiencia" #FCE4EC {
-  component "Capa BFF" as BFF <<component>> #F48FB1 {
-    portout " " as bffOut
-  }
-}
-
-package "Operación" #F3E5F5 {
-  component "Siniestros" as Siniestros <<component>> #E1BEE7 {
-    portin " " as sinLeft
-    portin " " as sinPol
-    portout " " as sinPago
-    portout " " as sinFraude
-    portout " " as sinIoT
-  }
-  component "Pólizas" as Polizas <<component>> #B3E5FC {
-    portout " " as polOut
-    portout " " as polFirma
-    portout " " as polReas
-  }
-  component "Pagos" as Pagos <<component>> #BBDEFB {
-    portin " " as pagosIn
-    portout " " as pagosPsp
-  }
-}
-
-package "Soporte" #FFFDE7 {
-  component "Fraude y analítica" as Fraude <<component>> #C8E6C9 {
-    portin " " as fraudeIn
-  }
-  component "Firma y\nnotificación" as Firma <<component>> #FFF59D {
-    portin " " as firmaIn
-  }
-}
-
-package "Externos" #E3F2FD {
-  component "IoT / clima / vuelos" as IoT <<component>> #FFCC80 {
-    portout " " as iotOut
-  }
-  component "Pasarela de pagos" as PSP <<component>> #BBDEFB {
-    portout " " as pspOut
-  }
-  component "Reaseguro / ACORD" as Reas <<component>> #FFE0B2 {
-    portout " " as reasOut
-  }
-}
-
-interface "ISiniestro" as ISiniestro
-interface "IPolizaVigente" as IPoliza
-interface "IIndemnizacion" as IIndemnizacion
-interface "IFraude" as IFraude
-interface "IEventoParametrico" as IEvento
-interface "IFirma" as IFirma
-interface "ICobroDesembolso" as ICobro
-interface "ICesionReaseguro" as ICesion
-
-bffOut -right-( ISiniestro
-sinLeft -left- ISiniestro
-
-polOut -right-( IPoliza
-sinPol -left- IPoliza
-
-sinPago -right-( IIndemnizacion
-pagosIn -left- IIndemnizacion
-
-sinFraude -right-( IFraude
-fraudeIn -left- IFraude
-
-sinIoT -right-( IEvento
-iotOut -left- IEvento
-
-polFirma -right-( IFirma
-firmaIn -left- IFirma
-
-pagosPsp -right-( ICobro
-pspOut -left- ICobro
-
-polReas -right-( ICesion
-reasOut -left- ICesion
+pagCob -right-( ICob
+pspOut -left- ICob
+sinEvt -right-( IEvt
+iotOut -left- IEvt
+polCes -right-( ICes
+reaOut -left- ICes
 
 @enduml
 ```
