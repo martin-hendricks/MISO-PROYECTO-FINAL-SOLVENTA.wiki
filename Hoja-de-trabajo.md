@@ -24,6 +24,15 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Justificación para esta restricción** | El modelo de negocio central es el seguro embebido, lo cual exige conectar canales de terceros en tiempo real. Adicionalmente, es un mandato de cumplimiento legal bajo el Decreto 1297 de 2022 y Circular Externa 004 de 2024 para garantizar el intercambio consentido y seguro de datos financieros. |
 | **Cómo considera que pueda afectar la arquitectura del sistema esta restricción** | Condiciona la arquitectura introduciendo obligatoriamente un componente intermediario (patrón *API Gateway*) para gestionar seguridad (autenticación, autorización por alcance, tokens) y control de tráfico (cuotas, *rate limiting*). Exige implementar tácticas de resiliencia rigurosas (como *circuit breakers* y *timeouts* duros de 700 ms) para proteger al sistema de fallas y latencias provenientes de terceros. |
 
+### Restricción de Tecnología 2: Clientes Tecnológicos Separados (Web y Móvil)
+
+| Restricciones de tecnología | |
+| --- | --- |
+| **Descripción de la restricción** | El sistema debe implementarse con dos clientes tecnológicos separados: una aplicación web y una aplicación móvil, prohibiendo usar una misma interfaz responsiva genérica. La app móvil debe incorporar acceso a cámara, biometría, geolocalización y un modo offline para la billetera de pólizas. |
+| **Usuario que expresa esta restricción** | Producto y crecimiento / Cliente asegurado. |
+| **Justificación para esta restricción** | Cada canal tiene un propósito distinto, ya que la web brinda cobertura funcional total para operaciones, back-office y asesores. La aplicación móvil se enfoca en el autoservicio en momentos de movilidad, como reportar un siniestro con evidencia desde la calle o requerir asistencia. |
+| **Cómo considera que pueda afectar la arquitectura del sistema esta restricción** | Obliga a descartar una única API general y empuja la adopción de un patrón Back-end por experiencia (BFF) para aislar y optimizar los flujos de cada cliente. Además, el modo offline impone retos técnicos de almacenamiento de datos locales y sincronización asíncrona. |
+
 ## Requisitos de calidad
 
 ## Backlog de arquitectura
