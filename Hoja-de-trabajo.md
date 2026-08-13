@@ -15,8 +15,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Justificación para esta restricción** | Solventa nace como una empresa *greenfield* sin sistemas heredados que requiere alta velocidad de salida al mercado (*time-to-market*) y la capacidad elástica para expandirse a México, Chile y Perú en 36 meses, así como soportar picos de tráfico de 100x sin invertir en capital físico. |
 | **Cómo considera que pueda afectar la arquitectura del sistema esta restricción** | Limita el espacio de diseño obligando a adoptar estilos distribuidos (como microservicios o *serverless*) y estrategias *multi-zona* o *multi-región* para garantizar disponibilidad. Afecta directamente obligando a usar servicios gestionados e Infraestructura como Código, lo que favorece la escalabilidad y disponibilidad, pero introduce latencia de red distribuida y requiere un estricto control de costos operativos. |
 
-**(Finanzas)**
-
 | Restricciones de tecnología | |
 | --- | --- |
 | **Descripción de la restricción** | La exposición, consumo e intercambio de información con el ecosistema externo (bancos, aseguradoras, agregadores Open Data) debe realizarse estrictamente mediante APIs estandarizadas (RESTful/Eventos), prohibiendo integraciones punto a punto propietarias o conexiones directas a base de datos. |
