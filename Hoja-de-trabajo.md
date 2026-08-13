@@ -33,4 +33,26 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## Requisitos de calidad
 
+### 6.2 Escalabilidad
+
+| Escenario | Estímulo | Respuesta medible |
+| --- | --- | --- |
+| **Campaña masiva de socio** | Un socio lanza una promoción; el tráfico crece 100×. | Escalar de 500 a 50.000 cotizaciones/min conservando el p95 (autoescalado ≤ 60 s). |
+| **Originación hipotecaria a fin de mes** | Pico de cierres de crédito de varios bancos aliados. | Procesar ≥ 20.000 perfilamientos + ofertas de vida hipotecario/hora sin degradar el online. |
+| **Evento paramétrico masivo** | Un evento climático dispara pólizas paramétricas. | Absorber ≥ 1.000.000 de eventos en 10 min con contrapresión y sin pérdida. |
+| **Reprocesamiento de perfiles (batch)** | Se recalculan perfiles con nuevas fuentes de Open Data. | Reprocesar ≥ 10 M de perfiles en < 2 h sin afectar la latencia del tráfico en línea. |
+| **Crecimiento del ecosistema de socios** | Se pasa de 5 a 50 socios de distribución. | Alta de socios sin degradación y con aislamiento de carga por socio. |
+| **Expansión a nuevo país** | Se habilita un mercado nuevo. | Escalar por dominio y región sin reescribir el núcleo; onboarding de país en ≤ 4 semanas. |
+
+### 6.3 Disponibilidad
+
+| Escenario | Estímulo | Respuesta medible |
+| --- | --- | --- |
+| **Journeys críticos (venta y siniestros)** | Operación normal 24/7. | Disponibilidad ≥ 99,97% mensual (≈ 13 min de indisponibilidad/mes). |
+| **Recaudo y pago de indemnizaciones** | Flujos de dinero. | Disponibilidad ≥ 99,99% con idempotencia y cero pérdida de transacciones confirmadas. |
+| **Caída de una zona de nube** | Falla una zona de disponibilidad. | Continuidad con RTO ≤ 10 min y RPO ≤ 30 s. |
+| **Caída de una región completa** | Se pierde una región. | Failover multi-región con RTO ≤ 5 min y sin pérdida de transacciones confirmadas. |
+| **Dependencia externa caída** | Se cae Open Finance o un proveedor de datos. | Mantener la venta con perfil en caché; disponibilidad del journey ≥ 99,9%. |
+| **Despliegues y aislamiento de fallos** | Se despliega en producción varias veces al día. | Cero downtime; la falla de un módulo no crítico no detiene venta ni pago de siniestros. |
+
 ## Backlog de arquitectura
