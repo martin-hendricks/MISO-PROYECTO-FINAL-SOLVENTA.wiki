@@ -28,8 +28,7 @@ Proyecto Final - Arquitectura y Construcción Solventa
 │   │   ├── 2.2.2 Restricciones de negocio
 │   │   ├── 2.2.3 Restricciones de tecnología
 │   │   ├── 2.2.4 Requisitos de calidad
-│   │   ├── 2.2.5 Épicas e historias de usuario en la plataforma escogida
-│   │   └── 2.2.6 Backlog de arquitectura (historias de arquitectura)
+│   │   ├── 2.2.5 Backlog de arquitectura (historias de arquitectura) 
 │   ├── 2.3 Documento de estrategia de pruebas
 │   │   ├── 2.3.1 Componentes a probar
 │   │   ├── 2.3.2 Alcance de las pruebas
