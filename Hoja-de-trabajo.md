@@ -98,8 +98,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ---
 
-# Latencia
-
 ## HA-01 · Presupuesto de latencia en cotización embebida
 
 > Como plataforma de Solventa, necesito resolver una cotización embebida de extremo a extremo en menos de 250 ms en p95 durante el horario pico, para que el socio de distribución pueda mostrar el precio dentro de su propio recorrido de compra sin que el cliente perciba espera ni abandone la transacción.
@@ -150,8 +148,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 **Decide:** ubicación del control de timeout (adaptador, gateway o malla de servicios); política de reintentos y su costo en el presupuesto total.
 
 ---
-
-# Disponibilidad
 
 ## HA-04 · Degradación ante caída de fuente externa
 
@@ -204,8 +200,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ---
 
-# Escalabilidad
-
 ## HA-07 · Absorción de pico por campaña de socio
 
 > Como plataforma de Solventa, necesito escalar de 500 a 50.000 cotizaciones por minuto en menos de 60 segundos conservando el p95, para que la campaña promocional de un socio se convierta en ingreso y no en errores y frustración del cliente.
@@ -257,8 +251,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ---
 
-# Seguridad
-
 ## HA-10 · Revocación efectiva del consentimiento
 
 > Como plataforma de Solventa, necesito propagar la revocación del consentimiento a todos los componentes y cachés que contienen datos derivados en menos de 5 minutos, para cumplir habeas data y la regulación de Finanzas Abiertas y evitar sanciones del regulador.
@@ -294,8 +286,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 > **Tensión con HA-10.** La reconstrucción exige conservar insumos; la revocación exige dejar de usarlos. Resolver qué se conserva, bajo qué base legal y en qué forma (anonimizada, sellada, referenciada) es una decisión de diseño explícita, no un detalle de implementación.
 
 ---
-
-# Facilidad de modificación
 
 ## HA-12 · Cambio aislado de reglas de rating
 
@@ -347,8 +337,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 **Decide:** definición del puerto interno estable; modelo canónico propio frente a exposición del modelo del proveedor; convivencia temporal de dos proveedores durante la transición.
 
 ---
-
-# Facilidad de integración
 
 ## HA-15 · Alta de socio embebido
 
