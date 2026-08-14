@@ -4,8 +4,35 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## Objetivos
 
+| Objetivo | Métrica | Plazo |
+|---|---|---|
+| Alcanzar una cartera de 5 millones de pólizas activas | Pólizas activas | 36 meses |
+| Construir una red de más de 30 socios de distribución | Socios integrados | 36 meses |
+| Expandir la operación a México, Chile y Perú | Países con operación habilitada | 36 meses |
+| Sostener un ratio combinado saludable soportado por suscripción basada en datos | Ratio combinado | 36 meses | 
+
+
+
+
 ## Restricciones de negocio
 
+### Restricción de Negocio 1: Dependencia de terceros
+
+| Restricciones de negocio | |
+| --- | --- |
+| **Descripción de la restricción** | Gran parte del valor de Solventa depende de integraciones externas que la empresa no controla (proveedores de datos, KYC, pagos, aseguradoras, bancos). |
+| **Usuario que expresa esta restricción** | Junta directiva, CEO, Producto y crecimiento. |
+| **Justificación para esta restricción** | Esta dependencia limita qué puede prometer comercialmente Solventa. La disponibilidad de la venta y del perfilamiento está acotada por proveedores ajenos, y eso condiciona directamente los acuerdos de nivel de servicio (SLA) con socios y clientes. |
+| **Cómo considera que pueda afectar la arquitectura del sistema esta restricción** | Obliga a implementar tácticas de resiliencia rigurosas (circuit breakers, timeouts, reintentos inteligentes, caché, degradación elegante) para proteger el núcleo de fallas de terceros. Requiere aislamiento de presupuestos de latencia por dependencia y estrategias de fallback con valores por defecto o caché. |
+
+### Restricción de Negocio 2: Marco regulatorio de obligado cumplimiento
+
+| Restricciones de negocio | |
+| --- | --- |
+| **Descripción de la restricción** | Solventa opera bajo un marco regulatorio complejo y en evolución permanente: Ley 1581 de 2012 (habeas data), Decreto 1297 de 2022, Circular Externa 004 de 2024 de la Superintendencia Financiera de Colombia (SFC), PCI-DSS para pagos, y reglas de Finanzas Abiertas que continúan madurando. |
+| **Usuario que expresa esta restricción** | Regulador (SFC), Cumplimiento normativo, Área legal, CISO / Seguridad de la información. |
+| **Justificación para esta restricción** | El incumplimiento de regulación financiera acarrea sanciones significativas, pérdida de licencias, y daño reputacional. La evolución permanente de la normativa (especialmente Finanzas Abiertas) exige que la plataforma sea adaptable a cambios sin impacto mayor. |
+| **Cómo considera que pueda afectar la arquitectura del sistema esta restricción** | Exige componentes dedicados y auditables para consentimiento de datos, revocación de acceso, habeas data, y cumplimiento de retención. Obliga a implementar trazabilidad completa de decisiones y accesos, e introduce requisitos de configurabilidad de reglas de negocio para absorber cambios regulatorios sin redespliegue. |  
 ## Restricciones de tecnología
 
 | Restricciones de tecnología | |
