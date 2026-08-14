@@ -4,12 +4,12 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## Objetivos
 
-| Objetivo | Métrica | Plazo |
-|---|---|---|
-| Alcanzar una cartera de 5 millones de pólizas activas | Pólizas activas | 36 meses |
-| Construir una red de más de 30 socios de distribución | Socios integrados | 36 meses |
-| Expandir la operación a México, Chile y Perú | Países con operación habilitada | 36 meses |
-| Sostener un ratio combinado saludable soportado por suscripción basada en datos | Ratio combinado | 36 meses | 
+| Objetivo de negocio | Descripción del objetivo | Tiempo de cumplimiento | Mejora esperada al negocio | Cómo considera que pueda afectar la arquitectura del sistema este objetivo |
+| :--- | :--- | :--- | :--- | :--- |
+| Alcanzar una cartera de 5 millones de pólizas activas[cite: 3] | Lograr una base consolidada de 5 millones de pólizas activas mediante ventas directas y canales embebidos[cite: 3]. | 36 meses[cite: 3] | Crecimiento exponencial en el Market Share, consolidando el modelo masivo. | Afecta críticamente la **Escalabilidad** y **Latencia**[cite: 3]. Según Bass et al., se deben aplicar tácticas de manejo de recursos como mantener múltiples copias de procesamiento e introducción de concurrencia. El estilo de N-niveles favorece esta escalabilidad al permitir escalar nodos de ejecución de forma independiente[cite: 1]. |
+| Construir una red de más de 30 socios de distribución[cite: 3] | Integrar a aliados estratégicos exponiendo el catálogo y cotización vía API de forma embebida[cite: 3]. | 36 meses[cite: 3] | Reducción drástica del costo de adquisición de clientes (CAC) y diversificación de canales. | Impacta la **Facilidad de Integración** y **Seguridad**[cite: 3]. Exige utilizar tácticas de reducción de acoplamiento mediante el uso riguroso de interfaces (APIs)[cite: 1]. Ocultar los microservicios mediante un API Gateway es mandatorio para mitigar riesgos de suplantación y ataques a la superficie expuesta. |
+| Expandir la operación a México, Chile y Perú[cite: 3] | Habilitar la plataforma core en tres nuevos países, adaptando el sistema a normativas locales de datos financieros[cite: 3]. | 36 meses[cite: 3] | Diversificación del riesgo geográfico y aumento del mercado total direccionable. | Tensiona la **Facilidad de Modificación**[cite: 3]. Requiere mantener una alta cohesión en los componentes y reducir drásticamente el acoplamiento[cite: 1]. Arquitectónicamente, obliga a aislar las adaptaciones de pasarelas locales separando la funcionalidad en componentes especializados[cite: 1]. |
+| Sostener un ratio combinado saludable soportado por suscripción basada en datos[cite: 3] | Automatizar la evaluación de riesgos en tiempo real, utilizando fuentes de Open Data y Open Finance[cite: 3]. | 36 meses[cite: 3] | Reducción significativa del fraude y optimización inteligente de márgenes operativos. | Afecta la **Disponibilidad** y **Seguridad**[cite: 3]. Para mitigar caídas de los proveedores externos de datos, se requiere enmascarar fallas[cite: 2]. Utilizar un esquema de comunicación asíncrona basado en mensajes facilita el enmascaramiento de estas fallas y evita el acoplamiento fuerte entre los servicios de evaluación[cite: 2]. |
 
 
 
