@@ -401,12 +401,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ---
 
-# Historias con actor humano en la fuente
-
-Las historias HA-01 a HA-17 tienen como fuente un sistema o al equipo. Las siguientes cubren a los actores de negocio y de administración identificados en §3 y §5 del caso.
-
-## Cliente asegurado
-
 ### HA-18 · Reporte de siniestro con conectividad intermitente
 
 > Como cliente asegurado, necesito reportar un siniestro con fotos geoetiquetadas desde el lugar del hecho aunque tenga conectividad intermitente, para que la evidencia no se pierda y el trámite avance sin que deba repetir la captura al recuperar señal.
@@ -492,8 +486,6 @@ Las historias HA-01 a HA-17 tienen como fuente un sistema o al equipo. Las sigui
 
 ---
 
-## Asesor y operaciones
-
 ### HA-23 · Venta asistida y operación desde el cliente web
 
 > Como asesor de Solventa, necesito cotizar, suscribir y emitir en nombre de un cliente desde el cliente web con cobertura funcional completa, para atender casos que el autoservicio no resuelve sin depender de herramientas por fuera de la plataforma.
@@ -528,8 +520,6 @@ Las historias HA-01 a HA-17 tienen como fuente un sistema o al equipo. Las sigui
 
 ---
 
-## Socio de distribución
-
 ### HA-25 · Autogestión del socio
 
 > Como socio de distribución, necesito consultar mis ventas, mi consumo de API y el estado de mis integraciones desde un back-office, para operar mi canal sin depender del equipo de Solventa para cada consulta.
@@ -546,8 +536,6 @@ Las historias HA-01 a HA-17 tienen como fuente un sistema o al equipo. Las sigui
 **Decide:** separación entre carga transaccional y analítica; modelo de multi-tenencia de datos.
 
 ---
-
-## Actuaría, regulador y reaseguradoras
 
 ### HA-26 · Reportes al regulador y a reaseguradoras
 
@@ -600,8 +588,6 @@ Las historias HA-01 a HA-17 tienen como fuente un sistema o al equipo. Las sigui
 
 ---
 
-## Operación de dinero y seguridad
-
 ### HA-29 · Recaudo y pago sin pérdida de transacciones
 
 > Como cliente asegurado, necesito que el débito de mi prima y el desembolso de mi indemnización se ejecuten exactamente una vez incluso ante reintentos o fallas, para que no se me cobre dos veces ni quede sin pagar una indemnización confirmada.
@@ -635,8 +621,6 @@ Las historias HA-01 a HA-17 tienen como fuente un sistema o al equipo. Las sigui
 **Decide:** detección en línea frente a asíncrona; ubicación del punto de bloqueo; costo en latencia del recorrido legítimo.
 
 ---
-
-## Escalabilidad de operación no transaccional
 
 ### HA-31 · Originación hipotecaria de fin de mes
 
