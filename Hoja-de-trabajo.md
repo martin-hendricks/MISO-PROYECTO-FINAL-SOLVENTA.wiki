@@ -218,7 +218,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## HA-04 · Degradación ante caída de fuente externa
 
-> Como plataforma de Solventa, necesito continuar cotizando con perfil cacheado o valores por defecto cuando un proveedor de Open Finance supera 700 ms o falla, para no perder la venta por una dependencia que no controlo y sostener disponibilidad del recorrido ≥ 99,9%.
+> Como plataforma de Solventa, necesito continuar cotizando con perfil cacheado o valores por defecto cuando un proveedor de Open Finance falla, para no perder la venta por una dependencia que no controlo.
 
 | Parte | Contenido |
 |---|---|
@@ -229,7 +229,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | Respuesta | Se responde con perfil cacheado o valor por defecto, marcado como decisión degradada |
 | Medida | Disponibilidad del recorrido ≥ 99,9%; sin exceder el presupuesto total del journey |
 
-**Decide:** circuit breakers y su umbral de apertura; política de caché y frescura aceptable; qué valores por defecto son actuarialmente admisibles.
+**Decide:** circuit breakers y su umbral de apertura; política de caché y frescura aceptable; qué valores por defecto son actuarialmente admisibles; manejo del presupuesto de latencia.
 
 ---
 
@@ -303,7 +303,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## HA-09 · Aislamiento de carga por socio
 
-> Como plataforma de Solventa, necesito limitar el consumo de cada socio a su cuota asignada, para que el crecimiento de 5 a 50 socios de distribución no degrade el servicio de los socios existentes ni permita que uno solo sature la plataforma.
+> Como plataforma de Solventa, necesito limitar el consumo de cada socio a su cuota asignada, para que el crecimiento de 5 a 50 socios de distribución no sature la plataforma.
 
 | Parte | Contenido |
 |---|---|
@@ -311,8 +311,8 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | Estímulo | Se incorporan nuevos socios o uno satura su cuota |
 | Artefacto | Gateway de APIs de socios |
 | Entorno | Operación normal |
-| Respuesta | El exceso se limita sin afectar a otros socios |
-| Medida | Alta de socios sin degradación medible del p95 de los demás |
+| Respuesta | El exceso se limita rechazando o encolando peticiones sin afectar a otros socios |
+| Medida | p95 de los socios existentes se mantiene ≤ 250 ms |
 
 **Decide:** ubicación del control de cuotas; granularidad del aislamiento (por socio, por plan, por recurso); política ante exceso (rechazo, encolado o degradación).
 
@@ -320,7 +320,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## HA-10 · Revocación efectiva del consentimiento
 
-> Como plataforma de Solventa, necesito propagar la revocación del consentimiento a todos los componentes y cachés que contienen datos derivados en menos de 5 minutos, para cumplir habeas data y la regulación de Finanzas Abiertas y evitar sanciones del regulador.
+> Como plataforma de Solventa, necesito propagar la revocación del consentimiento a todos los componentes y cachés que contienen datos derivados, para cumplir habeas data y la regulación de Finanzas Abiertas.
 
 | Parte | Contenido |
 |---|---|
@@ -329,9 +329,9 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | Artefacto | Servicio de consentimiento y todos sus consumidores |
 | Entorno | Operación normal |
 | Respuesta | Cesa todo uso de esos datos y queda registro auditable |
-| Medida | Revocación efectiva ≤ 5 min; acceso de mínimo privilegio |
+| Medida | Tiempo de propagación de la revocación ≤ 5 min; 0% de accesos logrados fuera del alcance revocado |
 
-**Decide:** propagación por eventos frente a verificación síncrona en cada uso; invalidación de cachés y de datos derivados; alcance de la revocación sobre decisiones ya emitidas.
+**Decide:** propagación por eventos frente a verificación síncrona en cada uso; invalidación de cachés y de datos derivados; alcance de la revocación sobre decisiones ya emitidas; políticas de acceso de mínimo privilegio.
 
 ---
 
@@ -645,7 +645,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ### HA-29 · Recaudo y pago sin pérdida de transacciones
 
-> Como cliente asegurado, necesito que el débito de mi prima y el desembolso de mi indemnización se ejecuten exactamente una vez incluso ante reintentos o fallas, para que no se me cobre dos veces ni quede sin pagar una indemnización confirmada.
+> Como cliente asegurado, necesito que el débito de mi prima y el desembolso de mi indemnización se ejecuten de forma segura incluso ante reintentos o fallas, para que no se me cobre dos veces ni quede sin pagar una indemnización confirmada.
 
 | Parte | Contenido |
 |---|---|
@@ -654,9 +654,9 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | Artefacto | Servicio de cobros y pagos, y su conciliación |
 | Entorno | Operación normal y bajo falla |
 | Respuesta | La operación se aplica una sola vez y queda conciliada |
-| Medida | Disponibilidad ≥ 99,99%; cero pérdida de transacciones confirmadas; idempotencia verificada |
+| Medida | Disponibilidad ≥ 99,99%; 0 transacciones duplicadas o perdidas |
 
-**Decide:** claves de idempotencia y su vigencia; patrón de consistencia entre póliza y pago; proceso de conciliación y compensación.
+**Decide:** implementación de idempotencia verificada; claves de idempotencia y su vigencia; patrón de consistencia entre póliza y pago; proceso de conciliación y compensación.
 
 ---
 
@@ -679,7 +679,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ### HA-31 · Originación hipotecaria de fin de mes
 
-> Como negocio de Solventa, necesito procesar más de 20.000 perfilamientos y ofertas de vida hipotecario por hora durante el pico de cierres de crédito, para capturar la demanda concentrada de los bancos aliados sin degradar la operación en línea.
+> Como negocio de Solventa, necesito procesar los perfilamientos y ofertas de vida hipotecario durante el pico de cierres de crédito, para capturar la demanda concentrada de los bancos aliados.
 
 | Parte | Contenido |
 |---|---|
@@ -687,8 +687,8 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | Estímulo | Pico de cierres de crédito a fin de mes |
 | Artefacto | Motor de perfilamiento y capacidad de cómputo |
 | Entorno | Pico previsible |
-| Respuesta | Se procesa el volumen completo |
-| Medida | ≥ 20.000 perfilamientos + ofertas/hora sin degradar el tráfico en línea |
+| Respuesta | Se procesa el volumen completo manteniendo los tiempos del tráfico en línea |
+| Medida | ≥ 20.000 perfilamientos + ofertas/hora; p95 del tráfico en línea conservado en ≤ 400 ms |
 
 **Decide:** aislamiento de recursos entre carga en línea y por lotes; encolamiento y priorización.
 
