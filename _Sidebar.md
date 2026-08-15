@@ -12,12 +12,15 @@
 
 ---
 
-## 📅 Semana 1
+<details>
+<summary><strong>📅 Semana 1</strong></summary>
+
 > Épicas y features · Acta de constitución · Board · Showcase
 
----
+</details>
 
-## 📅 Semana 2
+<details>
+<summary><strong>📅 Semana 2</strong></summary>
 
 ### 📐 Documento del alcance (EDT)
 - [🌳 Formato árbol](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-árbol)
@@ -45,6 +48,8 @@
 - [Modelo de dominio](Vision-de-arquitectura#modelo-de-dominio)
 - [Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes)
 - [Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue)
+
+</details>
 
 ---
 
