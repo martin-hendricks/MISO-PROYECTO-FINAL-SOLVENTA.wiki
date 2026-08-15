@@ -1,6 +1,6 @@
 # 🌳 EDT — Proyecto Final Arquitectura y Construcción Solventa (formato árbol)
 
-> La imagen es muy ancha para verse completa en la página. Haz clic sobre ella para abrirla a tamaño completo con zoom/scroll en el visor de GitHub.
+> ⚠️ La imagen es muy ancha para verse completa en la página. Haz clic sobre ella para abrirla a tamaño completo con zoom/scroll en el visor de GitHub.
 
 <a href="https://github.com/user-attachments/assets/83618e24-1e94-4ca4-a6c9-046df3e04ac4" target="_blank">
   <img src="https://github.com/user-attachments/assets/83618e24-1e94-4ca4-a6c9-046df3e04ac4" style="max-width: none;" alt="EDT Arbol">
