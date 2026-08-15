@@ -48,6 +48,7 @@
 - [Modelo de dominio](Vision-de-arquitectura#modelo-de-dominio)
 - [Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes)
 - [Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue)
+- [Tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto)
 
 </details>
 
