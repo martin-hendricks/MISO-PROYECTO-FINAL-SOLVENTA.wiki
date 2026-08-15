@@ -30,16 +30,22 @@ Capacidades de negocio del caso ([MISW4501-202614-Proyecto](files/MISW4501-20261
 - Perfilamiento y personalización (Open Data / Open Finance): oferta de vida hipotecario en el flujo de originación
 - Analítica, fraude y cumplimiento: modelos de riesgo, detección de fraude y reportes regulatorios
 
-Recorridos críticos a cubrir en pruebas:
+Esas capacidades viven **una sola vez** en el backend (Python). Web y móvil no son productos distintos: son canales sobre el mismo núcleo. La web tiene cobertura funcional total; el móvil un subconjunto de tareas rápidas más capacidades del dispositivo.
 
-1. Cotización embebida
-2. Suscripción y emisión
-3. Siniestro asistido
-4. Siniestro paramétrico automático
-5. Perfilamiento y oferta de vida hipotecario
-6. Gestión del ciclo de vida de la póliza
+Recorridos críticos y dónde se prueban:
 
-Capacidades propias del cliente móvil: reporte de siniestro con cámara y geoetiquetado, autenticación biométrica, notificaciones push, geolocalización y asistencia, billetera de pólizas en modo offline y escaneo de documentos.
+| Recorrido | Núcleo (API / dominio) | Cliente web (AngularJS) | Cliente móvil (Android / Kotlin) | API embebida |
+| --- | :---: | :---: | :---: | :---: |
+| 1. Cotización embebida | Sí | Consulta / venta asistida | Subconjunto (si aplica al journey del asegurado) | Sí (canal principal del socio) |
+| 2. Suscripción y emisión | Sí | Sí (aceptar oferta, escritorio) | Sí (aceptar oferta en movilidad) | Sí (emisión en canal del tercero) |
+| 3. Siniestro asistido | Sí | Sí (aviso y back-office / peritos) | Sí (aviso con evidencia nativa) | No (salvo estado vía socio) |
+| 4. Siniestro paramétrico | Sí | Sí (consulta de estado y pago) | Sí (push y consulta) | No |
+| 5. Perfilamiento vida hipotecario | Sí | Sí (flujo asistido / escritorio) | Subconjunto de consulta de oferta | Sí (originación en banco aliado) |
+| 6. Ciclo de vida de la póliza | Sí | Sí (gestión completa) | Sí (billetera, vencimiento, renovación) | Parcial (según contrato del socio) |
+
+Solo web (no se duplican en móvil): venta asistida, back-office de socios, evaluación de peritos, tableros y reportes al regulador.
+
+Solo móvil (no tienen equivalente pleno en web): cámara y geoetiquetado del siniestro, biometría, notificaciones push, geolocalización y asistencia en sitio, modo offline y escaneo de documentos.
 
 ### 1.5. Diagrama de arquitectura
 
@@ -63,21 +69,21 @@ El modelo de información vigente es el [modelo de dominio](Vision-de-arquitectu
 
 ### 1.8. Modelo de GUI
 
-Pendiente: la [visión de arquitectura](Vision-de-arquitectura) no incluye aún un modelo de GUI. Las pruebas de GUI manuales se harán sobre los clientes web y móvil descritos en el [modelo de contexto](Vision-de-arquitectura#modelo-de-contexto).
+Pendiente: la [visión de arquitectura](Vision-de-arquitectura) no incluye aún un modelo de GUI. Las pruebas de GUI se harán sobre **los mismos recorridos core** en web y móvil, más las pantallas solo-web (back-office) y solo-móvil (cámara, biometría, offline) del [modelo de contexto](Vision-de-arquitectura#modelo-de-contexto).
 
 ## 2. Contexto de la estrategia de pruebas
 
 ### 2.1. Objetivos
 
-- Verificar en aislamiento reglas de negocio y cálculos del núcleo, y la lógica propia del canal móvil, mediante pruebas unitarias
-- Conocer el funcionamiento de Solventa y detectar defectos en los recorridos críticos con pruebas exploratorias manuales
+- Verificar en aislamiento las reglas y cálculos del **núcleo compartido** (una sola vez en dominio/Python), y la lógica de presentación de cada canal (web AngularJS y móvil Kotlin)
+- Conocer el funcionamiento de Solventa y detectar defectos en los recorridos críticos con pruebas exploratorias manuales **en cada canal donde aplique el recorrido**
 - Verificar el ensamblaje entre canales, núcleo comercial y terceros (con dobles de Open Finance, Open Data, KYC y pagos)
-- Validar extremo a extremo que cotizar, suscribir, emitir y pagar siniestros cumplen los criterios de aceptación en web, móvil y API de socios
+- Validar extremo a extremo los seis recorridos: el núcleo siempre; web y móvil cuando el recorrido es de cliente; API embebida cuando es de socio
 - Diseñar y ejecutar escenarios de validación de datos (válidos e inválidos) sobre Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad
 - Obtener evidencia de que la arquitectura sostiene las metas medibles de latencia y escalabilidad del caso
 - Verificar degradación elegante, RTO/RPO y continuidad de venta y siniestros cuando fallan dependencias o infraestructura
 - Verificar privacy & security by design (Ley 1581, Finanzas Abiertas, PCI-DSS en pagos) y aislamiento entre socios
-- Confirmar con pruebas de GUI manuales que web y móvil no son la misma interfaz redimensionada y que cada canal cubre su propósito
+- Confirmar con GUI que web y móvil **comparten el núcleo** pero no son la misma interfaz redimensionada: cobertura total vs subconjunto + nativo
 
 ### 2.2. Duración de la iteración de pruebas
 
@@ -87,14 +93,14 @@ Iteración alineada al [EDT](EDT-tabular) del ciclo de 8 semanas (Semana 2: estr
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Diseño de la estrategia de pruebas | | X | X | X | X | | | |
 | Definición de framework de pruebas | | | X | | | | | |
-| Pruebas unitarias (dominio y móvil) | | | | | | X | X | X |
+| Pruebas unitarias (núcleo compartido y canales) | | | | | | X | X | X |
 | Pruebas exploratorias | | | | | | X | X | |
 | Pruebas de integración y contrato | | | X | X | X | X | X | |
 | Pruebas E2E de recorridos críticos | | | | | | X | X | |
 | Validación de datos | | | | | | X | X | |
 | Experimentos de arquitectura (latencia, escalabilidad, disponibilidad) | | | | X | X | X | X | |
 | Pruebas de seguridad | | | | | | X | X | |
-| Pruebas de GUI manuales (web y móvil) | | | | | | X | X | |
+| Pruebas de GUI manuales (core en web y móvil + particularidades) | | | | | | X | X | |
 | Análisis de resultados | | | | | | | X | X |
 
 ### 2.3. Presupuesto de pruebas
@@ -108,7 +114,7 @@ El ciclo de planeación y arquitectura estima ~15 h/sem por integrante durante 8
 | John Guerrero | Ingeniero 1 — cotización embebida, API de socios, latencia | 70.769 | 64 | 4.529.216 |
 | Mauricio Rodriguez | Ingeniero 2 — suscripción, emisión y perfilamiento hipotecario | 70.769 | 64 | 4.529.216 |
 | Juan Acevedo | Ingeniero 3 — siniestros asistido y paramétrico, disponibilidad | 70.769 | 64 | 4.529.216 |
-| Martin Romero | Ingeniero 4 — ciclo de vida, cliente móvil (unitarias y GUI) | 70.769 | 64 | 4.529.216 |
+| Martin Romero | Ingeniero 4 — ciclo de vida (núcleo + web y móvil) y particularidades nativas | 70.769 | 64 | 4.529.216 |
 | **Total** | | | **256** | **18.116.864** |
 
 Fuente de tarifa de referencia: [talent.com — ingeniero QA senior (Colombia)](https://co.talent.com/salary?job=ingeniero+qa+senior) (mismo criterio de costeo de la plantilla de ejemplo).
@@ -120,7 +126,7 @@ El equipo son cuatro ingenieros de software del MISO (arquitectura y full stack)
 | Recurso | Horas/mes | Valor (COP) |
 | --- | --- | --- |
 | 4 equipos portátiles con especificaciones para desarrollo de software | N/A | N/A (recursos propios) |
-| Emulador o dispositivo móvil para cliente Android/iOS | N/A | N/A (recursos propios) |
+| Emulador o dispositivo Android (Kotlin) para el subconjunto core y las pruebas nativas | N/A | N/A (recursos propios) |
 | Ambiente cloud para backend y experimentos de arquitectura | Según Semana 3 | N/A (créditos académicos / recursos propios) |
 
 Restricción: la infraestructura de pruebas del backend debe ser nube primero (sin on-premises), coherente con las [restricciones de tecnología](Hoja-de-trabajo#restricciones-de-tecnología).
@@ -135,52 +141,52 @@ Cada combinación TNT cubre un objetivo de la Sec. 2.1. Los niveles siguen ISTQB
 
 | Nivel | Tipo | Técnica | Objetivos |
 | --- | --- | --- | --- |
-| Unidad | Caja blanca | Pruebas unitarias automatizadas (cobertura de sentencias y ramas) sobre (1) componentes de dominio aislados: Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad; y (2) cliente móvil: lógica de presentación, billetera de pólizas, modo offline y sincronización | Verificar en aislamiento reglas de negocio y cálculos del núcleo, y la lógica propia del canal móvil, con retroalimentación rápida |
-| Sistema | Caja negra | Pruebas exploratorias manuales en cliente web (gestión completa, venta asistida, back-office) y cliente móvil (siniestro con evidencia, biometría, push, geo, offline) | Conocer el funcionamiento de Solventa y detectar defectos en los recorridos críticos del caso |
-| Integración | Caja negra / contrato | Pruebas de integración y de contrato sobre BFF Web, BFF Móvil, BFF Socios y API embebida, con dobles (mocks/stubs) de Open Finance, Open Data, KYC y pasarela de pagos | Verificar el ensamblaje entre canales, núcleo comercial y terceros sin depender de la disponibilidad real de los proveedores |
-| Aceptación | Positivas / negativas | Escenarios E2E de los seis recorridos críticos: cotización embebida, suscripción y emisión, siniestro asistido, siniestro paramétrico, perfilamiento de vida hipotecario y ciclo de vida de pólizas | Validar extremo a extremo que cotizar, suscribir, emitir y pagar siniestros se comportan según los criterios de aceptación en web, móvil y API de socios |
-| Sistema | Positivas / negativas | Validación de datos y reglas de negocio (rating, suscripción aceptar/rechazar/ajustar, consentimiento, estados de póliza y reclamación, idempotencia de pagos) | Diseñar y ejecutar escenarios de datos válidos e inválidos sobre las capacidades Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad |
+| Unidad | Caja blanca | Pruebas unitarias automatizadas (cobertura de sentencias y ramas) sobre (1) el **núcleo compartido** una sola vez: Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad; (2) presentación web (AngularJS) de esos recorridos; (3) presentación móvil (Kotlin): subconjunto core, billetera, offline y sincronización | Verificar en aislamiento las reglas del dominio (sin duplicarlas por canal) y la lógica propia de cada cliente |
+| Sistema | Caja negra | Pruebas exploratorias manuales: mismos recorridos core en web y en móvil donde apliquen; más solo-web (venta asistida, back-office, peritos, tableros) y solo-móvil (cámara, biometría, push, geo, offline) | Conocer el funcionamiento de Solventa y detectar defectos en el núcleo y en cada canal |
+| Integración | Caja negra / contrato | Pruebas de integración y de contrato sobre BFF Web, BFF Móvil, BFF Socios y API embebida, con dobles (mocks/stubs) de Open Finance, Open Data, KYC y pasarela de pagos | Verificar que ambos clientes y los socios ensamblan el **mismo** núcleo y los terceros, sin depender de la disponibilidad real de los proveedores |
+| Aceptación | Positivas / negativas | Escenarios E2E de los seis recorridos: siempre contra el núcleo; repetir en web y móvil el subconjunto de cliente; cotización/emisión embebida también en API de socios | Validar extremo a extremo que cotizar, suscribir, emitir y pagar siniestros cumplen aceptación **en cada canal aplicable**, no solo en uno |
+| Sistema | Positivas / negativas | Validación de datos y reglas de negocio (rating, suscripción aceptar/rechazar/ajustar, consentimiento, estados de póliza y reclamación, idempotencia de pagos) | Diseñar y ejecutar escenarios de datos válidos e inválidos sobre las capacidades Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad (independiente del canal) |
 | Sistema | No funcional — latencia y escalabilidad | Experimentos de arquitectura: pruebas de carga, picos (spike) y presupuesto de latencia (p95/p99 de cotización embebida, perfilamiento en línea y emisión; campaña 100×; originación hipotecaria; evento paramétrico masivo) | Obtener evidencia de que la arquitectura sostiene las metas medibles de latencia y escalabilidad del caso |
 | Sistema | No funcional — disponibilidad | Experimentos de resiliencia y caos: caída de zona, timeout/falla de Open Finance u otro tercero, contrapresión en eventos paramétricos, idempotencia en recaudo y pago | Verificar degradación elegante, RTO/RPO y continuidad de venta y siniestros cuando fallan dependencias o infraestructura |
 | Sistema | No funcional — seguridad | Pruebas de autenticación, autorización por alcance, cuotas por socio, consentimiento Open Finance (otorgar/revocar), minimización y trazabilidad de decisiones de suscripción | Verificar privacy & security by design (Ley 1581, Finanzas Abiertas, PCI-DSS en pagos) y aislamiento entre socios |
-| Aceptación | Funcionales (positivas / negativas) | Pruebas de GUI manuales en cliente web y cliente móvil (cámara, biometría, push, geolocalización, billetera offline y sincronización) | Confirmar que web y móvil no son la misma interfaz redimensionada y que cada canal cubre su propósito |
+| Aceptación | Funcionales (positivas / negativas) | Pruebas de GUI manuales: (a) mismo recorrido core en web y móvil (paridad del subconjunto); (b) pantallas solo-web; (c) nativas solo-móvil (cámara, biometría, push, geo, offline) | Confirmar paridad del núcleo compartido y que web y móvil no son la misma interfaz redimensionada |
 
 ### 2.5. Distribución de esfuerzo
 
-Asignación de las 256 h del presupuesto (Sec. 2.3) a las actividades de la Sec. 2.4, sobre las funcionalidades core del caso. El momento de ejecución es el de la Sec. 2.2.
+Asignación de las 256 h del presupuesto (Sec. 2.3) a las actividades de la Sec. 2.4. El núcleo se prueba **una vez** (unitarias, datos, integración). E2E y GUI cubren el recorrido en **cada canal aplicable** (web y/o móvil), más particularidades solo-web o solo-móvil. El momento de ejecución es el de la Sec. 2.2.
 
 | Funcionalidad | Tarea | Horas | Recurso |
 | --- | --- | ---: | --- |
-| Cotización embebida y rating | Pruebas exploratorias | 6 | John Guerrero |
-| | Pruebas unitarias | 8 | John Guerrero |
-| | Integración y contrato (API / BFF Socios) | 8 | John Guerrero |
-| | Pruebas E2E | 14 | John Guerrero |
+| Cotización embebida y rating | Pruebas exploratorias (API + web; móvil si aplica) | 6 | John Guerrero |
+| | Pruebas unitarias (núcleo compartido) | 8 | John Guerrero |
+| | Integración y contrato (API / BFF Socios / BFF Web) | 8 | John Guerrero |
+| | Pruebas E2E (núcleo + canal socio y web) | 14 | John Guerrero |
 | | Validación de datos | 10 | John Guerrero |
-| | Pruebas de GUI manuales | 6 | John Guerrero |
+| | Pruebas de GUI (web; paridad móvil si hay consulta de oferta) | 6 | John Guerrero |
 | | Experimentos de latencia y escalabilidad | 8 | John Guerrero |
 | | Análisis de resultados | 4 | John Guerrero |
-| Suscripción, emisión y perfilamiento de vida hipotecario | Pruebas exploratorias | 6 | Mauricio Rodriguez |
-| | Pruebas unitarias | 8 | Mauricio Rodriguez |
+| Suscripción, emisión y perfilamiento de vida hipotecario | Pruebas exploratorias (web y móvil) | 6 | Mauricio Rodriguez |
+| | Pruebas unitarias (núcleo compartido) | 8 | Mauricio Rodriguez |
 | | Integración y contrato (Open Finance / Open Data / KYC) | 8 | Mauricio Rodriguez |
-| | Pruebas E2E | 14 | Mauricio Rodriguez |
+| | Pruebas E2E (web, móvil y originación embebida) | 14 | Mauricio Rodriguez |
 | | Validación de datos | 10 | Mauricio Rodriguez |
-| | Pruebas de GUI manuales | 6 | Mauricio Rodriguez |
+| | Pruebas de GUI (mismo flujo en web y móvil) | 6 | Mauricio Rodriguez |
 | | Experimentos de latencia (perfilamiento y emisión) y seguridad | 8 | Mauricio Rodriguez |
 | | Análisis de resultados | 4 | Mauricio Rodriguez |
-| Siniestros asistido y paramétrico | Pruebas exploratorias | 6 | Juan Acevedo |
-| | Pruebas unitarias | 8 | Juan Acevedo |
+| Siniestros asistido y paramétrico | Pruebas exploratorias (web back-office y móvil con evidencia) | 6 | Juan Acevedo |
+| | Pruebas unitarias (núcleo compartido) | 8 | Juan Acevedo |
 | | Integración y contrato (pagos, IoT / eventos) | 8 | Juan Acevedo |
-| | Pruebas E2E | 14 | Juan Acevedo |
+| | Pruebas E2E (aviso web, aviso móvil, pago paramétrico) | 14 | Juan Acevedo |
 | | Validación de datos | 10 | Juan Acevedo |
-| | Pruebas de GUI manuales | 6 | Juan Acevedo |
+| | Pruebas de GUI (web vs móvil; cámara/push/geo en móvil) | 6 | Juan Acevedo |
 | | Experimentos de disponibilidad y contrapresión | 8 | Juan Acevedo |
 | | Análisis de resultados | 4 | Juan Acevedo |
-| Ciclo de vida de pólizas y canal móvil | Pruebas exploratorias | 6 | Martin Romero |
-| | Pruebas unitarias (móvil: billetera, offline, sincronización) | 8 | Martin Romero |
-| | Integración y contrato (BFF Móvil / BFF Web) | 8 | Martin Romero |
-| | Pruebas E2E | 14 | Martin Romero |
+| Ciclo de vida de pólizas (núcleo + web y móvil) | Pruebas exploratorias (gestión web y billetera móvil) | 6 | Martin Romero |
+| | Pruebas unitarias (núcleo; web; móvil: billetera, offline, sync) | 8 | Martin Romero |
+| | Integración y contrato (BFF Móvil / BFF Web sobre el mismo dominio) | 8 | Martin Romero |
+| | Pruebas E2E (ciclo de vida en web y subconjunto en móvil) | 14 | Martin Romero |
 | | Validación de datos | 10 | Martin Romero |
-| | Pruebas de GUI manuales (web vs móvil) | 6 | Martin Romero |
+| | Pruebas de GUI (paridad core web/móvil + nativas + back-office) | 6 | Martin Romero |
 | | Experimentos de seguridad de canal y aislamiento de clientes | 8 | Martin Romero |
 | | Análisis de resultados | 4 | Martin Romero |
 | **Total** | | **256** | |
