@@ -62,6 +62,13 @@
 | Cliente móvil | Cliente asegurado | Autoservicio: siniestro con evidencia, push, biometría, geo |
 | API embebida | Socio de distribución | Cotización / emisión en canal del tercero |
 
+> GitHub Wiki no renderiza PlantUML nativo. El diagrama se publica como SVG generado desde la fuente PlantUML.
+
+![Modelo de contexto — Solventa](files/modelo-contexto.png)
+
+<details>
+<summary>Fuente PlantUML (para editar / regenerar)</summary>
+
 ```plantuml
 @startuml Modelo_contexto_Solventa
 skinparam shadowing false
@@ -171,6 +178,8 @@ Solventa --> ACORD : «flow»\nIntercambio estandarizado
 
 @enduml
 ```
+
+</details>
 
 ## Modelo de dominio
 

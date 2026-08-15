@@ -1,0 +1,107 @@
+@startuml Modelo_contexto_Solventa
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam linetype polyline
+skinparam nodesep 130
+skinparam ranksep 120
+
+<style>
+root {
+  Margin 48
+  Padding 46
+}
+element {
+  Margin 46
+  Padding 48
+}
+actor {
+  Margin 46
+  Padding 44
+}
+rectangle {
+  Margin 50
+  Padding 52
+}
+component {
+  Margin 46
+  Padding 48
+}
+arrow {
+  Padding 80
+  FontSize 10
+  Margin 80
+  LineThickness 1
+}
+</style>
+
+skinparam actor {
+  BackgroundColor White
+  BorderColor #424242
+}
+skinparam rectangle {
+  BackgroundColor #D4F7D4
+  BorderColor #2E7D32
+}
+skinparam component<<channel>> {
+  BackgroundColor #FFF8E1
+  BorderColor #F9A825
+  FontColor #7D6608
+}
+skinparam component<<external>> {
+  BackgroundColor #C0E8FF
+  BorderColor #1565C0
+  FontColor #0D47A1
+}
+
+title Modelo de contexto — Solventa
+
+' --- Actores ---
+actor "Asesor / Operaciones" as Asesor
+actor "Peritos / talleres" as Perito
+actor "Cliente asegurado\n(escritorio)" as ClienteWeb
+actor "Socio de distribución\n(back-office)" as SocioWeb
+actor "Cliente asegurado\n(movilidad)" as ClienteMov
+actor "Socio de distribución\n(embebido)" as SocioAPI
+actor "Superfinanciera" as Regulador
+actor "Autoridad de datos" as ProteccionDatos
+
+' --- Sistema bajo diseño ---
+rectangle "Solventa\nAseguradora digital" as Solventa {
+  component "Cliente web" as Web <<channel>>
+  component "Cliente móvil" as Movil <<channel>>
+  component "API embebida" as API <<channel>>
+}
+
+' --- Sistemas externos ---
+component "Open Finance" as OpenFinance <<external>>
+component "Open Data" as OpenData <<external>>
+component "KYC / AML" as KYC <<external>>
+component "Pasarelas de pago" as Pagos <<external>>
+component "Firma / notificación" as Firma <<external>>
+component "Telemetría / IoT" as IoT <<external>>
+component "Reaseguradoras" as Reaseguro <<external>>
+component "Estándares sector\n(p. ej. ACORD)" as ACORD <<external>>
+
+' --- Actores → canales / sistema ---
+Asesor --> Web : Venta asistida /\nback-office
+Perito --> Web : Evaluación de\nsiniestros
+ClienteWeb --> Web : Compra y gestión\nde pólizas
+SocioWeb --> Web : Tableros y\nadministración
+ClienteMov --> Movil : Siniestro, push,\nbiometría, geo
+SocioAPI --> API : Cotización /\nemisión
+Regulador --> Solventa : Reportes /\nsolvencia
+ProteccionDatos --> Solventa : Habeas data /\nconsentimiento
+
+' --- Sistema → integraciones ---
+Solventa --> OpenFinance : «flow»\nDatos financieros consentidos
+Solventa --> OpenData : «flow»\nEnriquecimiento de riesgo
+Solventa --> KYC : «flow»\nVerificación / onboarding
+Solventa --> Pagos : «flow»\nPrimas / indemnizaciones
+Solventa --> Firma : «flow»\nEmisión legal y avisos
+Solventa --> IoT : «flow»\nEventos paramétricos
+Solventa --> Reaseguro : «flow»\nCesión de riesgo
+Solventa --> ACORD : «flow»\nIntercambio estandarizado
+
+@enduml
