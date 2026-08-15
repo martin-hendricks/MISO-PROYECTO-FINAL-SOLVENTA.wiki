@@ -146,6 +146,33 @@ flowchart LR
 
 ## Modelo de dominio
 
+| | |
+|---|---|
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-002 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Información / Dominio |
+| **Modelo** | Dominio (diagrama de clases) |
+
+**Convención**
+
+| | |
+|---|---|
+| Rectángulo (clase) | Entidad del dominio de negocio |
+| `+` atributo | Campo público / dato de negocio relevante |
+| `-->` | Asociación dirigida entre entidades |
+| `"1"`, `"0..*"`, `"1..*"` | Cardinalidad de la relación |
+| Etiqueta en arista | Rol o verbo de la relación (p. ej. otorga, genera) |
+
+**Formato del diagrama**
+
+| | |
+|---|---|
+| Lenguaje | Mermaid `classDiagram` |
+| Orientación | Left-to-right (`direction LR`) |
+| Alcance | Entidades y relaciones del caso Solventa (cotización → póliza → siniestro / pago) |
+
 ### Propuesta de dominio (caso Solventa)
 
 ```mermaid
