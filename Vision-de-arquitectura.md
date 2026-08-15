@@ -546,3 +546,16 @@ reaOut -left- ICes
 ```
 
 ## Modelo de despliegue
+
+## Tecnologías a utilizar para el desarrollo y operación del producto
+
+El caso exige **dos clientes con propósito distinto** sobre el **mismo núcleo de negocio**. La web cubre la gestión completa; el móvil cubre un subconjunto de esos recorridos y añade capacidades del dispositivo. Python concentra cotización, suscripción, emisión, pólizas, siniestros, pagos y perfilamiento, y las expone a web, móvil y API embebida.
+
+| Capa | Tecnología | Funcionalidad core (compartida) | Particular del canal |
+| --- | --- | --- | --- |
+| Backend y nube | Python | Recorridos de extremo a extremo: cotización, suscripción y emisión, siniestro asistido, siniestro paramétrico, perfilamiento (p. ej. vida hipotecario) y ciclo de vida de la póliza. Una sola API de dominio para web, móvil y socios embebidos. | Operación nube primero (elástica, multi-zona) e integraciones (Open Finance, Open Data, KYC, pagos, IoT, reaseguro). |
+| Frontend web | AngularJS | Los mismos recorridos de cliente: consultar póliza y siniestro, aceptar oferta, gestionar renovación/cambio/cancelación, y operación asistida sobre ese núcleo. | Cobertura funcional **total**: venta asistida, back-office de socios, peritos, tableros y administración. |
+| Aplicación móvil | Android / Kotlin | **Subconjunto** del núcleo orientado a tareas rápidas: billetera de pólizas, aviso y seguimiento de siniestro, estado de pago paramétrico, vencimiento y renovación. | Capacidades nativas **sin equivalente pleno en web**: cámara y evidencia geoetiquetada, biometría, push, geolocalización/asistencia en sitio, modo offline y escaneo de documentos. |
+
+
+
