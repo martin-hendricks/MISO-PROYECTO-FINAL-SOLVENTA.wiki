@@ -62,86 +62,114 @@
 | Cliente móvil | Cliente asegurado | Autoservicio: siniestro con evidencia, push, biometría, geo |
 | API embebida | Socio de distribución | Cotización / emisión en canal del tercero |
 
-### Actores, canales y plataforma
+```plantuml
+@startuml Modelo_contexto_Solventa
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam linetype polyline
+skinparam nodesep 130
+skinparam ranksep 120
 
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": true, "curve": "linear", "nodeSpacing": 35, "rankSpacing": 55}}}%%
-flowchart TB
-    %% Un actor por arista → sin abanicos que se cruzan
-    Asesor(["Asesor / Operaciones"])
-    Perito(["Peritos / talleres"])
-    ClienteWeb(["Cliente asegurado<br/>escritorio"])
-    SocioWeb(["Socio de distribución<br/>back-office"])
-    ClienteMov(["Cliente asegurado<br/>movilidad"])
-    SocioAPI(["Socio de distribución<br/>embebido"])
-    Regulador(["Superfinanciera"])
-    ProteccionDatos(["Autoridad de datos"])
+<style>
+root {
+  Margin 48
+  Padding 46
+}
+element {
+  Margin 46
+  Padding 48
+}
+actor {
+  Margin 46
+  Padding 44
+}
+rectangle {
+  Margin 50
+  Padding 52
+}
+component {
+  Margin 46
+  Padding 48
+}
+arrow {
+  Padding 80
+  FontSize 10
+  Margin 80
+  LineThickness 1
+}
+</style>
 
-    Web["Cliente web"]
-    Movil["Cliente móvil"]
-    API["API embebida"]
-    Solventa["Solventa<br/>Aseguradora digital"]
+skinparam actor {
+  BackgroundColor White
+  BorderColor #424242
+}
+skinparam rectangle {
+  BackgroundColor #D4F7D4
+  BorderColor #2E7D32
+}
+skinparam component<<channel>> {
+  BackgroundColor #FFF8E1
+  BorderColor #F9A825
+  FontColor #7D6608
+}
+skinparam component<<external>> {
+  BackgroundColor #C0E8FF
+  BorderColor #1565C0
+  FontColor #0D47A1
+}
 
-    %% Columna web
-    Asesor -->|Venta asistida / back-office| Web
-    Perito -->|Evaluación de siniestros| Web
-    ClienteWeb -->|Compra y gestión de pólizas| Web
-    SocioWeb -->|Tableros y administración| Web
+title Modelo de contexto — Solventa
 
-    %% Columna móvil
-    ClienteMov -->|Siniestro, push, biometría, geo| Movil
+' --- Actores ---
+actor "Asesor / Operaciones" as Asesor
+actor "Peritos / talleres" as Perito
+actor "Cliente asegurado\n(escritorio)" as ClienteWeb
+actor "Socio de distribución\n(back-office)" as SocioWeb
+actor "Cliente asegurado\n(movilidad)" as ClienteMov
+actor "Socio de distribución\n(embebido)" as SocioAPI
+actor "Superfinanciera" as Regulador
+actor "Autoridad de datos" as ProteccionDatos
 
-    %% Columna API
-    SocioAPI -->|Cotización / emisión| API
+' --- Sistema bajo diseño ---
+rectangle "Solventa\nAseguradora digital" as Solventa {
+  component "Cliente web" as Web <<channel>>
+  component "Cliente móvil" as Movil <<channel>>
+  component "API embebida" as API <<channel>>
+}
 
-    %% Canales → plataforma
-    Web --> Solventa
-    Movil --> Solventa
-    API --> Solventa
+' --- Sistemas externos ---
+component "Open Finance" as OpenFinance <<external>>
+component "Open Data" as OpenData <<external>>
+component "KYC / AML" as KYC <<external>>
+component "Pasarelas de pago" as Pagos <<external>>
+component "Firma / notificación" as Firma <<external>>
+component "Telemetría / IoT" as IoT <<external>>
+component "Reaseguradoras" as Reaseguro <<external>>
+component "Estándares sector\n(p. ej. ACORD)" as ACORD <<external>>
 
-    %% Autoridades → plataforma
-    Regulador -->|Reportes / solvencia| Solventa
-    ProteccionDatos -->|Habeas data / consentimiento| Solventa
+' --- Actores → canales / sistema ---
+Asesor --> Web : Venta asistida /\nback-office
+Perito --> Web : Evaluación de\nsiniestros
+ClienteWeb --> Web : Compra y gestión\nde pólizas
+SocioWeb --> Web : Tableros y\nadministración
+ClienteMov --> Movil : Siniestro, push,\nbiometría, geo
+SocioAPI --> API : Cotización /\nemisión
+Regulador --> Solventa : Reportes /\nsolvencia
+ProteccionDatos --> Solventa : Habeas data /\nconsentimiento
 
-    classDef system fill:#D4F7D4,stroke:#2E7D32,color:#1B5E20,stroke-width:1.5px
-    classDef channel fill:#FFF8E1,stroke:#F9A825,color:#7D6608,stroke-width:1.5px
-    classDef actor fill:#FFFFFF,stroke:#424242,color:#212121,stroke-width:1.5px
+' --- Sistema → integraciones ---
+Solventa --> OpenFinance : «flow»\nDatos financieros consentidos
+Solventa --> OpenData : «flow»\nEnriquecimiento de riesgo
+Solventa --> KYC : «flow»\nVerificación / onboarding
+Solventa --> Pagos : «flow»\nPrimas / indemnizaciones
+Solventa --> Firma : «flow»\nEmisión legal y avisos
+Solventa --> IoT : «flow»\nEventos paramétricos
+Solventa --> Reaseguro : «flow»\nCesión de riesgo
+Solventa --> ACORD : «flow»\nIntercambio estandarizado
 
-    class Solventa system
-    class Web,Movil,API channel
-    class Asesor,Perito,ClienteWeb,SocioWeb,ClienteMov,SocioAPI,Regulador,ProteccionDatos actor
-```
-
-### Integraciones externas
-
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": true, "curve": "linear", "nodeSpacing": 30, "rankSpacing": 60}}}%%
-flowchart LR
-    Solventa["Solventa<br/>Aseguradora digital"]
-
-    OpenFinance["Open Finance"]
-    OpenData["Open Data"]
-    KYC["KYC / AML"]
-    Pagos["Pasarelas de pago"]
-    Firma["Firma / notificación"]
-    IoT["Telemetría / IoT"]
-    Reaseguro["Reaseguradoras"]
-    ACORD["Estándares sector"]
-
-    Solventa -->|Datos financieros consentidos| OpenFinance
-    Solventa -->|Enriquecimiento de riesgo| OpenData
-    Solventa -->|Verificación / onboarding| KYC
-    Solventa -->|Primas / indemnizaciones| Pagos
-    Solventa -->|Emisión legal y avisos| Firma
-    Solventa -->|Eventos paramétricos| IoT
-    Solventa -->|Cesión de riesgo| Reaseguro
-    Solventa -->|Intercambio estandarizado| ACORD
-
-    classDef system fill:#D4F7D4,stroke:#2E7D32,color:#1B5E20,stroke-width:1.5px
-    classDef ext fill:#C0E8FF,stroke:#1565C0,color:#0D47A1,stroke-width:1.5px
-
-    class Solventa system
-    class OpenFinance,OpenData,KYC,Pagos,Firma,IoT,Reaseguro,ACORD ext
+@enduml
 ```
 
 ## Modelo de dominio
