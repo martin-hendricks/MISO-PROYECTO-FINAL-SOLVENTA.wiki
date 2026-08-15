@@ -3,13 +3,49 @@
 Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e historias de usuario en la plataforma escogida (DevOps, Jira).
 
 ## Objetivos
+<div style="font-size: 85%">
 
-| Objetivo de negocio | Descripción del objetivo | Tiempo de cumplimiento | Mejora esperada al negocio | Cómo considera que pueda afectar la arquitectura del sistema este objetivo |
-| :--- | :--- | :--- | :--- | :--- |
-| Alcanzar una cartera de 5 millones de pólizas activas | Lograr una base consolidada de 5 millones de pólizas activas mediante ventas directas y canales embebidos. | 36 meses | Crecimiento exponencial en el Market Share, consolidando el modelo masivo. | Afecta críticamente la **Escalabilidad** y **Latencia**. Según Bass et al., se deben aplicar tácticas de manejo de recursos como mantener múltiples copias de procesamiento e introducción de concurrencia. El estilo de N-niveles favorece esta escalabilidad al permitir escalar nodos de ejecución de forma independiente. |
-| Construir una red de más de 30 socios de distribución | Integrar a aliados estratégicos exponiendo el catálogo y cotización vía API de forma embebida. | 36 meses | Reducción drástica del costo de adquisición de clientes (CAC) y diversificación de canales. | Impacta la **Facilidad de Integración** y **Seguridad**. Exige utilizar tácticas de reducción de acoplamiento mediante el uso riguroso de interfaces (APIs). Ocultar los microservicios mediante un API Gateway es mandatorio para mitigar riesgos de suplantación y ataques a la superficie expuesta. |
-| Expandir la operación a México, Chile y Perú | Habilitar la plataforma core en tres nuevos países, adaptando el sistema a normativas locales de datos financieros. | 36 meses | Diversificación del riesgo geográfico y aumento del mercado total direccionable. | Tensiona la **Facilidad de Modificación**. Requiere mantener una alta cohesión en los componentes y reducir drásticamente el acoplamiento. Arquitectónicamente, obliga a aislar las adaptaciones de pasarelas locales separando la funcionalidad en componentes especializados. |
-| Sostener un ratio combinado saludable soportado por suscripción basada en datos | Automatizar la evaluación de riesgos en tiempo real, utilizando fuentes de Open Data y Open Finance. | 36 meses | Reducción significativa del fraude y optimización inteligente de márgenes operativos. | Afecta la **Disponibilidad** y **Seguridad**. Para mitigar caídas de los proveedores externos de datos, se requiere enmascarar fallas. Utilizar un esquema de comunicación asíncrona basado en mensajes facilita el enmascaramiento de estas fallas y evita el acoplamiento fuerte entre los servicios de evaluación. |
+### Objetivo 1
+
+| Criterio | Detalle del Objetivo |
+| :--- | :--- |
+| **Objetivo de negocio** | Alcanzar una cartera de 5 millones de pólizas activas |
+| **Descripción del objetivo** | Lograr una base consolidada de 5 millones de pólizas activas mediante ventas directas y canales embebidos, soportando el alto volumen transaccional sin degradación de la experiencia de usuario. |
+| **Tiempo de cumplimiento** | 36 meses |
+| **Mejora esperada al negocio** | Crecimiento exponencial en el *Market Share*, consolidando el modelo de negocio masivo con un alto volumen de ingresos por primas. |
+| **Cómo considera que pueda afectar la arquitectura del sistema este objetivo** | Afecta críticamente el **Desempeño (Escalabilidad)**. Según el Capítulo 5 de Bass et al., se deben aplicar tácticas de manejo de recursos como "mantener múltiples copias de procesamiento" e "introducción de concurrencia". Desde el enfoque de Chris Richardson, esto obliga a usar el patrón de **Microservicios** para escalar independientemente el dominio de pólizas. En la terminología de Rozanski & Woods, estas decisiones definirán la *Vista de Concurrencia* y la *Vista de Despliegue* para distribuir la carga en múltiples nodos. |
+
+### Objetivo 2
+
+| Criterio | Detalle del Objetivo |
+| :--- | :--- |
+| **Objetivo de negocio** | Construir una red de más de 30 socios de distribución |
+| **Descripción del objetivo** | Integrar a más de 30 aliados estratégicos (bancos, aerolíneas, e-commerce) exponiendo el catálogo y cotización a canales de terceros vía API de forma embebida. |
+| **Tiempo de cumplimiento** | 36 meses |
+| **Mejora esperada al negocio** | Reducción del costo de adquisición de clientes (CAC) y diversificación de los canales de venta. |
+| **Cómo considera que pueda afectar la arquitectura del sistema este objetivo** | Impacta fuertemente la **Facilidad de Integración**, la **Facilidad de Modificación** y la **Seguridad**. Arquitectónicamente, exige un **API Gateway** (Richardson) para aislar las peticiones. Para facilitar la modificación, requerimos un "bajo acoplamiento" entre los componentes internos y los socios externos mediante el uso de interfaces (APIs). Además, requerirá aplicar tácticas de seguridad como la "autenticación" y "autorización" de cada socio mediante tokens o certificados. |
+
+### Objetivo 3
+
+| Criterio | Detalle del Objetivo |
+| :--- | :--- |
+| **Objetivo de negocio** | Expandir la operación a México, Chile y Perú |
+| **Descripción del objetivo** | Habilitar la plataforma *core* para operar en tres nuevos países, adaptando el sistema a las normativas locales de *Open Finance* y protección de datos, sin afectar el núcleo del sistema. |
+| **Tiempo de cumplimiento** | 36 meses |
+| **Mejora esperada al negocio** | Diversificación del riesgo geográfico y aumento drástico del mercado total direccionable (TAM). |
+| **Cómo considera que pueda afectar la arquitectura del sistema este objetivo** | Tensiona la **Facilidad de Modificación**. En entornos de alta demanda transaccional como *Mercado Libre* sabemos que cada cambio regulatorio no puede romper el *core*. Bass sugiere lograr esto buscando "mantener una alta cohesión" en los componentes y reduciendo el acoplamiento. Según Ford & Richards, se requiere una modularidad estricta (ej. **Arquitectura Hexagonal**) para aislar las adaptaciones de pasarelas de pago y entidades locales en adaptadores específicos sin tocar la lógica de negocio central. |
+
+### Objetivo 4
+
+| Criterio | Detalle del Objetivo |
+| :--- | :--- |
+| **Objetivo de negocio** | Sostener un ratio combinado saludable soportado por suscripción basada en datos |
+| **Descripción del objetivo** | Mantener la rentabilidad mediante la automatización de la evaluación de riesgos y fijación de precios en tiempo real, enriqueciendo el perfil del cliente con datos de *Open Data* y *Open Finance*. |
+| **Tiempo de cumplimiento** | 36 meses |
+| **Mejora esperada al negocio** | Reducción significativa del fraude, control de la siniestralidad y optimización de márgenes operativos. |
+| **Cómo considera que pueda afectar la arquitectura del sistema este objetivo** | Afecta la **Latencia** y exige **Disponibilidad**. Al depender de fuentes externas impredecibles, es necesario aplicar tácticas como "ocultar los microservicios mediante el uso de una API Gateway" para enmascarar fallas. Para el procesamiento de datos asíncrono y la trazabilidad de decisiones actuariales, Ben Stopford sugiere utilizar una **Arquitectura Orientada a Eventos** (*Event Sourcing*), aislando las consultas complejas de los comandos de suscripción, aplicando el patrón **CQRS** para no bloquear los hilos principales. |
+
+</div>
 
 
 
