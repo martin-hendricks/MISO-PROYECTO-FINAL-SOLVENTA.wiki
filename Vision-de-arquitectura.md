@@ -24,7 +24,7 @@
 | --- | --- |
 | • Solventa nace en 2026 como greenfield: no hay sistemas heredados y el diseño parte desde cero.<br/>• El equipo es reducido y debe poder crecer con el negocio; la complejidad organizacional aumenta con la escala.<br/>• Gran parte del valor de negocio depende de integraciones externas (Open Finance, Open Data, KYC, pagos, socios) fuera del control de Solventa.<br/>• Debe operar bajo Ley 1581 (habeas data), Decreto 1297 de 2022 y Circular Externa 004 de 2024 de la Superfinanciera; la regulación de Finanzas Abiertas sigue madurando.<br/>• El producto debe entregarse con cliente web y cliente móvil, y habilitar distribución embebida vía API a 30+ socios. | • Infraestructura nube primero: elástica, multi-zona y con posibilidad multi-región.<br/>• La arquitectura debe asumir fallos y latencia de terceros (timeouts, reintentos, circuit breakers, caché y degradación elegante).<br/>• Seguridad y privacidad by design: cifrado, tokenización de PII, consentimiento auditable y PCI-DSS en pagos.<br/>• Clientes web y móvil con propósitos distintos; el móvil exige capacidades nativas (cámara, biometría, push, geo y modo offline).<br/>• El estilo arquitectónico no está prescrito, pero debe sostener latencia, escalabilidad, disponibilidad, seguridad, facilidad de modificación e integración. |
 
-**Esfuerzo Estimado (Horas / Hombre)** — Ciclo total: 4 meses, una fase por mes
+## Esfuerzo Estimado (Horas / Hombre) — Ciclo total: 4 meses, una fase por mes
 
 | Duración | Fase | Actividades | Responsables | Horas -Hombre | Total Horas - Equipo |
 | --- | --- | --- | --- | --- | --- |
