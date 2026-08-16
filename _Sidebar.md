@@ -23,8 +23,8 @@
 <summary><strong>📅 Semana 2</strong></summary>
 
 ### 📐 Documento del alcance (EDT)
-- [🌳 Formato árbol](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-árbol)
-- [📋 Formato tabular](EDT-tabular#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-tabular)
+- [🌳 Formato árbol](Documento-de-alcance#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-árbol)
+- [📋 Formato tabular](Documento-de-alcance#-edt--proyecto-final-arquitectura-y-construcción-solventa-formato-tabular)
 
 ### 📋 Hoja de trabajo
 - [Objetivos](Hoja-de-trabajo#objetivos)
