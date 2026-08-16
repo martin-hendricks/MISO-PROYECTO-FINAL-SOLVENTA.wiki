@@ -186,3 +186,12 @@ Asignación de las 256 h del presupuesto (Sec. 2.3) a las actividades de la Sec.
 | | Experimentos de seguridad de canal y aislamiento de clientes | 8 | Martin Romero |
 | | Análisis de resultados | 4 | Martin Romero |
 | **Total** | | **256** | |
+
+### 2.6. Patrones y Lineamientos de Automatización
+
+Para evitar que las pruebas se conviertan en deuda técnica, el framework y los scripts producidos por el equipo deben acatar:
+
+1. **Granularidad E2E Clara:** Diferenciar siempre entre *Caso de Prueba* (validación de un solo oráculo), *Escenario de Prueba* (secuencia de comportamiento del cliente) y *Suite* (agrupación de regresión).
+2. **Behavior-Driven Development (BDD):** Todo escenario E2E debe redactarse con *Given-When-Then* para acercar el negocio al código.
+3. **PageObject Model (POM):** Cero localizadores (`xpath`, `css`) dentro de los scripts de negocio. Toda interacción con AngularJS o Kotlin debe aislarse en clases de página.
+4. **Cero Esperas Estáticas:** Está prohibido el uso de comandos `sleep()`. Se utilizarán únicamente *dynamic waits* (esperando a que un elemento esté presente en el DOM o se reciba un código 200 de la API).
