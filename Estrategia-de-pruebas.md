@@ -54,7 +54,7 @@ Solo web (no se duplican en móvil): venta asistida, back-office de socios, eval
 
 Solo móvil (no tienen equivalente pleno en web): cámara y geoetiquetado del siniestro, biometría, notificaciones push, geolocalización y asistencia en sitio, modo offline y escaneo de documentos.
 
-Los experimentos de arquitectura de la [Sec. 3](#3-diseño-de-pruebas-de-arquitectura) ejercitan esos mismos componentes frente a los ASR del [backlog](Hoja-de-trabajo#backlog-de-arquitectura):
+Los experimentos de arquitectura de la [Sec. 3](#3-tipos-de-pruebas) ejercitan esos mismos componentes frente a los ASR del [backlog](Hoja-de-trabajo#backlog-de-arquitectura):
 
 | Componente | Experimentos |
 | --- | --- |
@@ -86,7 +86,9 @@ El modelo de información vigente es el [modelo de dominio](Vision-de-arquitectu
 
 Pendiente: la [visión de arquitectura](Vision-de-arquitectura) no incluye aún un modelo de GUI. Las pruebas de GUI se harán sobre **los mismos recorridos core** en web y móvil, más las pantallas solo-web (back-office) y solo-móvil (cámara, biometría, offline) del [modelo de contexto](Vision-de-arquitectura#modelo-de-contexto).
 
-## 2. Contexto de la estrategia de pruebas
+## 2. Alcance de pruebas
+
+Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rúbrica Semana 2). Incluye objetivos, duración, presupuesto, TNT y distribución de esfuerzo.
 
 ### 2.1. Objetivos
 
@@ -217,9 +219,11 @@ Para evitar que las pruebas se conviertan en deuda técnica, el framework y los 
 3. **PageObject Model (POM):** Cero localizadores (`xpath`, `css`) dentro de los scripts de negocio. Toda interacción con AngularJS o Kotlin debe aislarse en clases de página.
 4. **Cero Esperas Estáticas:** Está prohibido el uso de comandos `sleep()`. Se utilizarán únicamente *dynamic waits* (esperando a que un elemento esté presente en el DOM o se reciba un código 200 de la API).
 
-## 3. Diseño de pruebas de arquitectura
+## 3. Tipos de pruebas
 
-Este apartado detalla los experimentos de arquitectura para validar las hipótesis de diseño de Solventa. Están alineados con los ASR del [backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura), con los tipos TNT de la Sec. 2.4 y con la rúbrica (Semana 4–5: propósito, respuesta esperada, tecnologías, interpretación y esfuerzo; Semanas 6–7: ejecución).
+Tipos de la rúbrica Semana 2: **manuales**, **automáticas**, **rendimiento**, **usabilidad**, **seguridad** e **internacionalización**. El detalle medible son los experimentos de arquitectura (PR, PD, PS, PI, PM), alineados con los ASR del [backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura) y con el TNT de la Sec. 2.4.
+
+Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta esperada, tecnologías, interpretación y esfuerzo; Semanas 6–7: ejecución.
 
 | ID | Atributo | Historias | Tipo (rúbrica / TNT) |
 | --- | --- | --- | --- |

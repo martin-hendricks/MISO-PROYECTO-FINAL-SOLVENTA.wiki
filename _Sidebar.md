@@ -35,9 +35,8 @@
 
 ### 🧪 Estrategia de pruebas
 - [Componentes a probar](Estrategia-de-pruebas#14-funcionalidades-core-y-componentes-a-probar)
-- [Alcance de las pruebas](Estrategia-de-pruebas#21-objetivos)
-- [Tipos de pruebas](Estrategia-de-pruebas#24-tnt-técnicas-niveles-y-tipos-de-pruebas)
-- [Diseño de pruebas de arquitectura](Estrategia-de-pruebas#3-diseño-de-pruebas-de-arquitectura)
+- [Alcance de pruebas](Estrategia-de-pruebas#2-alcance-de-pruebas)
+- [Tipos de pruebas](Estrategia-de-pruebas#3-tipos-de-pruebas)
 
 ### 🏗️ Visión de arquitectura
 - [Problema de negocio](Vision-de-arquitectura#problema-de-negocio-a-resolver)
