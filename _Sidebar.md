@@ -34,9 +34,10 @@
 - [Backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura)
 
 ### 🧪 Estrategia de pruebas
-- [Componentes a probar](Estrategia-de-pruebas#14-funcionalidades-core)
+- [Componentes a probar](Estrategia-de-pruebas#14-funcionalidades-core-y-componentes-a-probar)
 - [Alcance de las pruebas](Estrategia-de-pruebas#21-objetivos)
 - [Tipos de pruebas](Estrategia-de-pruebas#24-tnt-técnicas-niveles-y-tipos-de-pruebas)
+- [Diseño de pruebas de arquitectura](Estrategia-de-pruebas#3-diseño-de-pruebas-de-arquitectura)
 
 ### 🏗️ Visión de arquitectura
 - [Problema de negocio](Vision-de-arquitectura#problema-de-negocio-a-resolver)
