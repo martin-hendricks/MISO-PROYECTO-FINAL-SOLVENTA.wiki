@@ -59,9 +59,6 @@ Los diagramas de arquitectura están en [Visión de arquitectura](Vision-de-arqu
 
 Los diagramas de contexto están en [Modelo de contexto](Vision-de-arquitectura#modelo-de-contexto):
 
-- [Actores, canales y plataforma](Vision-de-arquitectura#actores-canales-y-plataforma)
-- [Integraciones externas](Vision-de-arquitectura#integraciones-externas)
-
 ### 1.7. Modelo de datos
 
 El modelo de información vigente es el [modelo de dominio](Vision-de-arquitectura#modelo-de-dominio) (entidades y relaciones usadas en validación de datos).
