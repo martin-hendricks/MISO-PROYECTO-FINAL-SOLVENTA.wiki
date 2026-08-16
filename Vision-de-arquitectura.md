@@ -362,227 +362,23 @@ Pago "0..*" --> "0..1" MedioPago : utiliza
 | **ID** | VC-003 |
 | **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
 | **Versión** | 1.0 |
-| **Vista** | Componentes |
+| **Vista** | Funcional |
 | **Modelo** | Componentes |
 
-**Convención**
+![Modelo componentes - Vista funcional](images/uml-1-estructura%20(1).png)
+
+## Modelo de despliegue
 
 | | |
 | --- | --- |
-| Rectángulo `<<component>>` | Módulo de una capacidad de negocio |
-| Cuadrado en el borde | **Puerto** de conexión |
-| Círculo (lollipop) | Interfaz **provista** |
-| Semicírculo (socket) | Interfaz **requerida** |
-| Paquete | Agrupación: clientes, BFF, dominio, riesgo/soporte, externos |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-004 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Funcional |
+| **Modelo** | Despliegue |
 
-Cobertura de capacidades del caso (PDF):
-
-| Capacidad / integración (PDF) | Componente |
-| --- | --- |
-| Cliente web, móvil y API embebida | Clientes + BFF Web / Móvil / Socios |
-| Cotización y precio (rating) | Cotización |
-| Suscripción (underwriting) | Suscripción |
-| Perfilamiento Open Data / Open Finance | Perfilamiento + Open Finance / Open Data |
-| Identidad, consentimiento y KYC | Identidad y consentimiento + KYC / AML |
-| Emisión y gestión de pólizas | Pólizas |
-| Cobros, pagos y recaudo | Pagos + Pasarela de pagos |
-| Siniestros (asistido y paramétrico) | Siniestros + IoT / eventos |
-| Analítica, fraude y cumplimiento | Fraude y analítica |
-| Firma electrónica y notificación | Firma y notificación |
-| Reaseguro y estándares ACORD | Reaseguro / ACORD |
-
-Cada ensamblaje une **un** consumidor con **un** proveedor. Cada componente aparece **una sola vez**, agrupado por color de izquierda a derecha: clientes → BFF → dominio → riesgo/soporte → externos.
-
-GitHub Wiki no renderiza `plantuml`; la imagen es el diagrama generado y el fuente queda debajo.
-
-![Visión parcial – Modelo de componentes](images/componentes-solventa.png)
-
-```plantuml
-@startuml
-left to right direction
-skinparam componentStyle uml2
-skinparam shadowing false
-skinparam nodesep 30
-skinparam ranksep 60
-skinparam backgroundColor #FFFFFF
-skinparam port {
-  backgroundColor #FFFFFF
-  borderColor #212121
-}
-skinparam package {
-  FontSize 13
-  BorderColor #78909C
-}
-
-title Visión parcial – Modelo de componentes
-
-package "Clientes" #FFF5F7 {
-  component "Cliente web" as Web #F8BBD0 {
-    portout " " as webOut
-  }
-  component "Cliente móvil" as Movil #F8BBD0 {
-    portout " " as movilOut
-  }
-  component "API embebida" as Socio #F8BBD0 {
-    portout " " as socioOut
-  }
-}
-
-package "BFF" #FCE4EC {
-  component "BFF Web" as BFFWeb #F48FB1 {
-    portin " " as bffWebIn
-    portout " " as bffWebOut
-  }
-  component "BFF Móvil" as BFFMovil #F48FB1 {
-    portin " " as bffMovilIn
-    portout " " as bffMovilOut
-  }
-  component "BFF Socios" as BFFSocios #F48FB1 {
-    portin " " as bffSocioIn
-    portout " " as bffSocioOut
-  }
-}
-
-package "Dominio" #FFFDE7 {
-  component "Cotización" as Cot #FFF59D {
-    portin " " as cotIn
-    portout " " as cotEmi
-    portout " " as cotPer
-  }
-  component "Suscripción" as Sus #C8E6C9 {
-    portout " " as susId
-  }
-  component "Siniestros" as Sin #E1BEE7 {
-    portin " " as sinIn
-    portout " " as sinPago
-    portout " " as sinFra
-    portout " " as sinEvt
-  }
-  component "Pólizas" as Pol #B3E5FC {
-    portin " " as polEmi
-    portout " " as polFir
-    portout " " as polCes
-  }
-  component "Pagos" as Pag #BBDEFB {
-    portin " " as pagIn
-    portout " " as pagCob
-  }
-}
-
-package "Riesgo y soporte" #F3E5F5 {
-  component "Perfilamiento" as Per #CE93D8 {
-    portin " " as perIn
-    portout " " as perDat
-  }
-  component "Identidad y consentimiento" as Id #F8BBD0 {
-    portin " " as idIn
-    portout " " as idKyc
-  }
-  component "Fraude y analítica" as Fra #A5D6A7 {
-    portin " " as fraIn
-  }
-  component "Firma y notificación" as Fir #FFE082 {
-    portin " " as firIn
-  }
-}
-
-package "Externos" #FFF3E0 {
-  component "Open Finance / Open Data" as OF #FFCC80 {
-    portout " " as ofOut
-  }
-  component "KYC / AML" as KYC #90CAF9 {
-    portout " " as kycOut
-  }
-  component "Pasarela de pagos" as PSP #90CAF9 {
-    portout " " as pspOut
-  }
-  component "IoT / clima / vuelos" as IoT #FFCC80 {
-    portout " " as iotOut
-  }
-  component "Reaseguro / ACORD" as Rea #FFCC80 {
-    portout " " as reaOut
-  }
-}
-
-interface "IBFFWeb" as IBFFWeb
-interface "IBFFMovil" as IBFFMovil
-interface "IAPIEmbebida" as IAPI
-interface "ICotizacion" as ICot
-interface "ISiniestro" as ISinIf
-interface "IEmision" as IEmi
-interface "IPago" as IPago
-interface "IPerfilRiesgo" as IPerfil
-interface "IIdentidad" as IId
-interface "IFraude" as IFra
-interface "IFirma" as IFir
-interface "IDatosConsentidos" as IDat
-interface "IVerificacionKYC" as IKYC
-interface "ICobroDesembolso" as ICob
-interface "IEventoParametrico" as IEvt
-interface "ICesionReaseguro" as ICes
-
-Web -[hidden]right- BFFWeb
-BFFWeb -[hidden]right- Cot
-Cot -[hidden]right- Per
-Per -[hidden]right- OF
-
-Web -[hidden]down- Movil
-Movil -[hidden]down- Socio
-BFFWeb -[hidden]down- BFFMovil
-BFFMovil -[hidden]down- BFFSocios
-Cot -[hidden]down- Sus
-Sus -[hidden]down- Sin
-Sin -[hidden]down- Pol
-Pol -[hidden]down- Pag
-Per -[hidden]down- Id
-Id -[hidden]down- Fra
-Fra -[hidden]down- Fir
-OF -[hidden]down- KYC
-KYC -[hidden]down- PSP
-PSP -[hidden]down- IoT
-IoT -[hidden]down- Rea
-
-webOut -right-( IBFFWeb
-bffWebIn -left- IBFFWeb
-movilOut -right-( IBFFMovil
-bffMovilIn -left- IBFFMovil
-socioOut -right-( IAPI
-bffSocioIn -left- IAPI
-
-bffWebOut -right-( ICot
-cotIn -left- ICot
-bffSocioOut -right-( ICot
-bffMovilOut -right-( ISinIf
-sinIn -left- ISinIf
-
-cotEmi -right-( IEmi
-polEmi -left- IEmi
-sinPago -right-( IPago
-pagIn -left- IPago
-cotPer -right-( IPerfil
-perIn -left- IPerfil
-susId -right-( IId
-idIn -left- IId
-sinFra -right-( IFra
-fraIn -left- IFra
-polFir -right-( IFir
-firIn -left- IFir
-
-perDat -right-( IDat
-ofOut -left- IDat
-idKyc -right-( IKYC
-kycOut -left- IKYC
-pagCob -right-( ICob
-pspOut -left- ICob
-sinEvt -right-( IEvt
-iotOut -left- IEvt
-polCes -right-( ICes
-reaOut -left- ICes
-
-@enduml
-```
-
-## Modelo de despliegue
+![Modelo de despliegue - Vista componentes](images/aws-despliegue-solventa_5.png)
 
 ## Tecnologías a utilizar para el desarrollo y operación del producto
 
