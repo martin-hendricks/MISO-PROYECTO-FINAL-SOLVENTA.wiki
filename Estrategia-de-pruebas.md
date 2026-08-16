@@ -54,7 +54,6 @@ Los diagramas de arquitectura están en [Visión de arquitectura](Vision-de-arqu
 - [Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes) — canales (web, móvil, API embebida), BFF y capacidades de negocio a probar.
 - [Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue) — nodos de ejecución (pendiente en el documento de visión).
 
-![Visión parcial – Modelo de componentes](images/uml-1-estructura%20(1).png)
 
 ### 1.6. Diagrama de contexto
 
