@@ -105,7 +105,7 @@ Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rú
 
 ### 2.2. Duración de la iteración de pruebas
 
-Iteración alineada al [documento de alcance (EDT)](Documento-de-alcance) del ciclo de 8 semanas. Semana 2: estrategia inicial y diseño de experimentos (Sec. 3); Semanas 3–5: framework, refinamiento y diseño final (rúbrica: propósito, respuesta esperada, tecnologías, interpretación y esfuerzo); Semanas 6–7: prototipos y ejecución; Semana 8: análisis.
+Iteración alineada al [documento de alcance (EDT)](Documento-de-alcance) del ciclo de 8 semanas. Semana 2: estrategia inicial y diseño de experimentos (Sec. 3); Semanas 3–5: [frameworks y ambientes](#4-frameworks-y-ambientes), refinamiento y diseño final (rúbrica: propósito, respuesta esperada, tecnologías, interpretación y esfuerzo); Semanas 6–7: prototipos y ejecución; Semana 8: análisis.
 
 | Tarea | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -137,7 +137,7 @@ El ciclo de planeación y arquitectura estima ~15 h/sem por integrante durante 8
 
 Fuente de tarifa de referencia: [talent.com — ingeniero QA senior (Colombia)](https://co.talent.com/salary?job=ingeniero+qa+senior) (mismo criterio de costeo de la plantilla de ejemplo).
 
-El equipo son cuatro ingenieros de software del MISO (arquitectura y full stack), no un área QA externa. El framework de pruebas se define en la Semana 3. Deben poder ejecutar pruebas unitarias, de integración/contrato, E2E, GUI manuales y los experimentos de la Sec. 3 (carga, caos, seguridad, contratos y modificabilidad) sobre los atributos de calidad del [backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura).
+El equipo son cuatro ingenieros de software del MISO (arquitectura y full stack), no un área QA externa. El [framework de pruebas](#41-framework-para-pruebas) se define en la Semana 3. Deben poder ejecutar pruebas unitarias, de integración/contrato, E2E, GUI manuales y los experimentos de la Sec. 3 (carga, caos, seguridad, contratos y modificabilidad) sobre los atributos de calidad del [backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura).
 
 #### 2.3.2. Recursos computacionales
 
@@ -145,7 +145,7 @@ El equipo son cuatro ingenieros de software del MISO (arquitectura y full stack)
 | --- | --- | --- |
 | 4 equipos portátiles con especificaciones para desarrollo de software | N/A | N/A (recursos propios) |
 | Emulador o dispositivo Android (Kotlin) para el subconjunto core y las pruebas nativas | N/A | N/A (recursos propios) |
-| Ambiente cloud para backend y experimentos de arquitectura | Según Semana 3 | N/A (créditos académicos / recursos propios) |
+| [Ambiente cloud](#44-ambiente-cloud-para-backend-herramientas-de-test) para backend y experimentos de arquitectura | Según Semana 3 | N/A (créditos académicos / recursos propios) |
 
 Restricción: la infraestructura de pruebas del backend debe ser nube primero (sin on-premises), coherente con las [restricciones de tecnología](Hoja-de-trabajo#restricciones-de-tecnología).
 
@@ -155,7 +155,7 @@ N/A. No hay presupuesto para tercerizar pruebas ni contratar personal adicional.
 
 ### 2.4. TNT (técnicas, niveles y tipos) de pruebas
 
-Cada combinación TNT cubre un objetivo de la Sec. 2.1. Los niveles siguen ISTQB (unidad, integración, sistema, aceptación) y el alcance de la rúbrica (unitarias, módulo, integrales). Los tipos indican qué se evalúa (manuales, automáticas, rendimiento, usabilidad, seguridad, internacionalización). Las técnicas indican cómo se diseña y ejecuta la prueba. El detalle medible de los experimentos de arquitectura está en la Sec. 3. Las herramientas concretas se fijan en la Semana 3 (framework de pruebas).
+Cada combinación TNT cubre un objetivo de la Sec. 2.1. Los niveles siguen ISTQB (unidad, integración, sistema, aceptación) y el alcance de la rúbrica (unitarias, módulo, integrales). Los tipos indican qué se evalúa (manuales, automáticas, rendimiento, usabilidad, seguridad, internacionalización). Las técnicas indican cómo se diseña y ejecuta la prueba. El detalle medible de los experimentos de arquitectura está en la Sec. 3. Las herramientas concretas se fijan en la Semana 3 ([framework de pruebas](#41-framework-para-pruebas)).
 
 | Nivel | Alcance | Tipo | Técnica / experimentos | Objetivos |
 | --- | --- | --- | --- | --- |
@@ -233,7 +233,7 @@ Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta es
 | PI-01 | Integrabilidad | [HA-16](Hoja-de-trabajo#ha-16--evolución-de-api-sin-romper-clientes) | Automáticas (contrato) |
 | PM-01 | Modificabilidad | [HA-12](Hoja-de-trabajo#ha-12--cambio-aislado-de-reglas-de-rating) | Automáticas (módulo) |
 
-Las herramientas de carga, caos y contrato se eligen en Semana 3 ([framework de pruebas](Documento-de-alcance) / EDT 3.4.1). Las [tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto) de producto (Python, nube elástica, AngularJS, Kotlin) son el sistema bajo prueba.
+Las herramientas de carga, caos y contrato se eligen en la Sec. 4 ([framework de pruebas](#41-framework-para-pruebas) / EDT 3.4.1). Las [tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto) de producto (Python, nube elástica, AngularJS, Kotlin) son el sistema bajo prueba.
 
 ---
 
@@ -251,7 +251,7 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
   - El clúster provisiona nuevos nodos/contenedores en ≤ 60 segundos.
   - El presupuesto de latencia de cotización se conserva en p95 ≤ 250 ms durante todo el pico.
   - Tasa de error (HTTP 5xx) 0%.
-- **Tecnologías asociadas:** `ms-cotizacion`, API embebida / BFF Socios, autoescalado en nube; generador de carga (Semana 3).
+- **Tecnologías asociadas:** `ms-cotizacion`, API embebida / BFF Socios, autoescalado en nube; generador de carga ([Sec. 4.1](#41-framework-para-pruebas)).
 - **Interpretación:** Si el p95 se mantiene y el error es 0%, se acepta el diseño de escala independiente del rating. Si el p95 se rompe o el autoescalado supera 60 s, hay que revisar capacidad mínima caliente o el disparador de escala (HA-07).
 - **Esfuerzo asociado:** 8 h — John Guerrero.
 
@@ -263,7 +263,7 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
 - **Estímulo:** Ejecutar 20.000 peticiones concurrentes de perfilamiento.
 - **Respuesta esperada / medida:**
   - Tiempo de respuesta del perfilamiento personalizado p95 ≤ 400 ms y p99 ≤ 800 ms de extremo a extremo.
-- **Tecnologías asociadas:** `ms-perfilamiento`, `conn-open-finance`, `conn-open-data`, mocks de terceros; generador de carga (Semana 3).
+- **Tecnologías asociadas:** `ms-perfilamiento`, `conn-open-finance`, `conn-open-data`, mocks de terceros; generador de carga ([Sec. 4.1](#41-framework-para-pruebas)).
 - **Interpretación:** Cumplir p95/p99 confirma paralelismo y materialización de señales. Incumplir implica serialización de llamadas o falta de caché (HA-02).
 - **Esfuerzo asociado:** 5 h — Mauricio Rodriguez.
 
@@ -374,7 +374,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 - **Respuesta esperada / medida:**
   - Pruebas de contrato controladas por el consumidor (*consumer-driven contract tests*) pasan.
   - Coexistencia de versiones permitida arquitectónicamente sin forzar actualizaciones (0 despliegues simultáneos forzados).
-- **Tecnologías asociadas:** BFF Web / BFF Móvil / BFF Socios, contratos de API, versionado; herramienta de contrato (Semana 3).
+- **Tecnologías asociadas:** BFF Web / BFF Móvil / BFF Socios, contratos de API, versionado; herramienta de contrato ([Sec. 4.1](#41-framework-para-pruebas)).
 - **Interpretación:** Contratos verdes y v1 viva aceptan HA-16. Rotura de clientes implica acoplamiento al modelo interno (falta de BFF o de versionado).
 - **Esfuerzo asociado:** 2 h — Martin Romero.
 
@@ -394,4 +394,58 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 - **Tecnologías asociadas:** `ms-cotizacion` / módulo de reglas, `ms-catalogo`.
 - **Interpretación:** Cambio en caliente sin downtime acepta HA-12. Redespliegue del núcleo implica reglas embebidas en la orquestación.
 - **Esfuerzo asociado:** 1 h — Martin Romero.
+
+---
+
+## 4. Frameworks y ambientes
+
+### 4.1. Framework para pruebas
+
+#### 1. Pruebas de Extremo a Extremo (E2E) - Multiplataforma
+
+Para validar los 6 recorridos críticos simulando el uso real (Validación) en Web y Móvil:
+
+- **Herramienta Principal:** Kraken (Framework BDD Multiplataforma).
+- **Justificación:** Kraken está diseñado específicamente para orquestar escenarios BDD escritos en Gherkin y mapearlos a definiciones de pasos (Step Definitions) sin importar si el canal subyacente es Web (AngularJS) o Móvil (Android/Kotlin). Cumple directamente con los lineamientos de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización).
+- **Alternativas por canal (en caso de separar repositorios):** Cypress para el front en AngularJS (excelente manejo nativo de dynamic waits contra el DOM) y Espresso / Appium integrado con Cucumber para el cliente nativo en Kotlin.
+
+#### 2. Pruebas de Integración y Contrato (Módulo)
+
+Para el experimento [PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility) (Evolución de API sin romper clientes) y la validación del núcleo en Python:
+
+- **Herramienta:** PyTest (Python) integrado con Pact (para pruebas de contrato impulsadas por el consumidor - CDC).
+- **Justificación:** PyTest verificará la correcta implementación de las reglas del motor de rating (Verificación), mientras que Pact nos asegurará que las modificaciones en el core no rompan los contratos esperados por el BFF Web, BFF Movil o el API Gateway de Socios.
+
+#### 3. Pruebas de Rendimiento y Escalabilidad (Experimentos PR)
+
+Para validar los atributos de latencia y absorción de picos ([PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio), [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo), [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión)):
+
+- **Herramienta:** K6 (de Grafana) o JMeter.
+- **Justificación:** K6 permite escribir los scripts de carga en JavaScript, integrándose muy bien en repositorios de código modernos, y es capaz de simular las 50.000 solicitudes/minuto exigidas para verificar el aprovisionamiento elástico y la contrapresión del broker de eventos.
+
+#### 4. Pruebas de Reconocimiento Autónomas (Exploración y Robustez)
+
+Para someter el cliente móvil a estrés y evaluar la degradación del modo offline ([PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline)):
+
+- **Herramienta:** Android UI Exerciser Monkey o la familia RIP X.
+- **Justificación:** Estas herramientas inyectarán un alto volumen de eventos aleatorios rápidos para asegurar que la aplicación Kotlin no sufra crashes inesperados bajo conectividad intermitente (oráculo implícito).
+
+#### 5. Validación Visual (VRT - Visual Regression Testing)
+
+Para confirmar que AngularJS y Kotlin no son simplemente la misma interfaz redimensionada:
+
+- **Herramienta:** Resemble.js o BackstopJS.
+- **Justificación:** Capturará los árboles de pintado y la jerarquía de los componentes, fallando la prueba si el umbral de diferencia visual supera lo definido en nuestra línea base.
+
+### 4.2. Framework para el componente web
+
+_Pendiente._
+
+### 4.3. Framework para el componente móvil
+
+_Pendiente._
+
+### 4.4. Ambiente cloud para backend, herramientas de test
+
+_Pendiente._
 
