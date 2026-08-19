@@ -65,6 +65,12 @@
 - [Priorización](Historias-de-usuario#priorización)
 - [Capacidad del equipo (puntos de historia)](Historias-de-usuario#capacidad-del-equipo)
 
+### 📋 Inventario Jira y board
+- [Inventario Jira](Backlog-Jira)
+- [SOLV — producto](Backlog-Jira#solv--solventa)
+- [SBA — arquitectura](Backlog-Jira#sba--solventa--backlog-arquitectura)
+- [SA — entregables](Backlog-Jira#sa--solventa--trabajo-equipo-entregables)
+
 ### 🧪 Estrategia de pruebas
 - [Componentes a probar](Estrategia-de-pruebas#14-funcionalidades-core-y-componentes-a-probar)
 - [Alcance de pruebas](Estrategia-de-pruebas#2-alcance-de-pruebas)
@@ -89,3 +95,4 @@
 
 ### 📎 Documentos
 - [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
+- [📋 Backlog Jira](Backlog-Jira)

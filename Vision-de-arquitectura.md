@@ -64,7 +64,7 @@
 
 > GitHub Wiki no renderiza PlantUML nativo. El diagrama se publica como SVG generado desde la fuente PlantUML.
 
-![Modelo de contexto — Solventa](files/modelo-contexto.png)
+![Modelo de contexto — Solventa](images/modelo-contexto.png)
 
 <details>
 <summary>Fuente PlantUML (para editar / regenerar)</summary>
