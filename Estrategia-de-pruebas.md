@@ -35,13 +35,13 @@ Con el fin de asegurar tanto la **Verificación** (es decir, que el producto est
 - **Cobros, pagos y recaudo:**
   - *Componentes a probar:* `ms-pagos` y `conn-pagos`. Verificación estricta de reglas de idempotencia y desembolsos.
 - **Experiencia de Cliente (Canales):**
-  - *Componentes a probar:* Clientes frontend (Web AngularJS, Móvil Kotlin) interactuando exclusivamente a través de la Capa de Borde (`BFF Web`, `BFF Movil`).
+  - *Componentes a probar:* Clientes frontend (Web AngularJS/TypeScript, Móvil Android Kotlin con Jetpack Compose) interactuando exclusivamente a través de la Capa de Borde (`BFF Web`, `BFF Movil`).
 
 Esas capacidades viven **una sola vez** en el backend (Python). Web y móvil no son productos distintos: son canales sobre el mismo núcleo. La web tiene cobertura funcional total; el móvil un subconjunto de tareas rápidas más capacidades del dispositivo.
 
 Recorridos críticos y dónde se prueban:
 
-| Recorrido | Núcleo (API / dominio) | Cliente web (AngularJS) | Cliente móvil (Android / Kotlin) | API embebida |
+| Recorrido | Núcleo (API / dominio) | Cliente web (AngularJS / TypeScript) | Cliente móvil (Android / Kotlin / Jetpack Compose) | API embebida |
 | --- | :---: | :---: | :---: | :---: |
 | 1. Cotización embebida | Sí | Consulta / venta asistida | Subconjunto (si aplica al journey del asegurado) | Sí (canal principal del socio) |
 | 2. Suscripción y emisión | Sí | Sí (aceptar oferta, escritorio) | Sí (aceptar oferta en movilidad) | Sí (emisión en canal del tercero) |
@@ -92,7 +92,7 @@ Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rú
 
 ### 2.1. Objetivos
 
-- Verificar en aislamiento las reglas y cálculos del **núcleo compartido** (una sola vez en dominio/Python), y la lógica de presentación de cada canal (web AngularJS y móvil Kotlin)
+- Verificar en aislamiento las reglas y cálculos del **núcleo compartido** (una sola vez en dominio/Python), y la lógica de presentación de cada canal (web AngularJS/TypeScript y móvil Android Kotlin / Jetpack Compose)
 - Conocer el funcionamiento de Solventa y detectar defectos en los recorridos críticos con pruebas exploratorias manuales **en cada canal donde aplique el recorrido**
 - Verificar el ensamblaje entre canales, núcleo comercial y terceros (con dobles de Open Finance, Open Data, KYC y pagos)
 - Validar extremo a extremo los seis recorridos: el núcleo siempre; web y móvil cuando el recorrido es de cliente; API embebida cuando es de socio
@@ -144,7 +144,7 @@ El equipo son cuatro ingenieros de software del MISO (arquitectura y full stack)
 | Recurso | Horas/mes | Valor (COP) |
 | --- | --- | --- |
 | 4 equipos portátiles con especificaciones para desarrollo de software | N/A | N/A (recursos propios) |
-| Emulador o dispositivo Android (Kotlin) para el subconjunto core y las pruebas nativas | N/A | N/A (recursos propios) |
+| Emulador o dispositivo Android (Kotlin / Jetpack Compose) para el subconjunto core y las pruebas nativas | N/A | N/A (recursos propios) |
 | [Ambiente cloud](#44-ambiente-cloud-para-backend-herramientas-de-test) para backend y experimentos de arquitectura | Según Semana 3 | N/A (créditos académicos / recursos propios) |
 
 Restricción: la infraestructura de pruebas del backend debe ser nube primero (sin on-premises), coherente con las [restricciones de tecnología](Hoja-de-trabajo#restricciones-de-tecnología).
@@ -159,7 +159,7 @@ Cada combinación TNT cubre un objetivo de la Sec. 2.1. Los niveles siguen ISTQB
 
 | Nivel | Alcance | Tipo | Técnica / experimentos | Objetivos |
 | --- | --- | --- | --- | --- |
-| Unidad | Unitarias | Automáticas | Pruebas unitarias automatizadas (cobertura de sentencias y ramas) sobre (1) el **núcleo compartido** una sola vez: Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad; (2) presentación web (AngularJS); (3) presentación móvil (Kotlin): subconjunto core, billetera, offline y sincronización | Verificar en aislamiento las reglas del dominio (sin duplicarlas por canal) y la lógica propia de cada cliente |
+| Unidad | Unitarias | Automáticas | Pruebas unitarias automatizadas (cobertura de sentencias y ramas) sobre (1) el **núcleo compartido** una sola vez: Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad; (2) presentación web (AngularJS/TypeScript con Karma); (3) presentación móvil (JUnit sobre Kotlin / Jetpack Compose): subconjunto core, billetera, offline y sincronización | Verificar en aislamiento las reglas del dominio (sin duplicarlas por canal) y la lógica propia de cada cliente |
 | Sistema | Integrales | Manuales | Pruebas exploratorias: mismos recorridos core en web y móvil; más solo-web y solo-móvil | Conocer el funcionamiento de Solventa y detectar defectos en el núcleo y en cada canal |
 | Integración | Módulo | Automáticas | Integración y contrato sobre BFF Web, BFF Móvil, BFF Socios y API embebida, con dobles de Open Finance, Open Data, KYC y pagos. Incluye [PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility) | Verificar que ambos clientes y los socios ensamblan el **mismo** núcleo y los terceros |
 | Aceptación | Integrales | Automáticas / manuales | Escenarios E2E de los seis recorridos en cada canal aplicable | Validar extremo a extremo cotizar, suscribir, emitir y pagar siniestros |
@@ -216,7 +216,7 @@ Para evitar que las pruebas se conviertan en deuda técnica, el framework y los 
 
 1. **Granularidad E2E Clara:** Diferenciar siempre entre *Caso de Prueba* (validación de un solo oráculo), *Escenario de Prueba* (secuencia de comportamiento del cliente) y *Suite* (agrupación de regresión).
 2. **Behavior-Driven Development (BDD):** Todo escenario E2E debe redactarse con *Given-When-Then* para acercar el negocio al código.
-3. **PageObject Model (POM):** Cero localizadores (`xpath`, `css`) dentro de los scripts de negocio. Toda interacción con AngularJS o Kotlin debe aislarse en clases de página.
+3. **PageObject Model (POM):** Cero localizadores (`xpath`, `css`) dentro de los scripts de negocio. Toda interacción con AngularJS o con la UI de Jetpack Compose debe aislarse en clases de página (o equivalentes de *semantics* / *test tags* en Compose).
 4. **Cero Esperas Estáticas:** Está prohibido el uso de comandos `sleep()`. Se utilizarán únicamente *dynamic waits* (esperando a que un elemento esté presente en el DOM o se reciba un código 200 de la API).
 
 ## 3. Tipos de pruebas
@@ -233,7 +233,7 @@ Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta es
 | PI-01 | Integrabilidad | [HA-16](Hoja-de-trabajo#ha-16--evolución-de-api-sin-romper-clientes) | Automáticas (contrato) |
 | PM-01 | Modificabilidad | [HA-12](Hoja-de-trabajo#ha-12--cambio-aislado-de-reglas-de-rating) | Automáticas (módulo) |
 
-Las herramientas de carga, caos y contrato se eligen en la Sec. 4 ([framework de pruebas](#41-framework-para-pruebas) / EDT 3.4.1). Las [tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto) de producto (Python, nube elástica, AngularJS, Kotlin) son el sistema bajo prueba.
+Las herramientas de carga, caos y contrato se eligen en la Sec. 4 ([framework de pruebas](#41-framework-para-pruebas) / EDT 3.4.1). Las [tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto) de producto (Python, nube elástica, AngularJS/TypeScript, Android Kotlin / Jetpack Compose) son el sistema bajo prueba.
 
 ---
 
@@ -325,7 +325,7 @@ Validan enmascaramiento de fallos (*fault masking*), degradación elegante y rec
 - **Respuesta esperada / medida:**
   - La arquitectura (vía BFF y almacenamiento local) asegura el guardado de captura y evidencia cifrada localmente.
   - Al recuperar la red, los datos se sincronizan aplicando idempotencia (cero avisos duplicados). Las pruebas manuales/usabilidad comprobarán la respuesta visual.
-- **Tecnologías asociadas:** cliente Kotlin, `BFF Movil`, `ms-siniestros`, almacenamiento local cifrado.
+- **Tecnologías asociadas:** cliente Android (Kotlin / Jetpack Compose), `BFF Movil`, `ms-siniestros`, almacenamiento local cifrado.
 - **Interpretación:** Persistencia local + sync idempotente aceptan HA-18/HA-19. Duplicados o pérdida de evidencia implican fallo de cola local o de claves de idempotencia.
 - **Esfuerzo asociado:** 3 h — Martin Romero.
 
@@ -407,7 +407,7 @@ Para validar los 6 recorridos críticos simulando el uso real (Validación) en W
 
 - **Herramienta Principal:** Kraken (Framework BDD Multiplataforma).
 - **Justificación:** Kraken está diseñado específicamente para orquestar escenarios BDD escritos en Gherkin y mapearlos a definiciones de pasos (Step Definitions) sin importar si el canal subyacente es Web (AngularJS) o Móvil (Android/Kotlin). Cumple directamente con los lineamientos de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización).
-- **Alternativas por canal (en caso de separar repositorios):** Cypress para el front en AngularJS (excelente manejo nativo de dynamic waits contra el DOM) y Espresso / Appium integrado con Cucumber para el cliente nativo en Kotlin.
+- **Stack por canal (repositorios separados):** el detalle vive en [Sec. 4.2](#42-framework-para-el-componente-web) (Cucumber + Gherkin + Karma) y [Sec. 4.3](#43-framework-para-el-componente-móvil) (JUnit E2E de Jetpack Compose y JUnit unitario).
 
 #### 2. Pruebas de Integración y Contrato (Módulo)
 
@@ -428,22 +428,30 @@ Para validar los atributos de latencia y absorción de picos ([PR-01](#pr-01-esc
 Para someter el cliente móvil a estrés y evaluar la degradación del modo offline ([PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline)):
 
 - **Herramienta:** Android UI Exerciser Monkey o la familia RIP X.
-- **Justificación:** Estas herramientas inyectarán un alto volumen de eventos aleatorios rápidos para asegurar que la aplicación Kotlin no sufra crashes inesperados bajo conectividad intermitente (oráculo implícito).
+- **Justificación:** Estas herramientas inyectarán un alto volumen de eventos aleatorios rápidos para asegurar que la aplicación Android (Kotlin / Jetpack Compose) no sufra crashes inesperados bajo conectividad intermitente (oráculo implícito).
 
 #### 5. Validación Visual (VRT - Visual Regression Testing)
 
-Para confirmar que AngularJS y Kotlin no son simplemente la misma interfaz redimensionada:
+Para confirmar que AngularJS y Android (Jetpack Compose) no son simplemente la misma interfaz redimensionada:
 
 - **Herramienta:** Resemble.js o BackstopJS.
 - **Justificación:** Capturará los árboles de pintado y la jerarquía de los componentes, fallando la prueba si el umbral de diferencia visual supera lo definido en nuestra línea base.
 
 ### 4.2. Framework para el componente web
 
-_Pendiente._
+El cliente web se desarrolla en **AngularJS** con **TypeScript**. El stack de pruebas del canal web es:
+
+- **E2E / BDD:** Cucumber, con escenarios escritos en **Gherkin** (`Given` / `When` / `Then`), alineado con los lineamientos de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización). Cubre los seis recorridos críticos en el canal web (cobertura funcional total y pantallas solo-web: venta asistida, back-office, peritos, tableros y reportes).
+- **Unitarias:** pruebas unitarias de **AngularJS** y **TypeScript**, ejecutadas con **Karma** (cobertura de sentencias y ramas de la lógica de presentación, componentes y servicios del cliente).
+- **Justificación:** Cucumber acerca el lenguaje de negocio a los recorridos web sin acoplar los scripts a localizadores. Karma es el *test runner* del canal AngularJS/TypeScript en CI, de modo que las unitarias del cliente se ejecutan de forma aislada del núcleo Python.
 
 ### 4.3. Framework para el componente móvil
 
-_Pendiente._
+El cliente móvil se desarrolla en **Android (Kotlin)** con **Jetpack Compose**. El stack de pruebas del canal móvil es:
+
+- **E2E:** **JUnit E2E** para Jetpack Compose (`createAndroidComposeRule` / Compose UI Test). Cubre el subconjunto core en movilidad, las capacidades nativas (cámara, geoetiquetado, biometría, push, geolocalización) y el modo offline ([PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline)).
+- **Unitarias:** **JUnit** para pruebas unitarias de Kotlin (lógica de presentación, billetera, cola local, sincronización e idempotencia), independientes de emulador cuando no hay UI.
+- **Justificación:** JUnit es el *runner* nativo de Android. Las APIs de prueba de Compose validan la UI declarativa con semántica y *test tags*, sin `xpath`/`css` ni esperas estáticas, coherente con POM y *dynamic waits* de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización).
 
 ### 4.4. Ambiente cloud para backend, herramientas de test
 
