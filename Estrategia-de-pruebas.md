@@ -64,7 +64,6 @@ Los experimentos de arquitectura de la [Sec. 3](#3-tipos-de-pruebas) ejercitan e
 | `API Gateway (socios)`, `ms-socios` | [PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility) |
 | `ms-consentimiento` | [PS-02](#ps-02-propagación-de-revocación-de-consentimiento) |
 | `BFF Movil` / cliente Kotlin | [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline) |
-| Despliegue multi-zona | [PD-02](#pd-02-recuperación-ante-pérdida-de-zona-de-disponibilidad) |
 
 ### 1.5. Diagrama de arquitectura
 
@@ -98,7 +97,7 @@ Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rú
 - Validar extremo a extremo los seis recorridos: el núcleo siempre; web y móvil cuando el recorrido es de cliente; API embebida cuando es de socio
 - Diseñar y ejecutar escenarios de validación de datos (válidos e inválidos) sobre Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad
 - Obtener evidencia de que la arquitectura sostiene las metas medibles de latencia y escalabilidad del caso ([PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio), [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo), [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión))
-- Verificar degradación elegante, RTO/RPO y continuidad de venta y siniestros cuando fallan dependencias o infraestructura ([PD-01](#pd-01-degradación-elegante-por-caída-de-terceros), [PD-02](#pd-02-recuperación-ante-pérdida-de-zona-de-disponibilidad), [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline))
+- Verificar degradación elegante del journey de cotización cuando fallan dependencias ([PD-01](#pd-01-degradación-elegante-por-caída-de-terceros)) y sincronización del cliente móvil sin red ([PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline))
 - Verificar privacy & security by design (Ley 1581, Finanzas Abiertas, PCI-DSS en pagos) y aislamiento entre socios ([PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento))
 - Confirmar con GUI que web y móvil **comparten el núcleo** pero no son la misma interfaz redimensionada: cobertura total vs subconjunto + nativo
 - Verificar contratos estables entre canales y núcleo ([PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility)) y bajo acoplamiento del motor de rating ([PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating))
@@ -131,7 +130,7 @@ El ciclo de planeación y arquitectura estima ~15 h/sem por integrante durante 8
 | --- | --- | ---: | ---: | ---: |
 | John Guerrero | Ingeniero 1 — cotización embebida, API de socios, [PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio) | 70.769 | 64 | 4.529.216 |
 | Mauricio Rodriguez | Ingeniero 2 — suscripción, perfilamiento, [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo) / [PS-02](#ps-02-propagación-de-revocación-de-consentimiento) | 70.769 | 64 | 4.529.216 |
-| Juan Acevedo | Ingeniero 3 — siniestros paramétricos, [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) / [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros) / [PD-02](#pd-02-recuperación-ante-pérdida-de-zona-de-disponibilidad) | 70.769 | 64 | 4.529.216 |
+| Juan Acevedo | Ingeniero 3 — siniestros paramétricos, [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) / [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros) | 70.769 | 64 | 4.529.216 |
 | Martin Romero | Ingeniero 4 — ciclo de vida, canal móvil, [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline) / [PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio) / [PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility) / [PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating) | 70.769 | 64 | 4.529.216 |
 | **Total** | | | **256** | **18.116.864** |
 
@@ -165,7 +164,8 @@ Cada combinación TNT cubre un objetivo de la Sec. 2.1. Los niveles siguen ISTQB
 | Aceptación | Integrales | Automáticas / manuales | Escenarios E2E de los seis recorridos en cada canal aplicable | Validar extremo a extremo cotizar, suscribir, emitir y pagar siniestros |
 | Sistema | Integrales | Automáticas | Validación de datos y reglas de negocio (rating, suscripción, consentimiento, estados, idempotencia de pagos) | Escenarios válidos e inválidos independientes del canal |
 | Sistema | Integrales | Rendimiento | [PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio), [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo), [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) | Evidencia de latencia y escalabilidad del caso (campaña 100×, originación hipotecaria, evento paramétrico) |
-| Sistema | Integrales | Rendimiento / disponibilidad | [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros), [PD-02](#pd-02-recuperación-ante-pérdida-de-zona-de-disponibilidad), [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline) | Degradación elegante, RTO/RPO y continuidad de venta y siniestros |
+| Sistema | Integrales | Rendimiento | [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros) | Degradación elegante del journey de cotización (p95) ante caída de terceros |
+| Aceptación | Integrales | Usabilidad | [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline) | Sincronización del cliente móvil sin red (complementa GUI nativa) |
 | Sistema | Integrales | Seguridad | [PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento) | Privacy & security by design y aislamiento entre socios |
 | Sistema | Módulo | Automáticas | [PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating) | Cambio aislado de reglas de rating sin redesplegar el núcleo |
 | Aceptación | Integrales | Usabilidad | Pruebas de GUI: paridad core web/móvil; solo-web; nativas solo-móvil (complementa PD-03) | Confirmar que web y móvil no son la misma interfaz redimensionada |
@@ -198,7 +198,7 @@ Asignación de las 256 h del presupuesto (Sec. 2.3) a las actividades de la Sec.
 | | Pruebas E2E (aviso web, aviso móvil, pago paramétrico) | 14 | Juan Acevedo |
 | | Validación de datos | 10 | Juan Acevedo |
 | | Pruebas de GUI (web vs móvil; cámara/push/geo en móvil) | 6 | Juan Acevedo |
-| | Experimentos [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) (3 h), [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros) (3 h), [PD-02](#pd-02-recuperación-ante-pérdida-de-zona-de-disponibilidad) (2 h) | 8 | Juan Acevedo |
+| | Experimentos [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) (4 h) y [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros) (4 h) | 8 | Juan Acevedo |
 | | Análisis de resultados | 4 | Juan Acevedo |
 | Ciclo de vida de pólizas (núcleo + web y móvil) | Pruebas exploratorias (gestión web y billetera móvil) | 6 | Martin Romero |
 | | Pruebas unitarias (núcleo; web; móvil: billetera, offline, sync) | 8 | Martin Romero |
@@ -228,7 +228,8 @@ Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta es
 | ID | Atributo | Historias | Tipo (rúbrica / TNT) |
 | --- | --- | --- | --- |
 | PR-01 … PR-03 | Latencia / escalabilidad | [HA-07](Hoja-de-trabajo#ha-07--absorción-de-pico-por-campaña-de-socio), [HA-02](Hoja-de-trabajo#ha-02--perfilamiento-en-línea-con-fuentes-externas), [HA-08](Hoja-de-trabajo#ha-08--ingesta-masiva-de-eventos-paramétricos) | Rendimiento |
-| PD-01 … PD-03 | Disponibilidad | [HA-03](Hoja-de-trabajo#ha-03--aislamiento-del-presupuesto-por-dependencia), [HA-04](Hoja-de-trabajo#ha-04--degradación-ante-caída-de-fuente-externa), [HA-05](Hoja-de-trabajo#ha-05--continuidad-ante-pérdida-de-zona), [HA-18](Hoja-de-trabajo#ha-18--reporte-de-siniestro-con-conectividad-intermitente), [HA-19](Hoja-de-trabajo#ha-19--billetera-de-pólizas-en-modo-offline) | Disponibilidad / usabilidad (PD-03) |
+| PD-01 | Latencia | [HA-03](Hoja-de-trabajo#ha-03--aislamiento-del-presupuesto-por-dependencia), [HA-04](Hoja-de-trabajo#ha-04--degradación-ante-caída-de-fuente-externa) | Rendimiento |
+| PD-03 | Integrabilidad | [HA-18](Hoja-de-trabajo#ha-18--reporte-de-siniestro-con-conectividad-intermitente), [HA-19](Hoja-de-trabajo#ha-19--billetera-de-pólizas-en-modo-offline) | Usabilidad |
 | PS-01 … PS-02 | Seguridad | [HA-09](Hoja-de-trabajo#ha-09--aislamiento-de-carga-por-socio), [HA-30](Hoja-de-trabajo#ha-30--detección-de-ataque-o-fraude-en-línea), [HA-10](Hoja-de-trabajo#ha-10--revocación-efectiva-del-consentimiento) | Seguridad |
 | PI-01 | Integrabilidad | [HA-16](Hoja-de-trabajo#ha-16--evolución-de-api-sin-romper-clientes) | Automáticas (contrato) |
 | PM-01 | Modificabilidad | [HA-12](Hoja-de-trabajo#ha-12--cambio-aislado-de-reglas-de-rating) | Automáticas (módulo) |
@@ -279,42 +280,28 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
   - Consumo asíncrono sin afectar el pool de conexiones de las bases de datos transaccionales.
 - **Tecnologías asociadas:** `ms-parametrico`, `conn-telemetria`, broker de eventos, `ms-pagos` (desembolso idempotente).
 - **Interpretación:** Cero pérdida y contrapresión validan mensajería asíncrona. Pérdida o saturación de BD implica mal particionamiento o falta de idempotencia (HA-08 / HA-29).
-- **Esfuerzo asociado:** 3 h — Juan Acevedo.
+- **Esfuerzo asociado:** 4 h — Juan Acevedo.
 
 ---
 
-### 3.2. Pruebas de disponibilidad y resiliencia (ingeniería de caos)
+### 3.2. Pruebas de resiliencia (fallo de terceros y desconexión)
 
-Validan enmascaramiento de fallos (*fault masking*), degradación elegante y recuperación.
+Validan enmascaramiento de fallos (*fault masking*), degradación elegante del presupuesto de latencia y sincronización del cliente móvil.
 
 #### PD-01: Degradación elegante por caída de terceros
 
 - **Historia asociada:** [HA-03](Hoja-de-trabajo#ha-03--aislamiento-del-presupuesto-por-dependencia), [HA-04](Hoja-de-trabajo#ha-04--degradación-ante-caída-de-fuente-externa).
-- **Objetivo:** Comprobar que los *circuit breakers* y tiempos de espera duros aíslan fallas externas y protegen el *core*.
+- **Objetivo:** Comprobar que los *circuit breakers* y tiempos de espera duros aíslan fallas externas y protegen el presupuesto de latencia del *core*.
 - **Precondiciones:** Sistema en operación. Integración de KYC / Open Finance activa.
-- **Estímulo:** Introducir latencia artificial severa (mayor a 1 segundo) o indisponibilidad (HTTP 503) en el mock del proveedor externo.
+- **Estímulo:** Introducir latencia artificial severa (mayor a 1 segundo) o error HTTP 503 en el mock del proveedor externo.
 - **Respuesta esperada / medida:**
   - El adaptador corta la petición a los 700 ms exactos (timeout duro).
   - El *circuit breaker* se abre.
   - El sistema responde con el perfil en caché o valores por defecto.
-  - Disponibilidad del recorrido de venta ≥ 99,9%.
+  - El journey de cotización se completa en p95 ≤ 250 ms.
 - **Tecnologías asociadas:** adaptadores `conn-open-finance` / KYC, caché de perfil, mocks con falla inyectada.
-- **Interpretación:** Timeout + breaker + respuesta degradada aceptan HA-03/HA-04. Si el *core* espera al tercero o cae la venta, el aislamiento es insuficiente.
-- **Esfuerzo asociado:** 3 h — Juan Acevedo.
-
-#### PD-02: Recuperación ante pérdida de zona de disponibilidad
-
-- **Historia asociada:** [HA-05](Hoja-de-trabajo#ha-05--continuidad-ante-pérdida-de-zona) (Continuidad ante pérdida de zona).
-- **Objetivo:** Validar la topología multi-zona y la replicación de datos transaccionales.
-- **Precondiciones:** Nodos distribuidos en al menos dos zonas de disponibilidad (AZ).
-- **Estímulo:** Desconexión forzada (apagado o partición de red) de una AZ completa.
-- **Respuesta esperada / medida:**
-  - Redirección de tráfico automático hacia la AZ sana.
-  - Tiempo de recuperación objetivo (RTO) ≤ 10 minutos.
-  - Punto de recuperación objetivo (RPO) ≤ 30 segundos (pérdida máxima de transacciones no confirmadas).
-- **Tecnologías asociadas:** despliegue nube multi-AZ ([modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue)), almacenes replicados.
-- **Interpretación:** RTO/RPO dentro de umbral aceptan replicación y failover. Incumplir obliga a revisar síncrona vs asíncrona (HA-05).
-- **Esfuerzo asociado:** 2 h — Juan Acevedo.
+- **Interpretación:** Timeout + breaker + p95 ≤ 250 ms aceptan HA-03/HA-04. Si el *core* espera al tercero o se rompe el presupuesto, el aislamiento es insuficiente.
+- **Esfuerzo asociado:** 4 h — Juan Acevedo.
 
 #### PD-03: Tolerancia a desconexión del cliente (modo offline)
 

@@ -120,44 +120,6 @@ Cada escenario usa **un entorno** y **una sola medida de respuesta**. La latenci
 
 HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponibilidad no aplica a este curso. La degradación de un tercero se mide como **latencia** (HA-04).
 
-## Índice
-
-| ID | Historia | Actor / fuente | Atributo | Riesgo arquitectónico |
-|---|---|---|---|---|
-| HA-01 | Presupuesto de latencia en cotización embebida | Socio (sistema) | Latencia | Medio |
-| HA-02 | Perfilamiento en línea con fuentes externas | Cliente (flujo crédito) | Latencia | **Alto** |
-| HA-03 | Aislamiento del presupuesto por dependencia | Proveedor externo | Latencia | Bajo |
-| HA-04 | Degradación ante caída de fuente externa | Proveedor externo | Latencia | **Alto** |
-| HA-07 | Absorción de pico por campaña de socio | Socio (sistema) | Escalabilidad | Medio |
-| HA-08 | Ingesta masiva de eventos paramétricos | Telemetría / clima | Escalabilidad | **Alto** |
-| HA-09 | Aislamiento de carga por socio | Socios | Escalabilidad | Bajo |
-| HA-10 | Revocación efectiva del consentimiento | Cliente asegurado | Seguridad | **Alto** |
-| HA-11 | Explicabilidad y reconstrucción de decisiones | Actuaría / regulador | Seguridad | Medio |
-| HA-12 | Cambio aislado de reglas de rating | Actuaría | Modificabilidad | Bajo |
-| HA-13 | Incorporación de un nuevo ramo | Producto | Modificabilidad | Bajo |
-| HA-14 | Sustitución de proveedor externo | Equipo técnico | Modificabilidad | Bajo |
-| HA-15 | Alta de socio embebido | Nuevo socio | Integrabilidad | Bajo |
-| HA-16 | Evolución de API sin romper clientes | Equipo de desarrollo | Integrabilidad | **Alto** |
-| HA-17 | Nueva fuente de Open Data tras adaptador | Fuente de datos | Integrabilidad | Bajo |
-| HA-18 | Reporte de siniestro con conectividad intermitente | Cliente asegurado | Integrabilidad | **Alto** |
-| HA-19 | Billetera de pólizas en modo offline | Cliente asegurado | Integrabilidad | Bajo |
-| HA-20 | Consulta de póliza y estado de siniestro | Cliente / socio | Latencia | Medio |
-| HA-21 | Onboarding y autenticación biométrica | Cliente asegurado | Seguridad | Bajo |
-| HA-22 | Notificación de eventos relevantes | Cliente asegurado | Integrabilidad | Bajo |
-| HA-23 | Venta asistida y operación desde web | Asesor / operaciones | Seguridad | Bajo |
-| HA-24 | Gestión del ciclo de vida y enrutamiento | Operaciones / perito | Integrabilidad | Bajo |
-| HA-25 | Autogestión del socio | Socio de distribución | Escalabilidad | Bajo |
-| HA-26 | Reportes al regulador y a reaseguradoras | Regulador / reaseguradora | Integrabilidad | Bajo |
-| HA-27 | Absorción de cambio regulatorio | Cumplimiento | Modificabilidad | Medio |
-| HA-28 | Consumo por terceros analíticos | Analítica / fraude | Integrabilidad | Bajo |
-| HA-29 | Recaudo y pago sin pérdida de transacciones | Cliente asegurado | Seguridad | **Alto** |
-| HA-30 | Detección de ataque o fraude en línea | Actor malicioso | Seguridad | Medio |
-| HA-31 | Originación hipotecaria de fin de mes | Bancos aliados | Escalabilidad | Bajo |
-| HA-32 | Reprocesamiento masivo de perfiles | Área de riesgo | Escalabilidad | Medio |
-| HA-33 | Habilitación de un nuevo país | Negocio | Escalabilidad | Medio |
-
----
-
 ## HA-01 · Presupuesto de latencia en cotización embebida
 
 > Como plataforma de Solventa, necesito resolver una cotización embebida de extremo a extremo en menos de 250 ms en p95 durante el horario pico, para que el socio de distribución pueda mostrar el precio dentro de su propio recorrido de compra sin que el cliente perciba espera ni abandone la transacción.
