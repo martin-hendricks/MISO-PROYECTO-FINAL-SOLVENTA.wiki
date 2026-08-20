@@ -403,11 +403,11 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 #### 1. Pruebas de Extremo a Extremo (E2E) - Multiplataforma
 
-Para validar los 6 recorridos críticos simulando el uso real (Validación) en Web y Móvil:
+Para validar los 6 recorridos críticos simulando el uso real (Validación) en Web y Móvil, cada canal usa su propio stack (repositorios separados):
 
-- **Herramienta Principal:** Kraken (Framework BDD Multiplataforma).
-- **Justificación:** Kraken está diseñado específicamente para orquestar escenarios BDD escritos en Gherkin y mapearlos a definiciones de pasos (Step Definitions) sin importar si el canal subyacente es Web (AngularJS) o Móvil (Android/Kotlin). Cumple directamente con los lineamientos de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización).
-- **Stack por canal (repositorios separados):** el detalle vive en [Sec. 4.2](#42-framework-para-el-componente-web) (Cucumber + Gherkin + Karma) y [Sec. 4.3](#43-framework-para-el-componente-móvil) (JUnit E2E de Jetpack Compose y JUnit unitario).
+- **Web:** Cucumber + Gherkin. Detalle en [Sec. 4.2](#42-framework-para-el-componente-web).
+- **Móvil:** JUnit E2E de Jetpack Compose. Detalle en [Sec. 4.3](#43-framework-para-el-componente-móvil).
+- **Justificación:** Los escenarios BDD (`Given` / `When` / `Then`) se mantienen como lineamiento transversal ([Sec. 2.6](#26-patrones-y-lineamientos-de-automatización)); la ejecución E2E queda en el runner nativo de cada cliente (Cucumber en AngularJS/TypeScript, JUnit Compose en Android/Kotlin), sin un orquestador multiplataforma adicional.
 
 #### 2. Pruebas de Integración y Contrato (Módulo)
 
@@ -423,14 +423,7 @@ Para validar los atributos de latencia y absorción de picos ([PR-01](#pr-01-esc
 - **Herramienta:** K6 (de Grafana) o JMeter.
 - **Justificación:** K6 permite escribir los scripts de carga en JavaScript, integrándose muy bien en repositorios de código modernos, y es capaz de simular las 50.000 solicitudes/minuto exigidas para verificar el aprovisionamiento elástico y la contrapresión del broker de eventos.
 
-#### 4. Pruebas de Reconocimiento Autónomas (Exploración y Robustez)
-
-Para someter el cliente móvil a estrés y evaluar la degradación del modo offline ([PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline)):
-
-- **Herramienta:** Android UI Exerciser Monkey o la familia RIP X.
-- **Justificación:** Estas herramientas inyectarán un alto volumen de eventos aleatorios rápidos para asegurar que la aplicación Android (Kotlin / Jetpack Compose) no sufra crashes inesperados bajo conectividad intermitente (oráculo implícito).
-
-#### 5. Validación Visual (VRT - Visual Regression Testing)
+#### 4. Validación Visual (VRT - Visual Regression Testing)
 
 Para confirmar que AngularJS y Android (Jetpack Compose) no son simplemente la misma interfaz redimensionada:
 
