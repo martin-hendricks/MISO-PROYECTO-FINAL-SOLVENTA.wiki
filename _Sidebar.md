@@ -31,6 +31,7 @@
 - [Restricciones de negocio](Hoja-de-trabajo#restricciones-de-negocio)
 - [Restricciones de tecnología](Hoja-de-trabajo#restricciones-de-tecnología)
 - [Requisitos de calidad](Hoja-de-trabajo#requisitos-de-calidad)
+- [Recorridos críticos y priorización del MVP](Hoja-de-trabajo#recorridos-críticos-y-priorización-del-mvp)
 - [Backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura)
 
 ### 🧪 Estrategia de pruebas
