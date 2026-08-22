@@ -116,6 +116,65 @@ Cada escenario usa **un entorno** y **una sola medida de respuesta**. La latenci
 | **Crecimiento del ecosistema de socios** | Se pasa de 5 a 50 socios de distribución. | 50 socios concurrentes con cuota propia. |
 | **Expansión a nuevo país** | Se habilita un mercado nuevo. | Onboarding de país en ≤ 4 semanas. |
 
+## Recorridos críticos y priorización del MVP
+
+Los seis recorridos del caso (PDF §5.1) son el hilo funcional del backlog. El inventario en Jira trata hoy cada ítem como *Medium*; el orden de trabajo hacia el MVP del curso no es ese. El MVP se implementa en **7 semanas**: primero el núcleo de negocio (recorridos 1 y 2), en paralelo las HA de **latencia** y **escalabilidad** sobre ese núcleo, y un corte delgado de siniestro. El resto (seguridad, modificación, integración y canales que no cierran la venta) queda después de la semana 7.
+
+Un equipo de 4 personas no puede entregar los seis recorridos a calidad de producción. El MVP es un **corte vertical** que demuestra la promesa de Solventa y los dos ejes de calidad que aplican en este curso (latencia y escalabilidad). Disponibilidad (RTO/RPO, % de uptime) y las antiguas HA de pérdida de zona / cero downtime quedan fuera.
+
+**El MVP está hecho cuando** un socio o un asesor puede **cotizar → aceptar → emitir** una póliza, el cliente puede **verla**, y se evidencia cotización en p95 ≤ 250 ms (HA-01) más escala de campaña (HA-07). Siniestros y Open Finance entran como cortes delgados, no como producto completo.
+
+### Recorridos (PDF §5.1)
+
+| # | Recorrido | Qué recorre | En el MVP | Profundidad |
+| --- | --- | --- | --- | --- |
+| 1 | **Cotización embebida** | Un socio pide cotización desde su canal; Solventa combina rating y señales y devuelve precio en tiempo real. | **Must** | Recorrido completo: API embebida + web. |
+| 2 | **Suscripción y emisión** | El cliente acepta; se ejecuta la suscripción automática, se cobra la prima (stub/idempotente), se firma y se emite la póliza. | **Must** | Decisión automática + póliza emitida; pago en *stub* con clave de idempotencia. |
+| 3 | **Siniestro asistido** | El cliente reporta; se evalúa, se aprueba y se paga o se enruta a un perito. | **Should** (delgado) | Aviso + estado; sin mapa de prestadores ni red de peritos. |
+| 4 | **Siniestro paramétrico automático** | Un evento externo (clima, vuelo) dispara el pago sin intervención humana. | Después del MVP | Un tipo de evento; no la ingesta de 1.000.000 de eventos (HA-08). |
+| 5 | **Perfilamiento y oferta de vida hipotecario** | En la originación del crédito se enriquece el perfil con Open Data / Open Finance y se genera una oferta personalizada. | Después del MVP (spike en el MVP) | Adaptadores simulados + timeout y *fallback* (HA-02, HA-03, HA-04); sin agregador real. |
+| 6 | **Gestión del ciclo de vida** | Renovaciones, modificaciones, cancelaciones, reportes al regulador y a reaseguradoras. | Después del MVP | Consulta de póliza/siniestro sí (HA-20); renovar / cancelar / reportes no. |
+
+### Épicos en el MVP
+
+| Épico | Clave | Rol en las 7 semanas |
+| --- | --- | --- |
+| **E6** Core rating / suscripción / emisión | SOLV-15 | Núcleo de los recorridos 1 y 2. |
+| **E5** Plataforma de integración (gateway + BFF) | SOLV-13 | API embebida, contratos web/móvil, auth. |
+| **E1** Cliente web — venta y gestión | SOLV-14 | Canal completo de cotizar → emitir y consulta. |
+| **E8** Fundaciones y DevOps | SOLV-19 | Repos, nube y evidencia de carga (HA-07). |
+| **E4** Cliente móvil — identidad y consulta | SOLV-8 | Onboarding mínimo y ver la póliza. |
+| **E3** Cliente móvil — siniestros | SOLV-7 | Corte delgado del recorrido 3 (aviso + estado). |
+| **E2** Cliente web — back-office | SOLV-16 | Una pantalla para evaluar/aprobar el aviso. |
+| **E7** Open Finance | SOLV-18 | Solo adaptadores simulados (spike HA-02 / HA-04). |
+
+Fuera de las 7 semanas: cobertura total de UI (SOLV-76), back-office de socios, tableros, biometría, offline, mapa de prestadores, reportes al regulador y HA-08 / HA-10–14 / HA-16–17 / HA-26–28 / HA-30–33.
+
+### Plan de 7 semanas
+
+El MVP se implementa en **7 semanas**, no por oleadas. Cada semana cierra un incremento demostrable. El equipo de 4 personas reparte en paralelo núcleo (E6), borde (E5), un canal (E1 o E4/E3) y evidencia de HA (E8).
+
+| Semana | Incremento | Recorridos | Épicos | HA en alcance | Criterio de salida |
+| --- | --- | --- | --- | --- | --- |
+| **1** | Plataforma mínima: repos, contrato de API, esqueleto hexagonal y auth. | Enabler | **E8**, **E5**, **E6** | **HA-03** (diseño del presupuesto por dependencia; aún no se mide en prod) | Un servicio de cotización vacío responde detrás del gateway con JWT; web y móvil tienen contrato BFF versionado. |
+| **2** | Cotización embebida de extremo a extremo. | **1** | **E6**, **E5**, **E1** | **HA-01**, **HA-15** | Socio o asesor obtiene un precio en firme por API y por web; un socio se da de alta por configuración. |
+| **3** | Suscripción y emisión automática. | **1 → 2** | **E6**, **E1**, **E4** | **HA-05** | El cliente acepta, queda una póliza emitida; pago en *stub* con clave de idempotencia; onboarding mínimo (sin biometría). |
+| **4** | Presupuesto de latencia y degradación. | **1**, **5** (spike) | **E6**, **E5**, **E7**, **E8** | **HA-01**, **HA-03**, **HA-04**, **HA-02** (spike) | Cotización en p95 ≤ 250 ms; cada salida ≤ 120 ms con corte a 700 ms; si Open Finance falla, se responde con caché o valor por defecto. Adaptadores de perfilamiento **simulados**. |
+| **5** | Consulta de póliza y siniestro delgado. | **3** (delgado), **6** (solo consulta) | **E4**, **E1**, **E3**, **E2** | **HA-20** | Cliente ve la póliza (web y móvil) en p95 ≤ 150 ms; reporta un siniestro (una foto); operador aprueba o rechaza en back-office. Sin mapa de prestadores. |
+| **6** | Escala de campaña y aislamiento por socio. | **1** | **E6**, **E5**, **E8** | **HA-07**, **HA-09** | 50.000 cotizaciones/min sostenidas (o evidencia del techo alcanzado y el trade-off); cuota por socio respetada con al menos dos tenants. |
+| **7** | Cierre del MVP: integración, evidencia y demo. | **1 + 2 + 3** delgado | **E1**, **E4**, **E3**, **E6**, **E8** | **HA-01**, **HA-05**, **HA-07**, **HA-20** (cierre) | Recorrido demo **cotizar → aceptar → emitir → ver póliza → aviso de siniestro**; informe de p95 de cotización y de escala de campaña. |
+
+### Correlación recorrido · épico · HA
+
+| Recorrido | Épicos que lo construyen | HA en las 7 semanas | HA o alcance después de la semana 7 |
+| --- | --- | --- | --- |
+| 1. Cotización embebida | **E6**, **E5**, **E1** | HA-01, HA-03, HA-04, HA-07, HA-09, HA-15 | — |
+| 2. Suscripción y emisión | **E6**, **E1**, **E4** | HA-05 | Firma y recaudo reales; HA-12 (reglas en caliente) |
+| 3. Siniestro asistido | **E3**, **E2**, **E4** | HA-20 (estado) | Enrutamiento a prestadores; evidencia rica; geo |
+| 4. Paramétrico automático | — | — | **E3**/**E1** vistas; **HA-08** |
+| 5. Vida hipotecario / Open Finance | **E7** (stubs) | HA-02, HA-03, HA-04 (spike) | HA-17, HA-31, HA-32; fuentes reales |
+| 6. Ciclo de vida | **E1**, **E4** (consulta) | HA-20 | HA-26, HA-27, HA-33; renovación / cancelación / reportes |
+
 ## Backlog de arquitectura
 
 Historias de arquitectura según la plantilla del curso: *Como [Fuente], cuando [Estímulo] dado que [Ambiente] quiero [función] para [Respuesta]. Esto debe suceder [Medida].* Una fuente, un estímulo, un ambiente y una medida (salvo escalabilidad, que admite volumen y ventana). El bloque **Decide** es la hipótesis de diseño, no el requisito.
