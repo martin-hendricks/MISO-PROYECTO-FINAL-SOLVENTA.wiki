@@ -227,12 +227,12 @@ Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta es
 
 | ID | Atributo | Historias | Tipo (rúbrica / TNT) |
 | --- | --- | --- | --- |
-| PR-01 … PR-03 | Latencia / escalabilidad | [HA-07](Hoja-de-trabajo#ha-07--absorción-de-pico-por-campaña-de-socio), [HA-02](Hoja-de-trabajo#ha-02--perfilamiento-en-línea-con-fuentes-externas), [HA-08](Hoja-de-trabajo#ha-08--ingesta-masiva-de-eventos-paramétricos) | Rendimiento |
-| PD-01 | Latencia | [HA-03](Hoja-de-trabajo#ha-03--aislamiento-del-presupuesto-por-dependencia), [HA-04](Hoja-de-trabajo#ha-04--degradación-ante-caída-de-fuente-externa) | Rendimiento |
+| PR-01 … PR-03 | Latencia / escalabilidad | [HA-13](Hoja-de-trabajo#ha-13--caudal-sostenido-durante-la-campaña), [HA-03](Hoja-de-trabajo#ha-03--perfilamiento-en-línea-en-operación-normal), [HA-17](Hoja-de-trabajo#ha-17--absorción-del-pico-de-eventos) | Rendimiento |
+| PD-01 | Latencia | [HA-07](Hoja-de-trabajo#ha-07--presupuesto-de-latencia-por-dependencia), [HA-08](Hoja-de-trabajo#ha-08--corte-duro-ante-dependencia-lenta), [HA-09](Hoja-de-trabajo#ha-09--journey-de-cotización-con-fuente-degradada) | Rendimiento |
 | PD-03 | Usabilidad (canal móvil) | [SOLV-34](Backlog-Jira#historias-solv) (billetera offline), [SOLV-49](Backlog-Jira#historias-solv) (siniestro móvil) | Usabilidad |
-| PS-01 … PS-02 | Seguridad | [HA-09](Hoja-de-trabajo#ha-09--aislamiento-de-carga-por-socio), [HA-30](Hoja-de-trabajo#ha-30--detección-de-ataque-o-fraude-en-línea), [HA-10](Hoja-de-trabajo#ha-10--revocación-efectiva-del-consentimiento) | Seguridad |
-| PI-01 | Integrabilidad | [HA-16](Hoja-de-trabajo#ha-16--evolución-de-api-sin-romper-clientes) | Automáticas (contrato) |
-| PM-01 | Modificabilidad | [HA-12](Hoja-de-trabajo#ha-12--cambio-aislado-de-reglas-de-rating) | Automáticas (módulo) |
+| PS-01 … PS-02 | Seguridad | [HA-21](Hoja-de-trabajo#ha-21--concurrencia-del-ecosistema-ampliado), [HA-47](Hoja-de-trabajo#ha-47--bloqueo-del-patron-anómalo-en-la-api), [HA-40](Hoja-de-trabajo#ha-40--propagación-efectiva-de-la-revocación) | Seguridad |
+| PI-01 | Integrabilidad | [HA-64](Hoja-de-trabajo#ha-64--publicación-de-versión-nueva-de-la-api) | Automáticas (contrato) |
+| PM-01 | Modificabilidad | [HA-51](Hoja-de-trabajo#ha-51--alcance-del-cambio-de-la-fórmula-de-precio) | Automáticas (módulo) |
 
 Las herramientas de carga, caos y contrato se eligen en la Sec. 4 ([framework de pruebas](#41-framework-para-pruebas) / EDT 3.4.1). Las [tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto) de producto (Python, nube elástica, AngularJS/TypeScript, Android Kotlin / Jetpack Compose) son el sistema bajo prueba.
 
@@ -244,7 +244,7 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
 
 #### PR-01: Escalabilidad ante picos masivos (Campaña de Socio)
 
-- **Historia asociada:** [HA-07](Hoja-de-trabajo#ha-07--absorción-de-pico-por-campaña-de-socio) (Absorción de pico por campaña de socio). Conserva el presupuesto de [HA-01](Hoja-de-trabajo#ha-01--presupuesto-de-latencia-en-cotización-embebida) (p95 ≤ 250 ms).
+- **Historia asociada:** [HA-13](Hoja-de-trabajo#ha-13--caudal-sostenido-durante-la-campaña) (Caudal sostenido durante la campaña). Conserva el presupuesto de [HA-01](Hoja-de-trabajo#ha-01--cotización-embebida-en-operación-normal) (p95 ≤ 250 ms).
 - **Objetivo:** Validar que el sistema escala horizontalmente sin degradar los tiempos de respuesta ante un incremento súbito de tráfico.
 - **Precondiciones:** Entorno de pruebas con autoescalado habilitado. Tráfico base de 500 cotizaciones/minuto.
 - **Estímulo:** Inyectar un crecimiento exponencial de tráfico de 500 a 50.000 solicitudes de cotización embebida por minuto.
@@ -253,24 +253,24 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
   - El presupuesto de latencia de cotización se conserva en p95 ≤ 250 ms durante todo el pico.
   - Tasa de error (HTTP 5xx) 0%.
 - **Tecnologías asociadas:** `ms-cotizacion`, API embebida / BFF Socios, autoescalado en nube; generador de carga ([Sec. 4.1](#41-framework-para-pruebas)).
-- **Interpretación:** Si el p95 se mantiene y el error es 0%, se acepta el diseño de escala independiente del rating. Si el p95 se rompe o el autoescalado supera 60 s, hay que revisar capacidad mínima caliente o el disparador de escala (HA-07).
+- **Interpretación:** Si el p95 se mantiene y el error es 0%, se acepta el diseño de escala independiente del rating. Si el p95 se rompe o el autoescalado supera 60 s, hay que revisar capacidad mínima caliente o el disparador de escala (HA-13 / HA-14).
 - **Esfuerzo asociado:** 8 h — John Guerrero.
 
 #### PR-02: Presupuesto de latencia en perfilamiento complejo
 
-- **Historia asociada:** [HA-02](Hoja-de-trabajo#ha-02--perfilamiento-en-línea-con-fuentes-externas) (Perfilamiento en línea con fuentes externas).
+- **Historia asociada:** [HA-03](Hoja-de-trabajo#ha-03--perfilamiento-en-línea-en-operación-normal) (Perfilamiento en línea en operación normal).
 - **Objetivo:** Validar el paralelismo y la orquestación de múltiples llamados externos para no superar el umbral de espera del cliente en originación hipotecaria.
 - **Precondiciones:** Motores de mock activos simulando latencias entre 50 ms y 200 ms para Open Data y Open Finance.
 - **Estímulo:** Ejecutar 20.000 peticiones concurrentes de perfilamiento.
 - **Respuesta esperada / medida:**
   - Tiempo de respuesta del perfilamiento personalizado p95 ≤ 400 ms y p99 ≤ 800 ms de extremo a extremo.
 - **Tecnologías asociadas:** `ms-perfilamiento`, `conn-open-finance`, `conn-open-data`, mocks de terceros; generador de carga ([Sec. 4.1](#41-framework-para-pruebas)).
-- **Interpretación:** Cumplir p95/p99 confirma paralelismo y materialización de señales. Incumplir implica serialización de llamadas o falta de caché (HA-02).
+- **Interpretación:** Cumplir p95/p99 confirma paralelismo y materialización de señales. Incumplir implica serialización de llamadas o falta de caché (HA-03).
 - **Esfuerzo asociado:** 5 h — Mauricio Rodriguez.
 
 #### PR-03: Ingesta masiva paramétrica (Contrapresión)
 
-- **Historia asociada:** [HA-08](Hoja-de-trabajo#ha-08--ingesta-masiva-de-eventos-paramétricos) (Ingesta masiva de eventos paramétricos).
+- **Historia asociada:** [HA-17](Hoja-de-trabajo#ha-17--absorción-del-pico-de-eventos) (Absorción del pico de eventos).
 - **Objetivo:** Comprobar la resiliencia de la plataforma de mensajería (event broker) ante tormentas de eventos climáticos/IoT.
 - **Precondiciones:** Suscriptores operando a capacidad estándar.
 - **Estímulo:** Inyectar 1.000.000 de eventos en un lapso de 10 minutos en los tópicos paramétricos.
@@ -279,7 +279,7 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
   - 0% de pérdida de eventos (garantía at-least-once).
   - Consumo asíncrono sin afectar el pool de conexiones de las bases de datos transaccionales.
 - **Tecnologías asociadas:** `ms-parametrico`, `conn-telemetria`, broker de eventos, `ms-pagos` (desembolso idempotente).
-- **Interpretación:** Contrapresión y ≥ 1.000.000 de eventos absorbidos en 10 min aceptan HA-08. Pérdida o saturación de BD implica mal particionamiento o falta de idempotencia en el consumo.
+- **Interpretación:** Contrapresión y ≥ 1.000.000 de eventos absorbidos en 10 min aceptan HA-17. Pérdida o saturación de BD implica mal particionamiento o falta de idempotencia en el consumo.
 - **Esfuerzo asociado:** 4 h — Juan Acevedo.
 
 ---
@@ -290,7 +290,7 @@ Validan enmascaramiento de fallos (*fault masking*), degradación elegante del p
 
 #### PD-01: Degradación elegante por caída de terceros
 
-- **Historia asociada:** [HA-03](Hoja-de-trabajo#ha-03--aislamiento-del-presupuesto-por-dependencia), [HA-04](Hoja-de-trabajo#ha-04--degradación-ante-caída-de-fuente-externa).
+- **Historia asociada:** [HA-07](Hoja-de-trabajo#ha-07--presupuesto-de-latencia-por-dependencia), [HA-08](Hoja-de-trabajo#ha-08--corte-duro-ante-dependencia-lenta), [HA-09](Hoja-de-trabajo#ha-09--journey-de-cotización-con-fuente-degradada).
 - **Objetivo:** Comprobar que los *circuit breakers* y tiempos de espera duros aíslan fallas externas y protegen el presupuesto de latencia del *core*.
 - **Precondiciones:** Sistema en operación. Integración de KYC / Open Finance activa.
 - **Estímulo:** Introducir latencia artificial severa (mayor a 1 segundo) o error HTTP 503 en el mock del proveedor externo.
@@ -300,7 +300,7 @@ Validan enmascaramiento de fallos (*fault masking*), degradación elegante del p
   - El sistema responde con el perfil en caché o valores por defecto.
   - El journey de cotización se completa en p95 ≤ 250 ms.
 - **Tecnologías asociadas:** adaptadores `conn-open-finance` / KYC, caché de perfil, mocks con falla inyectada.
-- **Interpretación:** Timeout + breaker + p95 ≤ 250 ms aceptan HA-03/HA-04. Si el *core* espera al tercero o se rompe el presupuesto, el aislamiento es insuficiente.
+- **Interpretación:** Timeout + breaker + p95 ≤ 250 ms aceptan HA-07, HA-08 y HA-09. Si el *core* espera al tercero o se rompe el presupuesto, el aislamiento es insuficiente.
 - **Esfuerzo asociado:** 4 h — Juan Acevedo.
 
 #### PD-03: Tolerancia a desconexión del cliente (modo offline)
@@ -324,7 +324,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 #### PS-01: Bloqueo de ataques en línea y aislamiento por socio
 
-- **Historia asociada:** [HA-09](Hoja-de-trabajo#ha-09--aislamiento-de-carga-por-socio), [HA-30](Hoja-de-trabajo#ha-30--detección-de-ataque-o-fraude-en-línea).
+- **Historia asociada:** [HA-21](Hoja-de-trabajo#ha-21--concurrencia-del-ecosistema-ampliado), [HA-47](Hoja-de-trabajo#ha-47--bloqueo-del-patron-anómalo-en-la-api).
 - **Objetivo:** Validar las políticas del API Gateway (rate limiting, cuotas y detección de anomalías).
 - **Precondiciones:** API Gateway configurado con cuotas específicas por *tenant* (socio).
 - **Estímulo:** Un socio (o atacante) excede intencionalmente su cuota enviando miles de peticiones malformadas o un ataque DoS (capa 7).
@@ -332,12 +332,12 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
   - Patrón anómalo bloqueado (HTTP 429 / 403) en ≤ 1 segundo.
   - El exceso de carga no afecta el presupuesto de latencia del resto del sistema (aislamiento de carga efectivo).
 - **Tecnologías asociadas:** `API Gateway (socios)`, `ms-identidad`, cuotas por socio.
-- **Interpretación:** 429/403 en ≤ 1 s sin degradar otros tenants acepta HA-09/HA-30. Contagio de latencia implica falta de mamparos en el gateway.
+- **Interpretación:** 429/403 en ≤ 1 s sin degradar otros tenants acepta HA-21/HA-47. Contagio de latencia implica falta de mamparos en el gateway.
 - **Esfuerzo asociado:** 2 h — Martin Romero.
 
 #### PS-02: Propagación de revocación de consentimiento
 
-- **Historia asociada:** [HA-10](Hoja-de-trabajo#ha-10--revocación-efectiva-del-consentimiento).
+- **Historia asociada:** [HA-40](Hoja-de-trabajo#ha-40--propagación-efectiva-de-la-revocación).
 - **Objetivo:** Confirmar que la arquitectura basada en eventos propaga la revocación de acceso a los datos de forma centralizada (*privacy by design*).
 - **Precondiciones:** Múltiples proyecciones de lectura pobladas con datos de un cliente.
 - **Estímulo:** El cliente revoca su consentimiento desde la aplicación.
@@ -345,7 +345,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
   - Evento de revocación publicado y procesado por todos los consumidores en ≤ 5 minutos.
   - Consultas subsecuentes desde módulos analíticos y cotizadores tienen 0% de visibilidad sobre esos datos.
 - **Tecnologías asociadas:** `ms-consentimiento`, bus de eventos, proyecciones de `ms-cotizacion` / analítica.
-- **Interpretación:** Cero visibilidad en ≤ 5 min acepta HA-10. Datos residuales en proyecciones exigen revisar consumidores y retención (tensión con HA-11).
+- **Interpretación:** Cero visibilidad en ≤ 5 min acepta HA-40. Datos residuales en proyecciones exigen revisar consumidores y retención (tensión con HA-43).
 - **Esfuerzo asociado:** 3 h — Mauricio Rodriguez.
 
 ---
@@ -354,7 +354,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 #### PI-01: Evolución de API sin romper clientes (backwards compatibility)
 
-- **Historia asociada:** [HA-16](Hoja-de-trabajo#ha-16--evolución-de-api-sin-romper-clientes).
+- **Historia asociada:** [HA-64](Hoja-de-trabajo#ha-64--publicación-de-versión-nueva-de-la-api).
 - **Objetivo:** Asegurar que los componentes (canal web, app móvil, API socios) confíen en contratos estables (patrón BFF o versionado de API).
 - **Precondiciones:** Cliente web y móvil consumiendo la versión v1.
 - **Estímulo:** Despliegue de la versión v2 de la API central con cambios en la estructura de entidades subyacente.
@@ -362,7 +362,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
   - Pruebas de contrato controladas por el consumidor (*consumer-driven contract tests*) pasan.
   - Coexistencia de versiones permitida arquitectónicamente sin forzar actualizaciones (0 despliegues simultáneos forzados).
 - **Tecnologías asociadas:** BFF Web / BFF Móvil / BFF Socios, contratos de API, versionado; herramienta de contrato ([Sec. 4.1](#41-framework-para-pruebas)).
-- **Interpretación:** Contratos verdes y v1 viva aceptan HA-16. Rotura de clientes implica acoplamiento al modelo interno (falta de BFF o de versionado).
+- **Interpretación:** Contratos verdes y v1 viva aceptan HA-64. Rotura de clientes implica acoplamiento al modelo interno (falta de BFF o de versionado).
 - **Esfuerzo asociado:** 2 h — Martin Romero.
 
 ---
@@ -371,7 +371,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 #### PM-01: Modificación en caliente del motor de reglas (rating)
 
-- **Historia asociada:** [HA-12](Hoja-de-trabajo#ha-12--cambio-aislado-de-reglas-de-rating).
+- **Historia asociada:** [HA-51](Hoja-de-trabajo#ha-51--alcance-del-cambio-de-la-fórmula-de-precio).
 - **Objetivo:** Comprobar el bajo acoplamiento arquitectónico separando la lógica actuarial de los componentes de orquestación (alta cohesión).
 - **Precondiciones:** Sistema operando con reglas versión A.
 - **Estímulo:** Se inyecta la versión de reglas B para recalcular primas.
@@ -379,7 +379,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
   - El cambio se aplica en el contenedor/módulo de reglas sin requerir redespliegue del núcleo.
   - Cero interrupciones en flujos de cotización que no utilicen esas reglas.
 - **Tecnologías asociadas:** `ms-cotizacion` / módulo de reglas, `ms-catalogo`.
-- **Interpretación:** Cambio en caliente sin downtime acepta HA-12. Redespliegue del núcleo implica reglas embebidas en la orquestación.
+- **Interpretación:** Cambio en caliente sin downtime acepta HA-51. Redespliegue del núcleo implica reglas embebidas en la orquestación.
 - **Esfuerzo asociado:** 1 h — Martin Romero.
 
 ---

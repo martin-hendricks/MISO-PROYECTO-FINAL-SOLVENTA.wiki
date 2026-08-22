@@ -2,6 +2,8 @@
 
 Inventario de work items en Jira al **19 ago 2026**, agrupado por proyecto y por tipo. Las descripciones de **SOLV** usan la plantilla MISO del archivo de actualización ([`files/SOLV_description_update.csv`](files/SOLV_description_update.csv)); **SBA** y **SA** salen del export ([`files/Jira_19-ago-26.csv`](files/Jira_19-ago-26.csv)). El caso de negocio y los recorridos críticos están en [`files/MISW4501-202614-Proyecto.pdf`](files/MISW4501-202614-Proyecto.pdf) (§§2.3, 5.1–5.2 y 6).
 
+Propuesta de reimportación con historias más pequeñas: [Propuesta backlog granular o refinado](Propuesta-Backlog-granular-o-refinado).
+
 ## Inventario
 
 | Proyecto | Nombre | Épico | Feature | Historia / Story | Task | Total |
