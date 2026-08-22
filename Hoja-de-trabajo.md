@@ -118,15 +118,48 @@ Cada escenario usa **un entorno** y **una sola medida de respuesta**. La latenci
 
 ## Backlog de arquitectura
 
-HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponibilidad no aplica a este curso. La degradación de un tercero se mide como **latencia** (HA-04).
+Historias de arquitectura según la plantilla del curso: *Como [Fuente], cuando [Estímulo] dado que [Ambiente] quiero [función] para [Respuesta]. Esto debe suceder [Medida].* Una fuente, un estímulo, un ambiente y una medida (salvo escalabilidad, que admite volumen y ventana). El bloque **Decide** es la hipótesis de diseño, no el requisito.
+
+**Núcleo** — escenarios 6.1 y 6.2: HA-01 a HA-05, HA-07 a HA-09, HA-20, HA-31 a HA-33.
+
+**Complemento** — seguridad, modificación e integración (PDF §6.4–6.6): HA-10 a HA-17, HA-26 a HA-28, HA-30.
+
+**Fuera de este backlog.** Disponibilidad no aplica: la antigua HA de pérdida de zona (RTO/RPO) y HA-06 (cero downtime) quedan excluidas; el ID **HA-05** se reutiliza para suscripción y emisión. HA-18, HA-19 y HA-21 a HA-25 son historias de canal (SOLV). HA-29 nace de disponibilidad (recaudo 99,99%). HA-34 a HA-43 son tácticas (hexagonal, EKS, CQRS, Kafka, BFF) y viven en Decide / spikes, no aquí.
+
+| ID | Historia | Eje | Medida |
+|---|---|---|---|
+| HA-01 | Cotización embebida | Latencia | p95 ≤ 250 ms |
+| HA-02 | Perfilamiento en línea | Latencia | p95 ≤ 400 ms |
+| HA-03 | Presupuesto por dependencia | Latencia | ≤ 120 ms |
+| HA-04 | Dependencia degradada | Latencia | p95 ≤ 250 ms del journey |
+| HA-05 | Suscripción y emisión automática | Latencia | p95 ≤ 1,5 s |
+| HA-07 | Campaña masiva de socio | Escalabilidad | 50.000 cotizaciones/min |
+| HA-08 | Evento paramétrico masivo | Escalabilidad | ≥ 1.000.000 eventos / 10 min |
+| HA-09 | 50 socios con cuota | Escalabilidad | 50 socios concurrentes con cuota |
+| HA-10 | Revocación de consentimiento | Seguridad | ≤ 5 min |
+| HA-11 | Reconstrucción de decisiones | Seguridad | 100% reconstruibles |
+| HA-12 | Cambio aislado de rating | Modificación | Sin redespliegue del resto |
+| HA-13 | Nuevo ramo | Modificación | ≤ 2 semanas-equipo |
+| HA-14 | Sustitución de proveedor | Modificación | Cero cambios en consumidores |
+| HA-15 | Alta de socio embebido | Integración | ≤ 1 semana |
+| HA-16 | Evolución de API | Integración | Cero redespliegues forzados |
+| HA-17 | Nueva fuente Open Data | Integración | Cero impacto en consumidores |
+| HA-20 | Consulta de póliza y siniestro | Latencia | p95 ≤ 150 ms |
+| HA-26 | Reportes regulador / reaseguro | Integración | Cero cambios en el núcleo |
+| HA-27 | Cambio regulatorio | Modificación | ≤ 2 semanas-equipo |
+| HA-28 | Consumo analítico | Integración | Cero cambios en productores |
+| HA-30 | Ataque o fraude en línea | Seguridad | Detección y bloqueo ≤ 1 s |
+| HA-31 | Originación hipotecaria | Escalabilidad | ≥ 20.000/hora |
+| HA-32 | Reprocesamiento de perfiles | Escalabilidad | ≥ 10 M en < 2 h |
+| HA-33 | Habilitación de un país | Escalabilidad | ≤ 4 semanas |
 
 ## HA-01 · Presupuesto de latencia en cotización embebida
 
-> Como plataforma de Solventa, necesito resolver una cotización embebida de extremo a extremo en menos de 250 ms en p95 durante el horario pico, para que el socio de distribución pueda mostrar el precio dentro de su propio recorrido de compra sin que el cliente perciba espera ni abandone la transacción.
+> Como socio de distribución, cuando solicito una cotización vía API dado que es horario pico, quiero recibir el precio en firme para mostrarlo en el recorrido de compra del cliente. Esto debe suceder en p95 ≤ 250 ms extremo a extremo.
 
 | Parte | Contenido |
 |---|---|
-| Fuente | Socio de distribución (sistema externo) |
+| Fuente | Socio de distribución |
 | Estímulo | Solicitud de cotización vía API |
 | Artefacto | Motor de rating y orquestador de cotización |
 | Entorno | Horario pico |
@@ -139,14 +172,14 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-02 · Perfilamiento en línea con fuentes externas
 
-> Como plataforma de Solventa, necesito componer señales de Open Finance y Open Data de múltiples proveedores externos y devolver un perfil de riesgo con precio personalizado en menos de 400 ms en p95, para que la oferta de vida hipotecario se genere dentro del mismo flujo de originación del crédito sin que el cliente abandone.
+> Como cliente en originación de crédito, cuando se dispara el perfilamiento con Open Data / Open Finance dado que opero en línea con consentimiento vigente, quiero un perfil de riesgo y un precio personalizado para seguir en el mismo flujo. Esto debe suceder en p95 ≤ 400 ms.
 
 | Parte | Contenido |
 |---|---|
-| Fuente | Cliente que otorga consentimiento en el flujo de crédito |
-| Estímulo | Se dispara el perfilamiento con consentimiento vigente |
+| Fuente | Cliente con consentimiento |
+| Estímulo | Se dispara el perfilamiento |
 | Artefacto | Motor de perfilamiento y capa de integración externa |
-| Entorno | Operación normal |
+| Entorno | Operación en línea |
 | Respuesta | Perfil de riesgo y precio personalizado |
 | Medida | p95 ≤ 400 ms |
 
@@ -156,15 +189,15 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-03 · Aislamiento del presupuesto por dependencia
 
-> Como plataforma de Solventa, necesito acotar cada llamada saliente a un tercero a 120 ms de presupuesto, para que un proveedor lento de KYC, datos o pagos no consuma el presupuesto de latencia del recorrido completo ni arrastre a los demás.
+> Como orquestador del journey, cuando invoco una dependencia externa dado que la operación es normal, quiero que esa llamada respete su presupuesto para no comerse la latencia del recorrido. Esto debe suceder en ≤ 120 ms por dependencia.
 
 | Parte | Contenido |
 |---|---|
-| Fuente | Proveedor externo (KYC, datos, pago) |
-| Estímulo | Llamada saliente a la dependencia |
+| Fuente | Orquestador del journey |
+| Estímulo | Llamada saliente a un tercero |
 | Artefacto | Adaptador de integración |
 | Entorno | Operación normal |
-| Respuesta | Se respeta el presupuesto asignado o se corta la llamada |
+| Respuesta | La llamada termina o se corta al presupuesto |
 | Medida | ≤ 120 ms por dependencia |
 
 **Decide:** ubicación del control de timeout (adaptador, gateway o malla de servicios); política de reintentos y su costo en el presupuesto total.
@@ -173,24 +206,41 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-04 · Degradación ante caída de fuente externa
 
-> Como plataforma de Solventa, necesito completar la cotización embebida en p95 ≤ 250 ms con perfil cacheado o valor por defecto cuando un proveedor de Open Finance falla, para no perder la venta por una dependencia que no controlo.
+> Como socio de distribución, cuando un proveedor de Open Finance supera 700 ms o falla dado que estoy cotizando en horario pico, quiero completar la cotización con perfil cacheado o valor por defecto para no perder la venta. Esto debe suceder en p95 ≤ 250 ms.
 
 | Parte | Contenido |
 |---|---|
 | Fuente | Proveedor de Open Finance / Open Data |
-| Estímulo | El proveedor supera 700 ms, falla o queda indisponible |
+| Estímulo | El proveedor supera 700 ms o falla |
 | Artefacto | Adaptador de integración y caché de perfil |
-| Entorno | Operación degradada |
-| Respuesta | Se responde con perfil cacheado o valor por defecto, marcado como decisión degradada |
+| Entorno | Horario pico |
+| Respuesta | Cotización con caché o valor por defecto, marcada como decisión degradada |
 | Medida | p95 ≤ 250 ms del journey de cotización |
 
-**Decide:** circuit breakers y su umbral de apertura; política de caché y frescura aceptable; qué valores por defecto son actuarialmente admisibles; manejo del presupuesto de latencia.
+**Decide:** circuit breakers y su umbral de apertura; política de caché y frescura aceptable; qué valores por defecto son actuarialmente admisibles.
+
+---
+
+## HA-05 · Suscripción y emisión automática
+
+> Como cliente asegurado, cuando acepto la oferta dado que la suscripción es automática, quiero la decisión y la póliza emitida para quedar cubierto en el mismo flujo. Esto debe suceder en p95 ≤ 1,5 s.
+
+| Parte | Contenido |
+|---|---|
+| Fuente | Cliente asegurado |
+| Estímulo | Acepta la oferta |
+| Artefacto | Motor de suscripción y emisión |
+| Entorno | Suscripción automática |
+| Respuesta | Decisión + póliza emitida |
+| Medida | p95 ≤ 1,5 s |
+
+**Decide:** qué debe ser síncrono (decisión y emisión) frente a lo que puede diferirse (documentos, notificación); presupuesto de las dependencias de firma y pago dentro de los 1,5 s.
 
 ---
 
 ## HA-07 · Absorción de pico por campaña de socio
 
-> Como plataforma de Solventa, necesito sostener 50.000 cotizaciones por minuto cuando el tráfico de un socio crece 100×, para que la campaña promocional se convierta en ingreso y no en errores y frustración del cliente.
+> Como socio de distribución, cuando lanzo una promoción y el tráfico de cotización crece 100× dado que el pico no estaba anunciado, quiero que el sistema sostenga las cotizaciones para convertir la campaña en ventas. Esto debe suceder a 50.000 cotizaciones/min sostenidas.
 
 | Parte | Contenido |
 |---|---|
@@ -207,7 +257,7 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-08 · Ingesta masiva de eventos paramétricos
 
-> Como plataforma de Solventa, necesito absorber más de 1.000.000 de eventos en 10 minutos cuando un evento climático dispara pólizas paramétricas en masa, para que cada asegurado afectado reciba su pago automático y no se incumpla la promesa del producto.
+> Como fuente de telemetría climática, cuando un evento dispara pólizas paramétricas en masa dado que el pico es extremo, quiero que los eventos se absorban con contrapresión para que cada asegurado entre al pago automático. Esto debe suceder con ≥ 1.000.000 de eventos absorbidos en 10 min.
 
 | Parte | Contenido |
 |---|---|
@@ -215,7 +265,7 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 | Estímulo | Un evento dispara pólizas paramétricas en masa |
 | Artefacto | Canal de eventos y procesador de siniestros paramétricos |
 | Entorno | Pico extremo |
-| Respuesta | Se procesan todos los eventos con contrapresión |
+| Respuesta | Se absorben los eventos con contrapresión |
 | Medida | ≥ 1.000.000 de eventos absorbidos en 10 min |
 
 **Decide:** mensajería asíncrona y garantías de entrega; particionamiento del flujo; idempotencia en el consumo y manejo de duplicados.
@@ -224,16 +274,16 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-09 · Aislamiento de carga por socio
 
-> Como plataforma de Solventa, necesito limitar el consumo de cada socio a su cuota asignada, para que el crecimiento de 5 a 50 socios de distribución no sature la plataforma.
+> Como socio de distribución, cuando opero junto a hasta 49 socios más dado que la operación es normal, quiero que mi cuota se respete para que otro canal no sature el mío. Esto debe suceder con 50 socios concurrentes, cada uno dentro de su cuota.
 
 | Parte | Contenido |
 |---|---|
-| Fuente | Socios de distribución |
-| Estímulo | Se incorporan nuevos socios o uno satura su cuota |
+| Fuente | Socio de distribución |
+| Estímulo | Hasta 50 socios concurrentes consumen la API |
 | Artefacto | Gateway de APIs de socios |
 | Entorno | Operación normal |
-| Respuesta | El exceso se limita rechazando o encolando peticiones sin afectar a otros socios |
-| Medida | cuota por socio respetada en el 100% de las peticiones |
+| Respuesta | El exceso de un socio no afecta a los demás |
+| Medida | 50 socios concurrentes con cuota propia |
 
 **Decide:** ubicación del control de cuotas; granularidad del aislamiento (por socio, por plan, por recurso); política ante exceso (rechazo, encolado o degradación).
 
@@ -241,7 +291,7 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-10 · Revocación efectiva del consentimiento
 
-> Como plataforma de Solventa, necesito propagar la revocación del consentimiento a todos los componentes y cachés que contienen datos derivados, para cumplir habeas data y la regulación de Finanzas Abiertas.
+> Como cliente asegurado, cuando revoco el acceso a mis datos dado que la operación es normal, quiero que cese todo uso de esos datos y quede registro auditable para cumplir habeas data y Finanzas Abiertas. Esto debe suceder en ≤ 5 min de propagación.
 
 | Parte | Contenido |
 |---|---|
@@ -258,7 +308,7 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-11 · Explicabilidad y reconstrucción de decisiones
 
-> Como plataforma de Solventa, necesito reconstruir al 100% cualquier decisión de suscripción con sus insumos y la versión de reglas vigente en el momento, para responder ante actuaría y el regulador cuando exijan justificar un precio emitido meses atrás.
+> Como actuaría o regulador, cuando exijo justificar un precio emitido en el pasado dado que la auditoría es posterior, quiero reconstruir la decisión con sus insumos y la versión de reglas vigente para responder ante el supervisor. Esto debe suceder para el 100% de las decisiones trazables y reconstruibles.
 
 | Parte | Contenido |
 |---|---|
@@ -277,14 +327,14 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-12 · Cambio aislado de reglas de rating
 
-> Como equipo de Solventa, necesito que actuaría ajuste una fórmula de tarificación sin redesplegar el sistema completo, para que el negocio pueda experimentar con precios al ritmo del mercado y no al ritmo del ciclo de release.
+> Como actuaría, cuando ajusto la fórmula de tarificación dado que estoy en tiempo de configuración, quiero que el cambio quede contenido en el componente de rating para experimentar al ritmo del mercado. Esto debe suceder sin redesplegar el resto del sistema.
 
 | Parte | Contenido |
 |---|---|
 | Fuente | Actuaría |
 | Estímulo | Ajusta la fórmula de tarificación |
 | Artefacto | Componente de rating |
-| Entorno | Tiempo de diseño / configuración |
+| Entorno | Tiempo de configuración |
 | Respuesta | El cambio queda contenido en el componente |
 | Medida | Sin redespliegue del resto del sistema |
 
@@ -294,7 +344,7 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-13 · Incorporación de un nuevo ramo
 
-> Como equipo de Solventa, necesito añadir un ramo nuevo modificando únicamente componentes acotados y en menos de 2 semanas-equipo, para sostener el ritmo de lanzamiento de producto sin que cada línea nueva obligue a intervenir el núcleo.
+> Como equipo de producto, cuando lanzo una línea nueva (p. ej. mascotas) dado que estoy en tiempo de diseño, quiero incorporar el ramo sin modificar el núcleo para sostener el ritmo de lanzamiento. Esto debe suceder en ≤ 2 semanas-equipo.
 
 | Parte | Contenido |
 |---|---|
@@ -311,11 +361,11 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-14 · Sustitución de proveedor externo
 
-> Como equipo de Solventa, necesito reemplazar el proveedor de KYC o de pagos modificando solo su adaptador, para no quedar atado comercialmente a un tercero ni asumir un costo de ingeniería desproporcionado cada vez que cambien las condiciones del contrato.
+> Como equipo técnico, cuando se cambia el proveedor de KYC o de pagos dado que estoy en tiempo de diseño, quiero sustituir solo el adaptador para no propagar el cambio al resto. Esto debe suceder con cero cambios en componentes consumidores.
 
 | Parte | Contenido |
 |---|---|
-| Fuente | Equipo técnico / decisión comercial |
+| Fuente | Equipo técnico |
 | Estímulo | Se cambia el proveedor |
 | Artefacto | Adaptador de la integración |
 | Entorno | Tiempo de diseño |
@@ -328,14 +378,14 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-15 · Alta de socio embebido
 
-> Como plataforma de Solventa, necesito incorporar un socio nuevo con contratos y credenciales estándar en menos de 1 semana y sin cambios en el núcleo, para que la meta de 30+ socios de distribución no dependa de un esfuerzo de ingeniería proporcional a cada alta.
+> Como nuevo socio de distribución, cuando solicito integrarme para vender vía API dado que estoy en tiempo de onboarding, quiero quedar operativo con contratos y credenciales estándar para no depender de un desarrollo a medida. Esto debe suceder en ≤ 1 semana.
 
 | Parte | Contenido |
 |---|---|
 | Fuente | Nuevo socio (retailer, banco, aerolínea) |
 | Estímulo | Solicita integrarse para vender vía API |
 | Artefacto | Contratos públicos de API y onboarding de socios |
-| Entorno | Tiempo de diseño / operación |
+| Entorno | Tiempo de onboarding |
 | Respuesta | Queda operativo mediante configuración, no mediante desarrollo |
 | Medida | ≤ 1 semana |
 
@@ -345,14 +395,14 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-16 · Evolución de API sin romper clientes
 
-> Como plataforma de Solventa, necesito publicar nuevas versiones de API manteniendo compatibilidad hacia atrás, para que agregar una capacidad al cliente móvil no obligue a redesplegar la web ni a los 30+ socios de distribución al mismo tiempo.
+> Como equipo de desarrollo, cuando publico una nueva versión de la API dado que hay clientes web, móvil y socios ya desplegados, quiero que los clientes existentes sigan operando para no forzar un redespliegue conjunto. Esto debe suceder con cero redespliegues forzados de clientes existentes.
 
 | Parte | Contenido |
 |---|---|
 | Fuente | Equipo de desarrollo |
 | Estímulo | Se publica una nueva versión de la API |
 | Artefacto | Contratos de API y clientes web, móvil y de socios |
-| Entorno | Tiempo de diseño / despliegue |
+| Entorno | Clientes ya desplegados |
 | Respuesta | Los clientes existentes siguen operando sin cambios |
 | Medida | Cero redespliegues forzados de clientes existentes |
 
@@ -362,7 +412,7 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ## HA-17 · Nueva fuente de Open Data tras adaptador
 
-> Como plataforma de Solventa, necesito conectar una fuente nueva de Open Data u Open Finance detrás de un adaptador estándar sin afectar a los consumidores existentes, para enriquecer el perfilamiento de forma continua sin que cada fuente nueva propague cambios por todo el sistema.
+> Como agregador o fuente pública nueva, cuando me sumo al ecosistema de datos dado que estoy en tiempo de diseño, quiero conectarme tras un adaptador estándar para no afectar a los consumidores existentes. Esto debe suceder con cero impacto en consumidores existentes.
 
 | Parte | Contenido |
 |---|---|
@@ -377,43 +427,9 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ---
 
-### HA-18 · Reporte de siniestro con conectividad intermitente
+## HA-20 · Consulta de póliza y estado de siniestro
 
-> Como cliente asegurado, necesito reportar un siniestro con fotos geoetiquetadas desde el lugar del hecho aunque tenga conectividad intermitente, para que la evidencia no se pierda y el trámite avance sin que deba repetir la captura al recuperar señal.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Cliente asegurado |
-| Estímulo | Reporta un siniestro con evidencia desde el móvil |
-| Artefacto | App móvil, almacenamiento local y servicio de siniestros |
-| Entorno | Conectividad intermitente o ausente |
-| Respuesta | La captura se persiste local y se sincroniza al recuperar conexión |
-| Medida | Cero pérdida de evidencia |
-
-**Decide:** modelo de sincronización y resolución de conflictos; idempotencia del aviso de siniestro; carga diferida de archivos pesados.
-
----
-
-### HA-19 · Billetera de pólizas en modo offline
-
-> Como cliente asegurado, necesito consultar mis coberturas y credenciales sin conexión, para poder acreditar mi seguro en el momento en que lo necesito aunque no tenga red disponible.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Cliente asegurado |
-| Estímulo | Consulta su póliza sin conectividad |
-| Artefacto | App móvil y caché local cifrado |
-| Entorno | Sin conexión |
-| Respuesta | Se muestran coberturas y credenciales vigentes al último sincronismo |
-| Medida | 100% de pólizas sincronizadas consultables sin conexión |
-
-**Decide:** qué subconjunto de datos se replica al dispositivo; política de caducidad; protección del dato sensible en reposo local.
-
----
-
-### HA-20 · Consulta de póliza y estado de siniestro
-
-> Como cliente asegurado o socio, necesito consultar el estado de mi póliza o de mi siniestro en menos de 150 ms en p95, para obtener respuesta inmediata en el momento en que la necesito y no recurrir al canal telefónico.
+> Como cliente asegurado o socio, cuando consulto el estado de una póliza o de un siniestro dado que la operación es normal, quiero el estado vigente para no depender del canal telefónico. Esto debe suceder en p95 ≤ 150 ms.
 
 | Parte | Contenido |
 |---|---|
@@ -428,128 +444,43 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ---
 
-### HA-21 · Onboarding y autenticación biométrica
+## HA-26 · Reportes al regulador y a reaseguradoras
 
-> Como cliente asegurado, necesito verificar mi identidad con selfie y prueba de vida y luego acceder con huella o rostro, para completar la contratación sin fricción y proteger mi cuenta sin recordar contraseñas.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Cliente asegurado |
-| Estímulo | Se registra o inicia sesión desde el móvil |
-| Artefacto | Servicio de identidad y proveedor de KYC |
-| Entorno | Operación normal |
-| Respuesta | Se verifica identidad y se concede acceso |
-| Medida | Credenciales biométricas no salen del dispositivo |
-
-**Decide:** dónde reside el material biométrico; mecanismo de sesión y renovación de token; ruta alterna cuando la biometría falla.
-
----
-
-### HA-22 · Notificación de eventos relevantes
-
-> Como cliente asegurado, necesito recibir aviso del pago paramétrico automático, del vencimiento de mi póliza y del avance de mi siniestro, para enterarme sin tener que consultar la aplicación.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Evento de negocio (pago emitido, siniestro aprobado, póliza por vencer) |
-| Estímulo | Se produce el hecho de negocio |
-| Artefacto | Canal de eventos y servicio de notificaciones |
-| Entorno | Operación normal, incluido pico paramétrico masivo |
-| Respuesta | Se entrega la notificación al dispositivo del cliente |
-| Medida | Entrega sin duplicados |
-
-**Decide:** acoplamiento entre productores del hecho y el canal de notificación; deduplicación y reintentos.
-
----
-
-### HA-23 · Venta asistida y operación desde el cliente web
-
-> Como asesor de Solventa, necesito cotizar, suscribir y emitir en nombre de un cliente desde el cliente web con cobertura funcional completa, para atender casos que el autoservicio no resuelve sin depender de herramientas por fuera de la plataforma.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Asesor u operador |
-| Estímulo | Gestiona una operación en nombre de un cliente |
-| Artefacto | Cliente web y servicios de negocio |
-| Entorno | Operación normal |
-| Respuesta | Se completa la operación con trazabilidad del actor que la ejecutó |
-| Medida | Toda acción atribuible a un usuario identificado |
-
-**Decide:** modelo de autorización por rol y alcance; actuación en nombre de terceros; registro de auditoría de acciones internas.
-
----
-
-### HA-24 · Gestión del ciclo de vida y enrutamiento a prestadores
-
-> Como operador de siniestros, necesito evaluar, aprobar o enrutar un siniestro a un perito, y gestionar renovaciones, modificaciones y cancelaciones de póliza, para sostener la operación del negocio más allá del momento de la venta.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Operador de siniestros o de pólizas |
-| Estímulo | Evalúa un siniestro o modifica una póliza vigente |
-| Artefacto | Servicios de siniestros y de ciclo de vida de póliza |
-| Entorno | Operación normal |
-| Respuesta | Se aplica la decisión y se notifica a los actores involucrados |
-| Medida | Trazabilidad completa del cambio |
-
-**Decide:** modelo de estados de póliza y siniestro; versionado histórico de la póliza; integración con red de prestadores.
-
----
-
-### HA-25 · Autogestión del socio
-
-> Como socio de distribución, necesito consultar mis ventas, mi consumo de API y el estado de mis integraciones desde un back-office, para operar mi canal sin depender del equipo de Solventa para cada consulta.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Socio de distribución |
-| Estímulo | Consulta su operación y sus métricas |
-| Artefacto | Back-office de socios y modelo de lectura analítico |
-| Entorno | Operación normal |
-| Respuesta | Se muestran datos acotados exclusivamente a ese socio |
-| Medida | Aislamiento estricto de datos entre socios |
-
-**Decide:** separación entre carga transaccional y analítica; modelo de multi-tenencia de datos.
-
----
-
-### HA-26 · Reportes al regulador y a reaseguradoras
-
-> Como área de cumplimiento, necesito generar los reportes regulatorios y de cartera y siniestralidad hacia reaseguradoras mapeados a estándares del sector, para responder a obligaciones periódicas sin acoplar el modelo interno al formato de cada contraparte.
+> Como regulador o reaseguradora, cuando exijo un reporte periódico dado que la operación es periódica, quiero el reporte conciliado en el formato requerido para cumplir la obligación sin acoplar el modelo interno. Esto debe suceder con cero cambios en el núcleo.
 
 | Parte | Contenido |
 |---|---|
 | Fuente | Regulador o reaseguradora |
-| Estímulo | Exige un reporte periódico o un intercambio de datos |
+| Estímulo | Exige un reporte periódico |
 | Artefacto | Modelo canónico interno y adaptadores de estándar (p. ej. ACORD) |
 | Entorno | Operación periódica |
 | Respuesta | Se genera el reporte conciliado en el formato requerido |
-| Medida | El modelo interno permanece aislado del formato externo |
+| Medida | Cero cambios en el núcleo |
 
 **Decide:** uso de vocabulario ACORD como capa semántica frente a adopción de sus formatos; origen del dato para reportes (transaccional o analítico).
 
 ---
 
-### HA-27 · Absorción de cambio regulatorio
+## HA-27 · Absorción de cambio regulatorio
 
-> Como responsable de cumplimiento, necesito que una nueva exigencia de Finanzas Abiertas o de habeas data se implemente en módulos localizados con impacto trazable, para responder dentro del plazo del regulador sin abrir una intervención mayor del sistema.
+> Como responsable de cumplimiento, cuando se publica una nueva exigencia de Finanzas Abiertas o de habeas data dado que estoy en tiempo de diseño, quiero absorber el cambio en módulos de consentimiento, datos y reportes para no abrir una intervención mayor. Esto debe suceder en ≤ 2 semanas-equipo.
 
 | Parte | Contenido |
 |---|---|
-| Fuente | Regulador (SFC) / área de cumplimiento |
+| Fuente | Responsable de cumplimiento |
 | Estímulo | Se publica una nueva exigencia normativa |
 | Artefacto | Módulos de consentimiento, datos personales y reportes |
 | Entorno | Tiempo de diseño |
 | Respuesta | El cambio se absorbe en componentes acotados |
-| Medida | Impacto acotado a módulos de consentimiento, datos y reportes |
+| Medida | ≤ 2 semanas-equipo |
 
 **Decide:** concentración de la lógica normativa en módulos dedicados; configurabilidad de reglas de consentimiento y retención.
 
 ---
 
-### HA-28 · Consumo por terceros analíticos
+## HA-28 · Consumo por terceros analíticos
 
-> Como equipo de analítica y fraude, necesito consumir datos y eventos del negocio mediante contratos explícitos, para construir modelos de riesgo sin acoplarme a los componentes que producen esos datos ni afectar su desempeño.
+> Como equipo de analítica y fraude, cuando requiero datos del negocio para modelos dado que la operación es normal, quiero consumirlos mediante contratos explícitos para no acoplarme a los productores. Esto debe suceder con cero cambios en productores al sumar consumidores.
 
 | Parte | Contenido |
 |---|---|
@@ -564,26 +495,9 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 
 ---
 
-### HA-29 · Recaudo y pago sin pérdida de transacciones
+## HA-30 · Detección de ataque o fraude en línea
 
-> Como cliente asegurado, necesito que el débito de mi prima y el desembolso de mi indemnización se apliquen una sola vez incluso ante reintentos o fallas, para que no se me cobre dos veces ni quede sin pagar una indemnización confirmada.
-
-| Parte | Contenido |
-|---|---|
-| Fuente | Cliente asegurado / pasarela de pago |
-| Estímulo | Se ejecuta un cobro o desembolso, con posibles reintentos |
-| Artefacto | Servicio de cobros y pagos, y su conciliación |
-| Entorno | Operación normal y bajo falla |
-| Respuesta | La operación se aplica una sola vez y queda conciliada |
-| Medida | 0 transacciones duplicadas o perdidas |
-
-**Decide:** implementación de idempotencia verificada; claves de idempotencia y su vigencia; patrón de consistencia entre póliza y pago; proceso de conciliación y compensación.
-
----
-
-### HA-30 · Detección de ataque o fraude en línea
-
-> Como área de seguridad, necesito detectar y bloquear un patrón anómalo en menos de 1 segundo cuando un actor malicioso ataca la API o simula siniestros, para contener el fraude sin interrumpir el servicio a los usuarios legítimos.
+> Como actor malicioso, cuando ataco la API o simulo siniestros dado que la operación es normal, el sistema detecta y bloquea el patrón anómalo para contener el fraude. Esto debe suceder en ≤ 1 s.
 
 | Parte | Contenido |
 |---|---|
@@ -591,16 +505,16 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 | Estímulo | Ataca la API o simula siniestros |
 | Artefacto | Gateway de APIs y motor de detección |
 | Entorno | Operación normal |
-| Respuesta | Se detecta y bloquea el patrón, manteniendo el servicio |
+| Respuesta | Se detecta y bloquea el patrón |
 | Medida | Detección y bloqueo ≤ 1 s |
 
 **Decide:** detección en línea frente a asíncrona; ubicación del punto de bloqueo; costo en latencia del recorrido legítimo.
 
 ---
 
-### HA-31 · Originación hipotecaria de fin de mes
+## HA-31 · Originación hipotecaria de fin de mes
 
-> Como negocio de Solventa, necesito procesar al menos 20.000 perfilamientos y ofertas de vida hipotecario por hora durante el pico de cierres de crédito, para capturar la demanda concentrada de los bancos aliados.
+> Como banco aliado, cuando ocurre el pico de cierres de crédito a fin de mes dado que el pico es previsible, quiero perfilamientos y ofertas de vida hipotecario procesados para no perder la originación. Esto debe suceder a ≥ 20.000 perfilamientos + ofertas/hora.
 
 | Parte | Contenido |
 |---|---|
@@ -608,40 +522,40 @@ HA-05 (pérdida de zona / RTO-RPO) y HA-06 (cero downtime) se excluyen: disponib
 | Estímulo | Pico de cierres de crédito a fin de mes |
 | Artefacto | Motor de perfilamiento y capacidad de cómputo |
 | Entorno | Pico previsible |
-| Respuesta | Se procesa el volumen completo del pico |
+| Respuesta | Se procesa el volumen del pico |
 | Medida | ≥ 20.000 perfilamientos + ofertas/hora |
 
 **Decide:** aislamiento de recursos entre carga en línea y por lotes; encolamiento y priorización.
 
 ---
 
-### HA-32 · Reprocesamiento masivo de perfiles
+## HA-32 · Reprocesamiento masivo de perfiles
 
-> Como área de riesgo, necesito recalcular más de 10 millones de perfiles en menos de 2 horas cuando se incorporan nuevas fuentes de Open Data, para mantener la cartera correctamente tarificada.
+> Como área de riesgo, cuando se recalculan perfiles con nuevas fuentes de Open Data dado que la ejecución es programada, quiero reprocesar la cartera para mantener la tarificación. Esto debe suceder con ≥ 10 M de perfiles en < 2 h.
 
 | Parte | Contenido |
 |---|---|
-| Fuente | Área de riesgo / nueva fuente de datos |
+| Fuente | Área de riesgo |
 | Estímulo | Se recalculan perfiles con nuevas fuentes |
 | Artefacto | Pipeline de procesamiento por lotes |
 | Entorno | Ejecución programada |
-| Respuesta | Se reprocesa la cartera completa |
+| Respuesta | Se reprocesa la cartera |
 | Medida | ≥ 10 M de perfiles en < 2 h |
 
 **Decide:** separación física de la carga por lotes; materialización de perfiles frente a cálculo bajo demanda.
 
 ---
 
-### HA-33 · Habilitación de un nuevo país
+## HA-33 · Habilitación de un nuevo país
 
-> Como negocio de Solventa, necesito habilitar un mercado nuevo escalando por dominio y región en menos de 4 semanas, para sostener la expansión a México, Chile y Perú sin reescribir el núcleo de la plataforma.
+> Como negocio de Solventa, cuando se habilita un mercado nuevo dado que el núcleo no se reescribe, quiero el país operativo con configuración local acotada para expandir a México, Chile o Perú. Esto debe suceder en ≤ 4 semanas de onboarding.
 
 | Parte | Contenido |
 |---|---|
 | Fuente | Negocio / expansión internacional |
 | Estímulo | Se habilita un mercado nuevo |
 | Artefacto | Plataforma completa y su configuración por país |
-| Entorno | Tiempo de diseño / despliegue |
+| Entorno | Tiempo de diseño |
 | Respuesta | El país queda operativo con configuración y componentes locales acotados |
 | Medida | Onboarding de país en ≤ 4 semanas |
 

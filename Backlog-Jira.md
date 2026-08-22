@@ -139,7 +139,15 @@ Plantilla MISO en una sola descripción (*Como …, quiero …, para …*), con 
 
 ## SBA — Solventa · Backlog Arquitectura
 
-Historias de arquitectura (HA) expresadas como escenarios de atributo de calidad del PDF §6: estímulo, respuesta medible y riesgo. El detalle fuente / estímulo / artefacto / entorno / respuesta / medida está en Jira y en la [Hoja de trabajo](Hoja-de-trabajo#backlog-de-arquitectura).
+Fuente de verdad de las HA: [Hoja de trabajo](Hoja-de-trabajo#backlog-de-arquitectura) (plantilla *Como / cuando / dado que / quiero / Esto debe suceder*, escenarios 6.1/6.2 más complemento §6.4–6.6).
+
+Inventario Jira al **19 ago 2026** todavía no está sincronizado con esa hoja. Al actualizar SBA:
+
+- **HA-05 (SBA-24):** dejar de ser pérdida de zona; pasar a **Suscripción y emisión automática** (p95 ≤ 1,5 s).
+- **Cerrar o etiquetar fuera de alcance:** SBA-25 (HA-06), SBA-37/38 (HA-18/19), SBA-40 a SBA-44 (HA-21–25), SBA-48 (HA-29), SBA-8 a SBA-17 (HA-34–43).
+- **Reescribir el escenario** de SBA-20 a SBA-36, SBA-39, SBA-45 a SBA-47, SBA-49 a SBA-52 con el texto de la hoja (sin p99, sin 60 s, sin RTO).
+
+Historias de arquitectura (HA) expresadas como escenarios de atributo de calidad: estímulo, respuesta medible y Decide. El detalle fuente / estímulo / artefacto / entorno / respuesta / medida está en la [Hoja de trabajo](Hoja-de-trabajo#backlog-de-arquitectura).
 
 - [Stories](#stories-sba)
 - [Tasks](#tasks-sba)

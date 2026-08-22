@@ -229,7 +229,7 @@ Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta es
 | --- | --- | --- | --- |
 | PR-01 … PR-03 | Latencia / escalabilidad | [HA-07](Hoja-de-trabajo#ha-07--absorción-de-pico-por-campaña-de-socio), [HA-02](Hoja-de-trabajo#ha-02--perfilamiento-en-línea-con-fuentes-externas), [HA-08](Hoja-de-trabajo#ha-08--ingesta-masiva-de-eventos-paramétricos) | Rendimiento |
 | PD-01 | Latencia | [HA-03](Hoja-de-trabajo#ha-03--aislamiento-del-presupuesto-por-dependencia), [HA-04](Hoja-de-trabajo#ha-04--degradación-ante-caída-de-fuente-externa) | Rendimiento |
-| PD-03 | Integrabilidad | [HA-18](Hoja-de-trabajo#ha-18--reporte-de-siniestro-con-conectividad-intermitente), [HA-19](Hoja-de-trabajo#ha-19--billetera-de-pólizas-en-modo-offline) | Usabilidad |
+| PD-03 | Usabilidad (canal móvil) | [SOLV-34](Backlog-Jira#historias-solv) (billetera offline), [SOLV-49](Backlog-Jira#historias-solv) (siniestro móvil) | Usabilidad |
 | PS-01 … PS-02 | Seguridad | [HA-09](Hoja-de-trabajo#ha-09--aislamiento-de-carga-por-socio), [HA-30](Hoja-de-trabajo#ha-30--detección-de-ataque-o-fraude-en-línea), [HA-10](Hoja-de-trabajo#ha-10--revocación-efectiva-del-consentimiento) | Seguridad |
 | PI-01 | Integrabilidad | [HA-16](Hoja-de-trabajo#ha-16--evolución-de-api-sin-romper-clientes) | Automáticas (contrato) |
 | PM-01 | Modificabilidad | [HA-12](Hoja-de-trabajo#ha-12--cambio-aislado-de-reglas-de-rating) | Automáticas (módulo) |
@@ -279,7 +279,7 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
   - 0% de pérdida de eventos (garantía at-least-once).
   - Consumo asíncrono sin afectar el pool de conexiones de las bases de datos transaccionales.
 - **Tecnologías asociadas:** `ms-parametrico`, `conn-telemetria`, broker de eventos, `ms-pagos` (desembolso idempotente).
-- **Interpretación:** Cero pérdida y contrapresión validan mensajería asíncrona. Pérdida o saturación de BD implica mal particionamiento o falta de idempotencia (HA-08 / HA-29).
+- **Interpretación:** Contrapresión y ≥ 1.000.000 de eventos absorbidos en 10 min aceptan HA-08. Pérdida o saturación de BD implica mal particionamiento o falta de idempotencia en el consumo.
 - **Esfuerzo asociado:** 4 h — Juan Acevedo.
 
 ---
@@ -305,15 +305,15 @@ Validan enmascaramiento de fallos (*fault masking*), degradación elegante del p
 
 #### PD-03: Tolerancia a desconexión del cliente (modo offline)
 
-- **Historia asociada:** [HA-18](Hoja-de-trabajo#ha-18--reporte-de-siniestro-con-conectividad-intermitente), [HA-19](Hoja-de-trabajo#ha-19--billetera-de-pólizas-en-modo-offline).
-- **Objetivo:** Validar la arquitectura de sincronización asíncrona y almacenamiento local del cliente móvil.
+- **Historia asociada:** [SOLV-34](Backlog-Jira#historias-solv) (consulta de coberturas sin conexión), [SOLV-49](Backlog-Jira#historias-solv) (reporte de siniestro móvil). Ya no son historias de arquitectura: salieron del backlog HA al corregir los escenarios de calidad.
+- **Objetivo:** Validar la sincronización asíncrona y el almacenamiento local del cliente móvil (usabilidad / canal, no ASR de latencia ni de escalabilidad).
 - **Precondiciones:** Cliente móvil autenticado, con caché local inicializada.
 - **Estímulo:** Corte de conectividad de red en el móvil → captura de siniestro con evidencia → reconexión.
 - **Respuesta esperada / medida:**
   - La arquitectura (vía BFF y almacenamiento local) asegura el guardado de captura y evidencia cifrada localmente.
   - Al recuperar la red, los datos se sincronizan aplicando idempotencia (cero avisos duplicados). Las pruebas manuales/usabilidad comprobarán la respuesta visual.
 - **Tecnologías asociadas:** cliente Android (Kotlin / Jetpack Compose), `BFF Movil`, `ms-siniestros`, almacenamiento local cifrado.
-- **Interpretación:** Persistencia local + sync idempotente aceptan HA-18/HA-19. Duplicados o pérdida de evidencia implican fallo de cola local o de claves de idempotencia.
+- **Interpretación:** Persistencia local + sync idempotente aceptan SOLV-34/SOLV-49. Duplicados o pérdida de evidencia implican fallo de cola local o de claves de idempotencia.
 - **Esfuerzo asociado:** 3 h — Martin Romero.
 
 ---
