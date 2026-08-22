@@ -1,0 +1,25 @@
+﻿ID anterior;ID nuevo;Historia;Escenario
+HA-01;HA-01;Cotización embebida en operación normal;LAT-01-E1
+HA-01b;HA-02;Cotización embebida en horario pico;LAT-01-E2
+HA-02;HA-03;Perfilamiento en línea en operación normal;LAT-02-E1
+HA-02b;HA-04;Perfilamiento en línea en pico de originación;LAT-02-E2
+HA-03;HA-05;Presupuesto de latencia por dependencia;LAT-04-E1
+HA-03b;HA-06;Corte duro ante dependencia lenta;LAT-04-E2
+HA-04;HA-07;Cotización con fuente externa degradada;LAT-05-E1
+HA-04b;HA-08;Degradación sostenida de la fuente externa;LAT-05-E2
+HA-44;HA-09;Suscripción y emisión en operación normal;LAT-03-E1
+HA-44b;HA-10;Suscripción y emisión en horario pico;LAT-03-E2
+HA-20;HA-11;Consulta de estado desde el canal propio;LAT-06-E1
+HA-20b;HA-12;Consulta de estado desde el canal de socios;LAT-06-E2
+HA-07;HA-13;Absorción de pico por campaña de socio;ESC-01-E1
+HA-07b;HA-14;Aprovisionamiento de capacidad durante la campaña;ESC-01-E2
+HA-08;HA-15;Ingesta masiva de eventos paramétricos;ESC-03-E1
+HA-08b;HA-16;Drenado de la cola tras el evento masivo;ESC-03-E2
+HA-09;HA-17;Atención concurrente del ecosistema de socios;ESC-05-E1
+HA-09b;HA-18;Contención del socio que excede su cuota;ESC-05-E2
+HA-31;HA-19;Caudal de perfilamiento en el cierre de mes;ESC-02-E1
+HA-31b;HA-20;Aislamiento del tráfico en línea durante el cierre;ESC-02-E2
+HA-32;HA-21;Ventana de reprocesamiento masivo;ESC-04-E1
+HA-32b;HA-22;Aislamiento del tráfico en línea durante el lote;ESC-04-E2
+HA-33;HA-23;Escalado por región del nuevo mercado;ESC-06-E1
+HA-33b;HA-24;Onboarding del nuevo país;ESC-06-E2
