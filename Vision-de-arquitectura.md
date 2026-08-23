@@ -365,7 +365,7 @@ Pago "0..*" --> "0..1" MedioPago : utiliza
 | **Vista** | Funcional |
 | **Modelo** | Componentes |
 
-![Modelo componentes - Vista funcional](images/uml-1-estructura%20(1).png)
+![Modelo componentes - Vista funcional](images/uml-1-estructura_2.png)
 
 ## Modelo de despliegue
 
@@ -378,7 +378,7 @@ Pago "0..*" --> "0..1" MedioPago : utiliza
 | **Vista** | Funcional |
 | **Modelo** | Despliegue |
 
-![Modelo de despliegue - Vista componentes](images/aws-despliegue-solventa_5.png)
+![Modelo de despliegue - Vista componentes](images/aws-despliegue-solventa_6.png)
 
 ## Tecnologías a utilizar para el desarrollo y operación del producto
 
