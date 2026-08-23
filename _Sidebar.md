@@ -71,7 +71,9 @@
 - [SOLV — producto](Backlog-Jira#solv--solventa)
 - [SBA — arquitectura](Backlog-Jira#sba--solventa--backlog-arquitectura)
 - [SA — entregables](Backlog-Jira#sa--solventa--trabajo-equipo-entregables)
-- [Propuesta backlog granular o refinado](Propuesta-Backlog-granular-o-refinado)
+- [Backlog refinado · Semana 3](Backlog-refinado-semana-3)
+- [Priorización HA ↔ HU](Backlog-refinado-semana-3#priorización)
+- [Historias de usuario (SOLV)](Backlog-refinado-semana-3#historias-de-usuario-solv)
 
 ### 🧪 Estrategia de pruebas
 - [Componentes a probar](Estrategia-de-pruebas#14-funcionalidades-core-y-componentes-a-probar)
@@ -98,4 +100,4 @@
 ### 📎 Documentos
 - [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
 - [📋 Backlog Jira](Backlog-Jira)
-- [📋 Propuesta backlog granular o refinado](Propuesta-Backlog-granular-o-refinado)
+- [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
