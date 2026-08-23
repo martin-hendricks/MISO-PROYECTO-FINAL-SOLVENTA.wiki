@@ -16,7 +16,9 @@ El **MVP cubre los seis recorridos críticos** del PDF §5.1 (extremo a extremo;
 | Épico · Summary en Jira | `E# · {Name}` | `E1 · Cotización embebida` |
 | Historia · ID estable | `HU-#` | `HU-4` |
 | Historia · Summary en Jira | `HU - #. {Name}` | `HU - 4. Calcular prima con reglas` |
-| Clave Jira (después del import) | `SOLV-#` | La asigna Jira; no se usa como ID de catálogo |
+| Historia de arquitectura · ID | `HA-##` | `HA-01` |
+| Historia de arquitectura · Summary en Jira | `HA-## - {Name}` | `HA-01 - Presupuesto de latencia de la cotización embebida en operación normal` |
+| Clave Jira (después del import) | `SOLV-#` / `SBA-#` | La asigna Jira; no se usa como ID de catálogo |
 
 ## Labels (historias, no épicos)
 
@@ -46,6 +48,116 @@ Siete épicos alineados a **recorridos** (§5.1) y **capacidades** (§2.3), no a
 | **E6-Ciclo-de-vida-de-poliza** | E6 · Ciclo de vida de póliza | **6.** Renovaciones, modificaciones, cancelaciones, reportes a regulador y reaseguradoras | Emisión y gestión de pólizas; Analítica y cumplimiento | Web (comandos); móvil (avisos) | `web` `mobile` `api` · `mvp` (una HU por verbo); reportes y avisos en **stub**; `post-mvp` (autoservicio, orquestador, tableros) | Extractos internos, no ACORD/SFC |
 | **E7-Plataforma-y-fundaciones** | E7 · Plataforma y fundaciones | Enabler de 1–6 | Distribución y socios; autorización | BFF web y móvil — §5.2 | `api` `devops` `web` `core` `mobile` · `mvp` (repos, Docker, BFF, JWT, RBAC, nube, carga, harness PyTest/Karma/JUnit, dobles, ambiente de experimentos, framework E2E); `post-mvp` (panel, aislamiento, monitores, SAST) | |
 
+## Historias de arquitectura (SBA)
+
+Catálogo **HA-01–HA-31** importado a Jira como *Historia de Arquitectura*. Fuente: [`files/historias-arquitectura-solventa-jira-v2.csv`](files/historias-arquitectura-solventa-jira-v2.csv). La narrativa completa (COMO / CUANDO / DADO QUE / QUIERO QUE / PARA / ESTO DEBE SUCEDER + escenario `EC-*`) queda en ese CSV y en [Hoja de trabajo](Hoja-de-trabajo#requisitos-de-calidad). El p95 / caudal **no** se copia a las HU SOLV.
+
+El equipo decidió trabajar con los ASR de **latencia y escalabilidad** (**HA-01–HA-13**). El resto del catálogo se conserva; no ordena el tablero SOLV ([priorización](#priorización)).
+
+- [Latencia (HA-01–HA-08)](#latencia-ha-01ha-08)
+- [Escalabilidad (HA-09–HA-13)](#escalabilidad-ha-09ha-13)
+- [Disponibilidad (HA-14–HA-20)](#disponibilidad-ha-14ha-20)
+- [Seguridad (HA-21–HA-24)](#seguridad-ha-21ha-24)
+- [Modificabilidad (HA-25–HA-28)](#modificabilidad-ha-25ha-28)
+- [Integrabilidad (HA-29–HA-31)](#integrabilidad-ha-29ha-31)
+
+### Latencia (HA-01–HA-08)
+
+Etiqueta Jira: `Latencia`. En alcance.
+
+<div style="font-size: 85%">
+
+| ID | Summary | Escenario | Medida (ESTO DEBE SUCEDER) |
+| --- | --- | --- | --- |
+| **HA-01** | HA-01 - Presupuesto de latencia de la cotización embebida en operación normal | EC-LAT-01 · Cotización embebida | p95 ≤ 250 ms extremo a extremo, carga nominal |
+| **HA-02** | HA-02 - Control de la latencia de cola de la cotización en horario pico | EC-LAT-02 · Cotización embebida | p99 ≤ 500 ms extremo a extremo, horario pico |
+| **HA-03** | HA-03 - Presupuesto de latencia del perfilamiento en línea de vida hipotecario | EC-LAT-03 · Perfilamiento en línea (vida hipotecario) | p95 ≤ 400 ms |
+| **HA-04** | HA-04 - Preservación del presupuesto de perfilamiento en el pico de cierre de mes | EC-LAT-04 · Perfilamiento en línea (vida hipotecario) | p99 ≤ 800 ms, pico de cierre de mes |
+| **HA-05** | HA-05 - Presupuesto de latencia del journey de suscripción y emisión automática | EC-LAT-05 · Suscripción y emisión automática | p95 ≤ 1,5 s desde la aceptación hasta la póliza emitida |
+| **HA-06** | HA-06 - Sostenimiento de la emisión inmediata en horario pico de transacciones | EC-LAT-06 · Suscripción y emisión automática | p99 ≤ 3 s desde la aceptación hasta la póliza emitida |
+| **HA-07** | HA-07 - Degradación controlada de la cotización ante dependencia externa lenta | EC-LAT-09 · Dependencia degradada | p95 ≤ 250 ms del journey de cotización con valor de respaldo |
+| **HA-08** | HA-08 - Modelo de lectura de baja latencia para el estado de siniestro | EC-LAT-11 · Consulta de póliza y estado de siniestro | p95 ≤ 150 ms |
+
+</div>
+
+### Escalabilidad (HA-09–HA-13)
+
+Etiqueta Jira: `Escalabilidad`. En alcance (**HA-13** ordena un spike SBA; el producto HU-81 queda ola 5).
+
+<div style="font-size: 85%">
+
+| ID | Summary | Escenario | Medida (ESTO DEBE SUCEDER) |
+| --- | --- | --- | --- |
+| **HA-09** | HA-09 - Sostenimiento del caudal de cotización ante campaña masiva de socio | EC-ESC-01 · Campaña masiva de socio | 500 → 50.000 cotizaciones/min durante 30 min consecutivos |
+| **HA-10** | HA-10 - Tiempo de reacción del autoescalado de la capacidad de cotización | EC-ESC-02 · Campaña masiva de socio | Capacidad ampliada disponible ≤ 60 s desde el disparo |
+| **HA-11** | HA-11 - Absorción con contrapresión de una ráfaga masiva de eventos paramétricos | EC-ESC-03 · Evento paramétrico masivo | ≥ 1.000.000 de eventos absorbidos en 10 min |
+| **HA-12** | HA-12 - Procesamiento exactamente una vez del rezago de eventos paramétricos | EC-ESC-04 · Evento paramétrico masivo | 100 % de los eventos encolados procesados exactamente una vez |
+| **HA-13** | HA-13 - Aislamiento de carga y cuotas entre socios de distribución | EC-ESC-05 · Crecimiento del ecosistema de socios | El 100 % de los socios no infractores conserva su p95 |
+
+</div>
+
+### Disponibilidad (HA-14–HA-20)
+
+Etiqueta Jira: `Disponibilidad`. Fuera del alcance LAT/ESC: no suben una HU de ola.
+
+<div style="font-size: 85%">
+
+| ID | Summary | Escenario | Medida (ESTO DEBE SUCEDER) |
+| --- | --- | --- | --- |
+| **HA-14** | HA-14 - Redundancia del journey de venta con disponibilidad de 99,97 % | EC-DISP-01 · Journeys críticos (venta y siniestros) | Disponibilidad mensual ≥ 99,97 % |
+| **HA-15** | HA-15 - Redundancia y aislamiento del journey de siniestros con 99,97 % | EC-DISP-02 · Journeys críticos (venta y siniestros) | Disponibilidad mensual ≥ 99,97 % |
+| **HA-16** | HA-16 - Alta disponibilidad del recaudo de prima con conmutación de pasarela | EC-DISP-03 · Recaudo y pago de indemnizaciones | Disponibilidad mensual ≥ 99,99 % del recaudo |
+| **HA-17** | HA-17 - Alta disponibilidad del pago de indemnizaciones | EC-DISP-04 · Recaudo y pago de indemnizaciones | Disponibilidad mensual ≥ 99,99 % del pago |
+| **HA-18** | HA-18 - Idempotencia de los movimientos monetarios confirmados | EC-DISP-05 · Recaudo y pago de indemnizaciones | El 100 % de las transacciones confirmadas se aplica exactamente una vez |
+| **HA-19** | HA-19 - Continuidad del servicio ante la caída de una zona de disponibilidad | EC-DISP-06 · Caída de una zona de nube | RTO ≤ 10 minutos |
+| **HA-20** | HA-20 - Continuidad del estado con replicación multizona | EC-DISP-07 · Caída de una zona de nube | RPO ≤ 30 segundos |
+
+</div>
+
+### Seguridad (HA-21–HA-24)
+
+Etiqueta Jira: `Seguridad`. Después del slice LAT/ESC del mismo recorrido.
+
+<div style="font-size: 85%">
+
+| ID | Summary | Escenario | Medida (ESTO DEBE SUCEDER) |
+| --- | --- | --- | --- |
+| **HA-21** | HA-21 - Propagación efectiva de la revocación del consentimiento Open Finance | EC-SEG-03 · Consentimiento Open Finance | Revocación efectiva en ≤ 5 minutos |
+| **HA-22** | HA-22 - Trazabilidad y reconstrucción de las decisiones de suscripción | EC-SEG-04 · Explicabilidad y auditoría de decisiones | 100 % de las decisiones de suscripción reconstruibles |
+| **HA-23** | HA-23 - Detección y bloqueo de patrones anómalos de tráfico sobre las APIs | EC-SEG-07 · Ataque o fraude en línea | Bloqueo en ≤ 1 segundo desde el inicio del patrón |
+| **HA-24** | HA-24 - Retención con traza completa de los siniestros marcados por fraude | EC-SEG-08 · Ataque o fraude en línea | El 100 % de los casos marcados por el motor de fraude queda retenido con traza completa |
+
+</div>
+
+### Modificabilidad (HA-25–HA-28)
+
+Etiqueta Jira: `Modificabilidad`.
+
+<div style="font-size: 85%">
+
+| ID | Summary | Escenario | Medida (ESTO DEBE SUCEDER) |
+| --- | --- | --- | --- |
+| **HA-25** | HA-25 - Puntos de extensión para la incorporación de un nuevo ramo de seguro | EC-MOD-01 · Nuevo ramo de seguro | El 100 % de los archivos modificados pertenece a los módulos de producto y rating |
+| **HA-26** | HA-26 - Externalización y versionamiento de las reglas de precio del motor de rating | EC-MOD-03 · Cambio en reglas de rating/suscripción | El 100 % del cambio se despliega sin redesplegar componentes ajenos al motor de rating |
+| **HA-27** | HA-27 - Contención del cambio de la política de aceptación de riesgo | EC-MOD-04 · Cambio en reglas de rating/suscripción | El 100 % del cambio se despliega sin redesplegar componentes ajenos al motor de suscripción |
+| **HA-28** | HA-28 - Encapsulamiento de proveedores externos tras adaptadores sustituibles | EC-MOD-05 · Reemplazo de un proveedor | El 100 % del cambio queda contenido en el módulo de integración |
+
+</div>
+
+### Integrabilidad (HA-29–HA-31)
+
+Etiqueta Jira: `Integrabilidad`.
+
+<div style="font-size: 85%">
+
+| ID | Summary | Escenario | Medida (ESTO DEBE SUCEDER) |
+| --- | --- | --- | --- |
+| **HA-29** | HA-29 - Alta de socios embebidos por configuración declarativa | EC-INT-01 · Alta de un nuevo socio embebido | El 100 % del alta se resuelve por configuración, sin modificar código |
+| **HA-30** | HA-30 - Modelo canónico y adaptadores para nuevas fuentes de Open Data/Open Finance | EC-INT-03 · Nueva fuente de Open Data/Open Finance | El 100 % de los consumidores existentes continúa operando sin modificación |
+| **HA-31** | HA-31 - Versionamiento compatible de los contratos de API multicanal | EC-INT-04 · Cliente web y móvil sobre la misma API | El 100 % de los clientes no modificados continúa operando sin requerir redespliegue |
+
+</div>
+
 ## Priorización
 
 ### Criterios (en este orden)
@@ -72,7 +184,7 @@ Ola 1 y 2 son el corte con el que se evidencian los ASR de latencia y escalabili
 
 ### Relación HA → HU
 
-Fuente: [`files/historias-arquitectura-solventa-jira-v2.csv`](files/historias-arquitectura-solventa-jira-v2.csv). Una HA no se “implementa” como HU de producto: el spike o el experimento de SBA mide el ASR sobre las HU listadas.
+Fuente: [Historias de arquitectura (SBA)](#historias-de-arquitectura-sba) y [`files/historias-arquitectura-solventa-jira-v2.csv`](files/historias-arquitectura-solventa-jira-v2.csv). Una HA no se “implementa” como HU de producto: el spike o el experimento de SBA mide el ASR sobre las HU listadas.
 
 <div style="font-size: 85%">
 
@@ -124,6 +236,13 @@ ID = **`HU-#`**. Summary = **`HU - #. {Name}`**. Columna **Ola** = prioridad de 
   - [Convención de nombres](#convención-de-nombres)
   - [Labels (historias, no épicos)](#labels-historias-no-épicos)
   - [Épicos (SOLV)](#épicos-solv)
+  - [Historias de arquitectura (SBA)](#historias-de-arquitectura-sba)
+    - [Latencia (HA-01–HA-08)](#latencia-ha-01ha-08)
+    - [Escalabilidad (HA-09–HA-13)](#escalabilidad-ha-09ha-13)
+    - [Disponibilidad (HA-14–HA-20)](#disponibilidad-ha-14ha-20)
+    - [Seguridad (HA-21–HA-24)](#seguridad-ha-21ha-24)
+    - [Modificabilidad (HA-25–HA-28)](#modificabilidad-ha-25ha-28)
+    - [Integrabilidad (HA-29–HA-31)](#integrabilidad-ha-29ha-31)
   - [Priorización](#priorización)
     - [Criterios (en este orden)](#criterios-en-este-orden)
     - [Olas de entrega](#olas-de-entrega)

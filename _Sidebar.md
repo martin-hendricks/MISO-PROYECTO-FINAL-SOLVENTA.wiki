@@ -56,42 +56,36 @@
 <details>
 <summary><strong>📅 Semana 3</strong></summary>
 
+> Escenarios de calidad · Historias web/móvil y HA · Priorización · Estrategia de pruebas · Frameworks y ambientes · Plan y tablero · Showcase
+
 ### 🎯 Hoja de trabajo · Escenarios de calidad
-- [Escenarios de calidad por requisito](Escenarios-de-calidad#escenarios-de-calidad-por-requisito)
-- [Trazabilidad con los ASR](Escenarios-de-calidad#trazabilidad-con-los-asr)
+- [Escenarios de calidad por requisito](Hoja-de-trabajo#requisitos-de-calidad)
+- [Escenarios ajustados](Escenarios-de-calidad-ajustados-hoja-de-trabajo)
 
-### 📖 Historias de usuario
-- [Historias de usuario - Web](Historias-de-usuario#historias-de-usuario-web)
-- [Historias de usuario - Móvil](Historias-de-usuario#historias-de-usuario-móvil)
-- [Priorización](Historias-de-usuario#priorización)
-- [Capacidad del equipo (puntos de historia)](Historias-de-usuario#capacidad-del-equipo)
-
-### 📋 Inventario Jira y board
-- [Inventario Jira](Backlog-Jira)
-- [SOLV — producto](Backlog-Jira#solv--solventa)
-- [SBA — arquitectura](Backlog-Jira#sba--solventa--backlog-arquitectura)
-- [SA — entregables](Backlog-Jira#sa--solventa--trabajo-equipo-entregables)
+### 📖 Historias de usuario y de arquitectura · Priorización
 - [Backlog refinado · Semana 3](Backlog-refinado-semana-3)
+- [Historias web, móvil y núcleo (SOLV)](Backlog-refinado-semana-3#historias-de-usuario-solv)
 - [Priorización HA ↔ HU](Backlog-refinado-semana-3#priorización)
-- [Historias de usuario (SOLV)](Backlog-refinado-semana-3#historias-de-usuario-solv)
+- [Historias de arquitectura (HA-01–HA-31)](Backlog-refinado-semana-3#historias-de-arquitectura-sba)
 
-### 🧪 Estrategia de pruebas
+### 🧪 Documento de estrategia de pruebas
 - [Componentes a probar](Estrategia-de-pruebas#14-funcionalidades-core-y-componentes-a-probar)
 - [Alcance de pruebas](Estrategia-de-pruebas#2-alcance-de-pruebas)
 - [Tipos de pruebas](Estrategia-de-pruebas#3-tipos-de-pruebas)
 
-### ⚙️ Frameworks y ambientes
+### ⚙️ Definición de frameworks y ambientes
 - [Framework para pruebas](Estrategia-de-pruebas#41-framework-para-pruebas)
 - [Framework componente web](Estrategia-de-pruebas#42-framework-para-el-componente-web)
 - [Framework componente móvil](Estrategia-de-pruebas#43-framework-para-el-componente-móvil)
 - [Ambiente cloud para backend](Estrategia-de-pruebas#44-ambiente-cloud-para-backend-herramientas-de-test)
 
 ### 🗂️ Plan de trabajo y tablero
-- [Plan de trabajo actualizado](Plan-de-trabajo#plan-de-trabajo-actualizado)
-- [Tablero del equipo](Plan-de-trabajo#tablero-del-equipo)
+- [Inventario Jira](Backlog-Jira)
+- [SOLV — producto](Backlog-Jira#solv--solventa)
+- [SA — entregables](Backlog-Jira#sa--solventa--trabajo-equipo-entregables)
 
-### 🎥 Video con evidencias
-- [Video de evidencias](Video-de-evidencias)
+### 🎥 Showcase
+> Video con evidencias
 
 </details>
 
