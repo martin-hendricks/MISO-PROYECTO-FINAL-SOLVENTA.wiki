@@ -37,24 +37,24 @@ Con el fin de asegurar tanto la **Verificación** (es decir, que el producto est
 - **Experiencia de Cliente (Canales):**
   - *Componentes a probar:* Clientes frontend (Web AngularJS/TypeScript, Móvil Android Kotlin con Jetpack Compose) interactuando exclusivamente a través de la Capa de Borde (`BFF Web`, `BFF Movil`).
 
-Esas capacidades viven **una sola vez** en el backend (Python). Web y móvil no son productos distintos: son canales sobre el mismo núcleo. La web tiene cobertura funcional total; el móvil un subconjunto de tareas rápidas más capacidades del dispositivo.
+Esas capacidades viven **una sola vez** en el backend (Python). Web y móvil no son productos distintos: son canales sobre el mismo núcleo. En el corte MVP, cada canal cubre únicamente las historias marcadas `mvp` en el [backlog refinado de Semana 3](Backlog-refinado-semana-3); las capacidades `post-mvp` se conservan como alcance posterior.
 
 Recorridos críticos y dónde se prueban:
 
 | Recorrido | Núcleo (API / dominio) | Cliente web (AngularJS / TypeScript) | Cliente móvil (Android / Kotlin / Jetpack Compose) | API embebida |
 | --- | :---: | :---: | :---: | :---: |
-| 1. Cotización embebida | Sí | Consulta / venta asistida | Subconjunto (si aplica al journey del asegurado) | Sí (canal principal del socio) |
-| 2. Suscripción y emisión | Sí | Sí (aceptar oferta, escritorio) | Sí (aceptar oferta en movilidad) | Sí (emisión en canal del tercero) |
+| 1. Cotización embebida | Sí | Sí (HU-10) | Sí (HU-11) | Sí (canal principal del socio) |
+| 2. Suscripción y emisión | Sí | Sí (HU-19) | Sí (HU-20) | Sí (contrato embebido) |
 | 3. Siniestro asistido | Sí | Sí (aviso y back-office / peritos) | Sí (aviso con evidencia nativa) | No (salvo estado vía socio) |
-| 4. Siniestro paramétrico | Sí | Sí (consulta de estado y pago) | Sí (push y consulta) | No |
-| 5. Perfilamiento vida hipotecario | Sí | Sí (flujo asistido / escritorio) | Subconjunto de consulta de oferta | Sí (originación en banco aliado) |
-| 6. Ciclo de vida de la póliza | Sí | Sí (gestión completa) | Sí (billetera, vencimiento, renovación) | Parcial (según contrato del socio) |
+| 4. Siniestro paramétrico | Sí | Sí (trazabilidad, HU-37) | Sí (aviso in-app y consulta, HU-35/HU-36) | No |
+| 5. Perfilamiento vida hipotecario | Sí | Sí (HU-58) | Sí (consulta de oferta, HU-57) | Sí (originación en banco aliado) |
+| 6. Ciclo de vida de la póliza | Sí | Sí (comandos de operador, HU-59…HU-63) | Sí (avisos, HU-64/HU-65) | Parcial (reportes mediante adaptadores stub) |
 
-Solo web (no se duplican en móvil): venta asistida, back-office de socios, evaluación de peritos, tableros y reportes al regulador.
+Solo web en el MVP (no se duplican en móvil): venta asistida, back-office de siniestros, evaluación/enrutamiento y reportes internos al regulador y reaseguradora mediante stub. El panel de socios, autoservicio, orquestador maestro y tableros son `post-mvp`.
 
-Solo móvil (no tienen equivalente pleno en web): cámara y geoetiquetado del siniestro, biometría, notificaciones push, geolocalización y asistencia en sitio, modo offline y escaneo de documentos.
+Solo móvil en el MVP: captura de una foto, geoetiquetado, conservación de evidencia ante caída de red y avisos in-app. Biometría, billetera offline, asistencia en sitio, mapa y escaneo de documentos son `post-mvp`.
 
-Los experimentos de arquitectura de la [Sec. 3](#3-tipos-de-pruebas) ejercitan esos mismos componentes frente a los ASR del [backlog](Hoja-de-trabajo#backlog-de-arquitectura):
+Los experimentos de arquitectura de la [Sec. 3](#3-tipos-de-pruebas) ejercitan esos mismos componentes frente a las [historias de arquitectura del backlog refinado](Backlog-refinado-semana-3#historias-de-arquitectura-sba). El corte actual prioriza latencia y escalabilidad (HA-01…HA-12); los experimentos de otros atributos se conservan para ejecución posterior:
 
 | Componente | Experimentos |
 | --- | --- |
@@ -72,7 +72,6 @@ Los diagramas de arquitectura están en [Visión de arquitectura](Vision-de-arqu
 - [Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes) — canales (web, móvil, API embebida), BFF y capacidades de negocio a probar.
 - [Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue) — nodos de ejecución (pendiente en el documento de visión).
 
-
 ### 1.6. Diagrama de contexto
 
 Los diagramas de contexto están en [Modelo de contexto](Vision-de-arquitectura#modelo-de-contexto):
@@ -83,7 +82,7 @@ El modelo de información vigente es el [modelo de dominio](Vision-de-arquitectu
 
 ### 1.8. Modelo de GUI
 
-Pendiente: la [visión de arquitectura](Vision-de-arquitectura) no incluye aún un modelo de GUI. Las pruebas de GUI se harán sobre **los mismos recorridos core** en web y móvil, más las pantallas solo-web (back-office) y solo-móvil (cámara, biometría, offline) del [modelo de contexto](Vision-de-arquitectura#modelo-de-contexto).
+Pendiente: la [visión de arquitectura](Vision-de-arquitectura) no incluye aún un modelo de GUI. En el MVP, las pruebas de GUI cubren las HU de canal de las olas 1–4: pantallas web de venta y back-office, y pantallas móviles de cotización, póliza, evidencia, avisos y oferta hipotecaria. Biometría, billetera offline, mapas, asistencia, escaneo, panel de socios y tableros quedan `post-mvp`.
 
 ## 2. Alcance de pruebas
 
@@ -96,11 +95,11 @@ Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rú
 - Verificar el ensamblaje entre canales, núcleo comercial y terceros (con dobles de Open Finance, Open Data, KYC y pagos)
 - Validar extremo a extremo los seis recorridos: el núcleo siempre; web y móvil cuando el recorrido es de cliente; API embebida cuando es de socio
 - Diseñar y ejecutar escenarios de validación de datos (válidos e inválidos) sobre Cotización, Suscripción, Pólizas, Siniestros, Pagos e Identidad
-- Obtener evidencia de que la arquitectura sostiene las metas medibles de latencia y escalabilidad del caso ([PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio), [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo), [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión))
-- Verificar degradación elegante del journey de cotización cuando fallan dependencias ([PD-01](#pd-01-degradación-elegante-por-caída-de-terceros)) y sincronización del cliente móvil sin red ([PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline))
-- Verificar privacy & security by design (Ley 1581, Finanzas Abiertas, PCI-DSS en pagos) y aislamiento entre socios ([PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento))
+- Obtener evidencia de que la arquitectura sostiene las metas medibles de latencia y escalabilidad priorizadas (HA-01…HA-12) mediante [PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio), [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo), [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) y [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros)
+- Verificar en aceptación la conservación idempotente de evidencia móvil cuando cae la red (HU-25). La billetera offline y su sincronización (HU-51/HU-52, [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline)) quedan `post-mvp`
+- Diseñar, pero no usar para ordenar el corte LAT/ESC, las pruebas de privacy & security by design y aislamiento entre socios ([PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento))
 - Confirmar con GUI que web y móvil **comparten el núcleo** pero no son la misma interfaz redimensionada: cobertura total vs subconjunto + nativo
-- Verificar contratos estables entre canales y núcleo ([PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility)) y bajo acoplamiento del motor de rating ([PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating))
+- Verificar contratos estables entre canales y núcleo ([PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility), aceptación de HU-88) y bajo acoplamiento del motor de rating ([PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating))
 
 ### 2.2. Duración de la iteración de pruebas
 
@@ -136,7 +135,7 @@ El ciclo de planeación y arquitectura estima ~15 h/sem por integrante durante 8
 
 Fuente de tarifa de referencia: [talent.com — ingeniero QA senior (Colombia)](https://co.talent.com/salary?job=ingeniero+qa+senior) (mismo criterio de costeo de la plantilla de ejemplo).
 
-El equipo son cuatro ingenieros de software del MISO (arquitectura y full stack), no un área QA externa. El [framework de pruebas](#41-framework-para-pruebas) se define en la Semana 3. Deben poder ejecutar pruebas unitarias, de integración/contrato, E2E, GUI manuales y los experimentos de la Sec. 3 (carga, caos, seguridad, contratos y modificabilidad) sobre los atributos de calidad del [backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura).
+El equipo son cuatro ingenieros de software del MISO (arquitectura y full stack), no un área QA externa. El [framework de pruebas](#41-framework-para-pruebas) se define en la Semana 3. El corte de implementación ejecuta primero unitarias, integración/contrato, E2E, GUI y experimentos de latencia/escalabilidad sobre HA-01…HA-12. Seguridad, modificabilidad e integrabilidad permanecen diseñadas como cobertura posterior y no elevan una HU a las olas 1–4.
 
 #### 2.3.2. Recursos computacionales
 
@@ -165,9 +164,9 @@ Cada combinación TNT cubre un objetivo de la Sec. 2.1. Los niveles siguen ISTQB
 | Sistema | Integrales | Automáticas | Validación de datos y reglas de negocio (rating, suscripción, consentimiento, estados, idempotencia de pagos) | Escenarios válidos e inválidos independientes del canal |
 | Sistema | Integrales | Rendimiento | [PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio), [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo), [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) | Evidencia de latencia y escalabilidad del caso (campaña 100×, originación hipotecaria, evento paramétrico) |
 | Sistema | Integrales | Rendimiento | [PD-01](#pd-01-degradación-elegante-por-caída-de-terceros) | Degradación elegante del journey de cotización (p95) ante caída de terceros |
-| Aceptación | Integrales | Usabilidad | [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline) | Sincronización del cliente móvil sin red (complementa GUI nativa) |
-| Sistema | Integrales | Seguridad | [PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento) | Privacy & security by design y aislamiento entre socios |
-| Sistema | Módulo | Automáticas | [PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating) | Cambio aislado de reglas de rating sin redesplegar el núcleo |
+| Aceptación | Integrales | Usabilidad | HU-25 en MVP; [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline) completo `post-mvp` | Conservación de evidencia sin red; posteriormente billetera offline y sincronización |
+| Sistema | Integrales | Seguridad | [PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento) (fuera del corte LAT/ESC) | Privacy & security by design y aislamiento entre socios |
+| Sistema | Módulo | Automáticas | [PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating) (fuera del corte LAT/ESC) | Cambio aislado de reglas de rating sin redesplegar componentes ajenos |
 | Aceptación | Integrales | Usabilidad | Pruebas de GUI: paridad core web/móvil; solo-web; nativas solo-móvil (complementa PD-03) | Confirmar que web y móvil no son la misma interfaz redimensionada |
 
 ### 2.5. Distribución de esfuerzo
@@ -221,18 +220,18 @@ Para evitar que las pruebas se conviertan en deuda técnica, el framework y los 
 
 ## 3. Tipos de pruebas
 
-Tipos de la rúbrica Semana 2: **manuales**, **automáticas**, **rendimiento**, **usabilidad**, **seguridad** e **internacionalización**. El detalle medible son los experimentos de arquitectura (PR, PD, PS, PI, PM), alineados con los ASR del [backlog de arquitectura](Hoja-de-trabajo#backlog-de-arquitectura) y con el TNT de la Sec. 2.4.
+Tipos de la rúbrica Semana 2: **manuales**, **automáticas**, **rendimiento**, **usabilidad**, **seguridad** e **internacionalización**. El detalle medible son los experimentos de arquitectura (PR, PD, PS, PI, PM), alineados con las [HA del backlog refinado](Backlog-refinado-semana-3#historias-de-arquitectura-sba) y con el TNT de la Sec. 2.4. Para las olas 1–4 se ejecutan primero los experimentos LAT/ESC; los demás quedan diseñados para el corte posterior.
 
 Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta esperada, tecnologías, interpretación y esfuerzo; Semanas 6–7: ejecución.
 
 | ID | Atributo | Historias | Tipo (rúbrica / TNT) |
 | --- | --- | --- | --- |
-| PR-01 … PR-03 | Latencia / escalabilidad | [HA-13](Hoja-de-trabajo#ha-13--caudal-sostenido-durante-la-campaña), [HA-03](Hoja-de-trabajo#ha-03--perfilamiento-en-línea-en-operación-normal), [HA-17](Hoja-de-trabajo#ha-17--absorción-del-pico-de-eventos) | Rendimiento |
-| PD-01 | Latencia | [HA-07](Hoja-de-trabajo#ha-07--presupuesto-de-latencia-por-dependencia), [HA-08](Hoja-de-trabajo#ha-08--corte-duro-ante-dependencia-lenta), [HA-09](Hoja-de-trabajo#ha-09--journey-de-cotización-con-fuente-degradada) | Rendimiento |
-| PD-03 | Usabilidad (canal móvil) | [SOLV-34](Backlog-Jira#historias-solv) (billetera offline), [SOLV-49](Backlog-Jira#historias-solv) (siniestro móvil) | Usabilidad |
-| PS-01 … PS-02 | Seguridad | [HA-21](Hoja-de-trabajo#ha-21--concurrencia-del-ecosistema-ampliado), [HA-47](Hoja-de-trabajo#ha-47--bloqueo-del-patron-anómalo-en-la-api), [HA-40](Hoja-de-trabajo#ha-40--propagación-efectiva-de-la-revocación) | Seguridad |
-| PI-01 | Integrabilidad | [HA-64](Hoja-de-trabajo#ha-64--publicación-de-versión-nueva-de-la-api) | Automáticas (contrato) |
-| PM-01 | Modificabilidad | [HA-51](Hoja-de-trabajo#ha-51--alcance-del-cambio-de-la-fórmula-de-precio) | Automáticas (módulo) |
+| PR-01 … PR-03 | Latencia / escalabilidad | HA-01…HA-04, HA-09…HA-12 | Rendimiento |
+| PD-01 | Latencia | HA-07 | Rendimiento |
+| PD-03 | Usabilidad (canal móvil) | HU-25 (`mvp`), HU-51/HU-52 (`post-mvp`) | Usabilidad |
+| PS-01 … PS-02 | Seguridad / escalabilidad | HA-13, HA-21, HA-23 | Seguridad |
+| PI-01 | Integrabilidad | HA-31; HU-88 instala Pact en el MVP | Automáticas (contrato) |
+| PM-01 | Modificabilidad | HA-26 | Automáticas (módulo) |
 
 Las herramientas de carga, caos y contrato se eligen en la Sec. 4 ([framework de pruebas](#41-framework-para-pruebas) / EDT 3.4.1). Las [tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto) de producto (Python, nube elástica, AngularJS/TypeScript, Android Kotlin / Jetpack Compose) son el sistema bajo prueba.
 
@@ -244,24 +243,24 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
 
 #### PR-01: Escalabilidad ante picos masivos (Campaña de Socio)
 
-- **Historia asociada:** [HA-13](Hoja-de-trabajo#ha-13--caudal-sostenido-durante-la-campaña) (Caudal sostenido durante la campaña). Conserva el presupuesto de [HA-01](Hoja-de-trabajo#ha-01--cotización-embebida-en-operación-normal) (p95 ≤ 250 ms).
+- **Historias asociadas:** HA-09 (50.000 cotizaciones/min durante 30 min), HA-10 (capacidad adicional en ≤ 60 s), HA-01 (p95 ≤ 250 ms) y HA-02 (p99 ≤ 500 ms), del [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Validar que el sistema escala horizontalmente sin degradar los tiempos de respuesta ante un incremento súbito de tráfico.
 - **Precondiciones:** Entorno de pruebas con autoescalado habilitado. Tráfico base de 500 cotizaciones/minuto.
 - **Estímulo:** Inyectar un crecimiento exponencial de tráfico de 500 a 50.000 solicitudes de cotización embebida por minuto.
 - **Respuesta esperada / medida:**
   - El clúster provisiona nuevos nodos/contenedores en ≤ 60 segundos.
   - El presupuesto de latencia de cotización se conserva en p95 ≤ 250 ms durante todo el pico.
-  - Tasa de error (HTTP 5xx) 0%.
+  - Sostiene 50.000 cotizaciones/min durante 30 minutos; la tasa HTTP 5xx se reporta como métrica complementaria.
 - **Tecnologías asociadas:** `ms-cotizacion`, API embebida / BFF Socios, autoescalado en nube; generador de carga ([Sec. 4.1](#41-framework-para-pruebas)).
-- **Interpretación:** Si el p95 se mantiene y el error es 0%, se acepta el diseño de escala independiente del rating. Si el p95 se rompe o el autoescalado supera 60 s, hay que revisar capacidad mínima caliente o el disparador de escala (HA-13 / HA-14).
+- **Interpretación:** Si se sostiene el caudal y los presupuestos p95/p99, se aceptan HA-09/HA-10 y se obtiene evidencia para HA-01/HA-02. Si se rompe la latencia o el autoescalado supera 60 s, se revisan capacidad mínima caliente y disparador de escala.
 - **Esfuerzo asociado:** 8 h — John Guerrero.
 
 #### PR-02: Presupuesto de latencia en perfilamiento complejo
 
-- **Historia asociada:** [HA-03](Hoja-de-trabajo#ha-03--perfilamiento-en-línea-en-operación-normal) (Perfilamiento en línea en operación normal).
+- **Historias asociadas:** HA-03 (p95 ≤ 400 ms) y HA-04 (p99 ≤ 800 ms en pico de cierre de mes), del [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Validar el paralelismo y la orquestación de múltiples llamados externos para no superar el umbral de espera del cliente en originación hipotecaria.
 - **Precondiciones:** Motores de mock activos simulando latencias entre 50 ms y 200 ms para Open Data y Open Finance.
-- **Estímulo:** Ejecutar 20.000 peticiones concurrentes de perfilamiento.
+- **Estímulo:** Ejecutar carga nominal y luego un pico representativo del cierre de mes; el volumen concreto se registra con la capacidad del ambiente para no introducir una meta distinta a HA-03/HA-04.
 - **Respuesta esperada / medida:**
   - Tiempo de respuesta del perfilamiento personalizado p95 ≤ 400 ms y p99 ≤ 800 ms de extremo a extremo.
 - **Tecnologías asociadas:** `ms-perfilamiento`, `conn-open-finance`, `conn-open-data`, mocks de terceros; generador de carga ([Sec. 4.1](#41-framework-para-pruebas)).
@@ -270,16 +269,17 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
 
 #### PR-03: Ingesta masiva paramétrica (Contrapresión)
 
-- **Historia asociada:** [HA-17](Hoja-de-trabajo#ha-17--absorción-del-pico-de-eventos) (Absorción del pico de eventos).
+- **Historias asociadas:** HA-11 (absorber ≥ 1.000.000 eventos en 10 min) y HA-12 (procesar el rezago exactamente una vez), del [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Comprobar la resiliencia de la plataforma de mensajería (event broker) ante tormentas de eventos climáticos/IoT.
 - **Precondiciones:** Suscriptores operando a capacidad estándar.
 - **Estímulo:** Inyectar 1.000.000 de eventos en un lapso de 10 minutos en los tópicos paramétricos.
 - **Respuesta esperada / medida:**
   - El sistema aplica contrapresión (backpressure) encolando mensajes.
-  - 0% de pérdida de eventos (garantía at-least-once).
+  - 0% de pérdida de eventos durante la ingesta.
+  - El rezago se procesa con idempotencia: 100% de eventos aplicados exactamente una vez, sin pagos duplicados.
   - Consumo asíncrono sin afectar el pool de conexiones de las bases de datos transaccionales.
 - **Tecnologías asociadas:** `ms-parametrico`, `conn-telemetria`, broker de eventos, `ms-pagos` (desembolso idempotente).
-- **Interpretación:** Contrapresión y ≥ 1.000.000 de eventos absorbidos en 10 min aceptan HA-17. Pérdida o saturación de BD implica mal particionamiento o falta de idempotencia en el consumo.
+- **Interpretación:** Contrapresión y ≥ 1.000.000 de eventos absorbidos en 10 min evidencian HA-11; vaciar el rezago sin pérdidas ni duplicados evidencia HA-12. Pérdida o saturación de BD implica mal particionamiento o falta de idempotencia.
 - **Esfuerzo asociado:** 4 h — Juan Acevedo.
 
 ---
@@ -290,22 +290,22 @@ Validan enmascaramiento de fallos (*fault masking*), degradación elegante del p
 
 #### PD-01: Degradación elegante por caída de terceros
 
-- **Historia asociada:** [HA-07](Hoja-de-trabajo#ha-07--presupuesto-de-latencia-por-dependencia), [HA-08](Hoja-de-trabajo#ha-08--corte-duro-ante-dependencia-lenta), [HA-09](Hoja-de-trabajo#ha-09--journey-de-cotización-con-fuente-degradada).
+- **Historia asociada:** HA-07 y HU-5/HU-88, del [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Comprobar que los *circuit breakers* y tiempos de espera duros aíslan fallas externas y protegen el presupuesto de latencia del *core*.
 - **Precondiciones:** Sistema en operación. Integración de KYC / Open Finance activa.
 - **Estímulo:** Introducir latencia artificial severa (mayor a 1 segundo) o error HTTP 503 en el mock del proveedor externo.
 - **Respuesta esperada / medida:**
-  - El adaptador corta la petición a los 700 ms exactos (timeout duro).
-  - El *circuit breaker* se abre.
+  - El adaptador corta la petición dentro de su presupuesto configurado, menor que el presupuesto total del journey.
+  - El *circuit breaker* se abre según el umbral configurado.
   - El sistema responde con el perfil en caché o valores por defecto.
   - El journey de cotización se completa en p95 ≤ 250 ms.
 - **Tecnologías asociadas:** adaptadores `conn-open-finance` / KYC, caché de perfil, mocks con falla inyectada.
-- **Interpretación:** Timeout + breaker + p95 ≤ 250 ms aceptan HA-07, HA-08 y HA-09. Si el *core* espera al tercero o se rompe el presupuesto, el aislamiento es insuficiente.
+- **Interpretación:** Timeout + breaker + valor de respaldo + p95 ≤ 250 ms evidencian HA-07. Si el *core* espera al tercero o se rompe el presupuesto, el aislamiento es insuficiente.
 - **Esfuerzo asociado:** 4 h — Juan Acevedo.
 
 #### PD-03: Tolerancia a desconexión del cliente (modo offline)
 
-- **Historia asociada:** [SOLV-34](Backlog-Jira#historias-solv) (consulta de coberturas sin conexión), [SOLV-49](Backlog-Jira#historias-solv) (reporte de siniestro móvil). Ya no son historias de arquitectura: salieron del backlog HA al corregir los escenarios de calidad.
+- **Historias asociadas:** HU-25 (conservar evidencia sin red, `mvp`) y HU-51/HU-52 (billetera offline y sincronización, `post-mvp`) del [backlog refinado](Backlog-refinado-semana-3#e4--identidad-del-cliente).
 - **Objetivo:** Validar la sincronización asíncrona y el almacenamiento local del cliente móvil (usabilidad / canal, no ASR de latencia ni de escalabilidad).
 - **Precondiciones:** Cliente móvil autenticado, con caché local inicializada.
 - **Estímulo:** Corte de conectividad de red en el móvil → captura de siniestro con evidencia → reconexión.
@@ -313,7 +313,7 @@ Validan enmascaramiento de fallos (*fault masking*), degradación elegante del p
   - La arquitectura (vía BFF y almacenamiento local) asegura el guardado de captura y evidencia cifrada localmente.
   - Al recuperar la red, los datos se sincronizan aplicando idempotencia (cero avisos duplicados). Las pruebas manuales/usabilidad comprobarán la respuesta visual.
 - **Tecnologías asociadas:** cliente Android (Kotlin / Jetpack Compose), `BFF Movil`, `ms-siniestros`, almacenamiento local cifrado.
-- **Interpretación:** Persistencia local + sync idempotente aceptan SOLV-34/SOLV-49. Duplicados o pérdida de evidencia implican fallo de cola local o de claves de idempotencia.
+- **Interpretación:** En el MVP, persistencia local y envío idempotente de la evidencia aceptan HU-25. La consulta y sincronización de billetera se ejecutan cuando entren HU-51/HU-52.
 - **Esfuerzo asociado:** 3 h — Martin Romero.
 
 ---
@@ -324,7 +324,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 #### PS-01: Bloqueo de ataques en línea y aislamiento por socio
 
-- **Historia asociada:** [HA-21](Hoja-de-trabajo#ha-21--concurrencia-del-ecosistema-ampliado), [HA-47](Hoja-de-trabajo#ha-47--bloqueo-del-patron-anómalo-en-la-api).
+- **Historias asociadas:** HA-13 (aislamiento de cuota) y HA-23 (bloqueo de patrón anómalo), del [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu). HA-13/HU-81 son `post-mvp`; el experimento no ordena las olas 1–4.
 - **Objetivo:** Validar las políticas del API Gateway (rate limiting, cuotas y detección de anomalías).
 - **Precondiciones:** API Gateway configurado con cuotas específicas por *tenant* (socio).
 - **Estímulo:** Un socio (o atacante) excede intencionalmente su cuota enviando miles de peticiones malformadas o un ataque DoS (capa 7).
@@ -332,12 +332,12 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
   - Patrón anómalo bloqueado (HTTP 429 / 403) en ≤ 1 segundo.
   - El exceso de carga no afecta el presupuesto de latencia del resto del sistema (aislamiento de carga efectivo).
 - **Tecnologías asociadas:** `API Gateway (socios)`, `ms-identidad`, cuotas por socio.
-- **Interpretación:** 429/403 en ≤ 1 s sin degradar otros tenants acepta HA-21/HA-47. Contagio de latencia implica falta de mamparos en el gateway.
+- **Interpretación:** 429/403 en ≤ 1 s evidencia HA-23; conservar el p95 de los socios no infractores evidencia HA-13. Contagio de latencia implica falta de aislamiento en el gateway.
 - **Esfuerzo asociado:** 2 h — Martin Romero.
 
 #### PS-02: Propagación de revocación de consentimiento
 
-- **Historia asociada:** [HA-40](Hoja-de-trabajo#ha-40--propagación-efectiva-de-la-revocación).
+- **Historia asociada:** HA-21 (revocación efectiva en ≤ 5 min), relacionada con HU-46/HU-53 en el [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Confirmar que la arquitectura basada en eventos propaga la revocación de acceso a los datos de forma centralizada (*privacy by design*).
 - **Precondiciones:** Múltiples proyecciones de lectura pobladas con datos de un cliente.
 - **Estímulo:** El cliente revoca su consentimiento desde la aplicación.
@@ -345,7 +345,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
   - Evento de revocación publicado y procesado por todos los consumidores en ≤ 5 minutos.
   - Consultas subsecuentes desde módulos analíticos y cotizadores tienen 0% de visibilidad sobre esos datos.
 - **Tecnologías asociadas:** `ms-consentimiento`, bus de eventos, proyecciones de `ms-cotizacion` / analítica.
-- **Interpretación:** Cero visibilidad en ≤ 5 min acepta HA-40. Datos residuales en proyecciones exigen revisar consumidores y retención (tensión con HA-43).
+- **Interpretación:** Cero visibilidad en ≤ 5 min evidencia HA-21. Datos residuales en proyecciones exigen revisar consumidores y políticas de retención.
 - **Esfuerzo asociado:** 3 h — Mauricio Rodriguez.
 
 ---
@@ -354,7 +354,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 #### PI-01: Evolución de API sin romper clientes (backwards compatibility)
 
-- **Historia asociada:** [HA-64](Hoja-de-trabajo#ha-64--publicación-de-versión-nueva-de-la-api).
+- **Historia asociada:** HA-31; HU-88 instala dobles y Pact en el MVP, según el [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Asegurar que los componentes (canal web, app móvil, API socios) confíen en contratos estables (patrón BFF o versionado de API).
 - **Precondiciones:** Cliente web y móvil consumiendo la versión v1.
 - **Estímulo:** Despliegue de la versión v2 de la API central con cambios en la estructura de entidades subyacente.
@@ -362,7 +362,7 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
   - Pruebas de contrato controladas por el consumidor (*consumer-driven contract tests*) pasan.
   - Coexistencia de versiones permitida arquitectónicamente sin forzar actualizaciones (0 despliegues simultáneos forzados).
 - **Tecnologías asociadas:** BFF Web / BFF Móvil / BFF Socios, contratos de API, versionado; herramienta de contrato ([Sec. 4.1](#41-framework-para-pruebas)).
-- **Interpretación:** Contratos verdes y v1 viva aceptan HA-64. Rotura de clientes implica acoplamiento al modelo interno (falta de BFF o de versionado).
+- **Interpretación:** Contratos verdes y v1 viva evidencian HA-31. Rotura de clientes implica acoplamiento al modelo interno o falta de versionado.
 - **Esfuerzo asociado:** 2 h — Martin Romero.
 
 ---
@@ -371,15 +371,15 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 #### PM-01: Modificación en caliente del motor de reglas (rating)
 
-- **Historia asociada:** [HA-51](Hoja-de-trabajo#ha-51--alcance-del-cambio-de-la-fórmula-de-precio).
+- **Historia asociada:** HA-26, relacionada con HU-4 en el [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Comprobar el bajo acoplamiento arquitectónico separando la lógica actuarial de los componentes de orquestación (alta cohesión).
 - **Precondiciones:** Sistema operando con reglas versión A.
 - **Estímulo:** Se inyecta la versión de reglas B para recalcular primas.
 - **Respuesta esperada / medida:**
-  - El cambio se aplica en el contenedor/módulo de reglas sin requerir redespliegue del núcleo.
+  - El cambio se aplica de forma versionada sin redesplegar componentes ajenos al motor de rating.
   - Cero interrupciones en flujos de cotización que no utilicen esas reglas.
 - **Tecnologías asociadas:** `ms-cotizacion` / módulo de reglas, `ms-catalogo`.
-- **Interpretación:** Cambio en caliente sin downtime acepta HA-51. Redespliegue del núcleo implica reglas embebidas en la orquestación.
+- **Interpretación:** Cambio contenido y versionado evidencia HA-26. Redesplegar componentes ajenos al rating implica reglas acopladas a la orquestación.
 - **Esfuerzo asociado:** 1 h — Martin Romero.
 
 ---
@@ -421,7 +421,7 @@ Para confirmar que AngularJS y Android (Jetpack Compose) no son simplemente la m
 
 El cliente web se desarrolla en **AngularJS** con **TypeScript**. El stack de pruebas del canal web es:
 
-- **E2E / BDD:** Cucumber, con escenarios escritos en **Gherkin** (`Given` / `When` / `Then`), alineado con los lineamientos de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización). Cubre los seis recorridos críticos en el canal web (cobertura funcional total y pantallas solo-web: venta asistida, back-office, peritos, tableros y reportes).
+- **E2E / BDD:** Cucumber, con escenarios escritos en **Gherkin** (`Given` / `When` / `Then`), alineado con los lineamientos de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización). Cubre cada recorrido crítico que tenga historia web `mvp`: venta asistida, suscripción/emisión, back-office de siniestros, perfilamiento y comandos/reportes internos de póliza. Tableros y panel de socios se prueban cuando entren las HU `post-mvp`.
 - **Unitarias:** pruebas unitarias de **AngularJS** y **TypeScript**, ejecutadas con **Karma** (cobertura de sentencias y ramas de la lógica de presentación, componentes y servicios del cliente).
 - **Justificación:** Cucumber acerca el lenguaje de negocio a los recorridos web sin acoplar los scripts a localizadores. Karma es el *test runner* del canal AngularJS/TypeScript en CI, de modo que las unitarias del cliente se ejecutan de forma aislada del núcleo Python.
 
@@ -429,11 +429,10 @@ El cliente web se desarrolla en **AngularJS** con **TypeScript**. El stack de pr
 
 El cliente móvil se desarrolla en **Android (Kotlin)** con **Jetpack Compose**. El stack de pruebas del canal móvil es:
 
-- **E2E:** **JUnit E2E** para Jetpack Compose (`createAndroidComposeRule` / Compose UI Test). Cubre el subconjunto core en movilidad, las capacidades nativas (cámara, geoetiquetado, biometría, push, geolocalización) y el modo offline ([PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline)).
-- **Unitarias:** **JUnit** para pruebas unitarias de Kotlin (lógica de presentación, billetera, cola local, sincronización e idempotencia), independientes de emulador cuando no hay UI.
+- **E2E:** **JUnit E2E** para Jetpack Compose (`createAndroidComposeRule` / Compose UI Test). En el MVP cubre cotización, aceptación/póliza, aviso de siniestro con foto y geoetiqueta, conservación de evidencia sin red, paramétrico, perfilamiento y avisos del ciclo de vida. Biometría, billetera offline, mapa, asistencia y escaneo quedan `post-mvp`.
+- **Unitarias:** **JUnit** para pruebas unitarias de Kotlin (lógica de presentación, cola local e idempotencia; billetera y sincronización cuando entren HU-51/HU-52), independientes de emulador cuando no hay UI.
 - **Justificación:** JUnit es el *runner* nativo de Android. Las APIs de prueba de Compose validan la UI declarativa con semántica y *test tags*, sin `xpath`/`css` ni esperas estáticas, coherente con POM y *dynamic waits* de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización).
 
 ### 4.4. Ambiente cloud para backend, herramientas de test
 
-_Pendiente._
-
+Pendiente de implementación mediante **HU-89 · Ambiente cloud de experimentos**. Debe ser distinto del despliegue mínimo de HU-78, permitir ejecutar K6 o JMeter contra cotización y soportar primero PR-01; después podrá reutilizarse para PR-02 y PR-03. La configuración concreta (proveedor, tamaño, límites y costo) se documentará con la evidencia de HU-89, sin asumir capacidad no aprovisionada.
