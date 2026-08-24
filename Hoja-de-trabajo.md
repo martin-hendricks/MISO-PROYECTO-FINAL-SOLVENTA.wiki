@@ -92,6 +92,8 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## Requisitos de calidad
 
+[Historias de arquitectura en Jira (SOLV, label HA)](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/list/VRpONxy?jql=project%20%3D%20SOLV%20AND%20labels%20%3D%20ha%20ORDER%20BY%20cf%5B10019%5D%20ASC) https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/list/VRpONxy?jql=project%20%3D%20SOLV%20AND%20labels%20%3D%20ha%20ORDER%20BY%20cf%5B10019%5D%20ASC
+
 ## 6.1 Latencia
 
 ### Cotización embebida
