@@ -1,0 +1,8 @@
+"Work type","Summary","Description","Epic name","Priority"
+"Epic","E1 · Cotización embebida","Recorrido PDF §5.1 #1. El socio pide precio desde su app; Solventa combina rating y señales y devuelve precio en tiempo real. Núcleo de cotización; UIs web y móvil son adaptadores. Factor Open Finance en stub.","E1 · Cotización embebida","Highest"
+"Epic","E2 · Suscripción y emisión","Recorrido PDF §5.1 #2. El cliente acepta; suscripción automática, cobro de prima, firma y emisión. Cobro y firma en stub; pasarela real post-mvp.","E2 · Suscripción y emisión","Highest"
+"Epic","E3 · Siniestro asistido","Recorridos PDF §5.1 #3 y #4. Aviso, evaluación, aprobación, pago o perito; evento paramétrico dispara pago sin intervención humana. Evento, pago y aviso en stub.","E3 · Siniestro asistido","Highest"
+"Epic","E4 · Identidad del cliente","Enabler de recorridos móviles; consulta de póliza en §5.1 #2 y #6. Alta mínima, consentimiento y ver póliza en mvp; biometría y offline post-mvp.","E4 · Identidad del cliente","Highest"
+"Epic","E5 · Perfilamiento vida hipotecario","Recorrido PDF §5.1 #5 y caso insignia §2.4. Consentimiento, stubs Open Finance/Open Data, perfil interno y degradación. No se usa el API real del banco.","E5 · Perfilamiento vida hipotecario","Highest"
+"Epic","E6 · Ciclo de vida de póliza","Recorrido PDF §5.1 #6. Renovar, modificar, cancelar; reportes a regulador y reaseguradora en stub. Autoservicio, orquestador y tableros post-mvp.","E6 · Ciclo de vida de póliza","Highest"
+"Epic","E7 · Plataforma y fundaciones","Enabler de los recorridos 1–6. Repos, Docker, BFF, JWT/RBAC, nube, harness de pruebas y ambiente de experimentos en mvp; panel, aislamiento, monitores y SAST post-mvp.","E7 · Plataforma y fundaciones","Highest"

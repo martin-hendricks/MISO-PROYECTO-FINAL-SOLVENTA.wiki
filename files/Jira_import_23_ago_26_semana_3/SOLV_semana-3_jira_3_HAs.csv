@@ -1,0 +1,900 @@
+"Work type","Summary","Description","Priority","Labels","Labels","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates""","Link ""Relates"""
+"Historia de usuario","HA-01 - Presupuesto de latencia de la cotización embebida en operación normal","COMO socio de distribución que ofrece seguros embebidos en mi propio canal digital,
+CUANDO solicito una cotización a través de la API pública de Solventa,
+DADO QUE la plataforma opera en producción a carga nominal y la cotización es el primer punto de contacto del cliente con el producto,
+QUIERO QUE la capacidad de cotización y el motor de rating resuelvan el cálculo dentro de un presupuesto de latencia explícito, sin dependencias sincrónicas no acotadas,
+PARA sostener la conversión del canal embebido y evitar el abandono del cliente en la entrada del journey de venta,
+ESTO DEBE SUCEDER: el p95 extremo a extremo de la operación de cotización se mantiene en 250 ms o menos, medido en producción a carga nominal
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-01
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Cotización embebida
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Socio de distribución
+Estímulo: Solicita una cotización mediante la API
+Artefacto: Capacidad de cotización y motor de rating
+Ambiente: Producción a carga nominal
+Respuesta: Calcula y retorna la cotización
+Medida de la respuesta: p95 <= 250 ms extremo a extremo
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-1, HU-2, HU-3, HU-4, HU-5, HU-6, HU-79, HU-89
+Cómo se evidencia: Experimento de carga a caudal nominal
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Highest","Latencia","ha","SOLV-94","SOLV-95","SOLV-96","SOLV-97","SOLV-98","SOLV-99","SOLV-172","SOLV-182","","",""
+"Historia de usuario","HA-02 - Control de la latencia de cola de la cotización en horario pico","COMO socio de distribución que ofrece seguros embebidos en mi propio canal digital,
+CUANDO solicito una cotización durante el horario pico de mi canal,
+DADO QUE en producción concurren varios socios con alta concurrencia y la contención de recursos amplifica la cola de la distribución de latencia,
+QUIERO QUE la arquitectura acote la latencia de cola mediante aislamiento de recursos, límites de concurrencia y elasticidad de la capacidad de cotización,
+PARA que la experiencia del canal no se degrade precisamente en la franja de mayor volumen comercial,
+ESTO DEBE SUCEDER: el p99 extremo a extremo de la operación de cotización se mantiene en 500 ms o menos durante el horario pico
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-02
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Cotización embebida
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Socio de distribución
+Estímulo: Solicita una cotización mediante la API
+Artefacto: Capacidad de cotización y motor de rating
+Ambiente: Producción en horario pico con alta concurrencia
+Respuesta: Calcula y retorna la cotización
+Medida de la respuesta: p99 <= 500 ms extremo a extremo
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-1, HU-2, HU-3, HU-4, HU-5, HU-6, HU-79, HU-89
+Cómo se evidencia: El mismo experimento en horario pico
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Highest","Latencia","ha","SOLV-94","SOLV-95","SOLV-96","SOLV-97","SOLV-98","SOLV-99","SOLV-172","SOLV-182","","",""
+"Historia de usuario","HA-03 - Presupuesto de latencia del perfilamiento en línea de vida hipotecario","COMO proceso de originación de un banco aliado que ofrece vida hipotecario dentro de su flujo de crédito,
+CUANDO solicito el perfilamiento de un cliente que cuenta con consentimiento Open Finance vigente,
+DADO QUE la plataforma opera en producción a carga nominal y el perfil se construye con datos de fuentes externas,
+QUIERO QUE la capacidad de perfilamiento y la capa de integración externa construyan el perfil de riesgo y generen la oferta personalizada dentro de un presupuesto de latencia acotado,
+PARA presentar la oferta de seguro dentro del flujo de originación del crédito sin interrumpir la experiencia del banco aliado,
+ESTO DEBE SUCEDER: el p95 de la operación de perfilamiento se mantiene en 400 ms o menos
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-03
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Perfilamiento en línea (vida hipotecario)
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Proceso de originación de un banco aliado
+Estímulo: Solicita el perfilamiento de un cliente con consentimiento vigente
+Artefacto: Capacidad de perfilamiento y capa de integración externa
+Ambiente: Producción a carga nominal
+Respuesta: Construye el perfil de riesgo y genera la oferta personalizada
+Medida de la respuesta: p95 <= 400 ms
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-53, HU-54, HU-55, HU-56, HU-57, HU-58
+Cómo se evidencia: Medición sobre el stub OF/OD
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","High","Latencia","ha","SOLV-146","SOLV-147","SOLV-148","SOLV-149","SOLV-150","SOLV-151","","","","",""
+"Historia de usuario","HA-04 - Preservación del presupuesto de perfilamiento en el pico de cierre de mes","COMO proceso de originación de un banco aliado que ofrece vida hipotecario dentro de su flujo de crédito,
+CUANDO solicito el perfilamiento durante el pico de cierres de fin de mes,
+DADO QUE la originación del aliado concentra su volumen en los últimos días del mes y la demanda sobre las fuentes externas se multiplica,
+QUIERO QUE la plataforma preserve el presupuesto de latencia del perfilamiento bajo demanda concentrada, acotando la cola de la distribución,
+PARA que el pico comercial del aliado no se traduzca en ofertas que llegan tarde o que no llegan,
+ESTO DEBE SUCEDER: el p99 de la operación de perfilamiento se mantiene en 800 ms o menos durante el pico de cierre de mes
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-04
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Perfilamiento en línea (vida hipotecario)
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Proceso de originación de un banco aliado
+Estímulo: Solicita el perfilamiento de un cliente con consentimiento vigente
+Artefacto: Capacidad de perfilamiento y capa de integración externa
+Ambiente: Producción durante el pico de cierres de fin de mes
+Respuesta: Construye el perfil de riesgo y genera la oferta personalizada
+Medida de la respuesta: p99 <= 800 ms
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-53, HU-54, HU-55, HU-56, HU-89
+Cómo se evidencia: Pico sobre el mismo slice, después de HA-03
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","High","Latencia","ha","SOLV-146","SOLV-147","SOLV-148","SOLV-149","SOLV-182","","","","","",""
+"Historia de usuario","HA-05 - Presupuesto de latencia del journey de suscripción y emisión automática","COMO cliente asegurado que acaba de recibir una oferta de seguro,
+CUANDO acepto la oferta recibida,
+DADO QUE la plataforma opera en producción a carga nominal y la aceptación encadena decisión de suscripción, cobro, firma y emisión,
+QUIERO QUE las capacidades de suscripción, cobro, firma y emisión se orquesten con un presupuesto de latencia repartido por etapa, evitando pasos sincronicos innecesarios,
+PARA recibir mi póliza en el mismo momento de la compra y cerrar la venta sin fricción,
+ESTO DEBE SUCEDER: el p95 del recorrido desde la aceptación hasta la póliza emitida se mantiene en 1,5 s o menos
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-05
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Suscripción y emisión automática
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Cliente asegurado
+Estímulo: Acepta la oferta de seguro recibida
+Artefacto: Capacidades de suscripción, cobro, firma y emisión
+Ambiente: Producción operando a carga nominal
+Respuesta: Decide la suscripción, procesa el cobro y emite la póliza
+Medida de la respuesta: p95 <= 1,5 s desde la aceptación hasta la póliza emitida
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-12, HU-13, HU-15, HU-16, HU-17
+Cómo se evidencia: Reloj de extremo a extremo del recorrido #2
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","High","Latencia","ha","SOLV-105","SOLV-106","SOLV-108","SOLV-109","SOLV-110","","","","","",""
+"Historia de usuario","HA-06 - Sostenimiento de la emisión inmediata en horario pico de transacciones","COMO cliente asegurado que acaba de recibir una oferta de seguro,
+CUANDO acepto la oferta durante el horario pico de transacciones,
+DADO QUE la plataforma atiende concurrentemente el volumen máximo de aceptaciones y las etapas de cobro dependen de pasarelas externas,
+QUIERO QUE la orquestación conserve el presupuesto de latencia del journey completo bajo concurrencia máxima, con control explícito de la cola de la distribución,
+PARA que la promesa de emisión inmediata se sostenga también en la franja de mayor demanda,
+ESTO DEBE SUCEDER: el p99 del recorrido desde la aceptación hasta la póliza emitida se mantiene en 3 s o menos
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-06
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Suscripción y emisión automática
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Cliente asegurado
+Estímulo: Acepta la oferta de seguro recibida
+Artefacto: Capacidades de suscripción, cobro, firma y emisión
+Ambiente: Producción operando en horario pico de transacciones
+Respuesta: Decide la suscripción, cobra la prima y emite la póliza
+Medida de la respuesta: p99 <= 3 s desde la aceptación hasta la póliza emitida
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-12, HU-13, HU-15, HU-16, HU-17, HU-89
+Cómo se evidencia: Pico sobre el recorrido #2
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","High","Latencia","ha","SOLV-105","SOLV-106","SOLV-108","SOLV-109","SOLV-110","SOLV-182","","","","",""
+"Historia de usuario","HA-07 - Degradación controlada de la cotización ante dependencia externa lenta","COMO socio de distribución que ofrece seguros embebidos en mi propio canal digital,
+CUANDO solicito una cotización y un proveedor externo no responde dentro de su presupuesto de tiempo,
+DADO QUE en producción los proveedores externos se degradan de forma intermitente y el journey de cotización no puede quedar bloqueado por ellos,
+QUIERO QUE la capacidad de cotización complete el cálculo con un valor de respaldo tomado del caché de perfil, degradando la precisión pero nunca la respuesta,
+PARA seguir cotizando y vendiendo aun cuando una dependencia externa esté degradada,
+ESTO DEBE SUCEDER: el p95 del journey de cotización se mantiene en 250 ms o menos incluso con el proveedor externo fuera de su presupuesto
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-09
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Dependencia degradada
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Socio de distribución
+Estímulo: Solicita una cotización
+Artefacto: Capacidad de cotización y caché de perfil
+Ambiente: Producción con un proveedor que no responde dentro de su presupuesto
+Respuesta: Completa la cotización con el valor de respaldo disponible
+Medida de la respuesta: p95 <= 250 ms del journey de cotización
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-5, HU-88
+Cómo se evidencia: Stub lento / fallo; valor de respaldo
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Highest","Latencia","ha","SOLV-98","SOLV-181","","","","","","","","",""
+"Historia de usuario","HA-08 - Modelo de lectura de baja latencia para el estado de siniestro","COMO cliente asegurado con un siniestro en curso,
+CUANDO consulto el estado de mi siniestro,
+DADO QUE la plataforma opera en producción en condiciones regulares y el estado del siniestro cambia por eventos del proceso de evaluación,
+QUIERO QUE exista un modelo de lectura de siniestros optimizado para consulta y desacoplado del modelo de escritura del proceso,
+PARA conocer el avance de mi siniestro de forma inmediata, en el momento de mayor sensibilidad de la relación con la aseguradora,
+ESTO DEBE SUCEDER: el p95 de la consulta de estado de siniestro se mantiene en 150 ms o menos
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-LAT-11
+Atributo de calidad: Latencia
+Requisito de calidad (caso, sección 6): Consulta de póliza y estado de siniestro
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Cliente asegurado
+Estímulo: Consulta el estado de un siniestro en curso
+Artefacto: Modelo de lectura de siniestros
+Ambiente: Producción en condiciones regulares
+Respuesta: Retorna el estado vigente del siniestro
+Medida de la respuesta: p95 <= 150 ms
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-26, HU-30, HU-31
+Cómo se evidencia: Modelo de lectura, no el comando de aviso
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Medium","Latencia","ha","SOLV-119","SOLV-123","SOLV-124","","","","","","","",""
+"Historia de usuario","HA-09 - Sostenimiento del caudal de cotización ante campaña masiva de socio","COMO socio de distribución que lanza una campaña comercial masiva,
+CUANDO mi campaña multiplica por 100 el tráfico de cotización sobre la plataforma,
+DADO QUE el pico comercial es inducido y previsible, y la infraestructura de cotización es elastica,
+QUIERO QUE la capacidad de cotización escale horizontalmente y sostenga el caudal completo sin rechazar solicitudes,
+PARA aprovechar comercialmente la campaña en lugar de perder la demanda que ella misma genera,
+ESTO DEBE SUCEDER: la plataforma sostiene el crecimiento de 500 a 50.000 cotizaciones por minuto durante 30 minutos consecutivos sin degradar el servicio
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-ESC-01
+Atributo de calidad: Escalabilidad
+Requisito de calidad (caso, sección 6): Campaña masiva de socio
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Socio de distribución
+Estímulo: Lanza una campaña que multiplica el tráfico por 100
+Artefacto: Capacidad de cotización y su infraestructura elastica
+Ambiente: Producción durante un pico comercial inducido
+Respuesta: Sostiene el caudal completo de cotizaciones
+Medida de la respuesta: De 500 a 50.000 cotizaciones/min sostenidas durante 30 min consecutivos
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-3, HU-4, HU-5, HU-6, HU-79, HU-89
+Cómo se evidencia: SPIKE de campaña (PR-01)
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Highest","Escalabilidad","ha","SOLV-96","SOLV-97","SOLV-98","SOLV-99","SOLV-172","SOLV-182","","","","",""
+"Historia de usuario","HA-10 - Tiempo de reacción del autoescalado de la capacidad de cotización","COMO responsable de la capacidad elastica de la plataforma,
+CUANDO el caudal de solicitudes supera el umbral de escalado configurado,
+DADO QUE la rampa inicial de una campaña puede agotar la capacidad disponible en pocos segundos,
+QUIERO QUE el controlador de autoescalado aprovisione e incorpore capacidad adicional al balanceo con un tiempo de arranque acotado (imágenes livianas, warm pool y readiness rápido),
+PARA que la elasticidad reaccione antes de que la rampa agote la capacidad existente y se pierdan cotizaciones,
+ESTO DEBE SUCEDER: la capacidad ampliada queda disponible y recibiendo tráfico en 60 s o menos desde el disparo del escalado
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-ESC-02
+Atributo de calidad: Escalabilidad
+Requisito de calidad (caso, sección 6): Campaña masiva de socio
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Controlador de autoescalado
+Estímulo: El caudal supera el umbral de escalado
+Artefacto: Controlador de autoescalado de la capacidad de cotización
+Ambiente: Producción durante la rampa inicial de la campaña
+Respuesta: Incorpora la capacidad adicional al balanceo
+Medida de la respuesta: Capacidad ampliada disponible <= 60 s desde el disparo
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-78, HU-79, HU-89
+Cómo se evidencia: Autoescalado en el ambiente de experimentos
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Highest","Escalabilidad","ha","SOLV-171","SOLV-172","SOLV-182","","","","","","","",""
+"Historia de usuario","HA-11 - Absorción con contrapresión de una ráfaga masiva de eventos paramétricos","COMO responsable de la capacidad de siniestros paramétricos,
+CUANDO un proveedor externo de telemetría genera una ráfaga masiva de eventos ante un evento externo,
+DADO QUE la plataforma no controla el ritmo de emisión del proveedor y su capacidad de procesamiento es finita,
+QUIERO QUE el canal de eventos reciba y persista el flujo aplicando contrapresión y acumulando el rezago en almacenamiento duradero,
+PARA no perder eventos que representan obligaciones de pago ciertas de la aseguradora,
+ESTO DEBE SUCEDER: la plataforma absorbe y persiste al menos 1.000.000 de eventos en 10 minutos sin pérdida
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-ESC-03
+Atributo de calidad: Escalabilidad
+Requisito de calidad (caso, sección 6): Evento paramétrico masivo
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Proveedor externo de telemetría
+Estímulo: Genera una ráfaga de eventos paramétricos
+Artefacto: Canal de eventos y su almacenamiento de rezago
+Ambiente: Producción durante un evento externo masivo
+Respuesta: Recibe y persiste el flujo aplicando contrapresión
+Medida de la respuesta: >= 1.000.000 de eventos absorbidos en 10 min
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-32
+Cómo se evidencia: Slice = ingesta stub (ola 3); el millón es spike SBA, no otra HU
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Medium","Escalabilidad","ha","SOLV-125","","","","","","","","","",""
+"Historia de usuario","HA-12 - Procesamiento exactamente una vez del rezago de eventos paramétricos","COMO responsable de la capacidad de siniestros paramétricos,
+CUANDO el canal de eventos entrega el rezago acumulado durante el pico,
+DADO QUE la recuperación posterior al pico reentrega eventos y cada evento dispara un pago automático real,
+QUIERO QUE la capacidad de siniestros paramétricos procese cada evento encolado con semántica idempotente y control de deduplicación,
+PARA pagar todas las indemnizaciones que corresponden, sin pagar ninguna dos veces,
+ESTO DEBE SUCEDER: el 100 % de los eventos encolados se procesa exactamente una vez, sin pérdidas ni pagos duplicados
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-ESC-04
+Atributo de calidad: Escalabilidad
+Requisito de calidad (caso, sección 6): Evento paramétrico masivo
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Canal de eventos
+Estímulo: Entrega el rezago acumulado durante el pico
+Artefacto: Capacidad de siniestros paramétricos
+Ambiente: Producción durante la recuperación posterior al pico
+Respuesta: Procesa cada evento encolado y dispara su pago automático
+Medida de la respuesta: 100 % de los eventos encolados procesados exactamente una vez
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-32, HU-33, HU-34
+Cómo se evidencia: Idempotencia en aceptación de HU-34
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Medium","Escalabilidad","ha","SOLV-125","SOLV-126","SOLV-127","","","","","","","",""
+"Historia de usuario","HA-13 - Aislamiento de carga y cuotas entre socios de distribución","COMO socio de distribución que opera dentro de la cuota que contrate,
+CUANDO otro socio genera un volumen de solicitudes por encima de lo que tiene contratado,
+DADO QUE en producción operan 50 socios de forma concurrente sobre la misma capa de exposición de APIs,
+QUIERO QUE la capa de exposición aplique control de cuotas y aislamiento de carga por socio (bulkhead), conteniendo el exceso en el socio que lo genera,
+PARA que el comportamiento de un tercero no deteriore el servicio que recibo ni el de los demás socios,
+ESTO DEBE SUCEDER: el 100 % de los socios no infractores conserva su p95 mientras el socio infractor queda limitado a su cuota
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-ESC-05
+Atributo de calidad: Escalabilidad
+Requisito de calidad (caso, sección 6): Crecimiento del ecosistema de socios
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Un socio de distribución que excede su cuota
+Estímulo: Genera un volumen de solicitudes por encima de lo contratado
+Artefacto: Capa de exposición de APIs y control de cuotas
+Ambiente: Producción con 50 socios operando de forma concurrente
+Respuesta: Contiene el exceso dentro de la cuota del socio que lo genera
+Medida de la respuesta: El 100 % de los socios no infractores conserva su p95
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-81
+Cómo se evidencia: Producto ola 5; spike SBA si hay cupo
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Escalabilidad","ha","SOLV-174","","","","","","","","","",""
+"Historia de usuario","HA-14 - Redundancia del journey de venta con disponibilidad de 99,97 %","COMO socio de distribución,
+CUANDO ejecuto el recorrido completo de cotización, suscripción y emisión,
+DADO QUE la plataforma opera en producción 24/7 y la venta es la fuente de ingresos del negocio,
+QUIERO QUE las capacidades de cotización, suscripción y emisión estén desplegadas de forma redundante, sin punto único de falla y con degradación controlada,
+PARA poder vender en cualquier momento, sin ventanas en las que mi canal quede fuera de servicio,
+ESTO DEBE SUCEDER: la disponibilidad mensual medida sobre el journey de venta es mayor o igual a 99,97 %
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-DISP-01
+Atributo de calidad: Disponibilidad
+Requisito de calidad (caso, sección 6): Journeys críticos (venta y siniestros)
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Socio de distribución
+Estímulo: Ejecuta el recorrido de cotización, suscripción y emisión
+Artefacto: Capacidades de cotización, suscripción y emisión
+Ambiente: Producción en operación normal 24/7
+Respuesta: Atiende el recorrido completo de venta
+Medida de la respuesta: Disponibilidad mensual >= 99,97 %
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-78, HU-82
+Cómo se evidencia: No ordena SOLV (fuera del alcance LAT/ESC)
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Disponibilidad","ha","SOLV-171","SOLV-175","","","","","","","","",""
+"Historia de usuario","HA-15 - Redundancia y aislamiento del journey de siniestros con 99,97 %","COMO cliente asegurado,
+CUANDO reporto un siniestro y consulto su avance,
+DADO QUE la plataforma opera en producción 24/7 y el siniestro es el momento de verdad de la promesa del seguro,
+QUIERO QUE las capacidades de reporte, evaluación y pago de siniestros estén desplegadas de forma redundante y aisladas de fallos del resto de la plataforma,
+PARA recibir respuesta de la aseguradora justo cuando ocurre el evento que cubre mi póliza,
+ESTO DEBE SUCEDER: la disponibilidad mensual medida sobre el journey de siniestros es mayor o igual a 99,97 %
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-DISP-02
+Atributo de calidad: Disponibilidad
+Requisito de calidad (caso, sección 6): Journeys críticos (venta y siniestros)
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Cliente asegurado
+Estímulo: Reporta un siniestro y consulta su avance
+Artefacto: Capacidades de reporte, evaluación y pago de siniestros
+Ambiente: Producción en operación normal 24/7
+Respuesta: Atiende el recorrido completo de siniestros
+Medida de la respuesta: Disponibilidad mensual >= 99,97 %
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-22, HU-23, HU-24, HU-25, HU-26, HU-27, HU-28, HU-29, HU-30, HU-31, HU-82
+Cómo se evidencia: No ordena SOLV (fuera del alcance LAT/ESC)
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Disponibilidad","ha","SOLV-115","SOLV-116","SOLV-117","SOLV-118","SOLV-119","SOLV-120","SOLV-121","SOLV-122","SOLV-123","SOLV-124","SOLV-175"
+"Historia de usuario","HA-16 - Alta disponibilidad del recaudo de prima con conmutación de pasarela","COMO cliente asegurado,
+CUANDO pago la prima de mi póliza,
+DADO QUE el recaudo es el flujo de entrada de dinero del negocio y depende de pasarelas de cobro externas,
+QUIERO QUE la capacidad de recaudo opere con redundancia y con conmutación entre pasarelas ante la falla de una de ellas,
+PARA que mi póliza no quede en riesgo de perder vigencia por una falla técnica del cobro,
+ESTO DEBE SUCEDER: la disponibilidad mensual del recaudo de prima es mayor o igual a 99,99 %
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-DISP-03
+Atributo de calidad: Disponibilidad
+Requisito de calidad (caso, sección 6): Recaudo y pago de indemnizaciones
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Cliente asegurado
+Estímulo: Paga la prima de su póliza
+Artefacto: Capacidad de recaudo y pasarela de cobro
+Ambiente: Producción en operación normal sobre el flujo de entrada de dinero
+Respuesta: Procesa el cobro y lo confirma al cliente
+Medida de la respuesta: Disponibilidad mensual >= 99,99 % del recaudo
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-15, HU-21
+Cómo se evidencia: Idempotencia del cobro es AC de HU-15
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Disponibilidad","ha","SOLV-108","SOLV-114","","","","","","","","",""
+"Historia de usuario","HA-17 - Alta disponibilidad del pago de indemnizaciones","COMO proceso de indemnización de Solventa,
+CUANDO ordeno el desembolso de una indemnización ya aprobada,
+DADO QUE el pago es el flujo de salida de dinero y su interrupción tiene impacto reputacional y regulatorio directo,
+QUIERO QUE la capacidad de pagos y dispersión de fondos opere con redundancia y reintento seguro ante la falla de una ruta de dispersión,
+PARA cumplir la promesa de indemnización dentro de los tiempos comprometidos con el asegurado y con el regulador,
+ESTO DEBE SUCEDER: la disponibilidad mensual del pago de indemnizaciones es mayor o igual a 99,99 %
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-DISP-04
+Atributo de calidad: Disponibilidad
+Requisito de calidad (caso, sección 6): Recaudo y pago de indemnizaciones
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Proceso de indemnización
+Estímulo: Ordena el desembolso de una indemnización aprobada
+Artefacto: Capacidad de pagos y dispersión de fondos
+Ambiente: Producción en operación normal sobre el flujo de salida de dinero
+Respuesta: Ejecuta el desembolso y lo confirma al beneficiario
+Medida de la respuesta: Disponibilidad mensual >= 99,99 % del pago
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-29, HU-34
+Cómo se evidencia: Stub de pago; pasarela real es HU-21
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Disponibilidad","ha","SOLV-122","SOLV-127","","","","","","","","",""
+"Historia de usuario","HA-18 - Idempotencia de los movimientos monetarios confirmados","COMO responsable de la integridad financiera de la plataforma,
+CUANDO una pasarela de pagos reintenta una operación ya confirmada tras un corte de comunicación,
+DADO QUE la recuperación de fallas de comunicación produce reintentos y respuestas duplicadas sobre operaciones monetarias,
+QUIERO QUE las capacidades de cobros, pagos y conciliación reconozcan la operación mediante una clave de idempotencia y conserven un único movimiento,
+PARA evitar el doble cobro al cliente o el doble pago de una indemnización y mantener exacta la conciliación contable,
+ESTO DEBE SUCEDER: el 100 % de las transacciones confirmadas se aplica exactamente una vez, sin importar cuántos reintentos se reciban
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-DISP-05
+Atributo de calidad: Disponibilidad
+Requisito de calidad (caso, sección 6): Recaudo y pago de indemnizaciones
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Pasarela de pagos
+Estímulo: Reintenta una operación ya confirmada tras un corte de comunicación
+Artefacto: Capacidades de cobros, pagos y conciliación
+Ambiente: Producción durante la recuperación de una falla de comunicación
+Respuesta: Reconoce la operación como ya aplicada y conserva un único movimiento
+Medida de la respuesta: El 100 % de las transacciones confirmadas se aplica exactamente una vez
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-15, HU-29, HU-34
+Cómo se evidencia: Aceptación, no HU extra
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Disponibilidad","ha","SOLV-108","SOLV-122","SOLV-127","","","","","","","",""
+"Historia de usuario","HA-19 - Continuidad del servicio ante la caída de una zona de disponibilidad","COMO responsable de la continuidad operativa de la plataforma,
+CUANDO falla una zona de disponibilidad de la nube,
+DADO QUE los journeys críticos están desplegados en varias zonas de una misma región,
+QUIERO QUE el tráfico se redirija automáticamente a las zonas sanas, con detección de salud y conmutación sin intervención manual,
+PARA que una falla de infraestructura del proveedor de nube no se traduzca en una interrupción visible del negocio,
+ESTO DEBE SUCEDER: la operación de los journeys críticos se restablece desde las zonas sanas con un RTO menor o igual a 10 minutos
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-DISP-06
+Atributo de calidad: Disponibilidad
+Requisito de calidad (caso, sección 6): Caída de una zona de nube
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Infraestructura de nube
+Estímulo: Falla una zona de disponibilidad
+Artefacto: Journeys críticos desplegados en varias zonas
+Ambiente: Falla zonal durante el restablecimiento del servicio
+Respuesta: Reanuda la atención desde las zonas sanas
+Medida de la respuesta: RTO <= 10 minutos
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-78
+Cómo se evidencia: Multi-zona fuera del alcance LAT/ESC
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Disponibilidad","ha","SOLV-171","","","","","","","","","",""
+"Historia de usuario","HA-20 - Continuidad del estado con replicación multizona","COMO responsable de la continuidad operativa de la plataforma,
+CUANDO falla una zona de disponibilidad y debo recuperar el estado del sistema,
+DADO QUE los datos de pólizas, cobros y siniestros se replican entre las zonas de la región,
+QUIERO QUE el estado se recupere desde las réplicas de las zonas sanas con una ventana de pérdida acotada por la estrategia de replicación,
+PARA no perder pólizas emitidas, cobros confirmados ni siniestros reportados durante la falla,
+ESTO DEBE SUCEDER: la recuperación del estado se realiza con un RPO menor o igual a 30 segundos
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-DISP-07
+Atributo de calidad: Disponibilidad
+Requisito de calidad (caso, sección 6): Caída de una zona de nube
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Infraestructura de nube
+Estímulo: Falla una zona de disponibilidad
+Artefacto: Réplicas de datos entre zonas
+Ambiente: Falla zonal durante el restablecimiento del estado
+Respuesta: Recupera el estado desde las réplicas de las zonas sanas
+Medida de la respuesta: RPO <= 30 segundos
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-78
+Cómo se evidencia: Multi-zona fuera del alcance LAT/ESC
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Lowest","Disponibilidad","ha","SOLV-171","","","","","","","","","",""
+"Historia de usuario","HA-21 - Propagación efectiva de la revocación del consentimiento Open Finance","COMO cliente titular de los datos financieros compartidos vía Open Finance,
+CUANDO revoco el consentimiento que habia otorgado para el uso de mis datos,
+DADO QUE la plataforma opera en producción con consentimientos y accesos activos, y varias capacidades consumen esos datos,
+QUIERO QUE la gestión de consentimiento registre la revocación y propague la restricción de acceso a todas las capacidades que usaban esos datos,
+PARA ejercer efectivamente el derecho sobre mis datos y que Solventa cumpla el Decreto 1297/2022 y la CE 004/2024 de la SFC,
+ESTO DEBE SUCEDER: la revocación queda efectiva en todas las capacidades consumidoras en 5 minutos o menos desde su registro
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-SEG-03
+Atributo de calidad: Seguridad
+Requisito de calidad (caso, sección 6): Consentimiento Open Finance
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Cliente
+Estímulo: Revoca el consentimiento otorgado para el uso de sus datos financieros
+Artefacto: Gestión de consentimiento y autorización de acceso a datos
+Ambiente: Producción en operación normal, con consentimientos y accesos activos
+Respuesta: Registra la revocación y restringe el acceso a las capacidades que usaban esos datos
+Medida de la respuesta: Revocación efectiva en <= 5 minutos
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-46, HU-53
+Cómo se evidencia: Después del slice #5
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Seguridad","ha","SOLV-139","SOLV-146","","","","","","","","",""
+"Historia de usuario","HA-22 - Trazabilidad y reconstrucción de las decisiones de suscripción","COMO actuaría responsable de la técnica del portafolio,
+CUANDO debo justificar el precio de una póliza emitida en el pasado,
+DADO QUE las reglas de rating y las fuentes de datos ya cambiaron desde el momento de la emisión,
+QUIERO QUE el motor de rating y suscripción registre cada decisión con su linaje completo (versión de reglas, señales de entrada y resultado) de forma inmutable,
+PARA poder reconstruir y defender técnicamente cualquier precio emitido ante una auditoría,
+ESTO DEBE SUCEDER: el 100 % de las decisiones de suscripción es reconstruible con las reglas y señales vigentes al momento de la decisión
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-SEG-04
+Atributo de calidad: Seguridad
+Requisito de calidad (caso, sección 6): Explicabilidad y auditoría de decisiones
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Actuaría
+Estímulo: Exige justificar el precio de una póliza emitida
+Artefacto: Motor de rating y suscripción, y registro de decisiones
+Ambiente: Auditoría posterior con reglas y fuentes ya cambiadas
+Respuesta: Reconstruye la decisión con las reglas y señales vigentes al momento
+Medida de la respuesta: 100 % de las decisiones de suscripción reconstruibles
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-14
+Cómo se evidencia: Ola 3 (no bloquea p95 de emisión)
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Seguridad","ha","SOLV-107","","","","","","","","","",""
+"Historia de usuario","HA-23 - Detección y bloqueo de patrones anómalos de tráfico sobre las APIs","COMO responsable de la operación de seguridad de la plataforma,
+CUANDO un actor malicioso externo genera un patron anómalo de solicitudes sobre las APIs públicas,
+DADO QUE la plataforma está expuesta a socios por internet y el tráfico legítimo circula de forma concurrente durante el ataque,
+QUIERO QUE la capa de exposición detecte la anomalía de tráfico y bloquee el origen infractor de forma automática,
+PARA sostener el servicio para los socios legítimos y evitar el abuso de las APIs de cotización,
+ESTO DEBE SUCEDER: el bloqueo del origen infractor ocurre en 1 segundo o menos desde el inicio del patron anómalo, sin afectar el tráfico legítimo
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-SEG-07
+Atributo de calidad: Seguridad
+Requisito de calidad (caso, sección 6): Ataque o fraude en línea
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Actor malicioso externo
+Estímulo: Genera un patron anómalo de solicitudes
+Artefacto: Capa de exposición de APIs y detección de anomalías de tráfico
+Ambiente: Producción bajo ataque, con tráfico legítimo concurrente
+Respuesta: Bloquea el origen infractor y mantiene el servicio para el tráfico legítimo
+Medida de la respuesta: Bloqueo en <= 1 segundo desde el inicio del patron
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-74, HU-75, HU-76, HU-77, HU-81
+Cómo se evidencia: Gateway; cuota es ola 5
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Seguridad","ha","SOLV-167","SOLV-168","SOLV-169","SOLV-170","SOLV-174","","","","","",""
+"Historia de usuario","HA-24 - Retención con traza completa de los siniestros marcados por fraude","COMO responsable de prevención de fraude,
+CUANDO un actor malicioso con una cuenta comprometida reporta un siniestro simulado,
+DADO QUE la plataforma paga siniestros de forma automática y el fraude ingresa por el mismo canal que los casos legítimos,
+QUIERO QUE el motor de detección de fraude retenga el caso para revisión manual antes de cualquier pago y conserve el registro completo del intento,
+PARA evitar el pago de siniestros fraudulentos y conservar la evidencia necesaria para la investigación,
+ESTO DEBE SUCEDER: el 100 % de los casos marcados por el motor de fraude queda retenido con traza completa del intento
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-SEG-08
+Atributo de calidad: Seguridad
+Requisito de calidad (caso, sección 6): Ataque o fraude en línea
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Actor malicioso con una cuenta comprometida
+Estímulo: Reporta un siniestro simulado
+Artefacto: Capacidad de siniestros y motor de detección de fraude
+Ambiente: Producción bajo intento de fraude
+Respuesta: Retiene el caso para revisión manual y conserva el registro del intento
+Medida de la respuesta: El 100 % de los casos marcados por el motor de fraude queda retenido con traza completa
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-26, HU-27, HU-28, HU-29, HU-30
+Cómo se evidencia: Auditoría en aceptación de HU-27
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Seguridad","ha","SOLV-119","SOLV-120","SOLV-121","SOLV-122","SOLV-123","","","","","",""
+"Historia de usuario","HA-25 - Puntos de extensión para la incorporación de un nuevo ramo de seguro","COMO equipo de desarrollo de Solventa,
+CUANDO implemento un nuevo ramo de seguro sobre la plataforma en producción,
+DADO QUE la evolución del portafolio es planificada y el cambio ocurre en tiempo de desarrollo sobre un sistema en operación,
+QUIERO QUE la plataforma exponga puntos de extensión explicitos para producto, rating y suscripción, de modo que el nuevo ramo se implemente sin tocar el resto del sistema,
+PARA que el lanzamiento de nuevos ramos no requiera intervenir capacidades transversales ni introduzca riesgo de regresión,
+ESTO DEBE SUCEDER: el 100 % de los archivos modificados para incorporar el nuevo ramo pertenece a los módulos de producto y rating
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-MOD-01
+Atributo de calidad: Facilidad de modificación
+Requisito de calidad (caso, sección 6): Nuevo ramo de seguro
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Equipo de desarrollo
+Estímulo: Implementa un nuevo ramo sobre la plataforma en producción
+Artefacto: Módulos de producto, rating y suscripción
+Ambiente: Evolución planificada, en tiempo de desarrollo
+Respuesta: Confina la implementación a los puntos de extensión previstos
+Medida de la respuesta: El 100 % de los archivos modificados pertenece a los módulos de producto y rating
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-1
+Cómo se evidencia: Un ramo en MVP; extensión después
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Modificabilidad","ha","SOLV-94","","","","","","","","","",""
+"Historia de usuario","HA-26 - Externalización y versionamiento de las reglas de precio del motor de rating","COMO actuaría responsable de la tarifa de los productos,
+CUANDO ajusto la fórmula de precio de un producto,
+DADO QUE existen pólizas vigentes emitidas bajo las reglas anteriores y la plataforma opera con normalidad,
+QUIERO QUE el motor de rating externalice las reglas de precio de manera que el cambio se aplique de forma contenida y versionada,
+PARA responder a la competencia y a la siniestralidad con la velocidad que exige el negocio,
+ESTO DEBE SUCEDER: el 100 % del cambio se despliega sin redesplegar componentes ajenos al motor de rating
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-MOD-03
+Atributo de calidad: Facilidad de modificación
+Requisito de calidad (caso, sección 6): Cambio en reglas de rating/suscripción
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Actuaría
+Estímulo: Ajusta la fórmula de precio de un producto
+Artefacto: Motor de rating
+Ambiente: Operación normal, con pólizas vigentes emitidas bajo las reglas anteriores
+Respuesta: Aplica la fórmula nueva de forma contenida en el motor de rating
+Medida de la respuesta: El 100 % del cambio se despliega sin redesplegar componentes ajenos al motor de rating
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-4
+Cómo se evidencia: Motor de rating
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Modificabilidad","ha","SOLV-97","","","","","","","","","",""
+"Historia de usuario","HA-27 - Contención del cambio de la política de aceptación de riesgo","COMO actuaría responsable de la política de aceptación de riesgo,
+CUANDO ajusto la política de aceptación de riesgo del portafolio,
+DADO QUE existen pólizas vigentes emitidas bajo las reglas anteriores y la plataforma opera con normalidad,
+QUIERO QUE el motor de decisión de suscripción externalice la política de aceptación de modo que el cambio quede contenido y versionado,
+PARA ajustar el apetito de riesgo sin depender de un ciclo completo de desarrollo y despliegue de la plataforma,
+ESTO DEBE SUCEDER: el 100 % del cambio se despliega sin redesplegar componentes ajenos al motor de suscripción
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-MOD-04
+Atributo de calidad: Facilidad de modificación
+Requisito de calidad (caso, sección 6): Cambio en reglas de rating/suscripción
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Actuaría
+Estímulo: Ajusta la política de aceptación de riesgo
+Artefacto: Motor de decisión de suscripción
+Ambiente: Operación normal, con pólizas vigentes emitidas bajo las reglas anteriores
+Respuesta: Aplica la política nueva de forma contenida en el motor de suscripción
+Medida de la respuesta: El 100 % del cambio se despliega sin redesplegar componentes ajenos al motor de suscripción
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-13
+Cómo se evidencia: Decisión automática
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Modificabilidad","ha","SOLV-106","","","","","","","","","",""
+"Historia de usuario","HA-28 - Encapsulamiento de proveedores externos tras adaptadores sustituibles","COMO equipo de arquitectura e integraciones,
+CUANDO sustituyo un proveedor externo por otro,
+DADO QUE el sistema está en producción y varias capacidades internas consumen la información de ese proveedor,
+QUIERO QUE la integración esté encapsulada tras una interfaz publicada estable (adaptador y capa anticorrupción), de modo que solo se reimplemente el adaptador,
+PARA negociar y rotar proveedores sin que ello implique un cambio estructural de la plataforma,
+ESTO DEBE SUCEDER: el 100 % del cambio queda contenido en el módulo de integración, sin modificar los consumidores internos
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-MOD-05
+Atributo de calidad: Facilidad de modificación
+Requisito de calidad (caso, sección 6): Reemplazo de un proveedor
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Equipo de arquitectura e integraciones
+Estímulo: Sustituye un proveedor externo por otro
+Artefacto: Módulo de integración con proveedores externos
+Ambiente: Tiempo de desarrollo, con el sistema en producción
+Respuesta: Reimplementa el adaptador conservando la interfaz publicada
+Medida de la respuesta: El 100 % del cambio queda contenido en el módulo de integración
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-5, HU-54, HU-88
+Cómo se evidencia: Política de stubs
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Modificabilidad","ha","SOLV-98","SOLV-147","SOLV-181","","","","","","","",""
+"Historia de usuario","HA-29 - Alta de socios embebidos por configuración declarativa","COMO equipo de plataforma,
+CUANDO ejecuto el alta de un socio de distribución nuevo,
+DADO QUE hay socios existentes ya operando en producción y la expansión comercial exige altas frecuentes,
+QUIERO QUE el alta se resuelva mediante un catálogo declarativo de configuración de socios sobre contratos públicos de API estables,
+PARA que la incorporación de socios escale sin quedar limitada por la capacidad del equipo de desarrollo,
+ESTO DEBE SUCEDER: el 100 % del alta de un socio nuevo se resuelve por configuración, sin modificar código ni desplegar la plataforma
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-INT-01
+Atributo de calidad: Facilidad de integración
+Requisito de calidad (caso, sección 6): Alta de un nuevo socio embebido
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Equipo de plataforma
+Estímulo: Ejecuta el alta de un socio nuevo
+Artefacto: Contratos públicos de API y catálogo de configuración de socios
+Ambiente: Expansión comercial, con socios existentes ya operando
+Respuesta: Habilita al socio a partir de configuración declarativa
+Medida de la respuesta: El 100 % del alta se resuelve por configuración, sin modificar código
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-2
+Cómo se evidencia: Catálogo embebido
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Integrabilidad","ha","SOLV-95","","","","","","","","","",""
+"Historia de usuario","HA-30 - Modelo canónico y adaptadores para nuevas fuentes de Open Data/Open Finance","COMO equipo de plataforma que incorpora un nuevo proveedor de datos externo,
+CUANDO incorporo una nueva fuente de datos al perfilamiento,
+DADO QUE existen consumidores del perfil ya en producción y cada fuente trae su propio esquema y semántica,
+QUIERO QUE un adaptador traduzca la fuente al modelo canónico interno, aislando a los consumidores del formato del proveedor,
+PARA enriquecer el perfilamiento con nuevas fuentes sin propagar el costo del cambio a toda la plataforma,
+ESTO DEBE SUCEDER: el 100 % de los consumidores existentes del perfil continua operando sin modificación
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-INT-03
+Atributo de calidad: Facilidad de integración
+Requisito de calidad (caso, sección 6): Nueva fuente de Open Data/Open Finance
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Nuevo proveedor de datos externo
+Estímulo: Se incorpora al perfilamiento
+Artefacto: Capa de adaptadores y modelo canónico interno
+Ambiente: Expansión del ecosistema de datos, con consumidores del perfil ya en producción
+Respuesta: Traduce la fuente al modelo canónico detras de un adaptador
+Medida de la respuesta: El 100 % de los consumidores existentes continua operando sin modificación
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-54, HU-55
+Cómo se evidencia: Modelo interno, no el API del banco
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Integrabilidad","ha","SOLV-147","SOLV-148","","","","","","","","",""
+"Historia de usuario","HA-31 - Versionamiento compatible de los contratos de API multicanal","COMO equipo de plataforma,
+CUANDO publico una evolución de los contratos de API consumidos por web, móvil y socios,
+DADO QUE en producción coexisten versiones distintas de clientes desplegadas simultáneamente y las apps moviles no se actualizan al mismo ritmo,
+QUIERO QUE exista una política de versionamiento y compatibilidad hacia atrás que permita publicar la nueva versión manteniendo operativa la anterior,
+PARA evolucionar la plataforma sin tener que coordinar despliegues simultaneos con todos los canales y socios,
+ESTO DEBE SUCEDER: el 100 % de los clientes no modificados continua operando sin requerir redespliegue
+
+------------------------------------------------------------
+ESCENARIO DE CALIDAD ASOCIADO
+------------------------------------------------------------
+ID del escenario: EC-INT-04
+Atributo de calidad: Facilidad de integración
+Requisito de calidad (caso, sección 6): Cliente web y móvil sobre la misma API
+Prioridad: (A,A) - Clasificado como ASR
+
+Fuente: Equipo de plataforma
+Estímulo: Publica una evolución compatible de las APIs de la plataforma
+Artefacto: Contratos de API consumidos por web, móvil y socios
+Ambiente: Producción con versiones distintas de clientes desplegadas simultáneamente
+Respuesta: Publica la nueva versión manteniendo operativa la anterior
+Medida de la respuesta: El 100 % de los clientes no modificados continua operando sin requerir redespliegue
+
+------------------------------------------------------------
+HUs QUE HABILITAN EL SLICE
+------------------------------------------------------------
+HU-72, HU-73, HU-88
+Cómo se evidencia: Pact en aceptación de HU-88
+
+En Jira: cada HU listada se vincula a esta HA como trabajo relacionado (Link Relates), no como bloqueo. La HA se evidencia sobre esas HU; no se implementa como producto.","Low","Integrabilidad","ha","SOLV-165","SOLV-166","SOLV-181","","","","","","","",""
