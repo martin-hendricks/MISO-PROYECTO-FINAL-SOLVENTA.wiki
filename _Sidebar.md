@@ -79,9 +79,8 @@
 - [Ambiente cloud para backend](Estrategia-de-pruebas#44-ambiente-cloud-para-backend-herramientas-de-test)
 
 ### 🗂️ Plan de trabajo y tablero
-- [Inventario Jira](Backlog-Jira)
-- [SOLV — producto](Backlog-Jira#solv--solventa)
-- [SA — entregables](Backlog-Jira#sa--solventa--trabajo-equipo-entregables)
+- [SOLV — producto](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
+- [SA — entregables](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=Sprint%20%3D%204&groupBy=none)
 
 ### 🎥 Showcase
 > Video con evidencias
