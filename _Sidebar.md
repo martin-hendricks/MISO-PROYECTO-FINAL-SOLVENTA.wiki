@@ -66,6 +66,7 @@
 - [Historias web, móvil y núcleo (SOLV)](Backlog-refinado-semana-3#historias-de-usuario-solv)
 - [Priorización HA ↔ HU](Backlog-refinado-semana-3#priorización)
 - [Historias de arquitectura (HA-01–HA-31)](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/list/VRpONxy?jql=project%20%3D%20SOLV%20ORDER%20BY%20cf%5B10019%5D%20ASC)
+- [Velocidad de Equipo](Velocidad-Equipo)
 
 ### 🧪 Documento de estrategia de pruebas
 - [Componentes a probar](Estrategia-de-pruebas#14-funcionalidades-core-y-componentes-a-probar)
