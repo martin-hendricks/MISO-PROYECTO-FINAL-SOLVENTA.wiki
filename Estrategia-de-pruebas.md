@@ -64,6 +64,7 @@ Los experimentos de arquitectura de la [Sec. 3](#3-tipos-de-pruebas) ejercitan e
 | `API Gateway (socios)`, `ms-socios` | [PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility) |
 | `ms-consentimiento` | [PS-02](#ps-02-propagación-de-revocación-de-consentimiento) |
 | `BFF Movil` / cliente Kotlin | [PD-03](#pd-03-tolerancia-a-desconexión-del-cliente-modo-offline) |
+| Cliente web (AngularJS) / cliente móvil (Compose) | [PL-01](#pl-01-localización-de-moneda-fecha-y-textos-en-los-canales-de-cliente) |
 
 ### 1.5. Diagrama de arquitectura
 
@@ -100,6 +101,7 @@ Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rú
 - Diseñar, pero no usar para ordenar el corte LAT/ESC, las pruebas de privacy & security by design y aislamiento entre socios ([PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento))
 - Confirmar con GUI que web y móvil **comparten el núcleo** pero no son la misma interfaz redimensionada: cobertura total vs subconjunto + nativo
 - Verificar contratos estables entre canales y núcleo ([PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility), aceptación de HU-88) y bajo acoplamiento del motor de rating ([PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating))
+- Verificar que los canales web y móvil resuelven textos, moneda y fecha por locale sin tocar el núcleo, en línea con el [Objetivo 3](Hoja-de-trabajo#objetivo-3) de expansión a México, Chile y Perú ([PL-01](#pl-01-localización-de-moneda-fecha-y-textos-en-los-canales-de-cliente))
 
 ### 2.2. Duración de la iteración de pruebas
 
@@ -180,8 +182,9 @@ Asignación de las 256 h del presupuesto (Sec. 2.3) a las actividades de la Sec.
 | | Integración y contrato (API / BFF Socios / BFF Web) | 8 | John Guerrero |
 | | Pruebas E2E (núcleo + canal socio y web) | 14 | John Guerrero |
 | | Validación de datos | 10 | John Guerrero |
-| | Pruebas de GUI (web; paridad móvil si hay consulta de oferta) | 6 | John Guerrero |
+| | Pruebas de GUI (web; paridad móvil si hay consulta de oferta) | 3 | John Guerrero |
 | | Experimentos de arquitectura [PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio) | 8 | John Guerrero |
+| | Experimento [PL-01](#pl-01-localización-de-moneda-fecha-y-textos-en-los-canales-de-cliente) (internacionalización) | 3 | John Guerrero |
 | | Análisis de resultados | 4 | John Guerrero |
 | Suscripción, emisión y perfilamiento de vida hipotecario | Pruebas exploratorias (web y móvil) | 6 | Mauricio Rodriguez |
 | | Pruebas unitarias (núcleo compartido) | 8 | Mauricio Rodriguez |
@@ -232,6 +235,7 @@ Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta es
 | PS-01 … PS-02 | Seguridad / escalabilidad | HA-13, HA-21, HA-23 | Seguridad |
 | PI-01 | Integrabilidad | HA-31; HU-88 instala Pact en el MVP | Automáticas (contrato) |
 | PM-01 | Modificabilidad | HA-26 | Automáticas (módulo) |
+| PL-01 | Internacionalización (localización de canales) | Objetivo 3 — expansión a México, Chile y Perú ([Hoja de trabajo](Hoja-de-trabajo#objetivo-3)); HU-10, HU-11 (cotización web/móvil) | Automáticas (i18n) |
 
 Las herramientas de carga, caos y contrato se eligen en la Sec. 4 ([framework de pruebas](#41-framework-para-pruebas) / EDT 3.4.1). Las [tecnologías](Vision-de-arquitectura#tecnologías-a-utilizar-para-el-desarrollo-y-operación-del-producto) de producto (Python, nube elástica, AngularJS/TypeScript, Android Kotlin / Jetpack Compose) son el sistema bajo prueba.
 
@@ -384,6 +388,27 @@ Garantizan protección de datos, mínimo privilegio y cumplimiento normativo (Le
 
 ---
 
+### 3.6. Pruebas de internacionalización (i18n / l10n)
+
+Validan que la capa de presentación (web y móvil) esté preparada para la expansión a México, Chile y Perú ([Objetivo 3](Hoja-de-trabajo#objetivo-3) de la hoja de trabajo), sin tocar el núcleo (Python), que es agnóstico de idioma y solo maneja moneda y locale como datos.
+
+#### PL-01: Localización de moneda, fecha y textos en los canales de cliente
+
+- **Historias asociadas:** [Objetivo 3](Hoja-de-trabajo#objetivo-3) (expansión a México, Chile y Perú); HU-10 (cotización web) y HU-11 (cotización móvil) del [backlog refinado](Backlog-refinado-semana-3#e1--cotización-embebida), por ser las primeras pantallas que muestran prima y moneda al cliente.
+- **Objetivo:** Verificar que ningún texto, formato de fecha, número o moneda queda *hardcodeado* en un locale único (`es-CO`), y que el cambio de locale no requiere modificar el núcleo de cotización.
+- **Precondiciones:** Catálogo de recursos de idioma cargado para al menos dos locales (`es-CO` y `es-MX` o `es-CL`/`es-PE`); el backend entrega `prima` y `moneda` como datos (ya lo hace HU-6), no como texto formateado.
+- **Estímulo:** Cambiar el locale del cliente (web: selector de idioma/región; móvil: configuración de idioma del dispositivo) y repetir el recorrido de cotización.
+- **Respuesta esperada / medida:**
+  - El 100 % de los textos visibles en pantalla proviene del catálogo de recursos del locale activo (cero cadenas literales en el código de presentación).
+  - Montos se formatean con el símbolo y separador decimal/miles del locale (ej. `$1.234,56` en `es-CO` vs. `$1,234.56` en otro locale) sin cambios en el backend.
+  - Fechas se formatean según el locale (dd/mm/aaaa vs. mm/dd/aaaa) sin cambios en el backend.
+  - Cambiar de locale no dispara ningún redespliegue ni cambio en `ms-cotizacion` (coherente con [HA-25](Backlog-refinado-semana-3#modificabilidad-ha-25ha-28)).
+- **Tecnologías asociadas:** Web — `@angular/localize` o `ngx-translate` sobre AngularJS/TypeScript, verificado con Karma. Móvil — recursos `strings.xml`/`plurals.xml` por locale sobre Android Kotlin/Jetpack Compose, verificado con JUnit + Compose UI Test (`LocalConfiguration` de prueba).
+- **Interpretación:** Catálogo completo + formato correcto de moneda/fecha por locale evidencia que el canal está listo para la expansión regional del Objetivo 3. Cadenas o formatos fijos en el código de presentación, o cualquier cambio requerido en el núcleo, indican acoplamiento del idioma/región a la lógica de negocio.
+- **Esfuerzo asociado:** 3 h — John Guerrero (repartido: 1.5 h validación web, 1.5 h validación móvil).
+
+---
+
 ## 4. Frameworks y ambientes
 
 ### 4.1. Framework para pruebas
@@ -417,13 +442,21 @@ Para confirmar que AngularJS y Android (Jetpack Compose) no son simplemente la m
 - **Herramienta:** Resemble.js o BackstopJS.
 - **Justificación:** Capturará los árboles de pintado y la jerarquía de los componentes, fallando la prueba si el umbral de diferencia visual supera lo definido en nuestra línea base.
 
+#### 5. Pruebas de Internacionalización (i18n / l10n)
+
+Para el experimento [PL-01](#pl-01-localización-de-moneda-fecha-y-textos-en-los-canales-de-cliente), alineado con el [Objetivo 3](Hoja-de-trabajo#objetivo-3) (expansión a México, Chile y Perú):
+
+- **Herramienta:** `@angular/localize` / `ngx-translate` en el canal web; recursos `strings.xml` por locale + JUnit/Compose UI Test en el canal móvil.
+- **Justificación:** Ambas herramientas permiten activar un locale de prueba distinto al de desarrollo (`es-CO`) sin tocar el núcleo Python, verificando que textos, moneda y fecha se resuelven por catálogo de recursos y no quedan fijos en el código de presentación.
+
 ### 4.2. Framework para el componente web
 
 El cliente web se desarrolla en **AngularJS** con **TypeScript**. El stack de pruebas del canal web es:
 
 - **E2E / BDD:** Cucumber, con escenarios escritos en **Gherkin** (`Given` / `When` / `Then`), alineado con los lineamientos de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización). Cubre cada recorrido crítico que tenga historia web `mvp`: venta asistida, suscripción/emisión, back-office de siniestros, perfilamiento y comandos/reportes internos de póliza. Tableros y panel de socios se prueban cuando entren las HU `post-mvp`.
 - **Unitarias:** pruebas unitarias de **AngularJS** y **TypeScript**, ejecutadas con **Karma** (cobertura de sentencias y ramas de la lógica de presentación, componentes y servicios del cliente).
-- **Justificación:** Cucumber acerca el lenguaje de negocio a los recorridos web sin acoplar los scripts a localizadores. Karma es el *test runner* del canal AngularJS/TypeScript en CI, de modo que las unitarias del cliente se ejecutan de forma aislada del núcleo Python.
+- **Internacionalización:** **`@angular/localize`** (o `ngx-translate`) como framework de i18n, con catálogo de recursos por locale (`es-CO`, `es-MX`, `es-CL`, `es-PE`). Se prueba con Karma ([PL-01](#pl-01-localización-de-moneda-fecha-y-textos-en-los-canales-de-cliente)): cero cadenas literales en componentes, formato de moneda y fecha resuelto por `Intl`/pipes de Angular según el locale activo.
+- **Justificación:** Cucumber acerca el lenguaje de negocio a los recorridos web sin acoplar los scripts a localizadores. Karma es el *test runner* del canal AngularJS/TypeScript en CI, de modo que las unitarias del cliente y las de i18n se ejecutan de forma aislada del núcleo Python.
 
 ### 4.3. Framework para el componente móvil
 
@@ -431,7 +464,8 @@ El cliente móvil se desarrolla en **Android (Kotlin)** con **Jetpack Compose**.
 
 - **E2E:** **JUnit E2E** para Jetpack Compose (`createAndroidComposeRule` / Compose UI Test). En el MVP cubre cotización, aceptación/póliza, aviso de siniestro con foto y geoetiqueta, conservación de evidencia sin red, paramétrico, perfilamiento y avisos del ciclo de vida. Biometría, billetera offline, mapa, asistencia y escaneo quedan `post-mvp`.
 - **Unitarias:** **JUnit** para pruebas unitarias de Kotlin (lógica de presentación, cola local e idempotencia; billetera y sincronización cuando entren HU-51/HU-52), independientes de emulador cuando no hay UI.
-- **Justificación:** JUnit es el *runner* nativo de Android. Las APIs de prueba de Compose validan la UI declarativa con semántica y *test tags*, sin `xpath`/`css` ni esperas estáticas, coherente con POM y *dynamic waits* de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización).
+- **Internacionalización:** recursos de Android por locale (`res/values-es-rMX`, `res/values-es-rCL`, `res/values-es-rPE`, `strings.xml`/`plurals.xml`) como framework de i18n. Se prueba con Compose UI Test forzando `LocalConfiguration` a cada locale ([PL-01](#pl-01-localización-de-moneda-fecha-y-textos-en-los-canales-de-cliente)): cero cadenas fijas en Composables, formato de moneda y fecha resuelto por `NumberFormat`/`DateFormat` según el locale activo.
+- **Justificación:** JUnit es el *runner* nativo de Android. Las APIs de prueba de Compose validan la UI declarativa con semántica y *test tags*, sin `xpath`/`css` ni esperas estáticas, coherente con POM y *dynamic waits* de la [Sec. 2.6](#26-patrones-y-lineamientos-de-automatización); el mismo mecanismo de *test tags* verifica que los recursos de idioma correctos se renderizan por locale.
 
 ### 4.4. Ambiente cloud para backend, herramientas de test
 
