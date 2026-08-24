@@ -469,4 +469,17 @@ El cliente móvil se desarrolla en **Android (Kotlin)** con **Jetpack Compose**.
 
 ### 4.4. Ambiente cloud para backend, herramientas de test
 
-Pendiente de implementación mediante **HU-89 · Ambiente cloud de experimentos**. Debe ser distinto del despliegue mínimo de HU-78, permitir ejecutar K6 o JMeter contra cotización y soportar primero PR-01; después podrá reutilizarse para PR-02 y PR-03. La configuración concreta (proveedor, tamaño, límites y costo) se documentará con la evidencia de HU-89, sin asumir capacidad no aprovisionada.
+**Proveedor:** **AWS**, coherente con la [restricción de nube pública](Hoja-de-trabajo#restricciones-de-tecnología) y con la fortaleza del equipo en Terraform/AWS (Mauricio, Juan, Martin — ver [Story point estimate](Backlog-refinado-semana-3#story-point-estimate)). Es el mismo proveedor de HU-78 (red y clúster mínimo), de modo que ambos ambientes comparten patrón de IaC.
+
+**Ambiente de experimentos (HU-89), distinto del despliegue mínimo de HU-78:**
+
+| Elemento | Definición |
+| --- | --- |
+| Cómputo | ECS Fargate (o EC2 `t3.medium`) para `ms-cotizacion`, con autoescalado de 1 a 4 nodos |
+| Red | VPC dedicada de pruebas, aislada del ambiente mínimo de HU-78, provisionada con Terraform |
+| Base de datos | RDS Postgres `db.t3.micro`, o contenedor efímero si el experimento no requiere persistencia real |
+| Aprovisionamiento | 100 % IaC (Terraform), destructible después de cada corrida — sin infraestructura permanente fuera de los experimentos |
+| Costo | Créditos académicos de AWS; sin gasto fijo declarado al no mantenerse el ambiente encendido entre corridas |
+| Herramientas de test | **K6** (o JMeter) apuntando a `ms-cotizacion` para [PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio); el mismo ambiente se reutiliza después para [PR-02](#pr-02-presupuesto-de-latencia-en-perfilamiento-complejo) y [PR-03](#pr-03-ingesta-masiva-paramétrica-contrapresión) |
+
+**Justificación:** un ambiente separado del despliegue mínimo evita que la carga de K6/JMeter contamine la evidencia funcional de HU-78, y el autoescalado acotado (1→4 nodos) es suficiente para ejercitar el umbral de 60 s de [HA-10](Backlog-refinado-semana-3#escalabilidad-ha-09ha-13) sin sobredimensionar el gasto de créditos académicos. La ejecución y evidencia concreta (capturas de autoescalado, resultados de K6) se registra como parte de **HU-89 · Ambiente cloud de experimentos** en el tablero SOLV.
