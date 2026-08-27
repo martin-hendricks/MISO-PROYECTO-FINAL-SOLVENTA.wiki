@@ -250,11 +250,11 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | Elemento | Definición |
 |---|---|
 | **Fuente** | Socio de distribución |
-| **Estímulo** | Lanza una campaña que multiplica el tráfico por 100 |
+| **Estímulo** | Lanza una campaña que multiplica el tráfico por 100x |
 | **Artefacto** | Capacidad de cotización y su infraestructura elástica |
 | **Ambiente** | Producción durante un pico comercial inducido |
 | **Respuesta** | Sostiene el caudal completo de cotizaciones |
-| **Medida** | **De 500 a 50.000 cotizaciones/min sostenidas durante 30 min consecutivos** |
+| **Medida** | **Escalar de 500 a 50.000 cotizaciones/min conservando el p95 (autoescalado ≤ 60 s).** |
 | **Prioridad** | (A,A) — ASR |
 
 #### EC-ESC-02 — Reacción del autoescalado
@@ -266,7 +266,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Artefacto** | Controlador de autoescalado de la capacidad de cotización |
 | **Ambiente** | Producción durante la rampa inicial de la campaña |
 | **Respuesta** | Incorpora la capacidad adicional al balanceo |
-| **Medida** | **Capacidad ampliada disponible ≤ 60 s desde el disparo** |
+| **Medida** | **Capacidad ampliada disponible en ≤ 60 s desde el disparo, conservando el p95 de las transacciones.** |
 | **Prioridad** | (A,A) — ASR |
 
 ### Evento paramétrico masivo
@@ -280,24 +280,12 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Artefacto** | Canal de eventos y su almacenamiento de rezago |
 | **Ambiente** | Producción durante un evento externo masivo |
 | **Respuesta** | Recibe y persiste el flujo aplicando contrapresión |
-| **Medida** | **≥ 1.000.000 de eventos absorbidos en 10 min** |
-| **Prioridad** | (A,A) — ASR |
-
-#### EC-ESC-04 — Procesamiento íntegro
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Canal de eventos |
-| **Estímulo** | Entrega el rezago acumulado durante el pico |
-| **Artefacto** | Capacidad de siniestros paramétricos |
-| **Ambiente** | Producción durante la recuperación posterior al pico |
-| **Respuesta** | Procesa cada evento encolado y dispara su pago automático |
-| **Medida** | **100 % de los eventos encolados procesados exactamente una vez** |
+| **Medida** | **Absorber ≥ 1.000.000 de eventos en 10 min con contrapresión y sin pérdida.** |
 | **Prioridad** | (A,A) — ASR |
 
 ### Crecimiento del ecosistema de socios
 
-#### EC-ESC-05 — Aislamiento de carga entre socios
+#### EC-ESC-04 — Aislamiento de carga entre socios
 
 | Elemento | Definición |
 |---|---|
@@ -309,127 +297,7 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Medida** | **El 100 % de los socios no infractores conserva su p95** |
 | **Prioridad** | (A,A) — ASR |
 
-## 6.3 Disponibilidad
-
-### Journeys críticos (venta y siniestros)
-
-#### EC-DISP-01 — Journey de venta
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Socio de distribución |
-| **Estímulo** | Ejecuta el recorrido de cotización, suscripción y emisión |
-| **Artefacto** | Capacidades de cotización, suscripción y emisión |
-| **Ambiente** | Producción en operación normal 24/7 |
-| **Respuesta** | Atiende el recorrido completo de venta |
-| **Medida** | **Disponibilidad mensual ≥ 99,97 %** |
-| **Prioridad** | (A,A) — ASR |
-
-#### EC-DISP-02 — Journey de siniestros
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Cliente asegurado |
-| **Estímulo** | Reporta un siniestro y consulta su avance |
-| **Artefacto** | Capacidades de reporte, evaluación y pago de siniestros |
-| **Ambiente** | Producción en operación normal 24/7 |
-| **Respuesta** | Atiende el recorrido completo de siniestros |
-| **Medida** | **Disponibilidad mensual ≥ 99,97 %** |
-| **Prioridad** | (A,A) — ASR |
-
-### Recaudo y pago de indemnizaciones
-
-#### EC-DISP-03 — Recaudo de prima
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Cliente asegurado |
-| **Estímulo** | Paga la prima de su póliza |
-| **Artefacto** | Capacidad de recaudo y pasarela de cobro |
-| **Ambiente** | Producción en operación normal sobre el flujo de entrada de dinero |
-| **Respuesta** | Procesa el cobro y lo confirma al cliente |
-| **Medida** | **Disponibilidad mensual ≥ 99,99 %** del recaudo |
-| **Prioridad** | (A,A) — ASR |
-
-#### EC-DISP-04 — Pago de indemnización
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Proceso de indemnización |
-| **Estímulo** | Ordena el desembolso de una indemnización aprobada |
-| **Artefacto** | Capacidad de pagos y dispersión de fondos |
-| **Ambiente** | Producción en operación normal sobre el flujo de salida de dinero |
-| **Respuesta** | Ejecuta el desembolso y lo confirma al beneficiario |
-| **Medida** | **Disponibilidad mensual ≥ 99,99 %** del pago |
-| **Prioridad** | (A,A) — ASR |
-
-#### EC-DISP-05 — Idempotencia del movimiento confirmado
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Pasarela de pagos |
-| **Estímulo** | Reintenta una operación ya confirmada tras un corte de comunicación |
-| **Artefacto** | Capacidades de cobros, pagos y conciliación |
-| **Ambiente** | Producción durante la recuperación de una falla de comunicación |
-| **Respuesta** | Reconoce la operación como ya aplicada y conserva un único movimiento |
-| **Medida** | **El 100 % de las transacciones confirmadas se aplica exactamente una vez** |
-| **Prioridad** | (A,A) — ASR |
-
-### Caída de una zona de nube
-
-#### EC-DISP-06 — Continuidad del servicio
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Infraestructura de nube |
-| **Estímulo** | Falla una zona de disponibilidad |
-| **Artefacto** | Journeys críticos desplegados en varias zonas |
-| **Ambiente** | Falla zonal durante el restablecimiento del servicio |
-| **Respuesta** | Reanuda la atención desde las zonas sanas |
-| **Medida** | **RTO ≤ 10 minutos** |
-| **Prioridad** | (A,A) — ASR |
-
-#### EC-DISP-07 — Continuidad del estado
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Infraestructura de nube |
-| **Estímulo** | Falla una zona de disponibilidad |
-| **Artefacto** | Réplicas de datos entre zonas |
-| **Ambiente** | Falla zonal durante el restablecimiento del estado |
-| **Respuesta** | Recupera el estado desde las réplicas de las zonas sanas |
-| **Medida** | **RPO ≤ 30 segundos** |
-| **Prioridad** | (A,A) — ASR |
-
-### Caída de una región completa
-
-#### EC-DISP-08 — Pérdida completa de una región
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Infraestructura de nube |
-| **Estímulo** | La región que atiende la operación queda completamente indisponible |
-| **Artefacto** | Plataforma Solventa y sus journeys críticos |
-| **Ambiente** | Producción durante una falla regional |
-| **Respuesta** | Restablece la operación en una región alternativa |
-| **Medida** | **RTO ≤ 5 minutos** |
-| **Prioridad** | (M,A) — diferido |
-
-### Despliegues y aislamiento de fallos
-
-#### EC-DISP-09 — Despliegue sin interrupción
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Equipo de desarrollo |
-| **Estímulo** | Despliega una nueva versión de un componente |
-| **Artefacto** | Cadena de despliegue y journeys críticos en operación |
-| **Ambiente** | Producción durante despliegues frecuentes, varias veces al día |
-| **Respuesta** | Publica la versión y traslada el tráfico manteniendo el servicio |
-| **Medida** | **El 100 % de las solicitudes de venta y pago de siniestros se atiende durante el despliegue** |
-| **Prioridad** | (M,A) — diferido · justificación revisada: se deriva de las decisiones de redundancia de EC-DISP-01 y EC-DISP-03 |
-
-## 6.4 Seguridad
+## 6.3 Seguridad
 
 ### Datos personales y financieros
 
