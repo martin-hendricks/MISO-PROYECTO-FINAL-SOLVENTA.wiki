@@ -175,32 +175,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Medida** | **p99 ≤ 3 s** desde la aceptación hasta la póliza emitida |
 | **Prioridad** | **(A,A) — ASR** |
 
-### Presupuesto por dependencia externa
-
-#### EC-LAT-07 — Presupuesto por dependencia
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Componente de Solventa que invoca un tercero |
-| **Estímulo** | Emite una llamada a la dependencia externa |
-| **Artefacto** | Capa de integración con proveedores externos |
-| **Ambiente** | Producción con el proveedor en su comportamiento habitual |
-| **Respuesta** | Obtiene la respuesta del tercero dentro del presupuesto |
-| **Medida** | **p95 ≤ 120 ms** por dependencia |
-| **Prioridad** | **(M,A) — diferido** |
-
-#### EC-LAT-08 — Corte ante dependencia lenta
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Componente de Solventa que invoca un tercero |
-| **Estímulo** | La llamada excede el presupuesto asignado |
-| **Artefacto** | Capa de integración y su temporizador |
-| **Ambiente** | Producción con el proveedor degradado |
-| **Respuesta** | Corta la espera y devuelve el control al orquestador |
-| **Medida** | **Corte a los 700 ms en el 100 % de las llamadas** |
-| **Prioridad** | **(M,A) — diferido** |
-
 ### Dependencia degradada
 
 #### EC-LAT-09 — Cotización con dependencia degradada
@@ -216,18 +190,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Prioridad** | (A,A) — ASR |
 
 ### Consulta de póliza y estado de siniestro
-
-#### EC-LAT-10 — Consulta de póliza
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Cliente asegurado |
-| **Estímulo** | Consulta el detalle de una póliza vigente |
-| **Artefacto** | Modelo de lectura de pólizas |
-| **Ambiente** | Producción en condiciones regulares |
-| **Respuesta** | Retorna la póliza con sus coberturas vigentes |
-| **Medida** | **p95 ≤ 150 ms** |
-| **Prioridad** | (A,M) — diferido |
 
 #### EC-LAT-11 — Consulta de estado de siniestro
 
@@ -299,32 +261,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 
 ## 6.3 Seguridad
 
-### Datos personales y financieros
-
-#### EC-SEG-01 — Datos en tránsito
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Servicio interno de Solventa |
-| **Estímulo** | Transmite datos sensibles del cliente hacia otro componente |
-| **Artefacto** | Canales de comunicación entre componentes |
-| **Ambiente** | Producción en operación normal, datos en movimiento |
-| **Respuesta** | Transporta la información sobre canal cifrado con identidad mutua verificada |
-| **Medida** | **100 % del tráfico con datos sensibles cifrado en tránsito** |
-| **Prioridad** | (A,M) — diferido |
-
-#### EC-SEG-02 — Datos en reposo
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Servicio interno de Solventa |
-| **Estímulo** | Persiste datos personales y medios de pago |
-| **Artefacto** | Almacenes de datos y bóveda de tokenización |
-| **Ambiente** | Producción en operación normal, datos en reposo |
-| **Respuesta** | Almacena la información cifrada y sustituye el medio de pago por un token |
-| **Medida** | **100 % de los campos PII y de medio de pago tokenizados en reposo** |
-| **Prioridad** | (A,M) — diferido |
-
 ### Consentimiento Open Finance
 
 #### EC-SEG-03 — Revocación del consentimiento Open Finance
@@ -353,29 +289,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Medida** | **100 % de las decisiones de suscripción reconstruibles** |
 | **Prioridad** | (A,A) — ASR |
 
-#### EC-SEG-05 — Requerimiento del regulador
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Regulador |
-| **Estímulo** | Requiere el expediente de decisiones de un periodo pasado |
-| **Artefacto** | Registro histórico de decisiones y capacidad de reportes |
-| **Ambiente** | Requerimiento regulatorio formal |
-| **Respuesta** | Recupera y entrega el expediente del periodo requerido |
-| **Medida** | **Expediente entregado ≤ 5 días hábiles** |
-| **Prioridad** | (A,M) — diferido |
-
-#### EC-SEG-06 — Registro de la decisión degradada
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Actuaría |
-| **Estímulo** | Revisa las cotizaciones emitidas del periodo |
-| **Artefacto** | Registro de decisiones de cotización, el mismo de `EC-SEG-03` |
-| **Ambiente** | Revisión actuarial posterior de la cartera cotizada |
-| **Respuesta** | Entrega las cotizaciones que se resolvieron con respaldo, con su linaje |
-| **Medida** | **El 100 % de las cotizaciones con degradación queda registrado con linaje completo para revisión actuarial** |
-| **Prioridad** | (M,M) — diferido |
 
 ### Ataque o fraude en línea
 
@@ -419,17 +332,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Medida** | **El 100 % de los archivos modificados pertenece a los módulos de producto y rating** |
 | **Prioridad** | (A,A) — ASR |
 
-#### EC-MOD-02 — Esfuerzo del cambio
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Equipo de producto |
-| **Estímulo** | Solicita incorporar un nuevo ramo al portafolio |
-| **Artefacto** | Módulos de producto, rating y suscripción |
-| **Ambiente** | Evolución planificada, ciclo completo hasta producción |
-| **Respuesta** | Incorpora el ramo hasta dejarlo operativo |
-| **Medida** | **≤ 2 semanas-equipo de esfuerzo total** |
-| **Prioridad** | (A,M) — diferido |
 
 ### Cambio en reglas de rating/suscripción
 
@@ -486,18 +388,6 @@ Hoja de trabajo con objetivos, restricciones y requisitos de calidad. Épicas e 
 | **Respuesta** | Habilita al socio a partir de configuración declarativa |
 | **Medida** | **El 100 % del alta se resuelve por configuración, sin modificar código** |
 | **Prioridad** | (A,A) — ASR |
-
-#### EC-INT-02 — Tiempo de habilitación
-
-| Elemento | Definición |
-|---|---|
-| **Fuente** | Nuevo socio de distribución |
-| **Estímulo** | Solicita distribuir seguros desde su canal |
-| **Artefacto** | APIs, contratos y proceso de onboarding |
-| **Ambiente** | Expansión comercial, ciclo completo de onboarding |
-| **Respuesta** | Entrega credenciales y contrato hasta dejar al socio vendiendo |
-| **Medida** | **Socio operando en producción ≤ 1 semana** |
-| **Prioridad** | (A,M) — diferido |
 
 ### Nueva fuente de Open Data/Open Finance
 
