@@ -390,6 +390,43 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 
 ![Arquitectura Android Solventa — capas (Clean + MVVM + Repository)](<images/Solventa — Arquitectura Android (Clean + MVVM + Repository) - Arquitectura runtime.png>)
 
+**Patrones**
+
+| Patrón | Dónde se ve | Para qué |
+| --- | --- | --- |
+| Clean Architecture | Tres columnas Presentation / Domain / Data; el dominio no depende de Android | Invertir dependencias: los casos de uso hablan contratos, no Retrofit ni Room |
+| MVVM | Fragments observan ViewModels (`StateFlow` / `LiveData`) | Separar estado de UI de la vista; sobrevivir rotación y recomposición |
+| Repository | `*RepositoryImpl` entre use cases y fuentes | Una sola puerta de datos; el ViewModel no elige BFF vs SQLite |
+| BFF | Retrofit → Mobile BFF, no al núcleo de dominio | Aislar el contrato móvil (offline, evidencia) sin romper web ni socios (EC-INT-04) |
+| Offline-first | Room + WorkManager; lectura local cuando no hay red | Billetera y evidencia sin perder el recorrido si cae la red |
+
+## Identidad y autenticación (`ms-identidad`)
+
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-006 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Funcional / despliegue (zoom) |
+| **Modelo** | Componentes y despliegue de `ms-identidad` (JWT, sin KYC) |
+
+Zoom de **Identidad y consentimiento** (VC-003) acotado a **autenticación y registro de usuarios**. No incluye el adaptador KYC: login, refresh y validación JWT no invocan AML (KYC queda en onboarding / suscripción). El JWT se **emite** aquí y se **valida** en el BFF (SOLV-39 / SOLV-42).
+
+![ms-identidad — componentes UML](<images/Solventa — ms-identidad (componentes y despliegue) - Componentes UML.png>)
+
+![ms-identidad — despliegue UML](<images/Solventa — ms-identidad (componentes y despliegue) - Despliegue UML.png>)
+
+**Patrones**
+
+| Patrón | Dónde se ve | Para qué |
+| --- | --- | --- |
+| Microservicio + base por servicio | `ms-identidad` y **Identity DB** propios | Escalar y cambiar identidad sin acoplar pólizas o siniestros |
+| BFF | BFF Web y BFF Móvil consumen `IAuth` / `IIdentidad` | Validar JWT en el borde del canal; un cambio de app no redespliega el emisor |
+| Interfaces provided/required (lollipop) | `IAuth` / `IIdentidad`, `IToken`, `IUserStore` | Contratos estables; el BFF no conoce Persistence ni Postgres |
+| RBAC + JWT | JWT Issuer, RBAC; validación en BFF | Autenticación (quién) y autorización (qué puede hacer en web vs móvil) |
+| Contenedor (Docker) | Nodo-Identidad: `solventa-identidad:latest` + `postgres:16` | Empaquetar FastAPI/uvicorn y la BD de identidad de forma reproducible |
+
 ## Modelo de despliegue
 
 | | |
