@@ -367,6 +367,29 @@ Pago "0..*" --> "0..1" MedioPago : utiliza
 
 ![Modelo componentes - Vista funcional](images/uml-1-estructura_2.png)
 
+## Arquitectura del cliente móvil (Android)
+
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-005 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Desarrollo / capas |
+| **Modelo** | Capas del cliente Android (Clean Architecture + MVVM + Repository) |
+
+Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpack). No describe el sistema Solventa completo: cubre el canal móvil (billetera de pólizas, siniestro con evidencia, pagos y renovación) y cómo el cliente se conecta al **Mobile BFF** y a **Room** en modo offline-first.
+
+**Capas (izquierda → derecha)**
+
+| Capa | Responsabilidad |
+| --- | --- |
+| Presentation (Jetpack + MVVM) | Fragments / Activity observan ViewModels (`StateFlow` / `LiveData`). El ViewModel no habla con red ni con Room. |
+| Domain | Casos de uso (`ObtenerPolizas`, `ReportarSiniestro`, …) y contratos de repositorio. Sin APIs de Android. |
+| Data (Repository) | `*RepositoryImpl` orquesta remoto vs local: Retrofit → Mobile BFF, DAOs → Room (SQLite). |
+
+![Arquitectura Android Solventa — capas (Clean + MVVM + Repository)](<images/Solventa — Arquitectura Android (Clean + MVVM + Repository) - Arquitectura runtime.png>)
+
 ## Modelo de despliegue
 
 | | |
