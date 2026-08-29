@@ -1,0 +1,162 @@
+@startuml solventa-portal-web-mvvm
+' =====================================================================
+'  SOLVENTA - Portal Web (Angular) - Diagrama de componentes
+'  Patron: MVVM (Model - View - ViewModel)
+'  Alcance: SOLO canal web. Recorridos criticos del MVP:
+'    HU-10  Cotizacion embebida
+'    HU-19  Suscripcion y emision
+'    HU-58  Perfilamiento vida hipotecario
+'    HU-2x  Siniestro asistido (back-office)
+'    HU-59..63 Ciclo de vida de poliza (comandos de operador)
+' =====================================================================
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam ArrowColor #37474F
+skinparam component {
+  BackgroundColor<<view>>      #E3F2FD
+  BorderColor<<view>>          #1565C0
+  BackgroundColor<<vm>>        #FFF3E0
+  BorderColor<<vm>>            #EF6C00
+  BackgroundColor<<model>>     #E8F5E9
+  BorderColor<<model>>         #2E7D32
+  BackgroundColor<<adapter>>   #ECEFF1
+  BorderColor<<adapter>>       #546E7A
+  BackgroundColor<<ext>>       #FCE4EC
+  BorderColor<<ext>>           #AD1457
+}
+
+actor "Asesor / Operador\n/ Socio (escritorio)" as Usuario
+
+package "Portal Web Angular (SPA)" {
+
+  ' ---------------------------------------------------------------
+  package "Capa VIEW  (presentacion pasiva)" {
+    component "AppShell\n(router, layout, guards)"        <<view>> as Shell
+    component "CotizacionView\n(HU-10)"                   <<view>> as VCot
+    component "SuscripcionEmisionView\n(HU-19)"           <<view>> as VSus
+    component "PerfilamientoHipotecarioView\n(HU-58)"     <<view>> as VPer
+    component "SiniestroAsistidoView\n(back-office)"      <<view>> as VSin
+    component "PolizaLifecycleView\n(HU-59..63)"          <<view>> as VPol
+    component "UI Kit\n(componentes presentacionales,\ndata-testid, sin literales)" <<view>> as UIKit
+  }
+
+  ' ---------------------------------------------------------------
+  package "Capa VIEWMODEL  (estado + logica de presentacion)" {
+    component "CotizacionViewModel"            <<vm>> as VMCot
+    component "SuscripcionViewModel"           <<vm>> as VMSus
+    component "PerfilamientoViewModel"         <<vm>> as VMPer
+    component "SiniestroViewModel"             <<vm>> as VMSin
+    component "PolizaViewModel"                <<vm>> as VMPol
+    component "SessionViewModel\n(usuario, rol, consentimiento)" <<vm>> as VMSes
+
+    note right of VMCot
+      Cada ViewModel expone:
+      · state: Signal<VmState<T>>
+        (idle|loading|ready|degraded|error)
+      · intenciones: cotizar(), reintentar()...
+      Sin HTTP, sin DOM, sin router.
+      100% testeable con Karma/Jest.
+    end note
+  }
+
+  ' ---------------------------------------------------------------
+  package "Capa MODEL  (dominio + casos de uso + puertos)" {
+    component "Casos de uso\nObtenerCotizacion, EmitirPoliza,\nPerfilarDeudor, RegistrarSiniestro,\nOperarPoliza" <<model>> as UC
+    component "Modelo de dominio\n(Cotizacion, Poliza, Siniestro,\nPerfilRiesgo, Consentimiento)"          <<model>> as Dom
+    component "Puertos (interfaces)\nICotizacionRepo, IPolizaRepo,\nISiniestroRepo, IPerfilRepo"          <<model>> as Ports
+    component "Politicas de resiliencia\ntimeout 700ms, retry+backoff,\ncircuit breaker, fallback"        <<model>> as Pol
+  }
+
+  ' ---------------------------------------------------------------
+  package "Capa ADAPTADORES  (borde del portal)" {
+    component "Adaptadores HTTP\n(DTO <-> dominio, versionado /v1)" <<adapter>> as Http
+    component "CacheStore\n(cache-aside, TTL,\nultimo valor conocido)"   <<adapter>> as Cache
+    component "AuthN/AuthZ Interceptor\n(OAuth2/OIDC + PKCE, scopes)"    <<adapter>> as Auth
+    component "ConsentGuard\n(Open Finance, revocacion <= 5 min)"        <<adapter>> as Consent
+    component "Telemetria RUM\n(p95/p99 por journey, trace-id)"          <<adapter>> as Telem
+    component "i18n\n(ngx-translate / @angular/localize)"                <<adapter>> as I18n
+    component "ErrorMapper\n(error tecnico -> mensaje de negocio)"       <<adapter>> as ErrMap
+  }
+
+  note bottom of Http
+    Se llama **adaptadores**, no "infraestructura":
+    en este proyecto "infraestructura" designa la
+    nube (multi-zona, autoescalado). Aqui son
+    adaptadores de salida del portal, en el sentido
+    de puertos y adaptadores.
+  end note
+}
+
+' ---------------------------------------------------------------
+package "Backend (fuera del alcance de este diseno)" {
+  component "BFF Web\n(API Gateway / agregacion)" <<ext>> as BFF
+}
+
+' =====================================================================
+'  RELACIONES
+' =====================================================================
+Usuario --> Shell
+
+Shell --> VCot
+Shell --> VSus
+Shell --> VPer
+Shell --> VSin
+Shell --> VPol
+Shell ..> VMSes : usa
+
+VCot ..> UIKit
+VSus ..> UIKit
+VPer ..> UIKit
+VSin ..> UIKit
+VPol ..> UIKit
+
+' View <-> ViewModel : binding declarativo unidireccional + eventos
+VCot -down-> VMCot : binding + intenciones
+VSus -down-> VMSus : binding + intenciones
+VPer -down-> VMPer : binding + intenciones
+VSin -down-> VMSin : binding + intenciones
+VPol -down-> VMPol : binding + intenciones
+
+' ViewModel -> Casos de uso
+VMCot -down-> UC
+VMSus -down-> UC
+VMPer -down-> UC
+VMSin -down-> UC
+VMPol -down-> UC
+VMSes -down-> UC
+
+UC --> Dom
+UC --> Ports
+UC ..> Pol : aplica
+
+' Puertos implementados por infraestructura (inversion de dependencias)
+Http .up.|> Ports : implementa
+Cache .up.|> Ports : implementa (fallback)
+
+Http --> Auth
+Http --> Cache
+Http --> ErrMap
+Http --> Telem
+Auth --> Consent
+
+UIKit ..> I18n
+Shell ..> I18n
+
+Http --> BFF : HTTPS / JSON\ncontratos versionados
+
+note bottom of BFF
+  El portal web NO conoce microservicios,
+  Open Finance ni proveedores externos:
+  solo el contrato del BFF Web.
+end note
+
+note as N1
+  **Regla de dependencia (una sola direccion)**
+  View --> ViewModel --> Caso de uso --> Puerto <|-- Adaptador
+  El Model nunca conoce la View. No hay binding bidireccional
+  entre Model y View: eso es lo que separa MVVM de MVC.
+end note
+
+@enduml
