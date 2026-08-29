@@ -15,6 +15,8 @@ skinparam shadowing false
 skinparam defaultFontName Helvetica
 skinparam ArrowColor #37474F
 skinparam component {
+  BackgroundColor<<actor>>     #FFFFFF
+  BorderColor<<actor>>         #37474F
   BackgroundColor<<view>>      #E3F2FD
   BorderColor<<view>>          #1565C0
   BackgroundColor<<vm>>        #FFF3E0
@@ -27,7 +29,7 @@ skinparam component {
   BorderColor<<ext>>           #AD1457
 }
 
-actor "Asesor / Operador\n/ Socio (escritorio)" as Usuario
+component "Asesor / Operador / Socio\n(navegador de escritorio)" <<actor>> as Usuario
 
 package "Portal Web Angular (SPA)" {
 
@@ -50,15 +52,6 @@ package "Portal Web Angular (SPA)" {
     component "SiniestroViewModel"             <<vm>> as VMSin
     component "PolizaViewModel"                <<vm>> as VMPol
     component "SessionViewModel\n(usuario, rol, consentimiento)" <<vm>> as VMSes
-
-    note right of VMCot
-      Cada ViewModel expone:
-      · state: Signal<VmState<T>>
-        (idle|loading|ready|degraded|error)
-      · intenciones: cotizar(), reintentar()...
-      Sin HTTP, sin DOM, sin router.
-      100% testeable con Karma/Jest.
-    end note
   }
 
   ' ---------------------------------------------------------------
@@ -71,26 +64,18 @@ package "Portal Web Angular (SPA)" {
 
   ' ---------------------------------------------------------------
   package "Capa ADAPTADORES  (borde del portal)" {
-    component "Adaptadores HTTP\n(DTO <-> dominio, versionado /v1)" <<adapter>> as Http
-    component "CacheStore\n(cache-aside, TTL,\nultimo valor conocido)"   <<adapter>> as Cache
-    component "AuthN/AuthZ Interceptor\n(OAuth2/OIDC + PKCE, scopes)"    <<adapter>> as Auth
-    component "ConsentGuard\n(Open Finance, revocacion <= 5 min)"        <<adapter>> as Consent
-    component "Telemetria RUM\n(p95/p99 por journey, trace-id)"          <<adapter>> as Telem
-    component "i18n\n(ngx-translate / @angular/localize)"                <<adapter>> as I18n
-    component "ErrorMapper\n(error tecnico -> mensaje de negocio)"       <<adapter>> as ErrMap
+    component "Adaptadores HTTP\n(DTO <-> dominio, versionado /v1)"    <<adapter>> as Http
+    component "CacheStore\n(cache-aside, TTL,\nultimo valor conocido)" <<adapter>> as Cache
+    component "AuthN/AuthZ Interceptor\n(OAuth2/OIDC + PKCE, scopes)"  <<adapter>> as Auth
+    component "ConsentGuard\n(Open Finance, revocacion <= 5 min)"      <<adapter>> as Consent
+    component "Telemetria RUM\n(p95/p99 por journey, trace-id)"        <<adapter>> as Telem
+    component "i18n\n(ngx-translate / @angular/localize)"              <<adapter>> as I18n
+    component "ErrorMapper\n(error tecnico -> mensaje de negocio)"     <<adapter>> as ErrMap
   }
-
-  note bottom of Http
-    Se llama **adaptadores**, no "infraestructura":
-    en este proyecto "infraestructura" designa la
-    nube (multi-zona, autoescalado). Aqui son
-    adaptadores de salida del portal, en el sentido
-    de puertos y adaptadores.
-  end note
 }
 
 ' ---------------------------------------------------------------
-package "Backend (fuera del alcance de este diseno)" {
+package "Backend (fuera del alcance)" {
   component "BFF Web\n(API Gateway / agregacion)" <<ext>> as BFF
 }
 
@@ -131,7 +116,7 @@ UC --> Dom
 UC --> Ports
 UC ..> Pol : aplica
 
-' Puertos implementados por infraestructura (inversion de dependencias)
+' Puertos implementados por adaptadores (inversion de dependencias)
 Http .up.|> Ports : implementa
 Cache .up.|> Ports : implementa (fallback)
 
@@ -145,18 +130,5 @@ UIKit ..> I18n
 Shell ..> I18n
 
 Http --> BFF : HTTPS / JSON\ncontratos versionados
-
-note bottom of BFF
-  El portal web NO conoce microservicios,
-  Open Finance ni proveedores externos:
-  solo el contrato del BFF Web.
-end note
-
-note as N1
-  **Regla de dependencia (una sola direccion)**
-  View --> ViewModel --> Caso de uso --> Puerto <|-- Adaptador
-  El Model nunca conoce la View. No hay binding bidireccional
-  entre Model y View: eso es lo que separa MVVM de MVC.
-end note
 
 @enduml

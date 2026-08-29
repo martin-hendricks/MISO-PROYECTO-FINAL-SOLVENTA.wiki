@@ -88,17 +88,6 @@ Puntos clave:
 - El ViewModel traduce dominio → *ViewModel objects* (`PrecioVM`), nunca expone DTOs ni entidades
   crudas a la vista.
 
-### Nota de nomenclatura: "adaptadores", no "infraestructura"
-
-La cuarta capa se llama deliberadamente **capa de adaptadores** y no "capa de infraestructura".
-En este proyecto la palabra *infraestructura* ya está tomada: designa la nube elástica, multi-zona
-y con posibilidad multi-región (§7 del caso). Usar el mismo término para los interceptores y
-adaptadores HTTP del portal haría que un lector de SRE o de operaciones lea el diagrama al revés.
-
-"Adaptadores" además es el término propio de **puertos y adaptadores**, el mismo vocabulario
-hexagonal que el equipo ya adoptó en el backend, así que el documento queda consistente con el
-resto de la wiki.
-
 ### Model — dominio, casos de uso y puertos
 
 - **Modelo de dominio** puro TypeScript: `Cotizacion`, `Poliza`, `Siniestro`, `PerfilRiesgo`,
@@ -182,10 +171,6 @@ src/app/
 
 Regla de lint (ESLint boundaries): `features/**` no puede importar de `adapters/**`.
 Es la barrera que impide que MVVM se degrade a "componentes con HttpClient adentro".
-
-Si el equipo prefiere el término canónico de DDD, la alternativa es nombrar la carpeta
-`infrastructure/` y llamar la capa "infraestructura del cliente" — pero entonces conviene fijarlo
-en el glosario de la wiki para distinguirla de la infraestructura de nube.
 
 ---
 
