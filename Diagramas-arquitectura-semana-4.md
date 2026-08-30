@@ -51,27 +51,32 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 | **Vista** | Desarrollo / capas |
 | **Modelo** | Capas del cliente Android (Clean Architecture + MVVM + Repository) |
 
-Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpack). No describe el sistema Solventa completo: cubre el canal móvil (billetera de pólizas, siniestro con evidencia, pagos y renovación) y cómo el cliente se conecta al **Mobile BFF** y a **Room** en modo offline-first.
+Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpack). No describe el sistema Solventa completo: cubre el canal móvil (login, póliza, siniestro con evidencia, pagos y renovación) y cómo el cliente se conecta al **Mobile BFF** y a **Room** en modo offline-first. El bloque **Identidad** (derecha) concentra biometría, tokens y el interceptor JWT.
 
 **Capas (izquierda → derecha)**
 
 | Capa | Responsabilidad |
 | --- | --- |
-| Presentation (Jetpack + MVVM) | Fragments / Activity observan ViewModels (`StateFlow` / `LiveData`). El ViewModel no habla con red ni con Room. |
-| Domain | Casos de uso (`ObtenerPolizas`, `ReportarSiniestro`, …) y contratos de repositorio. Sin APIs de Android. |
-| Data (Repository) | `*RepositoryImpl` orquesta remoto vs local: Retrofit → Mobile BFF, DAOs → Room (SQLite). |
+| Presentation (Jetpack + MVVM) | `MainActivity` y fragments (`LoginFragment`, `DetalleFragment`, `PagoFragment`, `RenovacionFragment`) observan ViewModels (`StateFlow` / `LiveData` / `UiState`). Push vía FCM. El ViewModel invoca casos de uso; no habla con red ni con Room. |
+| Domain | Casos de uso (`EntrarAlSistema`, `ReportarSiniestro`, `ValidarCodigos`, `ConsultarPagos`, `RenovarPoliza`, `SincronizarUsuario`) y contratos de repositorio (Póliza / Siniestro / Pago). Sin APIs de Android. |
+| Data (Repository) | `*RepositoryImpl` orquesta remoto vs local: Retrofit y DTO → Mobile BFF; DAOs → Room (SQLite). WorkManager encola evidencia diferida. |
+| Identidad | `BiometricPrompt` (huella / rostro; fallback PIN) desbloquea la sesión en el dispositivo. `TokenStore` (DataStore / EncryptedPrefs) y `AuthInterceptor` (OkHttp) inyectan JWT **solo** en APIs protegidas. Login y refresh no llevan access token; Room y Push no pasan por el interceptor. El JWT se valida en el BFF. |
 
 ![Arquitectura Android Solventa — capas (Clean + MVVM + Repository)](images/android-arquitectura-runtime.svg)
+
+**Abrir el SVG completo:** [images/android-arquitectura-runtime.svg](images/android-arquitectura-runtime.svg)
 
 **Patrones**
 
 | Patrón | Dónde se ve | Para qué |
 | --- | --- | --- |
-| Clean Architecture | Tres columnas Presentation / Domain / Data; el dominio no depende de Android | Invertir dependencias: los casos de uso hablan contratos, no Retrofit ni Room |
-| MVVM | Fragments observan ViewModels (`StateFlow` / `LiveData`) | Separar estado de UI de la vista; sobrevivir rotación y recomposición |
-| Repository | `*RepositoryImpl` entre use cases y fuentes | Una sola puerta de datos; el ViewModel no elige BFF vs SQLite |
+| Clean Architecture | Cuatro bloques Presentation / Domain / Data / Identidad; el dominio no depende de Android | Invertir dependencias: los casos de uso hablan contratos, no Retrofit ni Room |
+| MVVM | Fragments observan ViewModels (`StateFlow` / `LiveData` / `UiState`) | Separar estado de UI de la vista; sobrevivir rotación y recomposición |
+| Repository | `*RepositoryImpl` entre use cases y fuentes (mediator remoto vs local) | Una sola puerta de datos; el ViewModel no elige BFF vs SQLite |
 | BFF | Retrofit → Mobile BFF, no al núcleo de dominio | Aislar el contrato móvil (offline, evidencia) sin romper web ni socios (EC-INT-04) |
 | Offline-first | Room + WorkManager; lectura local cuando no hay red | Billetera y evidencia sin perder el recorrido si cae la red |
+| Auth interceptor + TokenStore | `AuthInterceptor` (OkHttp) y `TokenStore` en Identidad | JWT solo en APIs protegidas; login/refresh y Room/Push quedan fuera del interceptor |
+| Biometría en dispositivo | `BiometricPrompt` → desbloqueo de la sesión; no sale del dispositivo | Autenticar al usuario sin enviar huella/rostro al BFF; PIN si falla |
 
 ---
 
@@ -90,7 +95,11 @@ Zoom de **Identidad y consentimiento** (VC-003) acotado a **autenticación y reg
 
 ![ms-identidad — componentes UML](images/ms-identidad-componentes.svg)
 
+**Abrir el SVG completo:** [images/ms-identidad-componentes.svg](images/ms-identidad-componentes.svg)
+
 ![ms-identidad — despliegue UML](images/ms-identidad-despliegue.svg)
+
+**Abrir el SVG completo:** [images/ms-identidad-despliegue.svg](images/ms-identidad-despliegue.svg)
 
 **Patrones**
 
