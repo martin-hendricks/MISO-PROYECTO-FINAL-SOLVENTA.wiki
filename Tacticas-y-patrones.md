@@ -138,7 +138,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 **Por qué esta decisión.** Los tres canales no piden lo mismo. La web cubre la gestión completa del negocio; el móvil un subconjunto de tareas rápidas con evidencia, biometría y modo offline; los socios solo cotización y emisión embebidas. Una API única para los tres obligaría a servir el máximo común denominador, y el cliente compensaría la diferencia con varias llamadas encadenadas — un costo que se paga directamente contra el presupuesto de 1,5 s de `EC-LAT-05`. La alternativa era una sola API y clientes más gordos; se descartó porque traslada al canal un trabajo de composición que el borde hace mejor y más cerca de los datos. **Se aceptó mantener tres piezas de borde en vez de una a cambio de que cada canal evolucione a su propio ritmo y de que la agregación ocurra donde no cuesta latencia.**
 
-![Patrón BFF](images/patrones/2.BFF%28patr%C3%B3ndecanal%29.svg)
+![Patrón BFF](images/patrones/2.BFF%28patrondecanal%29.svg)
 
 ---
 
