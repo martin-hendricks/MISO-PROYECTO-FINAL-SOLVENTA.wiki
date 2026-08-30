@@ -89,9 +89,9 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 | **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
 | **Versión** | 1.0 |
 | **Vista** | Funcional / despliegue (zoom) |
-| **Modelo** | Componentes y despliegue de `ms-identidad` (JWT, sin KYC) |
+| **Modelo** | Componentes y despliegue de `ms-identidad` (JWT, RBAC) |
 
-Zoom de **Identidad y consentimiento** (VC-003) acotado a **autenticación y registro de usuarios**. No incluye el adaptador KYC: login, refresh y validación JWT no invocan AML (KYC queda en onboarding / suscripción). El JWT se **emite** aquí y se **valida** en el BFF (SOLV-39 / SOLV-42).
+Zoom de **Identidad** (VC-003) acotado a **autenticación y registro de usuarios**. Login, refresh y validación JWT no invocan AML: el adaptador KYC queda en onboarding / suscripción, fuera de este servicio. El JWT se **emite** aquí y se **valida** en el BFF (SOLV-39 / SOLV-42).
 
 ![ms-identidad — componentes UML](images/ms-identidad-componentes.svg)
 
