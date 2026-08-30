@@ -73,8 +73,8 @@ Los experimentos de arquitectura de la [Sec. 3](#3-tipos-de-pruebas) ejercitan e
 Los diagramas de arquitectura están en [Visión de arquitectura](Vision-de-arquitectura) y en el detalle de [Semana 4](Diagramas-arquitectura-semana-4):
 
 - [Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes) (visión) y [vista funcional detallada](Diagramas-arquitectura-semana-4#vista-funcional--modelo-de-componentes) — canales, `:ApiGateway` / BFF, dominio de venta y operación, adaptadores y `:BusEventos`.
-- [Arquitectura del cliente móvil](Vision-de-arquitectura#arquitectura-del-cliente-móvil-android) — capas Presentation / Domain / Data (Clean + MVVM + Repository).
-- [Identidad (`ms-identidad`)](Vision-de-arquitectura#identidad-y-autenticación-ms-identidad) — emisión JWT y validación en el BFF.
+- [Arquitectura del cliente móvil](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android) — capas Presentation / Domain / Data (Clean + MVVM + Repository).
+- [Identidad (`ms-identidad`)](Diagramas-arquitectura-semana-4#identidad-y-autenticación-ms-identidad) — emisión JWT y validación en el BFF.
 - [Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue) y [vista de despliegue AWS](Diagramas-arquitectura-semana-4#vista-de-despliegue--aws) — VPC, EKS multi-AZ, RDS PostgreSQL, ElastiCache Redis, MSK/Kafka, WAF, KMS. Ya no está pendiente.
 
 Las tácticas y patrones que esos modelos materializan (y que los experimentos de la Sec. 3 deben evidenciar) están en [Tácticas y patrones](Tacticas-y-patrones).
@@ -95,7 +95,7 @@ Dos niveles, ambos vigentes:
 La presentación ya tiene modelo de capas; no hay mockups pixel a pixel.
 
 - Web: [MVVM del portal](files/Diagram-web/mvvm-portal-web-solventa_1.md) sobre Angular. Las pruebas de GUI cubren las HU de canal de las olas 1–4 (venta y back-office).
-- Móvil: [capas Android](Vision-de-arquitectura#arquitectura-del-cliente-móvil-android). Las pruebas de GUI cubren cotización, póliza, evidencia, avisos y oferta hipotecaria. Biometría, billetera offline, mapas, asistencia, escaneo, panel de socios y tableros quedan `post-mvp`.
+- Móvil: [capas Android](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android). Las pruebas de GUI cubren cotización, póliza, evidencia, avisos y oferta hipotecaria. Biometría, billetera offline, mapas, asistencia, escaneo, panel de socios y tableros quedan `post-mvp`.
 
 ## 2. Alcance de pruebas
 
@@ -504,7 +504,7 @@ El cliente web se desarrolla en **AngularJS** con **TypeScript**. El stack de pr
 
 ### 4.3. Framework para el componente móvil
 
-El cliente móvil se desarrolla en **Android (Kotlin)** con **Jetpack Compose**, según las [capas documentadas](Vision-de-arquitectura#arquitectura-del-cliente-móvil-android) (Clean Architecture + MVVM + Repository). El stack de pruebas del canal móvil es:
+El cliente móvil se desarrolla en **Android (Kotlin)** con **Jetpack Compose**, según las [capas documentadas](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android) (Clean Architecture + MVVM + Repository). El stack de pruebas del canal móvil es:
 
 - **E2E:** **JUnit E2E** para Jetpack Compose (`createAndroidComposeRule` / Compose UI Test). En el MVP cubre cotización, aceptación/póliza, aviso de siniestro con foto y geoetiqueta, conservación de evidencia sin red, paramétrico, perfilamiento y avisos del ciclo de vida. Biometría, billetera offline, mapa, asistencia y escaneo quedan `post-mvp`.
 - **Unitarias:** **JUnit** por capa, independientes de emulador cuando no hay UI: ViewModels (estado), casos de uso del Domain, y `*RepositoryImpl` (remoto Retrofit → `:BFFMovil` vs. local Room). Cola local e idempotencia; billetera y sincronización cuando entren HU-51/HU-52.

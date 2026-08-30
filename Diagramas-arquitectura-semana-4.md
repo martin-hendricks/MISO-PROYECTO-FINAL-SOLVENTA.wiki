@@ -5,6 +5,8 @@
 - [Vista funcional — Modelo de componentes](#vista-funcional--modelo-de-componentes)
 - [Vista de despliegue — AWS](#vista-de-despliegue--aws)
 - [Vista de información — Modelo de datos](#vista-de-información--modelo-de-datos)
+- [Arquitectura del cliente móvil (Android)](#arquitectura-del-cliente-móvil-android)
+- [Identidad y autenticación (`ms-identidad`)](#identidad-y-autenticación-ms-identidad)
 
 ---
 
@@ -35,6 +37,70 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 ![Modelo de datos — Solventa](files/ModeloDatosSolventa.svg)
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
+
+---
+
+## Arquitectura del cliente móvil (Android)
+
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-005 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Desarrollo / capas |
+| **Modelo** | Capas del cliente Android (Clean Architecture + MVVM + Repository) |
+
+Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpack). No describe el sistema Solventa completo: cubre el canal móvil (billetera de pólizas, siniestro con evidencia, pagos y renovación) y cómo el cliente se conecta al **Mobile BFF** y a **Room** en modo offline-first.
+
+**Capas (izquierda → derecha)**
+
+| Capa | Responsabilidad |
+| --- | --- |
+| Presentation (Jetpack + MVVM) | Fragments / Activity observan ViewModels (`StateFlow` / `LiveData`). El ViewModel no habla con red ni con Room. |
+| Domain | Casos de uso (`ObtenerPolizas`, `ReportarSiniestro`, …) y contratos de repositorio. Sin APIs de Android. |
+| Data (Repository) | `*RepositoryImpl` orquesta remoto vs local: Retrofit → Mobile BFF, DAOs → Room (SQLite). |
+
+![Arquitectura Android Solventa — capas (Clean + MVVM + Repository)](images/android-arquitectura-runtime.svg)
+
+**Patrones**
+
+| Patrón | Dónde se ve | Para qué |
+| --- | --- | --- |
+| Clean Architecture | Tres columnas Presentation / Domain / Data; el dominio no depende de Android | Invertir dependencias: los casos de uso hablan contratos, no Retrofit ni Room |
+| MVVM | Fragments observan ViewModels (`StateFlow` / `LiveData`) | Separar estado de UI de la vista; sobrevivir rotación y recomposición |
+| Repository | `*RepositoryImpl` entre use cases y fuentes | Una sola puerta de datos; el ViewModel no elige BFF vs SQLite |
+| BFF | Retrofit → Mobile BFF, no al núcleo de dominio | Aislar el contrato móvil (offline, evidencia) sin romper web ni socios (EC-INT-04) |
+| Offline-first | Room + WorkManager; lectura local cuando no hay red | Billetera y evidencia sin perder el recorrido si cae la red |
+
+---
+
+## Identidad y autenticación (`ms-identidad`)
+
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-006 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Funcional / despliegue (zoom) |
+| **Modelo** | Componentes y despliegue de `ms-identidad` (JWT, sin KYC) |
+
+Zoom de **Identidad y consentimiento** (VC-003) acotado a **autenticación y registro de usuarios**. No incluye el adaptador KYC: login, refresh y validación JWT no invocan AML (KYC queda en onboarding / suscripción). El JWT se **emite** aquí y se **valida** en el BFF (SOLV-39 / SOLV-42).
+
+![ms-identidad — componentes UML](images/ms-identidad-componentes.svg)
+
+![ms-identidad — despliegue UML](images/ms-identidad-despliegue.svg)
+
+**Patrones**
+
+| Patrón | Dónde se ve | Para qué |
+| --- | --- | --- |
+| Microservicio + base por servicio | `ms-identidad` y **Identity DB** propios | Escalar y cambiar identidad sin acoplar pólizas o siniestros |
+| BFF | BFF Web y BFF Móvil consumen `IAuth` / `IIdentidad` | Validar JWT en el borde del canal; un cambio de app no redespliega el emisor |
+| Interfaces provided/required (lollipop) | `IAuth` / `IIdentidad`, `IToken`, `IUserStore` | Contratos estables; el BFF no conoce Persistence ni Postgres |
+| RBAC + JWT | JWT Issuer, RBAC; validación en BFF | Autenticación (quién) y autorización (qué puede hacer en web vs móvil) |
+| Contenedor (Docker) | Nodo-Identidad: `solventa-identidad:latest` + `postgres:16` | Empaquetar FastAPI/uvicorn y la BD de identidad de forma reproducible |
 
 ## Referencias
 

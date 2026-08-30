@@ -98,6 +98,8 @@
 - [Vista funcional — SVG completo](files/DiagramaComponentesSolventa.svg)
 - [Vista de despliegue (AWS) — SVG completo](files/DiagramaDespliegueSolventa.svg)
 - [Vista de información — SVG completo](files/ModeloDatosSolventa.svg)
+- [Arquitectura del cliente móvil (Android)](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android)
+- [Identidad y autenticación (`ms-identidad`)](Diagramas-arquitectura-semana-4#identidad-y-autenticación-ms-identidad)
 
 ### 🧩 Diseño detallado y patrones
 - [Tácticas y patrones (documento completo)](Tacticas-y-patrones)
