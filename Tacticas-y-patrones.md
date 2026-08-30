@@ -102,6 +102,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Utilización de un API Gateway** (disponibilidad y seguridad): ocultar la localización y disponibilidad de los microservicios y enmascarar fallas. |
 | **Componente del diagrama** | `:ApiGateway` con `:APISocios`, `:BFFWeb`, `:BFFMovil`, `:ApiTelemetria` |
 | **Modelo donde está presente** | Modelo C&C |
 | **Escenario** | [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) — evolución compatible de contratos multicanal |
@@ -116,6 +117,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Utilización de un API Gateway**, especializada por canal. Protege además el presupuesto de latencia al agregar en el borde, aunque la agregación no es una táctica nombrada del catálogo de desempeño. |
 | **Componente del diagrama** | `:BFFWeb` y `:BFFMovil`, separados de `:APISocios` |
 | **Modelo donde está presente** | Modelo C&C |
 | **Escenarios** | [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) · [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) |
@@ -130,6 +132,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Reducción del acoplamiento** (modificabilidad): usar APIs e intermediarios para que el dominio no dependa de la implementación del proveedor. |
 | **Componente del diagrama** | `:AdaptadorOF`, `:AdaptadorOD`, `:AdaptadorPasarela`, `:AdaptadorKYC`, `:AdaptadorTelemetria` |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-03--incorporación-de-una-nueva-fuente-de-datos) |
@@ -144,6 +147,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Limitar la respuesta a los eventos** (latencia, familia I) e **introducción de concurrencia + contrapresión** (escalabilidad, familia II). |
 | **Componente del diagrama** | `:BusEventos` |
 | **Modelo donde está presente** | Modelo C&C |
 | **Escenario** | [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico) |
@@ -158,6 +162,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | Es consecuencia obligada de **introducción de concurrencia** y **múltiples copias de computación** (ambas familia II): sin él, esas dos tácticas se anulan entre sí. |
 | **Componente del diagrama** | Pool de conexiones dentro de cada réplica de `:MotorRaiting` y `:MotorRiesgo` |
 | **Modelo donde está presente** | Modelo de Asignación (concurrencia y despliegue) |
 | **Escenarios** | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) · [`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido) |
@@ -172,6 +177,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Mantener alta cohesión** (modificabilidad). Protege además el presupuesto de las tácticas de latencia al eliminar un salto de red del camino crítico. |
 | **Componente del diagrama** | `:MotorRiesgo` decide sobre el perfil; `:MotorParametrico` sobre el umbral |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenario** | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) — p95 ≤ 400 ms |
@@ -186,6 +192,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Mantener alta cohesión** (modificabilidad): que las responsabilidades de cada componente estén ligadas a un único propósito. |
 | **Componente del diagrama** | Paquete `Dominio · Venta`; `:MotorRaiting` como única razón de cambio del precio |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenario** | [`EC-MOD-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-03--regla-de-precio) — regla de precio |
@@ -200,6 +207,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Reducción del acoplamiento** (modificabilidad). Es precondición de **múltiples copias de computación**: solo se replica de forma independiente lo que no arrastra a sus vecinos. |
 | **Componente del diagrama** | Interfaces provided/required entre componentes; `:BusEventos` como intermediario; capa de adaptadores |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) |
@@ -214,6 +222,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Reducción del acoplamiento** (modificabilidad), en su forma más estricta: el dominio no controla el ciclo de vida de su colaborador. |
 | **Componente del diagrama** | Contratos entre el dominio y la capa de adaptadores |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-03--incorporación-de-una-nueva-fuente-de-datos) |
@@ -228,6 +237,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Reducción del acoplamiento** (modificabilidad): concentrar la creación en un solo responsable evita que varios objetos dependan entre sí para instanciarse. |
 | **Componente del diagrama** | `:MsCotización` crea la oferta; `:MsSiniestros` crea la evidencia y la evaluación |
 | **Modelo donde está presente** | Modelo de Módulo y modelo de dominio |
 | **Escenario** | [`EC-MOD-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-01--alcance-del-cambio) |
@@ -242,6 +252,7 @@ Cada patrón se presenta con el componente donde vive, el modelo que lo hace evi
 
 | | |
 | --- | --- |
+| **Táctica que aterriza** | **Mantener alta cohesión** y **reducción del acoplamiento** (modificabilidad): unidades pequeñas, con una sola razón de cambio y un punto de extensión propio. |
 | **Componente del diagrama** | Tres pares orquestador / motor: `:MsCotización`–`:MotorRaiting`, `:MsPerfilamiento`–`:MotorRiesgo`, `:MsSiniestros`–`:MotorParametrico` |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-01--alcance-del-cambio) · [`EC-MOD-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-04--regla-de-aceptación-de-riesgo) |
