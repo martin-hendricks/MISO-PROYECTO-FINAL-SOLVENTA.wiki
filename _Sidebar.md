@@ -91,30 +91,19 @@
 <details>
 <summary><strong>📅 Semana 4</strong></summary>
 
-> Modelos de arquitectura · Diseño detallado y patrones · Experimento HA-08 · Refinamiento pruebas · Plan y tablero · Showcase
+### 1. Hoja de trabajo con modelos de arquitectura, patrones detallados y experimento
+- [Hoja de trabajo semana 4](Hoja-de-trabajo-semana-4)
+  - [Modelos de arquitectura (20 puntos)](Hoja-de-trabajo-semana-4#1-modelos-de-arquitectura-20-puntos)
+  - [Diseño detallado de arquitectura (30 puntos)](Hoja-de-trabajo-semana-4#2-diseño-detallado-de-arquitectura-30-puntos)
+  - [Diseño del experimento de arquitectura (28 puntos)](Hoja-de-trabajo-semana-4#3-diseño-del-experimento-de-arquitectura-28-puntos)
 
-### 🏗️ Modelos de arquitectura
-- [Diagramas embebidos (funcional, despliegue, datos)](Diagramas-arquitectura-semana-4)
-- [Vista funcional — SVG completo](files/DiagramaComponentesSolventa.svg)
-- [Vista de despliegue (AWS) — SVG completo](files/DiagramaDespliegueSolventa.svg)
-- [Vista de información — SVG completo](files/ModeloDatosSolventa.svg)
-- [Arquitectura del cliente móvil (Android)](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android)
-
-### 🧩 Diseño detallado y patrones
-- [Tácticas y patrones (documento completo)](Tacticas-y-patrones)
-- [Patrones vs. ASR (resumen en Semana 4)](Semana-4#1b-diseño-detallado-de-arquitectura-y-patrones-30-puntos)
-
-### 🧪 Experimento de arquitectura
-- [HA-08 · Diseño del experimento](Semana-4#1c-experimentos-de-arquitectura-20-puntos)
-
-### 🧪 Refinamiento estrategia de pruebas
+### 2. Refinamiento estrategia de pruebas (2 puntos)
 - [Estrategia de pruebas](Estrategia-de-pruebas)
 
-### 🗂️ Plan de trabajo y tablero
-- [SOLV — producto](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
+### 3. Plan de trabajo y tablero (10 puntos)
+- [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
 
-### 🎥 Showcase
-> Video con evidencias
+### 4. Video con evidencias (10 puntos)
 
 </details>
 

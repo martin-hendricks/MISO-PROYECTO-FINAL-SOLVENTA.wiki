@@ -55,16 +55,6 @@ Diagrama de **componentes** del portal web Angular: View (componentes `standalon
 
 **Abrir en tamaño completo:** [files/Diagram-web/solventa-portal-web-mvvm.png](files/Diagram-web/solventa-portal-web-mvvm.png) · **Fuente PlantUML:** [files/Diagram-web/solventa-portal-web-componentes_1.puml](files/Diagram-web/solventa-portal-web-componentes_1.puml) · **Documento completo (razonamiento, código de ejemplo, convenciones de carpetas, riesgos):** [files/Diagram-web/mvvm-portal-web-solventa_1.md](files/Diagram-web/mvvm-portal-web-solventa_1.md)
 
-**Patrones**
-
-| Patrón | Dónde se ve | Para qué |
-| --- | --- | --- |
-| MVVM | View (componentes `standalone`) → ViewModel (`signals`) → Model (dominio + casos de uso) | Vista sin lógica de negocio; estado explícito, incluido el estado `degraded` como camino de diseño, no una excepción |
-| Arquitectura hexagonal (puertos y adaptadores) | `ICotizacionRepo`, `IPolizaRepo`, `ISiniestroRepo`, `IPerfilRepo` implementados por adaptadores HTTP | Cambiar el contrato del BFF no toca ViewModels ni componentes |
-| Feature modules con lazy loading | Un módulo por recorrido crítico (`cotizacion`, `suscripcion`, `perfilamiento`, `siniestros`, `polizas`) | Añadir un ramo nuevo no obliga a tocar los existentes (EC-MOD) |
-| Cache-aside en el adaptador HTTP | Degradación a "precio referencial en caché" si el BFF excede el presupuesto de latencia | Sostener el escenario de dependencia degradada sin bloquear la UI |
-| AuthInterceptor + ConsentGuard | Capa de adaptadores, fuera de los ViewModels | Revocación de consentimiento (≤ 5 min) invalida caché local y fuerza `idle` en los VM afectados |
-
 ---
 
 ## Arquitectura del cliente móvil (Android)
@@ -93,17 +83,6 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 
 **Abrir el SVG completo:** [images/android-arquitectura-runtime.svg](images/android-arquitectura-runtime.svg)
 
-**Patrones**
-
-| Patrón | Dónde se ve | Para qué |
-| --- | --- | --- |
-| Clean Architecture | Cuatro bloques Presentation / Domain / Data / Identidad; el dominio no depende de Android | Invertir dependencias: los casos de uso hablan contratos, no Retrofit ni Room |
-| MVVM | Fragments observan ViewModels (`StateFlow` / `LiveData` / `UiState`) | Separar estado de UI de la vista; sobrevivir rotación y recomposición |
-| Repository | `*RepositoryImpl` entre use cases y fuentes (mediator remoto vs local) | Una sola puerta de datos; el ViewModel no elige BFF vs SQLite |
-| BFF | Retrofit → Mobile BFF, no al núcleo de dominio | Aislar el contrato móvil (offline, evidencia) sin romper web ni socios (EC-INT-04) |
-| Offline-first | Room + WorkManager; lectura local cuando no hay red | Billetera y evidencia sin perder el recorrido si cae la red |
-| Auth interceptor + TokenStore | `AuthInterceptor` (OkHttp) y `TokenStore` en Identidad | JWT solo en APIs protegidas; login/refresh y Room/Push quedan fuera del interceptor |
-| Biometría en dispositivo | `BiometricPrompt` → desbloqueo de la sesión; no sale del dispositivo | Autenticar al usuario sin enviar huella/rostro al BFF; PIN si falla |
 
 ## Referencias
 
