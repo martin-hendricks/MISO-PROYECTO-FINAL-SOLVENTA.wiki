@@ -367,7 +367,7 @@ Pago "0..*" --> "0..1" MedioPago : utiliza
 
 ![Modelo componentes - Vista funcional](images/uml-1-estructura_2.png)
 
-El zoom de capas del cliente Android y el de `ms-identidad` están en [Diagramas de arquitectura — Semana 4](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android).
+El zoom de capas del cliente Android está en [Diagramas de arquitectura — Semana 4](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android).
 
 ## Modelo de despliegue
 

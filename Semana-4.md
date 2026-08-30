@@ -51,7 +51,7 @@
 | Adaptador / anticorrupción, reducción de acoplamiento | `AdaptadorOF/OD/Pasarela/KYC/Telemetria` | EC-MOD-05, EC-INT-03 | ✅ Documentado |
 | Mediador (pub/sub), limitar respuesta a eventos | `BusEventos`, `ColaPagos` | EC-LAT-05/06, EC-DISP-05 | ✅ Documentado |
 | Múltiples copias de datos | `CacheOF`, `CacheOD` | EC-LAT-09 | ✅ Documentado |
-| Microservicio + BD por servicio, RBAC + JWT | `ms-identidad` y resto del backend | Modificabilidad, seguridad | ✅ Documentado — [ms-identidad](Diagramas-arquitectura-semana-4#identidad-y-autenticación-ms-identidad) |
+| Microservicio + BD por servicio, RBAC + JWT | `ms-identidad` y resto del backend | Modificabilidad, seguridad | ✅ Documentado — [ms-identidad](ms-identidad) |
 | **CQRS** | `ms-siniestros` (lectura de estado) | **HA-08 / EC-LAT-11** | ➕ Propuesta — diseñada en el experimento, pendiente de incorporar al diagrama de componentes |
 | Manejo de prioridad de eventos (cuotas por socio) | `APISocios`, `BusEventos` | EC-ESC-05 | ➕ Propuesta — brecha identificada, sin anotar en el diagrama |
 | Circuit breaker / timeout / retry | Adaptadores a sistemas externos | Disponibilidad — HA-14 a HA-20 | ➕ Propuesta — brecha de mayor riesgo (Riesgo #2 de Visión de arquitectura) |

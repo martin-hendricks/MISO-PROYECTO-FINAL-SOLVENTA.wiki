@@ -74,7 +74,7 @@ Los diagramas de arquitectura están en [Visión de arquitectura](Vision-de-arqu
 
 - [Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes) (visión) y [vista funcional detallada](Diagramas-arquitectura-semana-4#vista-funcional--modelo-de-componentes) — canales, `:ApiGateway` / BFF, dominio de venta y operación, adaptadores y `:BusEventos`.
 - [Arquitectura del cliente móvil](Diagramas-arquitectura-semana-4#arquitectura-del-cliente-móvil-android) — capas Presentation / Domain / Data (Clean + MVVM + Repository).
-- [Identidad (`ms-identidad`)](Diagramas-arquitectura-semana-4#identidad-y-autenticación-ms-identidad) — emisión JWT y validación en el BFF.
+- [Identidad (`ms-identidad`)](ms-identidad) — emisión JWT y validación en el BFF.
 - [Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue) y [vista de despliegue AWS](Diagramas-arquitectura-semana-4#vista-de-despliegue--aws) — VPC, EKS multi-AZ, RDS PostgreSQL, ElastiCache Redis, MSK/Kafka, WAF, KMS. Ya no está pendiente.
 
 Las tácticas y patrones que esos modelos materializan (y que los experimentos de la Sec. 3 deben evidenciar) están en [Tácticas y patrones](Tacticas-y-patrones).
