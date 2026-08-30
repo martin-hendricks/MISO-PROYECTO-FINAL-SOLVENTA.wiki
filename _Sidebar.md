@@ -94,12 +94,14 @@
 > Modelos de arquitectura · Diseño detallado y patrones · Experimento HA-08 · Refinamiento pruebas · Plan y tablero · Showcase
 
 ### 🏗️ Modelos de arquitectura
-- [Vista funcional (componentes)](files/DiagramaComponentesSolventa.svg)
-- [Vista de despliegue (AWS)](files/DiagramaDespliegueSolventa.svg)
-- [Vista de información (modelo de datos)](files/ModeloDatosSolventa.svg)
+- [Diagramas embebidos (funcional, despliegue, datos)](Diagramas-arquitectura-semana-4)
+- [Vista funcional — SVG completo](files/DiagramaComponentesSolventa.svg)
+- [Vista de despliegue (AWS) — SVG completo](files/DiagramaDespliegueSolventa.svg)
+- [Vista de información — SVG completo](files/ModeloDatosSolventa.svg)
 
 ### 🧩 Diseño detallado y patrones
-- [Patrones vs. ASR](Semana-4#1b-diseño-detallado-de-arquitectura-y-patrones-30-puntos)
+- [Tácticas y patrones v2 (documento completo)](files/Tacticas-y-patrones-v2.md)
+- [Patrones vs. ASR (resumen en Semana 4)](Semana-4#1b-diseño-detallado-de-arquitectura-y-patrones-30-puntos)
 
 ### 🧪 Experimento de arquitectura
 - [HA-08 · Diseño del experimento](Semana-4#1c-experimentos-de-arquitectura-20-puntos)

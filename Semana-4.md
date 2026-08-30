@@ -19,11 +19,13 @@
 
 > *"Se incluyen los modelos de arquitectura (vista funcional, de despliegue y de información con sus respectivos modelos)."*
 
+**Página con los tres diagramas embebidos (y link para abrirlos en tamaño completo):** [Diagramas-arquitectura-semana-4](Diagramas-arquitectura-semana-4)
+
 | Vista | Modelo | Estado | Ubicación |
 |---|---|---|---|
-| Funcional | Modelo de componentes (actualizado semana 4) | ✅ Nuevo — incluye `Consentimiento` conectado a adaptadores, `Dominio · Transversal`, interfaces nombradas | [files/DiagramaComponentesSolventa.svg](files/DiagramaComponentesSolventa.svg) |
-| Despliegue | Modelo de despliegue AWS (VPC, EKS, RDS, ElastiCache, MSK, WAF, KMS) | ✅ Nuevo | [files/DiagramaDespliegueSolventa.svg](files/DiagramaDespliegueSolventa.svg) |
-| Información | Modelo de datos (entidad-relación por microservicio) | ✅ Nuevo | [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg) |
+| Funcional | Modelo de componentes (actualizado semana 4) | ✅ Nuevo — incluye `Consentimiento` conectado a adaptadores, `Dominio · Transversal`, interfaces nombradas | [Embebido](Diagramas-arquitectura-semana-4#vista-funcional--modelo-de-componentes) · [SVG completo](files/DiagramaComponentesSolventa.svg) |
+| Despliegue | Modelo de despliegue AWS (VPC, EKS, RDS, ElastiCache, MSK, WAF, KMS) | ✅ Nuevo | [Embebido](Diagramas-arquitectura-semana-4#vista-de-despliegue--aws) · [SVG completo](files/DiagramaDespliegueSolventa.svg) |
+| Información | Modelo de datos (entidad-relación por microservicio) | ✅ Nuevo | [Embebido](Diagramas-arquitectura-semana-4#vista-de-información--modelo-de-datos) · [SVG completo](files/ModeloDatosSolventa.svg) |
 | Funcional (semana 2, referencia) | Modelo de componentes original | ✅ Existente | [Vision-de-arquitectura · Modelo de componentes](Vision-de-arquitectura#modelo-de-componentes) |
 | Despliegue (semana 2, referencia) | Modelo de despliegue original | ✅ Existente | [Vision-de-arquitectura · Modelo de despliegue](Vision-de-arquitectura#modelo-de-despliegue) |
 | Información (semana 2, referencia) | Modelo de dominio original | ✅ Existente | [Vision-de-arquitectura · Modelo de dominio](Vision-de-arquitectura#modelo-de-dominio) |
@@ -40,22 +42,23 @@
 
 > *"Se incluye el diseño detallado de arquitectura con los patrones de diseño detallado. Se explica el razonamiento para la selección de dichos patrones y su relación con los ASRs del proyecto."*
 
-| Patrón | Dónde aplica | Razonamiento (resumen) | ASR relacionado | Estado |
-|---|---|---|---|---|
-| Clean Architecture (Presentation/Domain/Data) | Cliente Android | Invertir dependencias; el dominio no depende de Android | Modificabilidad | ✅ Documentado — [Vision-de-arquitectura · Arquitectura Android](Vision-de-arquitectura#arquitectura-del-cliente-móvil-android) |
-| MVVM | Cliente Android (Fragments/ViewModel) | Separar estado de UI; sobrevivir rotación | Modificabilidad, usabilidad | ✅ Documentado |
-| Repository | Cliente Android (`*RepositoryImpl`) | Una sola puerta de datos remoto/local | Modificabilidad | ✅ Documentado |
-| BFF (Web/Móvil) | Borde de cada canal | Aislar el contrato por canal sin romper el núcleo | Modificabilidad, integrabilidad (EC-INT-04) | ✅ Documentado |
-| Microservicio + BD por servicio | `ms-identidad` y resto del backend | Escalar y cambiar sin acoplar dominios | Modificabilidad, disponibilidad | ✅ Documentado — [Vision-de-arquitectura · ms-identidad](Vision-de-arquitectura#identidad-y-autenticación-ms-identidad) |
-| RBAC + JWT | `ms-identidad`, validación en BFF | Autenticación y autorización por canal | Seguridad | ✅ Documentado |
-| **CQRS** | `ms-siniestros` (lectura de estado) | Desacoplar lectura/escritura para cumplir p95 sin tocar el modelo transaccional | **HA-08 / EC-LAT-11** | 🆕 Diseñado en el experimento, **falta incorporar como patrón documentado en el diseño detallado** |
-| Cache-aside | `CacheSiniestro` (Redis), `CacheOF`, `CacheDD` | Acortar camino de lectura a costa de staleness acotado | HA-08, HA-01/HA-02 | 🟡 Parcial — cachés ya existen en el modelo de componentes; falta documentar la política (TTL, invalidación) como patrón |
-| Circuit breaker / timeout / retry | Adaptadores a sistemas externos (OpenFinance, OpenData, Pasarela, KYC) | Evitar que la caída de un tercero degrade el sistema completo | Disponibilidad — Riesgo #2 de Visión de arquitectura, HA-14 a HA-20 | 🔴 **Pendiente** — identificado como hueco en la revisión del diagrama de componentes, sin patrón detallado documentado aún |
-| Publicación/suscripción (event-carried state transfer) | `BusEventos`, proyector de HA-08 | Desacoplar dominios; alimentar el modelo de lectura sin consulta de vuelta | HA-08, integrabilidad | 🟡 Parcial — el bus existe en el modelo; falta documentar el contrato del evento |
+**Documento principal:** [files/Tacticas-y-patrones-v2.md](files/Tacticas-y-patrones-v2.md) — marco conceptual (estilo → táctica → patrón), inventario del diagrama, estilos arquitectónicos, tácticas de latencia y escalabilidad con su estado (✅ actual / 🟡 implícita / ➕ propuesta), tabla de patrones (GoF, GRASP, SOLID, MVVM) con su ASR asociado, trade-offs asumidos y un cuadro resumen estilo/táctica/patrón. Cubre la mayor parte de este punto de la rúbrica.
+
+| Patrón / táctica | Dónde aplica | ASR relacionado | Estado |
+|---|---|---|---|
+| Clean Architecture, MVVM, Repository | Cliente Android | Modificabilidad | ✅ Documentado — [Vision-de-arquitectura · Arquitectura Android](Vision-de-arquitectura#arquitectura-del-cliente-móvil-android) |
+| Fachada, BFF | `ApiGateway`, `BFFWeb`/`BFFMovil` | EC-INT-04, EC-LAT-05 | ✅ Documentado — Tácticas-y-patrones-v2 §7 |
+| Adaptador / anticorrupción, reducción de acoplamiento | `AdaptadorOF/OD/Pasarela/KYC/Telemetria` | EC-MOD-05, EC-INT-03 | ✅ Documentado |
+| Mediador (pub/sub), limitar respuesta a eventos | `BusEventos`, `ColaPagos` | EC-LAT-05/06, EC-DISP-05 | ✅ Documentado |
+| Múltiples copias de datos | `CacheOF`, `CacheOD` | EC-LAT-09 | ✅ Documentado |
+| Microservicio + BD por servicio, RBAC + JWT | `ms-identidad` y resto del backend | Modificabilidad, seguridad | ✅ Documentado — [Vision-de-arquitectura · ms-identidad](Vision-de-arquitectura#identidad-y-autenticación-ms-identidad) |
+| **CQRS** | `ms-siniestros` (lectura de estado) | **HA-08 / EC-LAT-11** | ➕ Propuesta — diseñada en el experimento, pendiente de incorporar al diagrama de componentes |
+| Manejo de prioridad de eventos (cuotas por socio) | `APISocios`, `BusEventos` | EC-ESC-05 | ➕ Propuesta — brecha identificada, sin anotar en el diagrama |
+| Circuit breaker / timeout / retry | Adaptadores a sistemas externos | Disponibilidad — HA-14 a HA-20 | ➕ Propuesta — brecha de mayor riesgo (Riesgo #2 de Visión de arquitectura) |
 
 **Pendiente para cerrar el punto:**
-- Redactar el razonamiento explícito de selección para CQRS, cache-aside y circuit breaker (hoy solo están en el experimento HA-08 y en la revisión informal del diagrama, no en una sección formal de "diseño detallado").
-- Vincular cada patrón a su(s) ASR de forma explícita en una tabla como la de arriba, dentro del documento oficial.
+- Decidir si las filas ➕ (CQRS, prioridad de eventos, circuit breaker) se quedan como "propuesta documentada" para esta entrega, o si alguna se materializa ya en el diagrama de componentes antes de entregar.
+- Confirmar que `Tacticas-y-patrones-v2.md` quede enlazado también desde la página de Visión de arquitectura, no solo desde Semana 4.
 
 ---
 
@@ -117,8 +120,8 @@
 
 | # | Punto de la rúbrica | Puntos | Estado |
 |---|---|---:|---|
-| 1.a | Modelos de arquitectura (funcional, despliegue, información) | 20 | 🟡 Parcial |
-| 1.b | Diseño detallado y patrones + razonamiento vs. ASR | 30 | 🟡 Parcial |
+| 1.a | Modelos de arquitectura (funcional, despliegue, información) | 20 | ✅ Diagramas listos, 🟡 pendiente resolver brechas (CQRS, Consentimiento) |
+| 1.b | Diseño detallado y patrones + razonamiento vs. ASR | 30 | ✅ Documento completo (Tacticas-y-patrones-v2), 🟡 pendiente decidir qué propuestas se materializan |
 | 1.c | Experimentos de arquitectura | 20 | ✅ HA-08 completo |
 | 2 | Refinamiento estrategia de pruebas | 10 | 🔴 Pendiente de definir |
 | 3 | Plan de trabajo y tablero | 10 | 🔴 Pendiente de enlazar |
