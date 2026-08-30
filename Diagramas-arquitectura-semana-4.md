@@ -36,10 +36,4 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
 
----
 
-## Referencias
-
-- [Semana 4 — checklist de rúbrica](Semana-4)
-- [Tácticas y patrones v2 (análisis sobre este modelo de componentes)](files/Tacticas-y-patrones-v2.md)
-- [Diseño del experimento HA-08](files/Diseno_Experimento_HA-08.md)
