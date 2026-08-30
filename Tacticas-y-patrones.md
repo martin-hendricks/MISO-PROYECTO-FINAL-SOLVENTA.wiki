@@ -225,12 +225,3 @@ Ordenadas por impacto sobre los ASR de latencia y escalabilidad.
 | **Patrón: Singleton** (GoF) | Modelo de Asignación (pool de conexiones por réplica de `:MotorRating`) | Garantizar una única instancia del recurso compartido por proceso en ejecución. | 🟡 Diseño detallado — no observable en el C&C |
 | **Patrón: MVVM** (Presentación) | Modelo de Módulo (clientes web y móvil) | Desacoplar la vista del modelo mediante *data binding*, reduciendo el trabajo en el hilo de UI. | 🟡 Diseño detallado — vista de los clientes |
 
----
-
-### Fuentes
-
-- Enunciado del caso: `files/MISW4501-202614-Proyecto.pdf` — §4 Ecosistema de integraciones, §6.1 Latencia, §6.2 Escalabilidad, §8 Decisiones de arquitectura, §9 Preguntas de discusión.
-- [Hoja de trabajo](Hoja-de-trabajo) — objetivos 1 a 4 y escenarios de calidad `EC-*`.
-- Modelo de componentes final: `proyecto final solventa-despliegue - Page 1.png`.
-- Notebook **Arquitectura** (`resumen_arqui.txt`, `resumen_principios.txt`) — catálogo de estilos, tácticas y patrones.
-- Análisis de revisión del compañero sobre el modelo de componentes y el experimento HA-08.
