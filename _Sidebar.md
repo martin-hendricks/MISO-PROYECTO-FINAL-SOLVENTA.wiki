@@ -100,7 +100,7 @@
 - [Vista de información — SVG completo](files/ModeloDatosSolventa.svg)
 
 ### 🧩 Diseño detallado y patrones
-- [Tácticas y patrones v2 (documento completo)](files/Tacticas-y-patrones-v2.md)
+- [Tácticas y patrones (documento completo)](Tacticas-y-patrones)
 - [Patrones vs. ASR (resumen en Semana 4)](Semana-4#1b-diseño-detallado-de-arquitectura-y-patrones-30-puntos)
 
 ### 🧪 Experimento de arquitectura

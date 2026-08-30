@@ -41,5 +41,5 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 ## Referencias
 
 - [Semana 4 — checklist de rúbrica](Semana-4)
-- [Tácticas y patrones v2 (análisis sobre este modelo de componentes)](files/Tacticas-y-patrones-v2.md)
+- [Tácticas y patrones (análisis sobre este modelo de componentes)](Tacticas-y-patrones)
 - [Diseño del experimento HA-08](files/Diseno_Experimento_HA-08.md)

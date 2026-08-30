@@ -1,15 +1,13 @@
-# 🎯 Tácticas y patrones — Escalabilidad y Latencia (v2)
+# 🎯 Tácticas y patrones — Escalabilidad y Latencia
 
 | | |
 | --- | --- |
 | **Proyecto** | Solventa — Aseguradora digital |
 | **ID** | VC-007 |
-| **Versión** | 2.0 — *reemplaza a `Tacticas-y-patrones.md`* |
+| **Versión** | 2.0 |
 | **Atributos priorizados** | **Escalabilidad** y **Latencia** (desempeño) |
-| **Diagrama de referencia** | `proyecto final solventa-despliegue - Page 1.png` — **modelo de componentes final adoptado por el equipo** |
-| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` · `Hoja-de-trabajo.md` (objetivos y escenarios `EC-*`) · notebook **Arquitectura** · análisis de revisión del compañero |
-
-> **Nota de versión.** La v1 de este documento se construyó sobre un modelo de componentes distinto. Este documento se ancla **exclusivamente** en el diagrama final adoptado.
+| **Diagrama de referencia** | [DiagramaComponentesSolventa.svg](files/DiagramaComponentesSolventa.svg) — modelo de componentes final adoptado por el equipo |
+| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` · [Hoja de trabajo](Hoja-de-trabajo) (objetivos y escenarios `EC-*`) · notebook **Arquitectura** · revisión del modelo de componentes |
 
 ---
 

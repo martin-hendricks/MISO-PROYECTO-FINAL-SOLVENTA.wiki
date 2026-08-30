@@ -42,7 +42,7 @@
 
 > *"Se incluye el diseño detallado de arquitectura con los patrones de diseño detallado. Se explica el razonamiento para la selección de dichos patrones y su relación con los ASRs del proyecto."*
 
-**Documento principal:** [files/Tacticas-y-patrones-v2.md](files/Tacticas-y-patrones-v2.md) — marco conceptual (estilo → táctica → patrón), inventario del diagrama, estilos arquitectónicos, tácticas de latencia y escalabilidad con su estado (✅ actual / 🟡 implícita / ➕ propuesta), tabla de patrones (GoF, GRASP, SOLID, MVVM) con su ASR asociado, trade-offs asumidos y un cuadro resumen estilo/táctica/patrón. Cubre la mayor parte de este punto de la rúbrica.
+**Documento principal:** [Tacticas-y-patrones](Tacticas-y-patrones) — marco conceptual (estilo → táctica → patrón), inventario del diagrama, estilos arquitectónicos, tácticas de latencia y escalabilidad con su estado (✅ actual / 🟡 implícita / ➕ propuesta), tabla de patrones (GoF, GRASP, SOLID, MVVM) con su ASR asociado, trade-offs asumidos y un cuadro resumen estilo/táctica/patrón. Cubre la mayor parte de este punto de la rúbrica.
 
 | Patrón / táctica | Dónde aplica | ASR relacionado | Estado |
 |---|---|---|---|
@@ -58,7 +58,7 @@
 
 **Pendiente para cerrar el punto:**
 - Decidir si las filas ➕ (CQRS, prioridad de eventos, circuit breaker) se quedan como "propuesta documentada" para esta entrega, o si alguna se materializa ya en el diagrama de componentes antes de entregar.
-- Confirmar que `Tacticas-y-patrones-v2.md` quede enlazado también desde la página de Visión de arquitectura, no solo desde Semana 4.
+- Confirmar que [Tacticas-y-patrones](Tacticas-y-patrones) quede enlazado también desde la página de Visión de arquitectura, no solo desde Semana 4.
 
 ---
 
@@ -121,7 +121,7 @@
 | # | Punto de la rúbrica | Puntos | Estado |
 |---|---|---:|---|
 | 1.a | Modelos de arquitectura (funcional, despliegue, información) | 20 | ✅ Diagramas listos, 🟡 pendiente resolver brechas (CQRS, Consentimiento) |
-| 1.b | Diseño detallado y patrones + razonamiento vs. ASR | 30 | ✅ Documento completo (Tacticas-y-patrones-v2), 🟡 pendiente decidir qué propuestas se materializan |
+| 1.b | Diseño detallado y patrones + razonamiento vs. ASR | 30 | ✅ Documento completo (Tacticas-y-patrones), 🟡 pendiente decidir qué propuestas se materializan |
 | 1.c | Experimentos de arquitectura | 20 | ✅ HA-08 completo |
 | 2 | Refinamiento estrategia de pruebas | 10 | 🔴 Pendiente de definir |
 | 3 | Plan de trabajo y tablero | 10 | 🔴 Pendiente de enlazar |
