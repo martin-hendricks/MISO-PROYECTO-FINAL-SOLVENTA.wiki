@@ -120,6 +120,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | `:ApiGateway` con `:APISocios`, `:BFFWeb`, `:BFFMovil`, `:ApiTelemetria` |
 | **Modelo donde está presente** | Modelo C&C |
 | **Escenario** | [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) — evolución compatible de contratos multicanal |
+| **ASR** | [`HA-31`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-213) |
 
 **Por qué esta decisión.** Solventa expone su núcleo a cuatro canales con ciclos de vida independientes: una app móvil que queda instalada en el dispositivo del cliente, un portal web, más de treinta socios que integran una vez y no vuelven a tocar el código, y un flujo de telemetría. Sin un punto de entrada único, cada canal quedaría atado a la topología interna del backend: dividir un microservicio o cambiar su dirección obligaría a coordinar el redespliegue de apps ya instaladas y de integraciones de terceros que Solventa no controla. La alternativa —exponer los microservicios directamente— era más simple y más rápida, pero congelaba la estructura interna. **Se aceptó un salto de red adicional en el camino crítico a cambio de poder reorganizar el backend sin romper contratos externos**, y como beneficio secundario el punto único es donde se concentran el control de acceso y el enmascaramiento de fallas.
 
@@ -135,6 +136,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | `:BFFWeb` y `:BFFMovil`, separados de `:APISocios` |
 | **Modelo donde está presente** | Modelo C&C |
 | **Escenarios** | [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) · [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) |
+| **ASR** | [`HA-31`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-213) · [`HA-05`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-187) |
 
 **Por qué esta decisión.** Los tres canales no piden lo mismo. La web cubre la gestión completa del negocio; el móvil un subconjunto de tareas rápidas con evidencia, biometría y modo offline; los socios solo cotización y emisión embebidas. Una API única para los tres obligaría a servir el máximo común denominador, y el cliente compensaría la diferencia con varias llamadas encadenadas — un costo que se paga directamente contra el presupuesto de 1,5 s de `EC-LAT-05`. La alternativa era una sola API y clientes más gordos; se descartó porque traslada al canal un trabajo de composición que el borde hace mejor y más cerca de los datos. **Se aceptó mantener tres piezas de borde en vez de una a cambio de que cada canal evolucione a su propio ritmo y de que la agregación ocurra donde no cuesta latencia.**
 
@@ -150,6 +152,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | `:AdaptadorOF`, `:AdaptadorOD`, `:AdaptadorPasarela`, `:AdaptadorKYC`, `:AdaptadorTelemetria` |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-03--incorporación-de-una-nueva-fuente-de-datos) |
+| **ASR** | [`HA-28`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-210) · [`HA-30`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-212) |
 
 **Por qué esta decisión.** El enunciado es explícito en que gran parte del valor del negocio depende de integraciones fuera del control de Solventa, y que la regulación de Finanzas Abiertas sigue madurando. Sin una capa de traducción, el esquema de cada proveedor se filtraría hasta el dominio: los campos de Open Finance aparecerían dentro del motor de riesgo y los de la pasarela dentro de pagos. Ese acoplamiento convierte un cambio de proveedor —o un cambio normativo del proveedor— en un cambio transversal que toca varios componentes. **Se aceptó una indirección adicional por llamada a cambio de que la sustitución de un tercero quede contenida en un solo módulo**, que es exactamente lo que `EC-MOD-05` exige medir.
 
@@ -165,6 +168,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | `:BusEventos` |
 | **Modelo donde está presente** | Modelo C&C |
 | **Escenario** | [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico) |
+| **ASR** | [`HA-11`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-193) |
 
 **Por qué esta decisión.** Un mismo hecho de negocio —una póliza emitida, un siniestro aprobado, un pago aplicado— le interesa a varios consumidores a la vez: analítica, notificaciones, documentos, y mañana fraude o reportes al regulador. Con comunicación punto a punto, cada consumidor nuevo obliga a modificar y redesplegar al productor, y la lista de consumidores solo crece con el negocio. El mediador invierte esa dependencia: el productor publica el hecho y deja de saber quién lo escucha. **Se aceptó consistencia eventual —y la obligación de resolver idempotencia y trazabilidad— a cambio de poder sumar consumidores sin tocar productores y de absorber picos con contrapresión en lugar de propagarlos.**
 
@@ -180,6 +184,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | Pool de conexiones dentro de cada réplica de `:MotorRaiting` y `:MotorRiesgo` |
 | **Modelo donde está presente** | Modelo de Asignación (concurrencia y despliegue) |
 | **Escenarios** | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) · [`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido) |
+| **ASR** | [`HA-03`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-185) · [`HA-09`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-191) |
 
 **Por qué esta decisión.** No es una elección estética: es la consecuencia obligada de haber adoptado concurrencia. La táctica de introducción de concurrencia multiplica los hilos dentro de cada réplica, y la de múltiples copias de computación multiplica las réplicas. Si cada hilo abriera su propio pool, las conexiones contra el almacén crecerían como *hilos × réplicas* — con 4 hilos y 20 réplicas son 80 pools golpeando la misma base. **La contienda que se eliminó en el cómputo reaparecería en la persistencia, y las dos tácticas de escalamiento se anularían entre sí.** Una única instancia por proceso acota las conexiones y deja que el paralelismo escale sin castigar el almacén.
 
@@ -195,6 +200,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | `:MotorRiesgo` decide sobre el perfil; `:MotorParametrico` sobre el umbral |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenario** | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) — p95 ≤ 400 ms |
+| **ASR** | [`HA-03`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-185) |
 
 **Por qué esta decisión.** En una arquitectura distribuida cada decisión que se toma lejos de su dato cuesta un viaje de red, y ese viaje se descuenta de un presupuesto de 400 ms del que 120 ms ya están comprometidos por dependencia externa. La alternativa natural —un motor de reglas central que decidiera por todos los dominios— habría sido más fácil de gobernar, pero obligaría a que perfilamiento le enviara el perfil completo y esperara, y convertiría ese motor en cuello de botella común y en punto único de acoplamiento. **Se prefirió pagar en gobierno (dos motores en vez de uno) para no pagar en latencia**, poniendo cada decisión pegada al componente que ya tiene la información para tomarla.
 
@@ -210,6 +216,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | Paquete `Dominio · Venta`; `:MotorRaiting` como única razón de cambio del precio |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenario** | [`EC-MOD-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-03--regla-de-precio) — regla de precio |
+| **ASR** | [`HA-26`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-208) |
 
 **Por qué esta decisión.** El precio y la política de aceptación de riesgo cambian con una frecuencia que dicta actuaría, no ingeniería, y cambian por razones distintas entre sí. Si esa lógica viviera dentro de los orquestadores, cada ajuste de fórmula obligaría a redesplegar la cotización completa y a arrastrar en el mismo despliegue código que no cambió. **Se separó el motor de quien lo orquesta para que la unidad de cambio coincida con la unidad de despliegue**, que es la condición que `EC-MOD-03` mide: el 100 % del cambio se despliega sin tocar componentes ajenos al motor de rating.
 
@@ -225,6 +232,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | Interfaces provided/required entre componentes; `:BusEventos` como intermediario; capa de adaptadores |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) |
+| **ASR** | [`HA-28`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-210) · [`HA-31`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-213) |
 
 **Por qué esta decisión.** El bajo acoplamiento se suele justificar solo por modificabilidad, pero en este caso es **precondición de los dos atributos priorizados**: solo se puede replicar de forma independiente aquello que no arrastra a sus vecinos. Si `:MsCotización` dependiera de la implementación de sus colaboradores, escalarla obligaría a escalarlos con ella y desaparecería la ventaja de tener curvas de carga separadas. Por eso se aplicaron los tres mecanismos del catálogo a la vez —interfaz, intermediario orientado a mensajes y adaptador— en lugar de conformarse con uno. **Se aceptó más piezas y más contratos que mantener a cambio de que el escalamiento selectivo sea realmente posible.**
 
@@ -240,6 +248,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | Contratos entre el dominio y la capa de adaptadores |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-03--incorporación-de-una-nueva-fuente-de-datos) |
+| **ASR** | [`HA-28`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-210) · [`HA-30`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-212) |
 
 **Por qué esta decisión.** Tener adaptadores no basta: si el dominio conociera al adaptador concreto y controlara su creación, seguiría atado a una implementación y el beneficio se perdería en el primer cambio de proveedor. Invertir la dependencia significa que el dominio declara qué necesita y recibe una abstracción ya construida, sin saber quién la implementa ni gestionar su ciclo de vida. **Ese detalle es lo que convierte la contención del cambio en una propiedad verificable**: por eso `EC-MOD-05` puede exigir que el 100 % del cambio quede dentro del módulo de integración, y `EC-INT-03` que el 100 % de los consumidores existentes siga operando sin modificación.
 
@@ -255,6 +264,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | `:MsCotización` crea la oferta; `:MsSiniestros` crea la evidencia y la evaluación |
 | **Modelo donde está presente** | Modelo de Módulo y modelo de dominio |
 | **Escenario** | [`EC-MOD-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-01--alcance-del-cambio) |
+| **ASR** | [`HA-25`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-207) |
 
 **Por qué esta decisión.** En una arquitectura de microservicios con base de datos por servicio, la pregunta de quién instancia cada entidad no es un detalle de código: determina qué servicio es dueño de su ciclo de vida y, por lo tanto, de su almacén. Si un componente ajeno creara la evidencia de un siniestro, tendría que conocer el estado de la reclamación y quedaría acoplado al servicio que la gobierna, rompiendo la frontera del dato. **Aplicar la regla de que crea quien contiene y usa estrechamente al objeto confina el ciclo de vida de cada entidad a su microservicio**, que es la precondición del almacén propio por servicio y de la trazabilidad entre las tres vistas: componente que crea → entidad de dominio → esquema propietario.
 
@@ -270,6 +280,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 | **Componente del diagrama** | Tres pares orquestador / motor: `:MsCotización`–`:MotorRaiting`, `:MsPerfilamiento`–`:MotorRiesgo`, `:MsSiniestros`–`:MotorParametrico` |
 | **Modelo donde está presente** | Modelo de Módulo |
 | **Escenarios** | [`EC-MOD-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-01--alcance-del-cambio) · [`EC-MOD-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-04--regla-de-aceptación-de-riesgo) |
+| **ASR** | [`HA-25`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-207) · [`HA-27`](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-209) |
 
 **Por qué esta decisión.** El negocio de Solventa crece incorporando ramos: viaje, dispositivos, microseguros de vida, paramétricos, protección de pagos. Si cada ramo nuevo obligara a modificar los orquestadores, el costo de crecer aumentaría con el tamaño del portafolio y la meta de expansión regional se volvería inviable. Al concentrar la variabilidad del negocio en los motores, **cada motor tiene una sola razón de cambio (SRP) y a la vez es el único punto por donde el producto se extiende (OCP)**. Son las dos caras de la misma decisión: lo que hace barato modificar es exactamente lo que hace barato extender. Que el patrón aparezca tres veces, y no una, es lo que lo convierte en principio aplicado y no en coincidencia.
 
