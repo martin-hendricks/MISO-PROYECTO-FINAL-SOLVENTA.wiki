@@ -36,8 +36,6 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
 
----
-
 ## Referencias
 
 - [Semana 4 — checklist de rúbrica](Semana-4)
