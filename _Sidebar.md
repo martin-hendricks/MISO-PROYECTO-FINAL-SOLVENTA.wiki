@@ -88,6 +88,33 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 4</strong></summary>
+
+> Modelos de arquitectura · Diseño detallado y patrones · Experimento HA-08 · Refinamiento pruebas · Plan y tablero · Showcase
+
+### 🏗️ Modelos de arquitectura
+- [Vista funcional (componentes)](files/DiagramaComponentesSolventa.svg)
+- [Vista de despliegue (AWS)](files/DiagramaDespliegueSolventa.svg)
+- [Vista de información (modelo de datos)](files/ModeloDatosSolventa.svg)
+
+### 🧩 Diseño detallado y patrones
+- [Patrones vs. ASR](Semana-4#1b-diseño-detallado-de-arquitectura-y-patrones-30-puntos)
+
+### 🧪 Experimento de arquitectura
+- [HA-08 · Diseño del experimento](Semana-4#1c-experimentos-de-arquitectura-20-puntos)
+
+### 🧪 Refinamiento estrategia de pruebas
+- [Estrategia de pruebas](Estrategia-de-pruebas)
+
+### 🗂️ Plan de trabajo y tablero
+- [SOLV — producto](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
+
+### 🎥 Showcase
+> Video con evidencias
+
+</details>
+
 ---
 
 ### 📎 Documentos
