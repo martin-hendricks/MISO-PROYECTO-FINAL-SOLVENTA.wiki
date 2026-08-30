@@ -5,6 +5,7 @@
 - [Vista funcional — Modelo de componentes](#vista-funcional--modelo-de-componentes)
 - [Vista de despliegue — AWS](#vista-de-despliegue--aws)
 - [Vista de información — Modelo de datos](#vista-de-información--modelo-de-datos)
+- [Arquitectura del portal web (MVVM)](#arquitectura-del-portal-web-mvvm)
 - [Arquitectura del cliente móvil (Android)](#arquitectura-del-cliente-móvil-android)
 - [Identidad y autenticación (`ms-identidad`)](#identidad-y-autenticación-ms-identidad)
 
@@ -37,6 +38,33 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 ![Modelo de datos — Solventa](files/ModeloDatosSolventa.svg)
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
+
+---
+
+## Arquitectura del portal web (MVVM)
+
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **Vista** | Desarrollo / capas |
+| **Modelo** | Patrón MVVM del portal web (Angular) |
+| **Alcance** | Solo el canal web (SPA Angular). No cubre el cliente móvil, el BFF ni los microservicios. |
+
+Diagrama de **componentes** del portal web Angular: View (componentes `standalone`, sin lógica de negocio) → ViewModel (estado observable con `signals`, expone `loading` / `ready` / `degraded` / `error`) → Model (dominio puro, casos de uso y puertos, arquitectura hexagonal en el front). Cada uno de los cinco recorridos críticos (cotización, suscripción y emisión, perfilamiento hipotecario, siniestro asistido, ciclo de vida de póliza) es un feature module con lazy loading.
+
+![Arquitectura MVVM — Portal web Solventa](files/Diagram-web/solventa-portal-web-mvvm.png)
+
+**Abrir en tamaño completo:** [files/Diagram-web/solventa-portal-web-mvvm.png](files/Diagram-web/solventa-portal-web-mvvm.png) · **Fuente PlantUML:** [files/Diagram-web/solventa-portal-web-componentes_1.puml](files/Diagram-web/solventa-portal-web-componentes_1.puml) · **Documento completo (razonamiento, código de ejemplo, convenciones de carpetas, riesgos):** [files/Diagram-web/mvvm-portal-web-solventa_1.md](files/Diagram-web/mvvm-portal-web-solventa_1.md)
+
+**Patrones**
+
+| Patrón | Dónde se ve | Para qué |
+| --- | --- | --- |
+| MVVM | View (componentes `standalone`) → ViewModel (`signals`) → Model (dominio + casos de uso) | Vista sin lógica de negocio; estado explícito, incluido el estado `degraded` como camino de diseño, no una excepción |
+| Arquitectura hexagonal (puertos y adaptadores) | `ICotizacionRepo`, `IPolizaRepo`, `ISiniestroRepo`, `IPerfilRepo` implementados por adaptadores HTTP | Cambiar el contrato del BFF no toca ViewModels ni componentes |
+| Feature modules con lazy loading | Un módulo por recorrido crítico (`cotizacion`, `suscripcion`, `perfilamiento`, `siniestros`, `polizas`) | Añadir un ramo nuevo no obliga a tocar los existentes (EC-MOD) |
+| Cache-aside en el adaptador HTTP | Degradación a "precio referencial en caché" si el BFF excede el presupuesto de latencia | Sostener el escenario de dependencia degradada sin bloquear la UI |
+| AuthInterceptor + ConsentGuard | Capa de adaptadores, fuera de los ViewModels | Revocación de consentimiento (≤ 5 min) invalida caché local y fuerza `idle` en los VM afectados |
 
 ---
 
