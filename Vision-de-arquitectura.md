@@ -388,7 +388,7 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 | Domain | Casos de uso (`ObtenerPolizas`, `ReportarSiniestro`, …) y contratos de repositorio. Sin APIs de Android. |
 | Data (Repository) | `*RepositoryImpl` orquesta remoto vs local: Retrofit → Mobile BFF, DAOs → Room (SQLite). |
 
-![Arquitectura Android Solventa — capas (Clean + MVVM + Repository)](images/android-arquitectura-runtime.png)
+![Arquitectura Android Solventa — capas (Clean + MVVM + Repository)](images/android-arquitectura-runtime.svg)
 
 **Patrones**
 
@@ -413,9 +413,9 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 
 Zoom de **Identidad y consentimiento** (VC-003) acotado a **autenticación y registro de usuarios**. No incluye el adaptador KYC: login, refresh y validación JWT no invocan AML (KYC queda en onboarding / suscripción). El JWT se **emite** aquí y se **valida** en el BFF (SOLV-39 / SOLV-42).
 
-![ms-identidad — componentes UML](images/ms-identidad-componentes.png)
+![ms-identidad — componentes UML](images/ms-identidad-componentes.svg)
 
-![ms-identidad — despliegue UML](images/ms-identidad-despliegue.png)
+![ms-identidad — despliegue UML](images/ms-identidad-despliegue.svg)
 
 **Patrones**
 
