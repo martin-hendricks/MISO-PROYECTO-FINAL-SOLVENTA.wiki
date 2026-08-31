@@ -22,16 +22,58 @@
 
 > Diagramas embebidos de las tres vistas actualizadas (funcional, despliegue, información). Si el embebido no se ve bien en tu navegador (los SVG grandes a veces se recortan en la vista de wiki), usa el link "Abrir el SVG completo" debajo de cada uno para verlo en tamaño real con zoom/scroll.
 
-- [1.1 Vista funcional — Modelo de componentes](#11-vista-funcional--modelo-de-componentes)
-- [1.2 Vista de despliegue — AWS](#12-vista-de-despliegue--aws)
-- [1.3 Vista de información — Modelo de datos](#13-vista-de-información--modelo-de-datos)
-- [1.4 Arquitectura del portal web (MVVM)](#14-arquitectura-del-portal-web-mvvm)
-- [1.5 Arquitectura del cliente móvil (Android)](#15-arquitectura-del-cliente-móvil-android)
-- [1.6 Referencias](#16-referencias)
+- [1.1 Modelo de contexto](#11-modelo-de-contexto)
+- [1.2 Vista funcional — Modelo de componentes](#12-vista-funcional--modelo-de-componentes)
+- [1.3 Vista de despliegue — AWS](#13-vista-de-despliegue--aws)
+- [1.4 Vista de información — Modelo de datos](#14-vista-de-información--modelo-de-datos)
+- [1.5 Arquitectura del portal web (MVVM)](#15-arquitectura-del-portal-web-mvvm)
+- [1.6 Arquitectura del cliente móvil (Android)](#16-arquitectura-del-cliente-móvil-android)
+- [1.7 Referencias](#17-referencias)
 
 ---
 
-### 1.1 Vista funcional — Modelo de componentes
+### 1.1 Modelo de contexto
+
+| | |
+|---|---|
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-001 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Contexto |
+| **Modelo** | Contexto |
+
+**Convención**
+
+| | |
+|---|---|
+| 🟩 Sistema a diseñar | Solventa |
+| 🟨 Canal | Cliente web, cliente móvil, API embebida |
+| 🟦 Sistema externo | Open Finance, Open Data, KYC, pagos, firma, IoT, reaseguro, estándares |
+| 👤 Actor | Un nodo por rol × canal (evita cruces) |
+
+**Actores por canal**
+
+| Canal | Actores | Uso principal |
+|---|---|---|
+| Cliente web | Asesor / Operaciones, Socio, Peritos, Cliente (escritorio) | Gestión completa y back-office |
+| Cliente móvil | Cliente asegurado | Autoservicio: siniestro con evidencia, push, biometría, geo |
+| API embebida | Socio de distribución | Cotización / emisión en canal del tercero |
+
+![Modelo de contexto — Solventa](images/modelo-contexto.png)
+
+---
+
+### 1.2 Vista funcional — Modelo de componentes
+
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-002 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Funcional |
+| **Modelo** | Componentes |
 
 Incluye `Consentimiento` conectado a los adaptadores de datos externos, el `Dominio · Transversal` (Documentos, Analítica, Notificaciones) separado de Venta y Operación, e interfaces nombradas (`ICotizacion`, `IPerfilamiento`, `IPublicacion`, `ISuscripcion`, etc.).
 
@@ -41,7 +83,16 @@ Incluye `Consentimiento` conectado a los adaptadores de datos externos, el `Domi
 
 ---
 
-### 1.2 Vista de despliegue — AWS
+### 1.3 Vista de despliegue — AWS
+
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-003 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Asignación / Despliegue |
+| **Modelo** | Despliegue |
 
 VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS con grupos de escalado independientes, RDS PostgreSQL Multi-AZ, ElastiCache Redis, MSK/Kafka), más KMS y Secrets Manager para gestión de credenciales.
 
@@ -51,7 +102,34 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 
 ---
 
-### 1.3 Vista de información — Modelo de datos
+### 1.4 Vista de información — Modelo de datos
+
+| | |
+|---|---|
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-004 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Información / Dominio |
+| **Modelo** | Dominio / Datos (entidad-relación por microservicio) |
+
+**Convención**
+
+| | |
+|---|---|
+| Rectángulo (entidad) | Entidad del dominio de negocio |
+| `+` atributo | Campo público / dato de negocio relevante |
+| `-->` | Asociación dirigida entre entidades |
+| `"1"`, `"0..*"`, `"1..*"` | Cardinalidad de la relación |
+| Etiqueta en arista | Rol o verbo de la relación (p. ej. otorga, genera) |
+
+**Formato del diagrama**
+
+| | |
+|---|---|
+| Lenguaje | Diagrama entidad-relación publicado como SVG |
+| Orientación | Agrupado por microservicio |
+| Alcance | Entidades y relaciones del caso Solventa (cotización → póliza → siniestro / pago) |
 
 Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`, `ms_cotizacion`, `ms_perfilamiento`, `ms_suscripcion`, `ms_polizas`, `ms_siniestros`, `ms_pagos`, `ms_parametrico`, `ms_socios`, `analitica`, `notificaciones`), con claves foráneas cruzando límites de servicio donde aplica.
 
@@ -61,11 +139,14 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 ---
 
-### 1.4 Arquitectura del portal web (MVVM)
+### 1.5 Arquitectura del portal web (MVVM)
 
 | | |
 | --- | --- |
 | **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-005 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
 | **Vista** | Desarrollo / capas |
 | **Modelo** | Patrón MVVM del portal web (Angular) |
 | **Alcance** | Solo el canal web (SPA Angular). No cubre el cliente móvil, el BFF ni los microservicios. |
@@ -78,12 +159,12 @@ Diagrama de **componentes** del portal web Angular: View (componentes `standalon
 
 ---
 
-### 1.5 Arquitectura del cliente móvil (Android)
+### 1.6 Arquitectura del cliente móvil (Android)
 
 | | |
 | --- | --- |
 | **Proyecto** | Solventa — Aseguradora digital |
-| **ID** | VC-005 |
+| **ID** | VC-006 |
 | **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
 | **Versión** | 1.0 |
 | **Vista** | Desarrollo / capas |
@@ -104,8 +185,7 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 
 **Abrir el SVG completo:** [images/android-arquitectura-runtime.svg](images/android-arquitectura-runtime.svg)
 
-
-### 1.6 Referencias
+### 1.7 Referencias
 
 - [Tácticas y patrones (análisis sobre este modelo de componentes)](Tacticas-y-patrones)
 
@@ -146,9 +226,9 @@ Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 | Modelo | Vista | Enlace |
 | --- | --- | --- |
-| **Modelo de componentes** | Funcional — Componente y Conector | [§1.1 Vista funcional — Modelo de componentes](#11-vista-funcional--modelo-de-componentes) |
-| **Modelo de despliegue** | Asignación | [§1.2 Vista de despliegue — AWS](#12-vista-de-despliegue--aws) |
-| **Modelo de datos** | Información | [§1.3 Vista de información — Modelo de datos](#13-vista-de-información--modelo-de-datos) |
+| **Modelo de componentes** | Funcional — Componente y Conector | [§1.2 Vista funcional — Modelo de componentes](#12-vista-funcional--modelo-de-componentes) |
+| **Modelo de despliegue** | Asignación | [§1.3 Vista de despliegue — AWS](#13-vista-de-despliegue--aws) |
+| **Modelo de datos** | Información | [§1.4 Vista de información — Modelo de datos](#14-vista-de-información--modelo-de-datos) |
 
 ---
 
@@ -422,8 +502,6 @@ Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mej
 | **Curso** | Maestría en Ingeniería de Software — MISW4501 Arquitectura de Software |
 | **Caso de estudio** | Solventa — plataforma insurtech |
 | **Versión** | 1.0 |
-
-
 
 ---
 
