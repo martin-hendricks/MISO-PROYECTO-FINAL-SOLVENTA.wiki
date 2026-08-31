@@ -6,7 +6,7 @@
 | **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
 | **Versión** | 1.0 |
 | **Atributos priorizados** | **Escalabilidad** y **Latencia** (desempeño) |
-| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` · [Hoja de trabajo](Hoja-de-trabajo) (objetivos y escenarios `EC-*`) |
+| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` ·  |
 
 > Consolidado de la semana 4: modelos de arquitectura, diseño detallado con tácticas y patrones, y diseño del experimento de arquitectura.
 
