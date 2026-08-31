@@ -95,7 +95,7 @@
 - [Hoja de trabajo semana 4](Hoja-de-trabajo-semana-4)
   - [Modelos de arquitectura (20 puntos)](Hoja-de-trabajo-semana-4#1-modelos-de-arquitectura-20-puntos)
   - [Diseño detallado de arquitectura (30 puntos)](Hoja-de-trabajo-semana-4#2-diseño-detallado-de-arquitectura-30-puntos)
-  - [Diseño del experimento de arquitectura (28 puntos)](Hoja-de-trabajo-semana-4#3-diseño-del-experimento-de-arquitectura-28-puntos)
+  - [Diseño del experimento de arquitectura (28 puntos)](Hoja-de-trabajo-semana-4#3-diseño-del-experimento-de-arquitectura)
 
 ### 2. Refinamiento estrategia de pruebas (2 puntos)
 - [Estrategia de pruebas](Estrategia-de-pruebas)
