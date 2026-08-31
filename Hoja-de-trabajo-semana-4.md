@@ -1,5 +1,13 @@
 # Hoja de trabajo semana 4
 
+| | |
+| --- | --- |
+| **Proyecto** | Solventa — Aseguradora digital |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Atributos priorizados** | **Escalabilidad** y **Latencia** (desempeño) |
+| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` · [Hoja de trabajo](Hoja-de-trabajo) (objetivos y escenarios `EC-*`) |
+
 > Consolidado de la semana 4: modelos de arquitectura, diseño detallado con tácticas y patrones, y diseño del experimento de arquitectura.
 
 ## Índice
@@ -14,15 +22,16 @@
 
 > Diagramas embebidos de las tres vistas actualizadas (funcional, despliegue, información). Si el embebido no se ve bien en tu navegador (los SVG grandes a veces se recortan en la vista de wiki), usa el link "Abrir el SVG completo" debajo de cada uno para verlo en tamaño real con zoom/scroll.
 
-- [Vista funcional — Modelo de componentes](#vista-funcional--modelo-de-componentes)
-- [Vista de despliegue — AWS](#vista-de-despliegue--aws)
-- [Vista de información — Modelo de datos](#vista-de-información--modelo-de-datos)
-- [Arquitectura del portal web (MVVM)](#arquitectura-del-portal-web-mvvm)
-- [Arquitectura del cliente móvil (Android)](#arquitectura-del-cliente-móvil-android)
+- [1.1 Vista funcional — Modelo de componentes](#11-vista-funcional--modelo-de-componentes)
+- [1.2 Vista de despliegue — AWS](#12-vista-de-despliegue--aws)
+- [1.3 Vista de información — Modelo de datos](#13-vista-de-información--modelo-de-datos)
+- [1.4 Arquitectura del portal web (MVVM)](#14-arquitectura-del-portal-web-mvvm)
+- [1.5 Arquitectura del cliente móvil (Android)](#15-arquitectura-del-cliente-móvil-android)
+- [1.6 Referencias](#16-referencias)
 
 ---
 
-### Vista funcional — Modelo de componentes
+### 1.1 Vista funcional — Modelo de componentes
 
 Incluye `Consentimiento` conectado a los adaptadores de datos externos, el `Dominio · Transversal` (Documentos, Analítica, Notificaciones) separado de Venta y Operación, e interfaces nombradas (`ICotizacion`, `IPerfilamiento`, `IPublicacion`, `ISuscripcion`, etc.).
 
@@ -32,7 +41,7 @@ Incluye `Consentimiento` conectado a los adaptadores de datos externos, el `Domi
 
 ---
 
-### Vista de despliegue — AWS
+### 1.2 Vista de despliegue — AWS
 
 VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS con grupos de escalado independientes, RDS PostgreSQL Multi-AZ, ElastiCache Redis, MSK/Kafka), más KMS y Secrets Manager para gestión de credenciales.
 
@@ -42,7 +51,7 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 
 ---
 
-### Vista de información — Modelo de datos
+### 1.3 Vista de información — Modelo de datos
 
 Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`, `ms_cotizacion`, `ms_perfilamiento`, `ms_suscripcion`, `ms_polizas`, `ms_siniestros`, `ms_pagos`, `ms_parametrico`, `ms_socios`, `analitica`, `notificaciones`), con claves foráneas cruzando límites de servicio donde aplica.
 
@@ -52,7 +61,7 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 ---
 
-### Arquitectura del portal web (MVVM)
+### 1.4 Arquitectura del portal web (MVVM)
 
 | | |
 | --- | --- |
@@ -69,7 +78,7 @@ Diagrama de **componentes** del portal web Angular: View (componentes `standalon
 
 ---
 
-### Arquitectura del cliente móvil (Android)
+### 1.5 Arquitectura del cliente móvil (Android)
 
 | | |
 | --- | --- |
@@ -96,7 +105,7 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 **Abrir el SVG completo:** [images/android-arquitectura-runtime.svg](images/android-arquitectura-runtime.svg)
 
 
-### Referencias
+### 1.6 Referencias
 
 - [Semana 4 — checklist de rúbrica](Semana-4)
 - [Tácticas y patrones (análisis sobre este modelo de componentes)](Tacticas-y-patrones)
@@ -106,17 +115,7 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 
 ## 2. Diseño detallado de arquitectura (30 puntos)
 
-| | |
-| --- | --- |
-| **Proyecto** | Solventa — Aseguradora digital |
-| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
-| **Versión** | 1.0 |
-| **Atributos priorizados** | **Escalabilidad** y **Latencia** (desempeño) |
-| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` · [Hoja de trabajo](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo) (objetivos y escenarios `EC-*`) |
-
----
-
-### 1. Marco conceptual
+### 2.1 Marco conceptual
 
 | Nivel | Qué es | Qué gobierna |
 | --- | --- | --- |
@@ -143,19 +142,19 @@ La **utilización de un API gateway** está catalogada por el material como tác
 
 ---
 
-### 2. Modelos de referencia
+### 2.2 Modelos de referencia
 
 Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 | Modelo | Vista | Enlace |
 | --- | --- | --- |
-| **Modelo de componentes** | Funcional — Componente y Conector | [Ver diagrama](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Vision-de-arquitectura#modelo-de-componentes) |
-| **Modelo de despliegue** | Asignación | [Ver diagrama](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Vision-de-arquitectura#modelo-de-despliegue) |
-| **Modelo de datos** | Información | [Ver diagrama](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Vision-de-arquitectura#modelo-de-datos) |
+| **Modelo de componentes** | Funcional — Componente y Conector | [§1.1 Vista funcional — Modelo de componentes](#11-vista-funcional--modelo-de-componentes) |
+| **Modelo de despliegue** | Asignación | [§1.2 Vista de despliegue — AWS](#12-vista-de-despliegue--aws) |
+| **Modelo de datos** | Información | [§1.3 Vista de información — Modelo de datos](#13-vista-de-información--modelo-de-datos) |
 
 ---
 
-### 3. Estilos arquitectónicos
+### 2.3 Estilos arquitectónicos
 
 | Estilo | Familia | Dónde vive | Favorece | Sacrifica |
 | --- | --- | --- | --- | --- |
@@ -168,7 +167,7 @@ Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 ---
 
-### 4. Tácticas de LATENCIA
+### 2.4 Tácticas de LATENCIA
 
 | Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Componente del diagrama | Escenario |
 | --- | --- | --- | --- | --- |
@@ -182,7 +181,7 @@ Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 ---
 
-### 5. Tácticas de ESCALABILIDAD
+### 2.5 Tácticas de ESCALABILIDAD
 
 | Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Componente del diagrama | Escenario |
 | --- | --- | --- | --- | --- |
@@ -198,9 +197,9 @@ Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 ---
 
-### 6. Tácticas de MODIFICABILIDAD y otras del catálogo
+### 2.6 Tácticas de MODIFICABILIDAD y otras del catálogo
 
-Los patrones de la sección siguiente aterrizan mayoritariamente tácticas de **modificabilidad**, no de desempeño. Se documentan aquí para que la trazabilidad *táctica → patrón* quede completa: cada patrón de §7 apunta a una táctica descrita en §4, §5 o en esta sección. No son los atributos priorizados, pero sostienen a los que sí lo son — el bajo acoplamiento, en particular, es precondición del escalamiento selectivo.
+Los patrones de la sección siguiente aterrizan mayoritariamente tácticas de **modificabilidad**, no de desempeño. Se documentan aquí para que la trazabilidad *táctica → patrón* quede completa: cada patrón de §2.7 apunta a una táctica descrita en §2.4, §2.5 o en esta sección. No son los atributos priorizados, pero sostienen a los que sí lo son — el bajo acoplamiento, en particular, es precondición del escalamiento selectivo.
 
 | Táctica (nombre del catálogo) | Atributo | Modelo donde está presente | Componente del diagrama | Escenario |
 | --- | --- | --- | --- | --- |
@@ -212,13 +211,13 @@ Los patrones de la sección siguiente aterrizan mayoritariamente tácticas de **
 
 ---
 
-### 7. Patrones de diseño que aterrizan las tácticas
+### 2.7 Patrones de diseño que aterrizan las tácticas
 
-Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 o §6), el componente donde vive, el modelo que lo hace evidente, el escenario que sostiene y **la razón por la que se tomó la decisión** — no solo qué hace, sino qué alternativa se descartó y qué se aceptó a cambio.
+Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §2.5 o §2.6), el componente donde vive, el modelo que lo hace evidente, el escenario que sostiene y **la razón por la que se tomó la decisión** — no solo qué hace, sino qué alternativa se descartó y qué se aceptó a cambio.
 
 ---
 
-#### 1. Fachada (GoF)
+#### 2.7.1 Fachada (GoF)
 
 | | |
 | --- | --- |
@@ -234,7 +233,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 2. BFF — Backend for Frontend (patrón de canal)
+#### 2.7.2 BFF — Backend for Frontend (patrón de canal)
 
 | | |
 | --- | --- |
@@ -250,7 +249,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 3. Adaptador / Capa anticorrupción (GoF + DIP)
+#### 2.7.3 Adaptador / Capa anticorrupción (GoF + DIP)
 
 | | |
 | --- | --- |
@@ -266,7 +265,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 4. Mediador (GoF)
+#### 2.7.4 Mediador (GoF)
 
 | | |
 | --- | --- |
@@ -282,11 +281,11 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 5. Singleton (GoF)
+#### 2.7.5 Singleton (GoF)
 
 | | |
 | --- | --- |
-| **Táctica que aterriza** | Es consecuencia obligada de **Introducción de concurrencia** (§4) y **Múltiples copias de computación** (§5), ambas de familia II: sin él, esas dos tácticas se anulan entre sí. |
+| **Táctica que aterriza** | Es consecuencia obligada de **Introducción de concurrencia** (§2.4) y **Múltiples copias de computación** (§2.5), ambas de familia II: sin él, esas dos tácticas se anulan entre sí. |
 | **Componente del diagrama** | Pool de conexiones dentro de cada réplica de `:MotorRaiting` y `:MotorRiesgo` |
 | **Modelo donde está presente** | Modelo de Asignación (concurrencia y despliegue) |
 | **Escenarios** | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) · [`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido) |
@@ -298,7 +297,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 6. Experto (GRASP)
+#### 2.7.6 Experto (GRASP)
 
 | | |
 | --- | --- |
@@ -314,7 +313,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 7. Alta Cohesión (GRASP)
+#### 2.7.7 Alta Cohesión (GRASP)
 
 | | |
 | --- | --- |
@@ -330,7 +329,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 8. Bajo Acoplamiento (GRASP)
+#### 2.7.8 Bajo Acoplamiento (GRASP)
 
 | | |
 | --- | --- |
@@ -346,7 +345,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 9. Inversión de dependencias (SOLID)
+#### 2.7.9 Inversión de dependencias (SOLID)
 
 | | |
 | --- | --- |
@@ -362,7 +361,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 10. Creador (GRASP)
+#### 2.7.10 Creador (GRASP)
 
 | | |
 | --- | --- |
@@ -378,7 +377,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-#### 11. Única Responsabilidad (SRP) y Abierto/Cerrado (OCP)
+#### 2.7.11 Única Responsabilidad (SRP) y Abierto/Cerrado (OCP)
 
 | | |
 | --- | --- |
@@ -394,7 +393,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §4, §5 
 
 ---
 
-### 8. Trade-offs asumidos
+### 2.8 Trade-offs asumidos
 
 Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mejora todos los atributos a la vez; lo que sigue no son defectos ni deuda pendiente, sino decisiones conscientes con su mitigación.
 
@@ -409,7 +408,7 @@ Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mej
 
 ---
 
-#### Fuentes
+### 2.9 Fuentes
 
 - Enunciado del caso: `files/MISW4501-202614-Proyecto.pdf` — §4 Ecosistema de integraciones, §6.1 Latencia, §6.2 Escalabilidad, §8 Decisiones de arquitectura, §9 Preguntas de discusión.
 - [Hoja de trabajo](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo) — objetivos de negocio y escenarios de calidad `EC-*`.
