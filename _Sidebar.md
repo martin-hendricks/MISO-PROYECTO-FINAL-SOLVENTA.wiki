@@ -93,17 +93,17 @@
 
 ### 1. Hoja de trabajo con modelos de arquitectura, patrones detallados y experimento
 - [Hoja de trabajo semana 4](Hoja-de-trabajo-semana-4)
-  - [Modelos de arquitectura](Hoja-de-trabajo-semana-4#1-modelos-de-arquitectura-20-puntos)
-  - [Diseño detallado de arquitectura](Hoja-de-trabajo-semana-4#2-diseño-detallado-de-arquitectura-30-puntos)
+  - [Modelos de arquitectura](Hoja-de-trabajo-semana-4#1-modelos-de-arquitectura)
+  - [Diseño detallado de arquitectura](Hoja-de-trabajo-semana-4#2-diseño-detallado-de-arquitectura)
   - [Diseño del experimento de arquitectura](Hoja-de-trabajo-semana-4#3-diseño-del-experimento-de-arquitectura)
 
-### 2. Refinamiento estrategia de pruebas (2 puntos)
+### 2. Refinamiento estrategia de pruebas
 - [Estrategia de pruebas](Estrategia-de-pruebas)
 
-### 3. Plan de trabajo y tablero (10 puntos)
+### 3. Plan de trabajo y tablero
 - [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
 
-### 4. Video con evidencias (10 puntos)
+### 4. Video con evidencias
 
 </details>
 
