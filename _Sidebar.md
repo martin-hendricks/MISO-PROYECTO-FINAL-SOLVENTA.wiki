@@ -101,7 +101,7 @@
 - [Estrategia de pruebas](Estrategia-de-pruebas)
 
 ### 3. Plan de trabajo y tablero (10 puntos)
-- [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
+- [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
 
 ### 4. Video con evidencias (10 puntos)
 
