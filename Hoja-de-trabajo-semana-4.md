@@ -496,13 +496,6 @@ Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mej
 
 ## 3. Diseño del experimento de arquitectura
 
-| | |
-| --- | --- |
-| **Módulo** | 4 — EDA |
-| **Curso** | Maestría en Ingeniería de Software — MISW4501 Arquitectura de Software |
-| **Caso de estudio** | Solventa — plataforma insurtech |
-| **Versión** | 1.0 |
-
 ---
 
 ### 3.1 Ficha del experimento
