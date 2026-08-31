@@ -28,7 +28,6 @@
 - [1.4 Vista de información — Modelo de datos](#14-vista-de-información--modelo-de-datos)
 - [1.5 Arquitectura del portal web (MVVM)](#15-arquitectura-del-portal-web-mvvm)
 - [1.6 Arquitectura del cliente móvil (Android)](#16-arquitectura-del-cliente-móvil-android)
-- [1.7 Referencias](#17-referencias)
 
 ---
 
@@ -184,10 +183,6 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 ![Arquitectura Android Solventa — capas (Clean + MVVM + Repository)](images/android-arquitectura-runtime.svg)
 
 **Abrir el SVG completo:** [images/android-arquitectura-runtime.svg](images/android-arquitectura-runtime.svg)
-
-### 1.7 Referencias
-
-- [Tácticas y patrones (análisis sobre este modelo de componentes)](Tacticas-y-patrones)
 
 ---
 
