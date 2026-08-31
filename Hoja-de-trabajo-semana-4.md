@@ -107,9 +107,7 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 
 ### 1.6 Referencias
 
-- [Semana 4 — checklist de rúbrica](Semana-4)
 - [Tácticas y patrones (análisis sobre este modelo de componentes)](Tacticas-y-patrones)
-- [Diseño del experimento HA-08](files/Diseno_Experimento_HA-08.md)
 
 ---
 
