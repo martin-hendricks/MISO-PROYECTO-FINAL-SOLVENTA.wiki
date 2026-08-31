@@ -12,9 +12,9 @@
 
 ## Índice
 
-1. [Modelos de arquitectura](#1-modelos-de-arquitectura-20-puntos)
-2. [Diseño detallado de arquitectura](#2-diseño-detallado-de-arquitectura-30-puntos)
-3. [Diseño del experimento de arquitectura](#3-diseño-del-experimento-de-arquitectura-28-puntos)
+1. [Modelos de arquitectura](#1-modelos-de-arquitectura)
+2. [Diseño detallado de arquitectura](#2-diseño-detallado-de-arquitectura)
+3. [Diseño del experimento de arquitectura](#3-diseño-del-experimento-de-arquitectura)
 
 ---
 
