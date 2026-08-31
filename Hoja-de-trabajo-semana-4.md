@@ -12,13 +12,13 @@
 
 ## Índice
 
-1. [Modelos de arquitectura (20 puntos)](#1-modelos-de-arquitectura-20-puntos)
-2. [Diseño detallado de arquitectura (30 puntos)](#2-diseño-detallado-de-arquitectura-30-puntos)
-3. [Diseño del experimento de arquitectura (28 puntos)](#3-diseño-del-experimento-de-arquitectura-28-puntos)
+1. [Modelos de arquitectura](#1-modelos-de-arquitectura-20-puntos)
+2. [Diseño detallado de arquitectura](#2-diseño-detallado-de-arquitectura-30-puntos)
+3. [Diseño del experimento de arquitectura](#3-diseño-del-experimento-de-arquitectura-28-puntos)
 
 ---
 
-## 1. Modelos de arquitectura (20 puntos)
+## 1. Modelos de arquitectura
 
 > Diagramas embebidos de las tres vistas actualizadas (funcional, despliegue, información). Si el embebido no se ve bien en tu navegador (los SVG grandes a veces se recortan en la vista de wiki), usa el link "Abrir el SVG completo" debajo de cada uno para verlo en tamaño real con zoom/scroll.
 
@@ -191,7 +191,7 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 
 ---
 
-## 2. Diseño detallado de arquitectura (30 puntos)
+## 2. Diseño detallado de arquitectura
 
 ### 2.1 Marco conceptual
 
