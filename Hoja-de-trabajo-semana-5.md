@@ -161,11 +161,26 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 
 > Las dos primeras son decisiones de la familia de **asignación**: su evidencia se documenta en este modelo de despliegue, no en el de componentes.
 
-#### 1.3.3 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
+#### 1.3.3 Tácticas de arquitectura utilizadas para favorecer la DISPONIBILIDAD
+
+| Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
+| --- | --- | --- | --- |
+| **Mantener múltiples copias de datos — redundancia activa** | Detección/recuperación de fallas | `:DBPolizas` → `:DBPolizas (Replica)`, réplica de lectura en AZ-b que atiende tráfico en producción | [`EC-LAT-10`](Escenarios-de-calidad-ajustados-hoja-de-trabajo#ec-lat-10--consulta-de-póliza) — p95 ≤ 150 ms · RPO ≤ 30 s |
+| **Mantener múltiples copias de datos — redundancia pasiva** | Detección/recuperación de fallas | `:DBSiniestros` → `:Sincronizador` → `:DBSiniestros (Replica)`, *standby* Multi-AZ en AZ-b que no sirve tráfico | [`EC-DISP-06`](Escenarios-de-calidad-ajustados-hoja-de-trabajo#ec-disp-06--continuidad-del-servicio) / [`EC-DISP-07`](Escenarios-de-calidad-ajustados-hoja-de-trabajo#ec-disp-07--continuidad-del-estado) — RTO ≤ 10 min ante falla zonal |
+| **Monitor (heartbeat / ping-echo)** | Detección de fallas | `:Monitor` vigilando `:MsPolizas`, `:MsSiniestros` y `:Sincronizador`; dispara la promoción de la réplica pasiva | [`EC-DISP-06`](Escenarios-de-calidad-ajustados-hoja-de-trabajo#ec-disp-06--continuidad-del-servicio) |
+| **Multi-AZ activo-activo (cómputo)** | Redundancia | `EKS Node Group` replicado en AZ-a y AZ-b para los grupos de escalado A y B | [`EC-DISP-06`](Escenarios-de-calidad-ajustados-hoja-de-trabajo#ec-disp-06--continuidad-del-servicio) — RTO ≤ 10 min ante falla zonal |
+
+> El detalle de por qué pólizas usa redundancia activa y siniestros pasiva —incluyendo la tabla comparativa completa y el rol del `:Sincronizador`— está desarrollado en [§1.4.3](#143-estrategia-de-replicación-activapasiva), porque es una decisión sobre el dato, no sobre el nodo de cómputo que lo aloja.
+
+#### 1.3.4 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
 **Aritmética que justifica la concurrencia.** `EC-LAT-07` fija ≤ 120 ms por dependencia externa y [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) fija 400 ms para todo el perfilamiento. Invocar `:AdaptadorOF` y `:AdaptadorOD` en serie consume 240 ms de los 400; en paralelo, 120 ms. Es la única forma aritméticamente viable de cumplir el escenario.
 
 **Cómo se combinan los dos escalamientos.** El horizontal es la decisión por defecto, porque aporta elasticidad y tolerancia a la falla de una zona. El vertical se emplea sobre los motores de cálculo para ganar los primeros segundos de la rampa, donde el aprovisionamiento horizontal aún no ha terminado.
+
+**Por qué la disponibilidad no se resuelve con una sola política de redundancia.** El diagrama de despliegue por sí solo mostraría dos instancias en zonas distintas para pólizas y para siniestros, y esa vista perdería la decisión relevante: **cuál de las dos réplicas sirve tráfico**. En pólizas el problema es de volumen de lectura (web y móvil consultando la misma cobertura vigente), así que la réplica se pone a trabajar y se acepta el desfase acotado del RPO — es redundancia **activa**. En siniestros el problema es de continuidad, no de volumen: dejar que la réplica sirva lecturas introduciría *staleness* sobre un dato que el cliente interpreta como el estado vigente de su reclamación, así que se mantiene fuera del tráfico y solo se promueve cuando el `:Monitor` detecta la caída de la zona — es redundancia **pasiva**. El `:Sincronizador` es el componente que hace esa diferencia visible en el despliegue: sin él, ambas réplicas se verían idénticas.
+
+**Qué no resuelve esta redundancia.** La disponibilidad ante falla de zona (este modelo) y la latencia de consulta del estado de siniestro ([`EC-LAT-11`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-11--consulta-de-estado-de-siniestro), resuelta con CQRS en el experimento **HA-08** de [§3](#3-diseño-del-experimento-de-arquitectura)) son dos problemas distintos que comparten componente pero no solución: la réplica pasiva de `:DBSiniestros` no está diseñada para servir el p95 ≤ 150 ms que exige la consulta de estado, solo para sobrevivir a la caída de la zona.
 
 ---
 
@@ -400,7 +415,7 @@ Las decisiones de este documento se sustentan sobre los siguientes modelos:
 | **Limitar la respuesta a los eventos** | I | Modelo C&C | [§1.2.1 — Vista funcional](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
 | **Introducción de concurrencia** | II | Modelo C&C y de Asignación | [§1.2.1 — Vista funcional](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) · [§1.3.1 — Vista de despliegue](#131-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
 
-Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — protección del presupuesto de latencia frente a Open Finance — y [§1.3.3](#133-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — aritmética que justifica la concurrencia.
+Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — protección del presupuesto de latencia frente a Open Finance — y [§1.3.4](#134-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — aritmética que justifica la concurrencia.
 
 ---
 
@@ -414,7 +429,7 @@ Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisio
 | **Incrementar los recursos de computación** | II | Modelo de Asignación (despliegue) | [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
 | **Introducción de concurrencia + contrapresión** | II | Modelo C&C y de Asignación | [§1.2.2 — Vista funcional](#122-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) · [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
 
-Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados — y [§1.3.3](#133-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — cómo se combinan los dos escalamientos.
+Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados — y [§1.3.4](#134-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — cómo se combinan los dos escalamientos.
 
 ---
 
