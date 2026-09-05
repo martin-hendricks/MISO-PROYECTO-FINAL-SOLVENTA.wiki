@@ -107,6 +107,29 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 5</strong></summary>
+
+### 1. Documento de arquitectura refinado y detallado
+- [Hoja de trabajo semana 5](Hoja-de-trabajo-semana-5)
+  - [Vista funcional · modelos de componentes, flujo de control y conectores con responsabilidades definidas](Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes)
+  - [Vista de despliegue · modelos de componentes y asignación de componentes y conectores a nodos de ejecución](Hoja-de-trabajo-semana-5#13-vista-de-despliegue--aws)
+  - [Vista de información · modelos de datos, flujos de control, estructuras de datos y estrategia de replicación](Hoja-de-trabajo-semana-5#14-vista-de-información--modelo-de-datos)
+  - [Patrones de diseño detallado · razonamiento de selección y relación con los ASRs](Hoja-de-trabajo-semana-5#27-patrones-de-diseño-que-aterrizan-las-tácticas)
+
+### 2. Diseño final de los experimentos que permitan validar o refutar las hipótesis de diseño
+- [Diseño final de los experimentos · propósito, respuesta esperada, interpretación de los resultados, tecnologías y esfuerzos asociados](Hoja-de-trabajo-semana-5#3-diseño-del-experimento-de-arquitectura)
+
+### 3. Versión 3 de la estrategia de pruebas
+- [Estrategia de pruebas](Estrategia-de-pruebas)
+
+### 4. Plan de trabajo y tablero
+- [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
+
+### 5. Video con evidencias
+
+</details>
+
 ---
 
 ### 📎 Documentos
