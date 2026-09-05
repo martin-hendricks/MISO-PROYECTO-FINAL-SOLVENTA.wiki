@@ -76,9 +76,9 @@
 
 Incluye `Consentimiento` conectado a los adaptadores de datos externos, el `Dominio · Transversal` (Documentos, Analítica, Notificaciones) separado de Venta y Operación, e interfaces nombradas (`ICotizacion`, `IPerfilamiento`, `IPublicacion`, `ISuscripcion`, etc.).
 
-![Modelo de componentes — Solventa](files/DiagramaComponentesSolventa.svg)
+![Modelo de componentes — Solventa](files/componentes_semana5.svg.svg)
 
-**Abrir el SVG completo:** [files/DiagramaComponentesSolventa.svg](files/DiagramaComponentesSolventa.svg)
+**Abrir el SVG completo:** [files/DiagramaComponentesSolventa.svg](files/componentes_semana5.svg.svg)
 
 #### 1.2.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
 
