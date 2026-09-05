@@ -36,29 +36,41 @@
 
 ## Modelo de contexto
 
-> El modelo de contexto vigente (ficha, convención, actores por canal, diagrama y fuente PlantUML) se consolidó en la hoja de trabajo de la semana 4.
+> El modelo de contexto vigente (ficha, convención, actores por canal, diagrama y fuente PlantUML) se consolidó en la hoja de trabajo de la semana 5.
 
-**Ver:** [Hoja de trabajo semana 4 · §1.1 Modelo de contexto](Hoja-de-trabajo-semana-4#11-modelo-de-contexto)
+**Ver:** [Hoja de trabajo semana 5 · §1.1 Modelo de contexto](Hoja-de-trabajo-semana-5#11-modelo-de-contexto)
 
 ## Modelo de dominio
 
-> El modelo de información vigente (ficha, convención y diagrama entidad-relación por microservicio) se consolidó en la hoja de trabajo de la semana 4.
+> El modelo de información vigente (ficha, convención y diagrama entidad-relación por microservicio) se consolidó en la hoja de trabajo de la semana 5, donde pasó a ser el primer modelo de la vista de información.
 
-**Ver:** [Hoja de trabajo semana 4 · §1.4 Vista de información — Modelo de datos](Hoja-de-trabajo-semana-4#14-vista-de-información--modelo-de-datos)
+**Ver:** [Hoja de trabajo semana 5 · §1.4.1 Modelo de datos](Hoja-de-trabajo-semana-5#141-modelo-de-datos), dentro de [§1.4 Vista de información](Hoja-de-trabajo-semana-5#14-vista-de-información)
+
+## Modelo de flujo de control
+
+> **Nuevo en la semana 5.** Diagrama de secuencia sobre las estructuras de datos: los dos recorridos que mueven el estado de la póliza —cotización con perfilamiento, y emisión con propagación asíncrona—, con el timeout duro, la rama degradada y el punto en que la respuesta se desacopla de la propagación.
+
+**Ver:** [Hoja de trabajo semana 5 · §1.4.2 Flujo de control sobre el modelo de información](Hoja-de-trabajo-semana-5#142-flujo-de-control-sobre-el-modelo-de-información)
+
+## Modelo de replicación
+
+> **Nuevo en la semana 5.** Estrategia de redundancia por servicio: **activa** en `:MsPolizas` —la réplica atiende lecturas en producción— y **pasiva** en `:MsSiniestros` —la réplica se mantiene fuera del tráfico y solo se promueve ante la caída de la zona—, con mecanismos, RPO/RTO y el `Monitor` que dispara la promoción.
+
+**Ver:** [Hoja de trabajo semana 5 · §1.4.3 Estrategia de replicación (activa/pasiva)](Hoja-de-trabajo-semana-5#143-estrategia-de-replicación-activapasiva)
 
 ## Modelo de componentes
 
-> El modelo de componentes vigente (ficha, convención y diagrama funcional actualizado) se consolidó en la hoja de trabajo de la semana 4.
+> El modelo de componentes vigente (ficha, convención y diagrama funcional actualizado) se consolidó en la hoja de trabajo de la semana 5. Incorpora `:Consentimiento` sobre la salida a Open Finance, las cachés de los adaptadores externos y los almacenes replicados de pólizas y siniestros, con las tácticas trazadas escenario a escenario.
 
-**Ver:** [Hoja de trabajo semana 4 · §1.2 Vista funcional — Modelo de componentes](Hoja-de-trabajo-semana-4#12-vista-funcional--modelo-de-componentes)
+**Ver:** [Hoja de trabajo semana 5 · §1.2 Vista funcional — Modelo de componentes](Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes)
 
-El zoom de capas del cliente Android está en [Hoja de trabajo semana 4 · §1.6 Arquitectura del cliente móvil (Android)](Hoja-de-trabajo-semana-4#16-arquitectura-del-cliente-móvil-android).
+El zoom de capas de los clientes está en [§1.5 Arquitectura del portal web (MVVM)](Hoja-de-trabajo-semana-5#15-arquitectura-del-portal-web-mvvm) y en [§1.6 Arquitectura del cliente móvil (Android)](Hoja-de-trabajo-semana-5#16-arquitectura-del-cliente-móvil-android).
 
 ## Modelo de despliegue
 
-> El modelo de despliegue vigente (ficha y diagrama AWS actualizado) se consolidó en la hoja de trabajo de la semana 4.
+> El modelo de despliegue vigente (ficha y diagrama AWS actualizado) se consolidó en la hoja de trabajo de la semana 5.
 
-**Ver:** [Hoja de trabajo semana 4 · §1.3 Vista de despliegue — AWS](Hoja-de-trabajo-semana-4#13-vista-de-despliegue--aws)
+**Ver:** [Hoja de trabajo semana 5 · §1.3 Vista de despliegue — AWS](Hoja-de-trabajo-semana-5#13-vista-de-despliegue--aws)
 
 ## Tecnologías a utilizar para el desarrollo y operación del producto
 
