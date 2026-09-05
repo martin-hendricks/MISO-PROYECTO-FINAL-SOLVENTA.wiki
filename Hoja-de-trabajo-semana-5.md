@@ -156,7 +156,8 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 
 ---
 
-### 1.4 Vista de información — Modelo de datos
+### 1.4 Vista de información
+#### 1.4.1 Modelo de datos
 
 | | |
 |---|---|
@@ -191,7 +192,7 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
 
-#### 1.4.1 Flujo de control sobre el modelo de información
+#### 1.4.2 Flujo de control sobre el modelo de información
 
 | | |
 |---|---|
@@ -239,7 +240,7 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 | `PolizaEmitidaDTO` | Retorno de la emisión | `NumeroPoliza`, estado, `HashFirmaLegal` |
 
 
-#### 1.4.2 Razonamiento sobre las decisiones de datos
+#### Razonamiento sobre las decisiones de datos
 
 > Este modelo no aporta tácticas propias: el catálogo clasifica como **Modelo C&C** la única táctica que actúa sobre los datos (**múltiples copias de datos**), de modo que su ficha vive en [§1.2.1](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia). Lo que sigue es el razonamiento sobre las decisiones de información que ese reparto implica. La estrategia de replicación entre zonas se desarrolla aparte, en [§1.4.3](#143-estrategia-de-replicación-activapasiva).
 
