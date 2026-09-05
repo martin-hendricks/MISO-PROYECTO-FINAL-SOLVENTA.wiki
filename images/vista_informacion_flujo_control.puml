@@ -1,0 +1,58 @@
+@startuml Solventa_Vista_Informacion_Flujo_Control
+autonumber
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 250
+skinparam ParticipantPadding 15
+skinparam BoxPadding 10
+
+actor "Socio de Distribución (Canal Embebido)" as Socio
+boundary "API Gateway / BFF" as Gateway
+control "Microservicio Cotización & Rating" as Rating
+entity "Caché de Perfiles (Redis Multi-AZ)" as Cache
+boundary "Adaptador Open Finance" as OpenDataSvc
+boundary "Proveedor Externo Open Finance" as ExtOF
+control "Microservicio Emisión & Pólizas" as CorePoliza
+database "DB Pólizas (PostgreSQL)" as DBPoliza
+queue "Event Broker (Apache Kafka)" as Kafka
+
+== Recorrido Crítico: Cotización y Perfilamiento de Datos ==
+Socio -> Gateway: POST /v1/cotizaciones\n(Payload con Cliente, ConsentimientoToken, DatosRiesgo)
+Gateway -> Rating: procesarCotizacion(solicitudDTO)
+
+Rating -> Cache: GET /perfiles/{clienteId}
+alt Caché Hit (Perfil Válido < 24 horas)
+    Cache --> Rating: PerfilRiesgo (Score, Segmento)
+else Caché Miss o Perfil Desactualizado
+    Rating -> OpenDataSvc: consultarSenalesFinancieras(ConsentimientoToken)
+    OpenDataSvc -> ExtOF: GET /financial-signals (Timeout duro: 700ms)
+    alt Retorno Exitoso (Latencia <= 120ms)
+        ExtOF --> OpenDataSvc: Señales Financieras (Endeudamiento, CapacidadPago)
+        OpenDataSvc --> Rating: Perfil Enriquecido
+    else Falla de Conexión o Timeout > 700ms (Táctica Degradación)
+        OpenDataSvc --> Rating: Perfil Estándar por Defecto (Degradación Elegante)
+    end
+    Rating -> Cache: SET /perfiles/{clienteId} (TTL: 24h, PerfilCalculado)
+end
+
+Rating -> Rating: calcularPrima(ReglasRating, PerfilRiesgo)
+Rating --> Gateway: OfertaSeguroDTO (OfertaID, PrimaCalculada, Coberturas, Vigencia)
+Gateway --> Socio: 201 Created (Oferta de Seguro Detallada)
+
+== Recorrido Crítico: Emisión, Persistencia y Consistencia Eventual ==
+Socio -> Gateway: POST /v1/polizas/emitir (OfertaID, TokenPagoConfirmado)
+Gateway -> CorePoliza: emitirPoliza(ComandoEmisionDTO)
+
+CorePoliza -> DBPoliza: INSERT INTO Poliza (NumeroPoliza, Estado='EMITIDA', FirmaHash)
+DBPoliza --> CorePoliza: Confirmación de Escritura (Commit)
+
+CorePoliza -> Kafka: Publicar Evento "PolizaEmitidaEvent" (Payload Transaccional)
+note over Kafka
+  **Transferencia de Estado Asíncrona:**
+  - Servicio de Notificaciones consume y envía correo legal
+  - Servicio de Recaudo concilia saldo contable
+  - Servicio Regulatorio almacena auditoría (SFC)
+end note
+
+CorePoliza --> Gateway: PolizaEmitidaDTO (NumeroPoliza, Estado, HashFirmaLegal)
+Gateway --> Socio: 200 OK (Póliza Activa y Certificado)
+@enduml
