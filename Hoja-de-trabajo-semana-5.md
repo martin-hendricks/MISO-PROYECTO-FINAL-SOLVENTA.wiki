@@ -604,7 +604,11 @@ Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mej
 
 ---
 
-### 3.1 Ficha del experimento
+### 3.1 Experimento 1 — HA-08: Modelo de lectura de baja latencia para el estado de siniestro
+
+---
+
+#### 3.1.1 Ficha del experimento
 
 | Campo | Detalle |
 |---|---|
@@ -614,7 +618,7 @@ Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mej
 | **Elementos de arquitectura involucrados** | **ASR asociado:** EC-LAT-11 — Latencia, prioridad (A,A).<br>**Historia de arquitectura:** HA-08.<br>**Vistas y modelos:** Vista funcional (modelo de componentes: API de consulta, almacenes de lectura y escritura); Vista de información ; Vista de despliegue (modelo de contenedores).<br>**Puntos de sensibilidad que se desean probar:** separación del modelo de lectura, política de caché (TTL e invalidación) y tasa de llegada de consultas. |
 | **Esfuerzo estimado** | Tiempo: 1,5 semanas — 60 horas<br>Horas hombre: 15 horas/hombre (4 integrantes) |
 
-#### Recursos requeridos
+##### Recursos requeridos
 
 Lista de recursos requeridos para ejecutar el experimento (software, librerías, hardware):
 
@@ -629,9 +633,9 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.2 Hipótesis de diseño
+#### 3.1.2 Hipótesis de diseño
 
-#### Enunciado
+##### Enunciado
 
 > **Si** separamos el modelo de lectura del de escritura mediante CQRS, materializando el estado del siniestro en una proyección desnormalizada (un registro autocontenido por siniestro) mantenida de forma asíncrona por un proyector que consume los eventos de dominio del proceso de evaluación, y servimos esa proyección desde un almacén clave-valor en memoria con *fallback* a la proyección persistente,
 >
@@ -645,7 +649,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 | **Escenario de calidad** | EC-LAT-11 — Latencia, prioridad (A,A), clasificado como ASR |
 | **Nivel de incertidumbre** | **Medio-Alto.** El equipo tiene experiencia previa con CQRS, pero desconoce (a) si la proyección por sí sola basta o si el caché es indispensable, (b) cuánto lag introduce el proyector bajo carga concurrente de lectura, y (c) cuál es el punto de quiebre de cada alternativa. El costo de equivocarse es alto: revertir CQRS una vez adoptado implica reescribir el camino de lectura y el proceso de evaluación completo. |
 
-#### Puntos de sensibilidad
+##### Puntos de sensibilidad
 
 | # | Punto de sensibilidad | ¿Qué probar? |
 |---|---|---|
@@ -655,7 +659,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.3 Estilos de arquitectura asociados al experimento
+#### 3.1.3 Estilos de arquitectura asociados al experimento
 
 | Estilo de arquitectura asociado al experimento | Análisis (atributos de calidad que favorece y desfavorece) |
 |---|---|
@@ -667,7 +671,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.4 Tácticas de arquitectura asociadas al experimento
+#### 3.1.4 Tácticas de arquitectura asociadas al experimento
 
 | Táctica de arquitectura asociada al experimento | Descripción |
 |---|---|
@@ -678,7 +682,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.5 Listado de componentes involucrados en el experimento
+#### 3.1.5 Listado de componentes involucrados en el experimento
 
 | Componente | Propósito y comportamiento esperado | Tecnología asociada |
 |---|---|---|
@@ -691,7 +695,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.6 Listado de conectores involucrados en el experimento
+#### 3.1.6 Listado de conectores involucrados en el experimento
 
 | Conector | Comportamiento deseado en el experimento | Tecnología asociada |
 |---|---|---|
@@ -704,7 +708,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.7 Tecnología asociada con el experimento
+#### 3.1.7 Tecnología asociada con el experimento
 
 | Tecnología asociada con el experimento | Selección | Justificación |
 |---|---|---|
@@ -718,7 +722,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.8 Distribución de actividades por integrante
+#### 3.1.8 Distribución de actividades por integrante
 
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 |---|---|---|
@@ -733,7 +737,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.9 Experimento adicional — HA-01
+### 3.2 Experimento 2 — HA-01: Protección del presupuesto de latencia de la cotización embebida
 
 **Protección del presupuesto de latencia de la cotización embebida frente a una dependencia externa de Open Finance**
 
@@ -746,7 +750,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.10 Ficha del experimento
+#### 3.2.1 Ficha del experimento
 
 | Campo | Detalle |
 | --- | --- |
@@ -756,7 +760,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 | **Elementos de arquitectura involucrados** | **ASR asociados:** `EC-LAT-01` y `EC-LAT-02` — Latencia, prioridad (A,A); `EC-LAT-09` — Latencia con dependencia degradada, prioridad (A,A). Restricciones de presupuesto: `EC-LAT-07` (≤ 120 ms por dependencia externa) y `EC-LAT-08` (timeout duro de 700 ms).<br>**Historia de arquitectura:** HA-01 — *verificar el identificador en Jira antes de publicar*.<br>**Vistas y modelos:** Vista funcional (`:MsCotización`, `:MotorRaiting`, `:CacheOF`, `:AdaptadorOF`); Vista de despliegue (ElastiCache Redis y grupo de escalado de cotización); Vista de información (§1.4.1, estrategia de replicación y valor de respaldo).<br>**Correspondencia con el diagrama de componentes:** el montaje no introduce componentes nuevos. Cada pieza corresponde a un `«component»` o `«datastore»` ya publicado en §1.2, salvo el inyector de fallas y el doble del proveedor, que son instrumentación y se declaran como tales.<br>**Puntos de sensibilidad que se desean probar:** grado de bloqueo de la dependencia externa, tasa de acierto de la caché, estado del proveedor, política del interruptor y tasa de llegada. |
 | **Esfuerzo estimado** | Tiempo: 1,5 semanas — 56 horas<br>Horas hombre: 14 horas/hombre (4 integrantes)<br>Menor que HA-08 porque se reutiliza el montaje de contenedores, el stack de observabilidad y el protocolo de corridas ya construidos. |
 
-#### Recursos requeridos
+##### Recursos requeridos
 
 - **Lenguaje y framework:** Python 3.12, FastAPI, Uvicorn (uvloop, httptools)
 - **Contenerización:** Docker y Docker Compose V2
@@ -771,9 +775,9 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.11 Hipótesis de diseño
+#### 3.2.2 Hipótesis de diseño
 
-#### Enunciado
+##### Enunciado
 
 > **Si** `:MsCotización` resuelve el perfil de Open Finance leyendo `:CacheOF` y trata la invocación de `:AdaptadorOF` como una **actualización oportunista** —abandonando la espera al agotar el presupuesto por dependencia de 120 ms (`EC-LAT-07`) y resolviendo con el último valor conocido o con un valor por defecto—, mientras `:AdaptadorOF` conserva su timeout duro de 700 ms (`EC-LAT-08`) con interruptor de circuito y aislamiento de recursos por proveedor,
 >
@@ -787,7 +791,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 | **Escenarios de calidad** | `EC-LAT-01` y `EC-LAT-02` (operación normal y horario pico), `EC-LAT-09` (dependencia degradada). Restricciones: `EC-LAT-07`, `EC-LAT-08` |
 | **Nivel de incertidumbre** | **Alto.** La separación de los dos timeouts en componentes distintos es una **lectura del equipo**, no una prescripción del enunciado: el caso da ambos números sin decir a quién pertenecen. Se desconoce (a) cuántas peticiones se sacrifican antes de que el interruptor abra y si ese conjunto rompe el p99, (b) si el umbral por conteo abre a tiempo con tráfico bajo, (c) si las llamadas abandonadas por `:MsCotización` agotan el pool de `:AdaptadorOF` bajo carga, y (d) qué tasa de acierto de caché es necesaria para sostener el escenario. El costo de equivocarse es alto: si el diseño no se sostiene, la cotización embebida —el journey que define la propuesta de valor de Solventa— incumple su ASR frente a un proveedor que Solventa no controla. |
 
-#### Puntos de sensibilidad
+##### Puntos de sensibilidad
 
 | # | Punto de sensibilidad | ¿Qué probar? |
 | --- | --- | --- |
@@ -797,7 +801,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 | 4 | **Política del interruptor de circuito.** Un umbral por conteo abre rápido con tráfico alto y tarde con tráfico bajo; en el segundo caso las peticiones sacrificadas pueden superar el 1 % de la ventana y romper el p99. | Comparar umbral **por conteo** (N fallos consecutivos) contra umbral **por tasa sobre ventana deslizante**, en dos niveles de tráfico: alto (200 sol/s) y bajo (10 sol/s). |
 | 5 | **Concurrencia sobre la misma clave (estampida).** Varias peticiones concurrentes con fallo sobre el mismo perfil dispararían N invocaciones idénticas al proveedor justo cuando más duele. | Brazo adicional **C'** = C más coalescencia de peticiones (*single-flight*), midiendo invocaciones al proveedor por fallo de caché y saturación del pool del adaptador. |
 
-#### Sub-hipótesis
+##### Sub-hipótesis
 
 | ID | Enunciado | Punto de sensibilidad | Brazos |
 | --- | --- | --- | --- |
@@ -814,7 +818,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.12 Estilos de arquitectura asociados al experimento
+#### 3.2.3 Estilos de arquitectura asociados al experimento
 
 | Estilo | Análisis (atributos de calidad que favorece y desfavorece) |
 | --- | --- |
@@ -826,7 +830,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.13 Tácticas de arquitectura asociadas al experimento
+#### 3.2.4 Tácticas de arquitectura asociadas al experimento
 
 | Táctica (nombre del catálogo) | Familia | Descripción en este experimento |
 | --- | --- | --- |
@@ -839,7 +843,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.14 Listado de componentes involucrados en el experimento
+#### 3.2.5 Listado de componentes involucrados en el experimento
 
 | Componente | Propósito y comportamiento esperado | Tecnología asociada |
 | --- | --- | --- |
@@ -854,7 +858,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.15 Listado de conectores involucrados en el experimento
+#### 3.2.6 Listado de conectores involucrados en el experimento
 
 | Conector | Comportamiento deseado en el experimento | Tecnología asociada |
 | --- | --- | --- |
@@ -868,7 +872,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.16 Tecnología asociada con el experimento
+#### 3.2.7 Tecnología asociada con el experimento
 
 | Tecnología | Selección | Justificación |
 | --- | --- | --- |
@@ -885,7 +889,7 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 
 ---
 
-### 3.17 Distribución de actividades por integrante
+#### 3.2.8 Distribución de actividades por integrante
 
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 | --- | --- | --- |
@@ -897,274 +901,6 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 **Total:** 56 horas — 1,5 semanas
 
 > El esfuerzo asume que el montaje de contenedores y el stack de observabilidad de HA-08 están operativos y se reutilizan. Si el experimento se ejecuta de forma independiente, deben sumarse unas 12 horas de preparación de entorno.
-
----
-
-### 3.18 Anexo A — Diseño experimental
-
-#### Variables
-
-| Tipo | Variable | Niveles / observación |
-| --- | --- | --- |
-| **Independiente** | Estrategia de resolución del perfil | A (bloqueante sin caché) / B (caché con fallo bloqueante) / C (caché con actualización oportunista) / C' (C + coalescencia) |
-| **Independiente** | Estado del proveedor | Sano / lento / degradado / sin respuesta / caído (ver modelo de fallas más abajo) |
-| **Independiente** | Tasa de acierto de caché | 99 % / 96 % / 90 % / 50 % |
-| **Independiente** | Política del interruptor | Conteo de fallos consecutivos / tasa sobre ventana deslizante |
-| **Independiente** | Tasa de llegada | 20 / 50 / 100 / 200 solicitudes por segundo, más un nivel bajo de 10 sol/s para HD-01.6 |
-| **Dependiente** | Latencia extremo a extremo | p50, p95, p99 por combinación |
-| **Dependiente** | Proporción de cotizaciones con respaldo | Porcentaje resuelto con último valor conocido o valor por defecto |
-| **Dependiente** | Edad del dato servido | p50 y p95 de la antigüedad del perfil usado para tarificar |
-| **Dependiente** | Peticiones sacrificadas | Número y porcentaje de la ventana antes de la apertura del interruptor |
-| **Dependiente** | Tiempo hasta la apertura | Segundos entre el inicio de la degradación y el estado abierto |
-| **Dependiente** | Invocaciones al proveedor por fallo de caché | Insumo de HD-01.7 |
-| **Dependiente** | Conexiones en vuelo del adaptador | Detecta el agotamiento del pool por llamadas abandonadas |
-| **Controlada** | Costo de cómputo del motor de tarifa | Calibrado en ~60 ms, idéntico entre brazos |
-| **Controlada** | Límites de CPU y memoria por contenedor | Fijos y declarados |
-| **Controlada** | Tamaño del pool del adaptador | Fijo entre brazos; se declara en el informe |
-| **Controlada** | Universo de clientes y distribución de claves | Idéntico entre corridas del mismo nivel de acierto |
-
-#### Modelo de fallas del proveedor externo
-
-La degradación se produce en **dos planos separados**, y esa separación importa: mezclarlos haría imposible saber si el diseño resiste un servidor lento o una red mala, que son modos de falla distintos y exigen respuestas distintas.
-
-| Plano | Quién lo produce | Qué modela |
-| --- | --- | --- |
-| **Aplicación** | Doble del proveedor | Tiempo de proceso del banco, muestreado de una distribución con cola larga; códigos de error de negocio (429 por cuota, 503 por mantenimiento) |
-| **Red** | Toxiproxy | Latencia de transporte, corte de conexión, rechazo, agujero negro, límite de ancho de banda |
-
-**Los cinco estados** se construyen combinando ambos planos:
-
-| Estado | Doble (aplicación) | Toxiproxy (red) | Qué pone a prueba |
-| --- | --- | --- | --- |
-| **Sano** | p50 60 ms · p95 110 ms · p99 180 ms | sin toxinas | línea base; el camino frío cabe en el presupuesto |
-| **Lento** | misma distribución | `latency` +320 ms con `jitter` 80 ms | el presupuesto de 120 ms se agota pero el proveedor sí responde: mide el refresco oportunista |
-| **Degradado** | misma distribución | `latency` +820 ms | supera el timeout duro de 700 ms: dispara el interruptor |
-| **Sin respuesta** | misma distribución | `timeout` (acepta y nunca contesta) | **el caso más hostil**: consume el timeout completo y retiene la conexión; es el que agota el pool si el aislamiento falla |
-| **Caído** | — | `reset_peer` | falla rápida; es el estado más benigno y sirve de contraste con *sin respuesta* |
-
-> **Por qué la latencia base es una distribución y no una constante.** Un doble que responde siempre en 80 ms produce un p99 artificialmente limpio y hace que el brazo A parezca mejor de lo que sería. La cola larga es justamente lo que un proveedor real aporta y lo que el diseño debe absorber. La distribución se declara por sus tres percentiles y se verifica midiendo el doble en aislamiento antes de la primera corrida.
-
-> **Alcance del contrato simulado.** El doble expone el recurso de consulta de datos financieros consentidos asumiendo un **token ya vigente**. El intercambio OAuth del consentimiento **queda fuera del alcance** porque en el diseño ocurre una sola vez por cliente y por vigencia, no por cotización. Si en producción el token debiera renovarse dentro del journey, agregaría un viaje adicional que este presupuesto no contempla: es un supuesto que debe declararse en el informe.
-
-#### Transición de recuperación
-
-Los cinco estados anteriores miden la degradación. La **vuelta a la normalidad** se mide aparte porque activa mecanismos que ninguno de ellos ejercita:
-
-- El interruptor debe pasar de abierto a semiabierto y cerrarse tras la primera invocación exitosa.
-- La caché debe repoblarse sin producir una estampida contra un proveedor que apenas se recupera.
-- El porcentaje de cotizaciones con respaldo debe volver a su línea base en un tiempo acotado.
-
-Se ejecuta conmutando el proveedor de *degradado* a *sano* en el minuto 4 de la corrida, y midiendo el tiempo hasta que el interruptor cierra y hasta que el porcentaje con respaldo vuelve por debajo del 5 %.
-
-#### Matriz de corridas
-
-La matriz completa sería inabordable. Se recorre en tres bloques, cada uno con una sola variable en movimiento:
-
-| Bloque | Fija | Varía | Corridas | Sub-hipótesis |
-| --- | --- | --- | --- | --- |
-| **1 — Estrategia contra estado del proveedor** | acierto 96 %, 100 sol/s, interruptor por tasa | brazo (A, B, C) × estado (5) | 15 × 3 repeticiones | HD-01.1, HD-01.2, HD-01.3 |
-| **2 — Sensibilidad al acierto** | brazos B y C, proveedor degradado, 100 sol/s | tasa de acierto (4 niveles) | 8 × 3 repeticiones | HD-01.4 |
-| **3 — Interruptor, recuperación y estampida** | brazo C, proveedor pasa de sano a *sin respuesta* y vuelve a sano | política (2) × tráfico (alto, bajo); C' contra C | 6 × 1 repetición | HD-01.5, HD-01.6, HD-01.7, HD-01.8 |
-
-Los bloques 1 y 2 se ejecutan **contrabalanceados** —el orden de los brazos se rota entre repeticiones— para que un efecto de calentamiento del entorno no se confunda con un efecto del brazo. El bloque 3 no se repite tres veces porque sus variables dependientes son conteos y tiempos, no percentiles, y su varianza se controla observando la transición completa en una sola corrida larga.
-
-#### Protocolo de una corrida
-
-1. Reiniciar el estado volátil: vaciar Redis, reiniciar el adaptador para que el interruptor arranque cerrado, purgar métricas.
-2. Precargar la caché con el conjunto de claves que produce la tasa de acierto objetivo, y **verificarla** antes de medir: una tasa observada distinta de la configurada invalida la corrida.
-3. Poner el proveedor en estado *sano* y ejecutar 60 s de calentamiento que no se contabilizan.
-4. Iniciar la ventana de medición de 5 minutos con la carga a tasa fija.
-5. En el minuto 2, conmutar el estado del proveedor mediante la API de Toxiproxy, sin reiniciar nada.
-6. En el minuto 4, devolver el proveedor al estado *sano* para medir la transición de recuperación (HD-01.8).
-7. Registrar durante toda la ventana: latencias, estado del interruptor, origen y edad del dato, conexiones en vuelo, invocaciones al proveedor.
-8. Ejecutar las verificaciones de sanidad antes de dar la corrida por válida, incluida la comprobación de que **el doble no fue el cuello de botella** y de que **el inyector sin toxinas no altera la línea base**.
-
-Los percentiles se calculan por **fase**, no sobre la ventana completa: fase sana (minutos 0–2), fase degradada (2–4) y fase de recuperación (4–5). Agregar las tres produciría un percentil sin significado.
-
----
-
-### 3.19 Anexo B — Criterios de aceptación
-
-**Se acepta la hipótesis HD-01 si**, en el bloque 1 y en las tres repeticiones:
-
-- El brazo C alcanza **p95 ≤ 225 ms y p99 ≤ 475 ms** en los cuatro estados del proveedor, incluidos *degradado* y *caído*
-- La tasa de error es **< 1 %** en todos los estados
-- La proporción de cotizaciones resueltas con respaldo queda registrada y trazada, y en estado *sano* es inferior al 5 %
-- Las peticiones sacrificadas durante la apertura del interruptor son **< 1 %** de la ventana con tráfico alto (HD-01.5)
-- Ninguna corrida queda invalidada por las verificaciones de sanidad
-- En la fase de recuperación, el interruptor cierra y la proporción con respaldo vuelve bajo el 5 % en **≤ 60 s**, sin que las invocaciones al proveedor superen **3×** su línea base en estado sano (HD-01.8)
-
-**Criterios adicionales que no condicionan la aceptación** pero cuyo incumplimiento debe reportarse como riesgo abierto:
-
-- El camino degradado del brazo C es más rápido que su camino frío con proveedor sano (HD-01.3)
-- El brazo C sostiene el umbral con acierto ≥ 96 % (HD-01.4); si requiere 99 %, el diseño depende de un supuesto operativo que hay que declarar
-- Con tráfico bajo, alguna de las dos políticas de interruptor mantiene las sacrificadas bajo el 1 % (HD-01.6)
-
-**Se refuta la hipótesis HD-01 si:**
-
-- El brazo C no alcanza los umbrales con el proveedor degradado, **o**
-- Los alcanza solo a costa de una proporción de cotizaciones con respaldo que actuaría considere inaceptable para el riesgo asumido —lo cual convierte un problema de latencia en un problema de suscripción—, **o**
-- Las llamadas abandonadas agotan el pool del adaptador y degradan al resto del servicio, lo cual invalidaría la separación de los dos timeouts tal como está planteada
-
----
-
-### 3.20 Anexo C — Plantilla de registro de resultados
-
-#### Bloque 1 — Estrategia contra estado del proveedor
-
-| Brazo | Estado proveedor | p50 | p95 | p99 | Error % | % con respaldo | Edad p95 del dato |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| A | sano | | | | | n/a | n/a |
-| A | lento | | | | | n/a | n/a |
-| A | degradado | | | | | n/a | n/a |
-| A | sin respuesta | | | | | n/a | n/a |
-| A | caído | | | | | n/a | n/a |
-| B | sano | | | | | | |
-| B | lento | | | | | | |
-| B | degradado | | | | | | |
-| B | sin respuesta | | | | | | |
-| B | caído | | | | | | |
-| C | sano | | | | | | |
-| C | lento | | | | | | |
-| C | degradado | | | | | | |
-| C | sin respuesta | | | | | | |
-| C | caído | | | | | | |
-
-#### Bloque 1 — Verificación del resultado contraintuitivo (HD-01.3)
-
-| Camino en el brazo C | p95 esperado | p95 medido |
-| --- | --- | --- |
-| Caliente (acierto de caché) | ~150 ms | |
-| Frío (fallo, proveedor sano) | ~250 ms | |
-| Degradado (interruptor abierto) | ~150 ms | |
-
-**¿Se confirma que el degradado es más rápido que el frío?** ______
-
-#### Bloque 2 — Sensibilidad a la tasa de acierto
-
-| Tasa de acierto | p95 brazo B | p99 brazo B | p95 brazo C | p99 brazo C |
-| --- | --- | --- | --- | --- |
-| 99 % | | | | |
-| 96 % | | | | |
-| 90 % | | | | |
-| 50 % | | | | |
-
-**Tasa de acierto mínima que sostiene el ASR en el brazo C:** ______ %
-
-#### Bloque 3 — Recuperación (HD-01.8)
-
-| Brazo | Tiempo hasta cerrar el interruptor (s) | Tiempo hasta % con respaldo < 5 % (s) | Pico de invocaciones vs. línea base |
-| --- | --- | --- | --- |
-| C | | | |
-| C' | | | |
-
-#### Bloque 3 — Interruptor y estampida
-
-| Política | Tráfico | Peticiones sacrificadas | % de la ventana | Tiempo hasta abrir (s) | ¿Cumple < 1 %? |
-| --- | --- | --- | --- | --- | --- |
-| Conteo | alto (200 sol/s) | | | | |
-| Conteo | bajo (10 sol/s) | | | | |
-| Tasa | alto (200 sol/s) | | | | |
-| Tasa | bajo (10 sol/s) | | | | |
-
-| Brazo | Invocaciones al proveedor por fallo de caché | Conexiones en vuelo (máx.) | ¿Saturó el pool? |
-| --- | --- | --- | --- |
-| C | | | |
-| C' | | | |
-
-#### Presupuesto extremo a extremo (Anexo G)
-
-| Componente | Presupuesto (ms) | Medido / estimado |
-| --- | --- | --- |
-| Red socio–borde | 10 | estimado |
-| `:ApiGateway` / `:APISocios` | 15 | estimado |
-| Servicio (este experimento) | 225 | medido |
-| **Total** | **250** | |
-
----
-
-### 3.21 Anexo D — Amenazas a la validez
-
-**El doble del proveedor no es el proveedor.** La latencia se inyecta con una distribución configurada, mientras que un proveedor real tiene una cola de latencia propia, con picos correlacionados con su propia carga. El montaje mide el comportamiento del diseño ante una degradación *controlada*, no ante la degradación real de un banco.
-
-**La separación de los dos timeouts es una interpretación del equipo.** El enunciado fija 120 ms por dependencia y 700 ms de timeout duro sin indicar a qué componente pertenece cada uno. El experimento valida esa interpretación, no la deriva del caso. Si el jurado la rechaza, los resultados siguen siendo válidos pero pierden su justificación normativa.
-
-**La tasa de acierto se construye, no se observa.** Se produce configurando el conjunto de claves consultadas. En producción depende del patrón real de tráfico de los socios, que hoy no se conoce. La conclusión de HD-01.4 se expresa como *umbral requerido*, no como *tasa esperada*.
-
-**El costo del motor de tarifa está calibrado, no medido.** Se fija en ~60 ms para que sea constante entre brazos. Si el motor real resulta más caro, todo el presupuesto se desplaza y el margen del brazo C se reduce en la misma medida.
-
-**El gateway está ausente del montaje.** Su costo se estima en el Anexo G, no se mide. Si `:APISocios` aplica validaciones más costosas de lo previsto, el presupuesto del servicio debe endurecerse.
-
-**El inyector de fallas añade latencia propia.** Toxiproxy es un salto adicional aunque no tenga toxinas activas. Su costo se mide en la verificación de sanidad y se descuenta de la línea base; si superara los 3 ms, el montaje debe revisarse antes de dar por válida cualquier comparación.
-
-**La distribución de latencia del doble es una hipótesis sobre el proveedor.** Se eligen tres percentiles plausibles para una API bancaria, pero no provienen de mediciones contra un proveedor real de Open Finance colombiano. Si la cola real es más pesada, el brazo A empeora y el brazo C no cambia — el sentido del resultado se conserva, su magnitud no.
-
-**El intercambio OAuth queda fuera del alcance.** El doble asume un token vigente. El diseño supone que el consentimiento se resuelve una vez por cliente y vigencia, fuera del journey de cotización. Si en producción hubiera que renovarlo dentro del recorrido, sería un viaje adicional no contemplado en el presupuesto del Anexo G.
-
-**Un solo proveedor de Open Finance.** El diseño real integra varios bancos con comportamientos distintos. El experimento no cubre el caso en que uno se degrada y los demás no, que es donde el aislamiento de recursos **por proveedor** se pone realmente a prueba. Es la extensión natural de este experimento y se deja registrada como tal.
-
----
-
-### 3.22 Anexo E — Siguientes iteraciones si se refuta la hipótesis
-
-Si el brazo C no alcanza los umbrales, las iteraciones en orden de costo creciente:
-
-1. **Ajustar el presupuesto de abandono.** Si el p99 tiene margen (`EC-LAT-02` da 500 ms contra los 250 de p95), el corte puede elevarse solo para el camino frío, ganando frescura sin romper el escenario. Es la salida más barata y no toca la estructura.
-2. **Precalentar la caché de forma proactiva.** Refrescar los perfiles de los clientes más consultados antes de que expiren, con un proceso de fondo alimentado por el patrón de tráfico del socio. Convierte fallos de caché en aciertos sin tocar el camino crítico.
-3. **Ajustar la política de expiración por fuente.** Separar el momento en que conviene refrescar del momento en que el dato deja de ser utilizable, si el experimento muestra que la edad del dato no es el factor limitante.
-4. **Reducir el costo del motor de tarifa.** Solo si el bloque 1 muestra que el motor, y no la dependencia externa, domina el percentil.
-5. **Revisar el contrato de la cotización.** Devolver una cotización preliminar inmediata y una definitiva por notificación cuando el perfil se complete. Cambia la experiencia del socio y debe negociarse con producto, por lo que es la última opción.
-
----
-
-### 3.23 Anexo F — Trazabilidad
-
-| Elemento | Referencia |
-| --- | --- |
-| Escenarios de calidad | `EC-LAT-01`, `EC-LAT-02`, `EC-LAT-09`; restricciones `EC-LAT-07`, `EC-LAT-08` |
-| Historia de arquitectura | HA-01 — *verificar el identificador en Jira antes de publicar* |
-| Hipótesis de diseño | HD-01 (sub-hipótesis HD-01.1 a HD-01.7) |
-| Componentes de la arquitectura probados | `:MsCotización`, `:MotorRaiting`, `:CacheOF`, `:AdaptadorOF` |
-| Componentes de instrumentación (no arquitectónicos) | Doble del proveedor de Open Finance, inyector de fallas |
-| Táctica principal bajo prueba | Múltiples copias de datos (§1.2.1 de la hoja de trabajo semana 5) |
-| Decisión de diseño que se valida | §1.2.4 — respuesta a la pregunta 3 del enunciado |
-| Patrones relacionados | Adaptador / capa anticorrupción (§2.7.3), Bajo acoplamiento (§2.7.8) |
-| Trade-off declarado que se cuantifica | §2.8 — *"`:CacheOF` / `:CacheOD` en el camino crítico: se sacrifica decidir con datos menos frescos"* |
-
----
-
-### 3.24 Anexo G — Presupuesto de latencia extremo a extremo
-
-Los escenarios `EC-LAT-01` y `EC-LAT-02` fijan p95 ≤ 250 ms y p99 ≤ 500 ms **desde el socio**. El camino real, según el modelo de componentes, es:
-
-```
-app del socio → :ApiGateway (:APISocios) → :MsCotización → :MotorRaiting
-                                                ↓
-                                          :CacheOF → :AdaptadorOF → OpenFinance
-```
-
-El montaje mide desde `:MsCotización`. Medir contra 250 ms en el servicio consumiría el presupuesto completo y dejaría al gateway sin margen, con lo que un resultado aceptado en el laboratorio incumpliría el escenario en producción.
-
-| Tramo | Presupuesto | Justificación |
-| --- | --- | --- |
-| Red socio–borde | 10 ms | integración servidor a servidor, no cliente móvil |
-| `:ApiGateway` / `:APISocios` (TLS, token, cuota) | 15 ms | mismo valor usado en el presupuesto de HA-08 |
-| **Servicio (alcance de este experimento)** | **225 ms** | objetivo del brazo C |
-| **Total** | **250 ms** | umbral de `EC-LAT-01` |
-
-Para el p99 se aplica el mismo descuento de 25 ms: **475 ms** en el servicio contra los 500 ms de `EC-LAT-02`.
-
-#### Reparto interno esperado del brazo C
-
-| Camino | Perfil | Tarifa | Red y serialización | Total |
-| --- | --- | --- | --- | --- |
-| Caliente (acierto) | 20 ms | 60 ms | 30 ms | **110 ms** |
-| Frío (fallo, proveedor sano) | 120 ms | 60 ms | 30 ms | **210 ms** |
-| Degradado (interruptor abierto) | 20 ms | 60 ms | 30 ms | **110 ms** |
-
-El camino frío consume el 93 % del presupuesto del servicio. **Ese es el dato que convierte la tasa de acierto en variable de diseño y no en detalle de implementación**, y es la razón por la que el punto de sensibilidad 3 existe.
-
-**Los 25 ms del borde son una estimación, no una medición.** Si el resultado del brazo C queda entre 225 y 250 ms, la conclusión correcta no es *"cumple"* sino *"cumple si el presupuesto de borde se confirma"*, lo cual exige medir el gateway antes de comprometerse con la decisión.
 
 ---
 
