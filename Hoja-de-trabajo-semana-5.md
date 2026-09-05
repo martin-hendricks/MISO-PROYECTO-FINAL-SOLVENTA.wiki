@@ -78,7 +78,7 @@ Incluye `Consentimiento` conectado a los adaptadores de datos externos, el `Domi
 
 ![Modelo de componentes — Solventa](files/componentes_semana5.svg.svg)
 
-**Abrir el SVG completo:** [files/DiagramaComponentesSolventa.svg](files/componentes_semana5.svg.svg)
+**Abrir el SVG completo:** [files/componentes_semana5.svg.svg](files/componentes_semana5.svg.svg)
 
 #### 1.2.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
 
