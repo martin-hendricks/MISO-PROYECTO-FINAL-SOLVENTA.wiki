@@ -191,7 +191,55 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
 
-#### 1.4.1 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
+#### 1.4.1 Flujo de control sobre el modelo de información
+
+| | |
+|---|---|
+| **Proyecto** | Solventa — Aseguradora digital |
+| **ID** | VC-007 |
+| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
+| **Versión** | 1.0 |
+| **Vista** | Información / Dominio |
+| **Modelo** | Flujo de control (secuencia) sobre las estructuras de datos |
+| **Alcance** | Los dos recorridos que mueven el estado de la póliza: cotización con perfilamiento, y emisión con propagación asíncrona. No cubre siniestros, pagos ni telemetría paramétrica. |
+
+**Convención**
+
+| | |
+|---|---|
+| `actor` | Origen de la petición fuera del sistema (socio de distribución, canal embebido) |
+| `boundary` | Frontera del sistema: `API Gateway / BFF`, `Adaptador Open Finance` y el proveedor externo |
+| `control` | Microservicio que orquesta el recorrido (`Cotización & Rating`, `Emisión & Pólizas`) |
+| `entity` | Estructura de datos en caché (`Caché de Perfiles`, Redis Multi-AZ) |
+| `database` | Almacén transaccional propio del servicio (`DB Pólizas`, PostgreSQL) |
+| `queue` | Conector asíncrono de transferencia de estado (`Event Broker`, Apache Kafka) |
+| `alt` / `else` | Bifurcación del flujo de control |
+| Flecha punteada | Retorno de la llamada |
+
+![Vista de información — Flujo de control](out/images/vista_informacion_flujo_control/Solventa_Vista_Informacion_Flujo_Control.png)
+
+**Abrir la imagen completa:** [out/images/vista_informacion_flujo_control/Solventa_Vista_Informacion_Flujo_Control.png](out/images/vista_informacion_flujo_control/Solventa_Vista_Informacion_Flujo_Control.png) · **Fuente PlantUML:** [images/vista_informacion_flujo_control.puml](images/vista_informacion_flujo_control.puml)
+
+**Recorrido 1 — Cotización y perfilamiento (pasos 1 a 13).** El control entra por el `API Gateway / BFF` y baja al microservicio de `Cotización & Rating`, que **primero consulta la caché de perfiles**. Con acierto de caché (perfil válido < 24 h) el recorrido termina ahí y no hay salida a la red externa. Con fallo o perfil desactualizado se invoca al `Adaptador Open Finance` contra el proveedor, con **timeout duro de 700 ms**; si el proveedor responde dentro del presupuesto de ≤ 120 ms por dependencia externa, el perfil se enriquece, y si falla o excede el corte, el adaptador devuelve un **perfil estándar por defecto** y el flujo continúa. En ambas ramas el perfil calculado se reescribe en caché con TTL de 24 h antes de calcular la prima. Es el mismo comportamiento que fija [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) y que se argumenta en [§1.4.2](#142-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo).
+
+**Recorrido 2 — Emisión, persistencia y consistencia eventual (pasos 14 a 20).** `Emisión & Pólizas` escribe la póliza en su propio almacén y **espera el commit**; solo después publica `PolizaEmitidaEvent` en el broker y responde al socio. Notificación legal, conciliación de recaudo y auditoría regulatoria (SFC) quedan del lado asíncrono, fuera del camino crítico de la respuesta — es la táctica *limitar la respuesta a los eventos* de [§1.2.1](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) vista desde los datos, y sostiene tanto [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) como la trazabilidad que exige [`EC-SEG-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-seg-04--auditoría-interna).
+
+**Estructuras de datos que atraviesan el flujo**
+
+| Estructura | Dónde vive | Qué transporta |
+|---|---|---|
+| `solicitudDTO` | Entrada del gateway hacia `Cotización & Rating` | Cliente, `ConsentimientoToken`, `DatosRiesgo` |
+| `PerfilRiesgo` | Caché de perfiles (Redis Multi-AZ) | Score y segmento; TTL de 24 h |
+| Señales financieras | Respuesta del proveedor Open Finance | Endeudamiento, capacidad de pago |
+| Perfil estándar por defecto | Adaptador Open Finance (rama degradada) | Valor de respaldo cuando el tercero no responde a tiempo |
+| `OfertaSeguroDTO` | Retorno de la cotización | `OfertaID`, prima calculada, coberturas, vigencia |
+| `ComandoEmisionDTO` | Entrada de la emisión | `OfertaID`, `TokenPagoConfirmado` |
+| `Poliza` | `DB Pólizas` (PostgreSQL) | `NumeroPoliza`, estado `EMITIDA`, `FirmaHash` |
+| `PolizaEmitidaEvent` | Tópico del `Event Broker` | Payload transaccional para notificaciones, recaudo y auditoría |
+| `PolizaEmitidaDTO` | Retorno de la emisión | `NumeroPoliza`, estado, `HashFirmaLegal` |
+
+
+#### 1.4.2 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
 > Este modelo no aporta tácticas propias: el catálogo clasifica como **Modelo C&C** la única táctica que actúa sobre los datos (**múltiples copias de datos**), de modo que su ficha vive en [§1.2.1](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia). Lo que sigue es el razonamiento sobre las decisiones de información que ese reparto implica.
 
@@ -343,7 +391,7 @@ Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisio
 | **Mantener alta cohesión** | Modificabilidad | Modelo de Módulo | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
 | **Utilización de un API Gateway** | Disponibilidad y seguridad | Modelo C&C | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
 
-Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué el bajo acoplamiento no es un tema secundario aquí — y [§1.4.1](#141-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — consecuencias sobre el modelo de información.
+Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué el bajo acoplamiento no es un tema secundario aquí — y [§1.4.2](#142-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — consecuencias sobre el modelo de información.
 
 ---
 
