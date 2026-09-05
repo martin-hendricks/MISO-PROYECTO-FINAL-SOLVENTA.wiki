@@ -80,6 +80,39 @@ Incluye `Consentimiento` conectado a los adaptadores de datos externos, el `Domi
 
 **Abrir el SVG completo:** [files/DiagramaComponentesSolventa.svg](files/DiagramaComponentesSolventa.svg)
 
+#### 1.2.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
+
+| Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
+| --- | --- | --- | --- |
+| **Múltiples copias de datos** | II | `:CacheOF`, `:CacheOD` delante de `:AdaptadorOF` / `:AdaptadorOD` | [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) — p95 ≤ 250 ms resolviendo con valor de respaldo |
+| **Limitar la respuesta a los eventos** | I | `:MsPolizas` confirma y publica en `:BusEventos`; firma y notificación salen del camino crítico. `:ColaPagos` entre `:MsPagos` y el flujo asíncrono | [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) / [`EC-LAT-06`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-06--horario-pico) — p95 ≤ 1,5 s · p99 ≤ 3 s |
+
+#### 1.2.2 Tácticas de arquitectura utilizadas para favorecer la ESCALABILIDAD
+
+| Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
+| --- | --- | --- | --- |
+| **Introducción de concurrencia + contrapresión** | II | `:AdaptadorTelemetria` → `:TopicoTelemetria` → `:MotorParametrico` con grupo de consumidores | [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico) — ≥ 1.000.000 eventos en 10 min, con procesamiento exactamente una vez |
+
+> Es la única táctica que se hace evidente en dos modelos: aquí el conector y el grupo de consumidores; en [§1.3.2](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad), la asignación de esas réplicas a nodos de ejecución.
+
+#### 1.2.3 Tácticas de arquitectura utilizadas para favorecer la MODIFICABILIDAD y otros atributos
+
+Los patrones de [§2.7](#27-patrones-de-diseño-que-aterrizan-las-tácticas) aterrizan mayoritariamente tácticas de **modificabilidad**, no de desempeño. Se documentan sobre este modelo para que la trazabilidad *táctica → patrón* quede completa. No son los atributos priorizados, pero sostienen a los que sí lo son — el bajo acoplamiento, en particular, es precondición del escalamiento selectivo.
+
+| Táctica (nombre del catálogo) | Atributo | Componente del diagrama | Escenario |
+| --- | --- | --- | --- |
+| **Reducción del acoplamiento** | Modificabilidad | Interfaces provided/required entre componentes; `:BusEventos` como intermediario orientado a mensajes; capa `:Adaptador*` | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-03--incorporación-de-una-nueva-fuente-de-datos) · [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) |
+| **Mantener alta cohesión** | Modificabilidad | Submódulos de `Dominio · Venta` y `Dominio · Operación`; cada motor separado de su orquestador | [`EC-MOD-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-01--alcance-del-cambio) · [`EC-MOD-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-03--regla-de-precio) · [`EC-MOD-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-04--regla-de-aceptación-de-riesgo) |
+| **Utilización de un API Gateway** | Disponibilidad y seguridad | `:ApiGateway` con `:APISocios`, `:BFFWeb`, `:BFFMovil`, `:ApiTelemetria` | [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) · [`EC-SEG-07`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-seg-07--abuso-de-la-api) |
+
+#### 1.2.4 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
+
+**Por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados.** No es modularidad estética: sus curvas de carga no coinciden. `:MsCotización` escala con la campaña de un socio ([`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido), pico inducido y previsible); `:MsPerfilamiento` escala con el cierre de mes de los bancos aliados ([`EC-LAT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-04--pico-de-originación), pico de originación). Escalarlos juntos obliga a dimensionar por el máximo de ambos. **Esta es la justificación de fondo del estilo de microservicios en este caso.**
+
+**Respuesta a la pregunta 3 del enunciado** *(¿cómo se protege el presupuesto de latencia de la cotización cuando depende de Open Finance?)*: no con el `:ApiGateway` —que añade un salto—, sino porque `:CacheOF` ya tiene el perfil y la llamada a `:AdaptadorOF` es una **actualización oportunista**, no una dependencia bloqueante. `EC-LAT-08` corta a 700 ms y `:MsCotización` resuelve con el respaldo.
+
+**Por qué el bajo acoplamiento no es un tema secundario aquí.** Solo se puede replicar de forma independiente aquello que no arrastra a sus vecinos. Si `:MsCotización` dependiera de la implementación de sus colaboradores, escalarla obligaría a escalarlos con ella y desaparecería la ventaja de tener curvas de carga separadas. Es decir: la táctica de modificabilidad es la que hace posible la de escalabilidad.
+
 ---
 
 ### 1.3 Vista de despliegue — AWS
@@ -98,6 +131,28 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 ![Modelo de despliegue — Solventa (AWS)](files/DiagramaDespliegueSolventa.svg)
 
 **Abrir el SVG completo:** [files/DiagramaDespliegueSolventa.svg](files/DiagramaDespliegueSolventa.svg)
+
+#### 1.3.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
+
+| Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
+| --- | --- | --- | --- |
+| **Introducción de concurrencia** | II | Fan-out paralelo de `:MsPerfilamiento` hacia `:AdaptadorOF` **y** `:AdaptadorOD` | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) / [`EC-LAT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-04--pico-de-originación) — p95 ≤ 400 ms · p99 ≤ 800 ms |
+
+#### 1.3.2 Tácticas de arquitectura utilizadas para favorecer la ESCALABILIDAD
+
+| Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
+| --- | --- | --- | --- |
+| **Múltiples copias de computación** | II | Réplicas de `:MsCotización` + `:MotorRaiting` como grupo, separadas de `:MsPerfilamiento` + `:MotorRiesgo` | [`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido) — 500 → 50.000 cot/min sostenidas 30 min |
+| **Incrementar los recursos de computación** | II | Nodos de `:MotorRaiting` / `:MotorRiesgo` (cómputo intensivo, poco estado) | [`EC-ESC-02`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-02--reacción-del-autoescalado) — capacidad ampliada ≤ 60 s |
+| **Introducción de concurrencia + contrapresión** | II | `:AdaptadorTelemetria` → `:TopicoTelemetria` → `:MotorParametrico` con grupo de consumidores | [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico) — ≥ 1.000.000 eventos en 10 min, con procesamiento exactamente una vez |
+
+> Las dos primeras son decisiones de la familia de **asignación**: su evidencia se documenta en este modelo de despliegue, no en el de componentes.
+
+#### 1.3.3 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
+
+**Aritmética que justifica la concurrencia.** `EC-LAT-07` fija ≤ 120 ms por dependencia externa y [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) fija 400 ms para todo el perfilamiento. Invocar `:AdaptadorOF` y `:AdaptadorOD` en serie consume 240 ms de los 400; en paralelo, 120 ms. Es la única forma aritméticamente viable de cumplir el escenario.
+
+**Cómo se combinan los dos escalamientos.** El horizontal es la decisión por defecto, porque aporta elasticidad y tolerancia a la falla de una zona. El vertical se emplea sobre los motores de cálculo para ganar los primeros segundos de la rampa, donde el aprovisionamiento horizontal aún no ha terminado.
 
 ---
 
@@ -135,6 +190,16 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 ![Modelo de datos — Solventa](files/ModeloDatosSolventa.svg)
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
+
+#### 1.4.1 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
+
+> Este modelo no aporta tácticas propias: el catálogo clasifica como **Modelo C&C** la única táctica que actúa sobre los datos (**múltiples copias de datos**), de modo que su ficha vive en [§1.2.1](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia). Lo que sigue es el razonamiento sobre las decisiones de información que ese reparto implica.
+
+**Un almacén por servicio, no un esquema compartido.** El estilo de microservicios de [§2.3](#23-estilos-arquitectónicos) define cada unidad desplegable **con almacén propio**; por eso el modelo entidad-relación está agrupado por microservicio (`ms_identidad`, `ms_consentimiento`, `ms_cotizacion`, `ms_perfilamiento`, `ms_suscripcion`, `ms_polizas`, `ms_siniestros`, `ms_pagos`, `ms_parametrico`, `ms_socios`, `analitica`, `notificaciones`) y no como un esquema único. Lo que se paga a cambio está declarado en el mismo estilo: **consistencia distribuida**. Las claves foráneas que cruzan límites de servicio son la excepción explícita del modelo, no la regla.
+
+**Dónde se acepta consistencia eventual y dónde no.** Aplica la regla de reparto de [§2.3](#23-estilos-arquitectónicos): es síncrono lo que el usuario espera mirando la pantalla (cotizar, perfilar, suscribir, emitir) y asíncrono lo que puede converger después (notificar, analizar, conciliar, telemetría paramétrica). Por eso la información que alimenta a `:Analitica`, `:Notificaciones` y `:Documentos` se propaga por `:BusEventos` y se lee con consistencia eventual, mientras que la cadena cotización → póliza → siniestro / pago mantiene consistencia inmediata dentro de su propio almacén. El costo declarado del estilo publicador-suscriptor —consistencia eventual e **idempotencia**— se paga solo de ese lado, y es el mismo requisito de procesamiento *exactamente una vez* que fija [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico).
+
+**Estrategia de replicación.** Se replica en dos planos distintos y por razones distintas. Hacia los proveedores externos, `:CacheOF` y `:CacheOD` conservan una **copia local con valor de respaldo** del perfil de Open Finance / Open Data: la llamada al adaptador es una actualización oportunista y no una dependencia bloqueante, que es lo que permite resolver [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) sin depender de la disponibilidad del tercero. Hacia adentro, la persistencia de estos datos se apoya en la replicación de infraestructura documentada en [§1.3](#13-vista-de-despliegue--aws): **RDS PostgreSQL Multi-AZ** para el estado transaccional y **ElastiCache Redis** para las copias de lectura, ambos sobre subredes privadas multi-AZ.
 
 ---
 
@@ -242,45 +307,43 @@ Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 ### 2.4 Tácticas de LATENCIA
 
-| Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Componente del diagrama | Escenario |
-| --- | --- | --- | --- | --- |
-| **Múltiples copias de datos** | II | Modelo C&C | `:CacheOF`, `:CacheOD` delante de `:AdaptadorOF` / `:AdaptadorOD` | [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) — p95 ≤ 250 ms resolviendo con valor de respaldo |
-| **Limitar la respuesta a los eventos** | I | Modelo C&C | `:MsPolizas` confirma y publica en `:BusEventos`; firma y notificación salen del camino crítico. `:ColaPagos` entre `:MsPagos` y el flujo asíncrono | [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) / [`EC-LAT-06`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-06--horario-pico) — p95 ≤ 1,5 s · p99 ≤ 3 s |
-| **Introducción de concurrencia** | II | Modelo de Asignación (concurrencia) | Fan-out paralelo de `:MsPerfilamiento` hacia `:AdaptadorOF` **y** `:AdaptadorOD` | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) / [`EC-LAT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-04--pico-de-originación) — p95 ≤ 400 ms · p99 ≤ 800 ms |
+> Esta sección queda como **índice de trazabilidad**: cada táctica se detalla ahora dentro del modelo que la hace evidente, junto al diagrama correspondiente.
 
-**Aritmética que justifica la concurrencia.** `EC-LAT-07` fija ≤ 120 ms por dependencia externa y [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) fija 400 ms para todo el perfilamiento. Invocar `:AdaptadorOF` y `:AdaptadorOD` en serie consume 240 ms de los 400; en paralelo, 120 ms. Es la única forma aritméticamente viable de cumplir el escenario.
+| Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Detalle |
+| --- | --- | --- | --- |
+| **Múltiples copias de datos** | II | Modelo C&C | [§1.2.1 — Vista funcional](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
+| **Limitar la respuesta a los eventos** | I | Modelo C&C | [§1.2.1 — Vista funcional](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
+| **Introducción de concurrencia** | II | Modelo de Asignación (concurrencia) | [§1.3.1 — Vista de despliegue](#131-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
 
-**Respuesta a la pregunta 3 del enunciado** *(¿cómo se protege el presupuesto de latencia de la cotización cuando depende de Open Finance?)*: no con el `:ApiGateway` —que añade un salto—, sino porque `:CacheOF` ya tiene el perfil y la llamada a `:AdaptadorOF` es una **actualización oportunista**, no una dependencia bloqueante. `EC-LAT-08` corta a 700 ms y `:MsCotización` resuelve con el respaldo.
+Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — protección del presupuesto de latencia frente a Open Finance — y [§1.3.3](#133-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — aritmética que justifica la concurrencia.
 
 ---
 
 ### 2.5 Tácticas de ESCALABILIDAD
 
-| Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Componente del diagrama | Escenario |
-| --- | --- | --- | --- | --- |
-| **Múltiples copias de computación** | II | Modelo de Asignación (despliegue) | Réplicas de `:MsCotización` + `:MotorRaiting` como grupo, separadas de `:MsPerfilamiento` + `:MotorRiesgo` | [`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido) — 500 → 50.000 cot/min sostenidas 30 min |
-| **Incrementar los recursos de computación** | II | Modelo de Asignación (despliegue) | Nodos de `:MotorRaiting` / `:MotorRiesgo` (cómputo intensivo, poco estado) | [`EC-ESC-02`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-02--reacción-del-autoescalado) — capacidad ampliada ≤ 60 s |
-| **Introducción de concurrencia + contrapresión** | II | Modelo C&C y de Asignación | `:AdaptadorTelemetria` → `:TopicoTelemetria` → `:MotorParametrico` con grupo de consumidores | [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico) — ≥ 1.000.000 eventos en 10 min, con procesamiento exactamente una vez |
+> Esta sección queda como **índice de trazabilidad**: cada táctica se detalla ahora dentro del modelo que la hace evidente, junto al diagrama correspondiente.
 
-> Las dos primeras son decisiones de la familia de **asignación**: su evidencia se documenta en el modelo de despliegue, no en el de componentes.
+| Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Detalle |
+| --- | --- | --- | --- |
+| **Múltiples copias de computación** | II | Modelo de Asignación (despliegue) | [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
+| **Incrementar los recursos de computación** | II | Modelo de Asignación (despliegue) | [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
+| **Introducción de concurrencia + contrapresión** | II | Modelo C&C y de Asignación | [§1.2.2 — Vista funcional](#122-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) · [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
 
-> **Por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados.** No es modularidad estética: sus curvas de carga no coinciden. `:MsCotización` escala con la campaña de un socio ([`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido), pico inducido y previsible); `:MsPerfilamiento` escala con el cierre de mes de los bancos aliados ([`EC-LAT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-04--pico-de-originación), pico de originación). Escalarlos juntos obliga a dimensionar por el máximo de ambos. **Esta es la justificación de fondo del estilo de microservicios en este caso.**
-
-> **Cómo se combinan los dos escalamientos.** El horizontal es la decisión por defecto, porque aporta elasticidad y tolerancia a la falla de una zona. El vertical se emplea sobre los motores de cálculo para ganar los primeros segundos de la rampa, donde el aprovisionamiento horizontal aún no ha terminado.
+Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados — y [§1.3.3](#133-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — cómo se combinan los dos escalamientos.
 
 ---
 
 ### 2.6 Tácticas de MODIFICABILIDAD y otras del catálogo
 
-Los patrones de la sección siguiente aterrizan mayoritariamente tácticas de **modificabilidad**, no de desempeño. Se documentan aquí para que la trazabilidad *táctica → patrón* quede completa: cada patrón de §2.7 apunta a una táctica descrita en §2.4, §2.5 o en esta sección. No son los atributos priorizados, pero sostienen a los que sí lo son — el bajo acoplamiento, en particular, es precondición del escalamiento selectivo.
+> Esta sección queda como **índice de trazabilidad**: cada táctica se detalla ahora dentro del modelo que la hace evidente, junto al diagrama correspondiente.
 
-| Táctica (nombre del catálogo) | Atributo | Modelo donde está presente | Componente del diagrama | Escenario |
-| --- | --- | --- | --- | --- |
-| **Reducción del acoplamiento** | Modificabilidad | Modelo de Módulo | Interfaces provided/required entre componentes; `:BusEventos` como intermediario orientado a mensajes; capa `:Adaptador*` | [`EC-MOD-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-05--sustitución-de-un-proveedor-externo) · [`EC-INT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-03--incorporación-de-una-nueva-fuente-de-datos) · [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) |
-| **Mantener alta cohesión** | Modificabilidad | Modelo de Módulo | Submódulos de `Dominio · Venta` y `Dominio · Operación`; cada motor separado de su orquestador | [`EC-MOD-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-01--alcance-del-cambio) · [`EC-MOD-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-03--regla-de-precio) · [`EC-MOD-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-mod-04--regla-de-aceptación-de-riesgo) |
-| **Utilización de un API Gateway** | Disponibilidad y seguridad | Modelo C&C | `:ApiGateway` con `:APISocios`, `:BFFWeb`, `:BFFMovil`, `:ApiTelemetria` | [`EC-INT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-int-04--evolución-compatible-de-contratos-multicanal) · [`EC-SEG-07`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-seg-07--abuso-de-la-api) |
+| Táctica (nombre del catálogo) | Atributo | Modelo donde está presente | Detalle |
+| --- | --- | --- | --- |
+| **Reducción del acoplamiento** | Modificabilidad | Modelo de Módulo | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
+| **Mantener alta cohesión** | Modificabilidad | Modelo de Módulo | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
+| **Utilización de un API Gateway** | Disponibilidad y seguridad | Modelo C&C | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
 
-> **Por qué el bajo acoplamiento no es un tema secundario aquí.** Solo se puede replicar de forma independiente aquello que no arrastra a sus vecinos. Si `:MsCotización` dependiera de la implementación de sus colaboradores, escalarla obligaría a escalarlos con ella y desaparecería la ventaja de tener curvas de carga separadas. Es decir: la táctica de modificabilidad es la que hace posible la de escalabilidad.
+Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué el bajo acoplamiento no es un tema secundario aquí — y [§1.4.1](#141-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — consecuencias sobre el modelo de información.
 
 ---
 
@@ -542,7 +605,6 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 | 2 | **Política del caché.** Determina el balance entre latencia y *staleness*, que es el trade-off que la historia HA-08 pone en tensión: el cliente quiere inmediatez, pero también quiere ver el estado *vigente*. | Variar el TTL del caché: 0 s (sin caché, equivale al brazo B), 30 s (valor propuesto) y 300 s. Medir simultáneamente el p95 y el lag observado por el cliente. |
 | 3 | **Tasa de llegada de consultas.** Identifica el margen de crecimiento de cada alternativa antes de incumplir el ASR. | Escalones de 10, 25, 50 y 80 solicitudes por segundo, registrando el p95 en cada escalón para localizar el punto de quiebre de cada brazo. |
 
-
 ---
 
 ### 3.3 Estilos de arquitectura asociados al experimento
@@ -578,7 +640,6 @@ Lista de recursos requeridos para ejecutar el experimento (software, librerías,
 | **Almacén Transaccional** | Contiene el modelo normalizado del proceso de evaluación. Es el origen de la verdad y la fuente de lectura del brazo A. Debe conservar sus índices para que la línea base sea una implementación razonablemente optimizada. | PostgreSQL 16, esquema `siniestros_w` |
 | **Almacén de Proyección** | Contiene la vista materializada, un registro autocontenido por siniestro con la respuesta preconstruida. Es la fuente de lectura del brazo B y el respaldo del brazo C. | PostgreSQL 16, esquema `siniestros_r` |
 | **Caché de Estado** | Almacena en memoria las entradas más consultadas bajo una política *cache-aside* con expiración e invalidación proactiva desde el proyector. | Redis 7 |
-
 
 ---
 
