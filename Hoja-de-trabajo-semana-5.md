@@ -430,7 +430,7 @@ Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisio
 | **Redundancia activa** | Disponibilidad y latencia | Modelo C&C | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) · [§1.4.3 — Estrategia de replicación](#143-estrategia-de-replicación-activapasiva) |
 | **Redundancia pasiva + sincronización de estado** | Disponibilidad | Modelo C&C | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) · [§1.4.3 — Estrategia de replicación](#143-estrategia-de-replicación-activapasiva) |
 
-Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué el bajo acoplamiento no es un tema secundario aquí — y [§1.4.4](#144-razonamiento-sobre-las-decisiones-de-datos) — consecuencias sobre el modelo de información.
+Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué el bajo acoplamiento no es un tema secundario aquí, y por qué la redundancia es activa en pólizas y pasiva en siniestros — [§1.4.3](#143-estrategia-de-replicación-activapasiva) — mecanismos, medidas y disparador de la promoción — y [§1.4.4](#144-razonamiento-sobre-las-decisiones-de-datos) — consecuencias sobre el modelo de información.
 
 ---
 
