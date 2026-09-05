@@ -99,7 +99,13 @@ La presentación ya tiene modelo de capas; no hay mockups pixel a pixel.
 
 ## 2. Alcance de pruebas
 
-Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rúbrica Semana 2). Incluye objetivos, duración, presupuesto, TNT y distribución de esfuerzo.
+Alcance del periodo de pruebas: **unitarias**, **módulo** e **integrales** (rúbrica Semana 2). Incluye estilo general, objetivos, duración, presupuesto, TNT, distribución de esfuerzo, alcance negativo, riesgos y criterios de salida.
+
+### 2.0. Estilo general
+
+Solventa adopta **pruebas continuas** (no *testing* al final de la iteración ni TDD estricto): cada historia se considera terminada solo cuando incluye sus pruebas unitarias, y la integración/contrato/E2E corre en cada corte semanal junto con el desarrollo funcional, no después de él. Esto es consistente con la Sec. 2.6 (pruebas de unidad no negociables, sin *sleep()* ni acoplamiento a la UI) y con el cronograma de la Sec. 2.2, donde unitarias, integración y E2E se solapan en las mismas semanas en vez de reservarse para el final del ciclo.
+
+**Justificación:** el equipo son cuatro ingenieros de arquitectura y desarrollo (no un área QA separada), y el ciclo de 8 semanas no tiene margen para una fase de pruebas aislada al cierre — la calidad debe evidenciarse de forma incremental en cada entrega semanal (S1–S8, Sec. 2.2).
 
 ### 2.1. Objetivos
 
@@ -232,6 +238,41 @@ Para evitar que las pruebas se conviertan en deuda técnica, el framework y los 
 2. **Behavior-Driven Development (BDD):** Todo escenario E2E debe redactarse con *Given-When-Then* para acercar el negocio al código.
 3. **PageObject Model (POM):** Cero localizadores (`xpath`, `css`) dentro de los scripts de negocio. Toda interacción con AngularJS o con la UI de Jetpack Compose debe aislarse en clases de página (o equivalentes de *semantics* / *test tags* en Compose).
 4. **Cero Esperas Estáticas:** Está prohibido el uso de comandos `sleep()`. Se utilizarán únicamente *dynamic waits* (esperando a que un elemento esté presente en el DOM o se reciba un código 200 de la API).
+
+### 2.7. Alcance negativo (fuera de esta iteración)
+
+Explícitamente **no** se cubre en este ciclo de 8 semanas:
+
+- **Todas las historias `post-mvp`** del [backlog refinado](Backlog-refinado-semana-3): billetera offline y su sincronización (HU-51/HU-52), autenticación biométrica y su *fallback* (HU-49/HU-50), mapa y cercanía de prestadores (HU-39/HU-40), asistencia en sitio (HU-41), escaneo de documentos (HU-42/HU-43), panel de socios (HU-80), autoservicio web (HU-66), orquestador maestro web (HU-67), tableros y SLAs (HU-69), pasarela de pago real (HU-21), aislamiento de cuota por socio (HU-81), monitores en vivo (HU-82) y SAST en CI/CD (HU-84).
+- **Experimentos de arquitectura fuera del corte LAT/ESC** ([PS-01](#ps-01-bloqueo-de-ataques-en-línea-y-aislamiento-por-socio), [PS-02](#ps-02-propagación-de-revocación-de-consentimiento), [PI-01](#pi-01-evolución-de-api-sin-romper-clientes-backwards-compatibility), [PM-01](#pm-01-modificación-en-caliente-del-motor-de-reglas-rating), [PL-01](#pl-01-localización-de-moneda-fecha-y-textos-en-los-canales-de-cliente)): se **diseñan** en la Sec. 3, pero su **ejecución** con evidencia queda para un corte posterior al de HA-01…HA-13.
+- **Pruebas de carga contra un ambiente productivo real**: los experimentos PR corren en el ambiente de HU-89 (aislado, destructible), nunca contra el ambiente mínimo de HU-78 ni contra un ambiente con tráfico de clientes reales.
+- **Certificación regulatoria formal** (Superintendencia Financiera, PCI-DSS): se prueban los *stubs* y adaptadores que simulan el comportamiento esperado, no la certificación real ante el regulador o el adquirente de pagos.
+- **Pruebas de penetración externas (pentesting) y auditoría de seguridad por terceros**: fuera del alcance de este equipo y de este ciclo.
+- **Multi-región** (failover entre regiones AWS distintas, EC-DISP-08): el ciclo cubre multi-AZ dentro de una región; la caída de una región completa se diseña pero no se ejecuta.
+
+### 2.8. Identificación de riesgos
+
+| Riesgo | Probabilidad | Impacto | Plan de manejo |
+| --- | --- | --- | --- |
+| El equipo (4 personas) no da abasto entre construir el producto y ejecutar la estrategia completa de pruebas en 8 semanas | Alta | Alto | Priorizar unitarias + integración + E2E de los 6 recorridos críticos sobre experimentos de atributos fuera de LAT/ESC (ya reflejado en Sec. 2.3.1 y 2.7); recortar primero lo marcado `post-mvp` |
+| El dataset sintético o el montaje de un experimento (p. ej. HA-08) toma más tiempo del estimado | Media | Medio | HA-08 declara explícitamente que el esfuerzo "debe recalibrarse una vez conocida la duración real de la generación del dataset" (Guía técnica HA-08); si se materializa, se recorta el número de corridas contrabalanceadas antes que el diseño experimental |
+| Los dobles/mocks de terceros (Open Finance, Open Data, KYC, pasarela) no representan fielmente la latencia o los errores del proveedor real | Media | Medio | Los experimentos PD-01 y PR-02 inyectan latencia y fallas artificiales de forma explícita en el mock, y las amenazas a la validez se documentan en el informe (ver Anexo D de HA-08 como plantilla) |
+| Cambios de alcance del backlog (nuevas HU u olas) durante el ciclo desalinean esta estrategia con el producto real | Baja | Medio | Esta estrategia enlaza directamente HU/HA del [backlog refinado](Backlog-refinado-semana-3); un cambio de backlog dispara una revisión puntual de las secciones 1.4, 2.1 y 2.4 |
+| Pruebas inestables (*flaky tests*) por dependencia de tiempos de red o de la UI | Media | Medio | Mitigado por diseño: Sec. 2.6 prohíbe `sleep()` y exige *dynamic waits* y POM/*test tags* en ambos canales |
+
+### 2.9. Criterios de salida
+
+Se **suspende** la ejecución de una funcionalidad o recorrido si, en cualquier punto del ciclo:
+
+- Más del 30 % de los casos de un recorrido crítico (Sec. 1.4) falla de forma reproducible y bloquea continuar el recorrido (p. ej. no se puede emitir póliza porque la suscripción no responde).
+- Un experimento de latencia/escalabilidad (PR-01…PR-05) no puede montarse por falta de ambiente (HU-89 no disponible) — se documenta como riesgo materializado (Sec. 2.8) y se re-planifica, no se fuerza una corrida sin infraestructura válida.
+
+Se **da por satisfactoriamente concluida** la iteración de pruebas cuando, para el corte MVP (olas 1–4 del backlog):
+
+- Los 6 recorridos críticos (Sec. 1.4) tienen al menos un escenario E2E en verde por canal aplicable.
+- Las pruebas unitarias del núcleo compartido y de cada canal pasan en CI sin fallos conocidos sin resolver.
+- Los experimentos [PR-01](#pr-01-escalabilidad-ante-picos-masivos-campaña-de-socio)…[PR-05](#pr-05-presupuesto-de-latencia-del-journey-de-suscripción-y-emisión) priorizados (HA-01…HA-13) cuentan con al menos una corrida documentada con veredicto (cumple / no cumple / cumple con salvedades), no necesariamente con el umbral satisfecho — el objetivo de la iteración es obtener **evidencia**, no garantizar que todo ASR se cumpla en este corte.
+- El informe consolidado (incidencias, evidencia, scripts, lecciones aprendidas) está disponible en el repositorio, según el objetivo 5 análogo al ejemplo de referencia del curso.
 
 ## 3. Tipos de pruebas
 
