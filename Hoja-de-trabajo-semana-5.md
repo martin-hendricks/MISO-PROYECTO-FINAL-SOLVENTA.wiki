@@ -25,7 +25,7 @@
 - [1.1 Modelo de contexto](#11-modelo-de-contexto)
 - [1.2 Vista funcional — Modelo de componentes](#12-vista-funcional--modelo-de-componentes)
 - [1.3 Vista de despliegue — AWS](#13-vista-de-despliegue--aws)
-- [1.4 Vista de información — Modelo de datos](#14-vista-de-información--modelo-de-datos)
+- [1.4 Vista de información](#14-vista-de-información)
 - [1.5 Arquitectura del portal web (MVVM)](#15-arquitectura-del-portal-web-mvvm)
 - [1.6 Arquitectura del cliente móvil (Android)](#16-arquitectura-del-cliente-móvil-android)
 
