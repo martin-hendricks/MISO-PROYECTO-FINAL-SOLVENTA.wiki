@@ -15,11 +15,15 @@
 
 Mismos tokens en web y Android. Los PNG salen de Figma (Style Tile, modos de color, Component Gallery). Abrir el archivo para Play y capas.
 
+**Breakpoint.** Ancho de canvas (en px) en el que el **layout web** cambia: gutters, columnas, TopNav vs hamburger. No es la app Android. Solventa usa **390** (teléfono), **768** (tablet), **1024** y **1440** (desktop). Cada Play «L1 · 390 / 768 / Desktop» es un frame a ese ancho, no un único prototipo fluido.
+
+**JIT (just-in-time).** El diálogo de permiso del sistema aparece **en el momento** en que el usuario usa la función (cámara, galería, GPS al geoetiquetar), no en splash ni al instalar. En las tablas, «Ubicación JIT» es ese prompt nativo mockeado.
+
 ### Web
 
 [Solventa — Web Customer Experience](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience) · páginas Style Tile y Component Gallery.
 
-**Style Tile** — color, tipo, Base-4, radio, breakpoints 390 / 768 / 1024 / 1440, elevación.
+**Style Tile** — color, tipo, Base-4, radio, breakpoints (390 / 768 / 1024 / 1440), elevación.
 
 ![Style Tile — Web](images/design-system/ds-web-style-tile.png)
 
@@ -51,47 +55,64 @@ Mismos tokens en web y Android. Los PNG salen de Figma (Style Tile, modos de col
 
 ## Present · Figma Play
 
-Abre el visor **Present** (mismo control que Prototype → Present en Figma). Clics recorren el flujo; no hace falta el editor.
+Los enlaces **Play (solo lectura)** son `figma.com/proto/…`: el evaluador recorre el flujo, no ve capas ni puede editar.
 
-En el visor: **Options → Accessibility settings → Adapt content for screen readers** (solo escritorio). Elige el flujo en el menú de starting points si no abre el que esperas.
+Eso **no alcanza** si Figma pide login. Hay que publicar el prototipo desde **Present**, no desde Share del editor:
+
+1. Abre el archivo → **Present** (▶).
+2. Arriba a la derecha: **Share prototype** (no el Share del canvas).
+3. **Who has access** → **Anyone with the link**.
+4. Permiso **can view**.
+5. Copia el link y úsalo aquí.
+
+Hazlo **una vez por archivo**:
+
+- [Web Customer Experience](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience) → Present → Share prototype → Anyone with the link → can view  
+- [Design System (Android)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System) → igual  
+
+Si **Anyone with the link** no aparece o está gris: la org **UniAndes** tiene desactivado el public link sharing. Entonces no hay URL pública. Opciones: invitar el correo del evaluador como **can view** en ese mismo diálogo *Share prototype*, o **Move file** a Drafts personales (fuera del team UniAndes) y repetir el paso 3.
+
+Los `figma.com/design/…` son solo para el equipo. No los envíes al jurado.
+
+En el visor Play: **Options → Accessibility settings → Adapt content for screen readers** (escritorio).
 
 ### Web — cliente
 
-Archivo [Solventa — Web Customer Experience](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience).
+Play de evaluación (solo lectura):
 
-| Flujo | Present |
+| Flujo | Play (solo lectura) |
 | --- | --- |
-| **Web customer L1 · Desktop** (login 1440) | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
-| **Web customer L1 · 768** | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=30-117&starting-point-node-id=30-117&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
-| **Web customer L1 · 390** | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=28-49&starting-point-node-id=28-49&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
-| **i18n · primer arranque** | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-32&starting-point-node-id=4-32&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
-| **Ubicación · evidencia** | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=7-216&starting-point-node-id=7-216&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+| **Web customer L1 · Desktop** (login 1440) | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+| **Web customer L1 · 768** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=30-117&starting-point-node-id=30-117&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+| **Web customer L1 · 390** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=28-49&starting-point-node-id=28-49&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
+| **i18n · primer arranque** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-32&starting-point-node-id=4-32&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+| **Ubicación · evidencia** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=7-216&starting-point-node-id=7-216&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
 
 ### Android — cliente
 
-Archivo [Solventa — Design System](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System).
+Play de evaluación (solo lectura):
 
-| Flujo | Present |
+| Flujo | Play (solo lectura) |
 | --- | --- |
-| **Solventa app** (splash) | [▶ Present](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
-| **i18n · primer arranque** | [▶ Present](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
-| **Ubicación JIT** | [▶ Present](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-592&starting-point-node-id=66-592&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
+| **Solventa app** (splash) | [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
+| **i18n · primer arranque** | [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
+| **Ubicación JIT** | [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-592&starting-point-node-id=66-592&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
 
 ---
 
 ## 2. Prototipo web
 
-**Archivo:** [Solventa — Web Customer Experience](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience) · [▶ Present Desktop](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+**Archivo (equipo):** [Solventa — Web Customer Experience](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience) · **Evaluador:** [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
 
 ### Cómo reproducir (Play)
 
-| Flujo | Arranque | Present | Qué demuestra |
-| --- | --- | --- | --- |
-| **Web customer L1 · Desktop** | [`login`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=4-15) (1440) | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Auth → Inicio. TopNav cambia destinos. Perfil abre **diálogos** (Close). Emisión hace timeout a póliza emitida. |
-| **Web customer L1 · 768** | `login / 768` | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=30-117&starting-point-node-id=30-117&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Misma IA, gutters condensados. |
-| **Web customer L1 · 390** | `login / 390` | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=28-49&starting-point-node-id=28-49&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Hamburger → `nav-menu / 390`. Una columna. |
-| **i18n · primer arranque** | [`idioma-region`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=4-32) | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-32&starting-point-node-id=4-32&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | México → `idioma-region-mx` (`$1,234.56 MXN` · `09/07/2026`). Continuar → registro. |
-| **Ubicación · evidencia** | [`evidencia-siniestro`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=7-216) | [▶ Present](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=7-216&starting-point-node-id=7-216&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Dropzone de archivo. **Usar ubicación del navegador** (prompt del browser, no Android). Permitir → coordenadas; Bloquear = el aviso sigue. |
+| Flujo | Play (solo lectura) | Qué demuestra |
+| --- | --- | --- |
+| **Web customer L1 · Desktop** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Auth → Inicio. TopNav cambia destinos. Perfil abre **diálogos** (Close). Emisión hace timeout a póliza emitida. |
+| **Web customer L1 · 768** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=30-117&starting-point-node-id=30-117&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Misma IA, gutters condensados. |
+| **Web customer L1 · 390** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=28-49&starting-point-node-id=28-49&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Hamburger → `nav-menu / 390`. Una columna. |
+| **i18n · primer arranque** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-32&starting-point-node-id=4-32&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | México → `idioma-region-mx` (`$1,234.56 MXN` · `09/07/2026`). Continuar → registro. |
+| **Ubicación · evidencia** | [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=7-216&starting-point-node-id=7-216&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Dropzone de archivo. **Usar ubicación del navegador** (prompt del browser, no Android). Permitir → coordenadas; Bloquear = el aviso sigue. |
 
 ### Navegación (cliente web)
 
@@ -116,17 +137,17 @@ Docs de tokens: [Style Tile](#web) y [Component Gallery](#web) (exportaciones en
 
 ## 3. Prototipo móvil
 
-**Archivo:** [Solventa — Design System](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System) · página [Screens](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=1-122) · [▶ Present app](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
+**Archivo (equipo):** [Solventa — Design System](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System) · **Evaluador:** [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
 
-App Android (Compose / M3) a 390. Bottom **NavigationBar** de cuatro tabs. Permisos de cámara / fotos / GPS **just-in-time**, nunca en splash.
+App Android (Compose / M3) a 390. Bottom **NavigationBar** de cuatro tabs. Permisos de cámara / fotos / GPS **JIT** (just-in-time: al usar la función), nunca en splash.
 
 ### Cómo reproducir (Play)
 
-| Flujo | Arranque | Present | Qué demuestra |
-| --- | --- | --- | --- |
-| **Solventa app** | [`splash-solventa`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=4-3) | [▶ Present](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Splash → idioma-region → onboarding \| login → Inicio. Tabs Inicio · Pólizas · Siniestros · Perfil. |
-| **i18n · primer arranque** | [`idioma-region`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=66-585) | [▶ Present](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | México → `idioma-region-mx`. Continuar → onboarding. Perfil sheet = Close. |
-| **Ubicación JIT** | [`permiso-ubicacion`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=66-592) | [▶ Present](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-592&starting-point-node-id=66-592&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Diálogo de sistema mock. Permitir → evidencia con GPS. No permitir → `evidencia-geo-denegada` (misma ruta, otra UI). |
+| Flujo | Play (solo lectura) | Qué demuestra |
+| --- | --- | --- |
+| **Solventa app** | [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Splash → idioma-region → onboarding \| login → Inicio. Tabs Inicio · Pólizas · Siniestros · Perfil. |
+| **i18n · primer arranque** | [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | México → `idioma-region-mx`. Continuar → onboarding. Perfil sheet = Close. |
+| **Ubicación JIT** | [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-592&starting-point-node-id=66-592&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Diálogo de sistema mock. Permitir → evidencia con GPS. No permitir → `evidencia-geo-denegada` (misma ruta, otra UI). |
 
 Mapa de navegación: [Solventa — Mobile Navigation Map](https://www.figma.com/design/8nbXOjX41qyJsbxfmn5rsG/Solventa-%E2%80%94-Mobile-Navigation-Map--L1---gaps-?node-id=0-1).
 
@@ -171,15 +192,29 @@ Objetivo 3 + PL-01. Locales `es-CO`, `es-MX`, `es-CL`, `es-PE`. El **núcleo** s
 
 | Canal | Dónde se elige | Ejemplo en Play |
 | --- | --- | --- |
-| Web | Primer arranque `idioma-region`. Luego Perfil (diálogo Close). | es-CO `$148.900 COP` · `07/09/2026` vs es-MX `$1,234.56 MXN` · `09/07/2026` |
+| Web | Primer arranque `idioma-region`. Luego Perfil (diálogo Close). | es-CO `$48.900 COP` · `07/09/2026` vs es-MX `$1,234.56 MXN` · `09/07/2026` |
 | Android | Splash → `idioma-region`. Luego Perfil (sheet Close). Recursos `values-es-rMX` / `rCL` / `rPE`. | Misma prima, distinto formato |
+
+**Web** — [▶ Play · solo lectura](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-32&starting-point-node-id=4-32&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+
+| es-CO (Colombia · COP) | es-MX (México · MXN) |
+| --- | --- |
+| ![Idioma y región web · es-CO](images/design-system/i18n-web-es-CO.png) | ![Idioma y región web · es-MX](images/design-system/i18n-web-es-MX.png) |
+
+**Android** — [▶ Play · solo lectura](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
+
+| es-CO (Colombia · COP) | es-MX (México · MXN) |
+| --- | --- |
+| ![Idioma y región Android · es-CO](images/design-system/i18n-android-es-CO.png) | ![Idioma y región Android · es-MX](images/design-system/i18n-android-es-MX.png) |
+
+Seleccionado = borde primary + check + texto (no solo color). Tocar México cambia fecha y monto; Continuar sigue al registro / onboarding.
 
 ### Ubicación (localización geográfica)
 
 | Canal | Cómo se usa | Si el usuario niega |
 | --- | --- | --- |
 | Web | Dirección escrita siempre. Geolocalización **opcional** del navegador al adjuntar archivo. | El aviso se envía sin geoetiqueta. |
-| Android | Permiso nativo JIT al geoetiquetar la foto (HU-24, PDF §5.2). No hay rastreo en segundo plano. | `evidencia-geo-denegada`: misma ruta, UI distinta. |
+| Android | Permiso nativo **JIT** (just-in-time) al geoetiquetar la foto (HU-24, PDF §5.2): el SO pregunta entonces, no antes. No hay rastreo en segundo plano. | `evidencia-geo-denegada`: misma ruta, UI distinta. |
 
 ---
 
