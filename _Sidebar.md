@@ -130,9 +130,33 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 6</strong></summary>
+
+### 1. Avance de la ejecución de los experimentos de arquitectura sobre validación de ASR
+> Avance de ejecución y análisis de resultados frente a los ASR
+
+### 2. Avances del prototipo versión web/móvil
+- [Prototipo web/móvil · Cliente](Prototipo-web-movil)
+  - [Design system](Prototipo-web-movil#design-system)
+  - [Prototipo web](Prototipo-web-movil#2-prototipo-web)
+  - [Prototipo móvil](Prototipo-web-movil#3-prototipo-móvil)
+  - [Usabilidad · accesibilidad, localización e i18n](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n)
+
+### 3. Documento de arquitectura ajustado
+> Modelos ajustados conforme a experimentación
+
+### 4. Plan de trabajo y tablero
+- [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
+
+### 5. Video con evidencias
+
+</details>
+
 ---
 
 ### 📎 Documentos
 - [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
 - [📋 Backlog Jira](Backlog-Jira)
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
+- [🖥 Prototipo web/móvil · Cliente](Prototipo-web-movil)
