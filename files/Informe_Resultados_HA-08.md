@@ -186,6 +186,54 @@ En orden de menor a mayor costo:
 
 ---
 
+## 10. Evidencia visual (dashboard de Grafana)
+
+Cada captura corresponde a los 6 paneles del dashboard (p95 interno por brazo, hit-rate de caché, lag de proyección, p95 de k6, CPU y memoria del proceso), acotados a la ventana de tiempo exacta de la serie indicada. JSON del dashboard, reproducible: `experiments/ha-08-lectura-siniestro/observability/grafana/provisioning/dashboards/ha08-dashboard.json`.
+
+### Protocolo formal (9 corridas, §3)
+
+![Dashboard de Grafana — protocolo formal](HA-08-evidencia/grafana_protocolo_formal.png)
+
+### Sensibilidad al TTL (§4)
+
+![Dashboard de Grafana — TTL=0](HA-08-evidencia/grafana_ttl0.png)
+
+![Dashboard de Grafana — TTL=300, corrida r1 original](HA-08-evidencia/grafana_ttl300_r1.png)
+
+![Dashboard de Grafana — TTL r2/r3, repetición limpia de ambos valores](HA-08-evidencia/grafana_ttl_r2_r3.png)
+
+### Alta carga (§5, §6)
+
+![Dashboard de Grafana — alta carga A/B/C](HA-08-evidencia/grafana_alta_carga.png)
+
+> Las 9 capturas de la sesión inválida del 2026-09-08 (protocolo formal con el defecto de §2, brazo C medido bajo las 3 etiquetas A/B/C) se conservan como evidencia del proceso de detección del bug, no como validación de resultados — ver `experiments/ha-08-lectura-siniestro/results/evidencia/r{1,2,3}-{a,b,c}.png` y la bitácora técnica §4.2.
+
+---
+
+## 11. Carpeta completa del experimento en el repositorio de código
+
+Todo lo ejecutado —implementación, scripts de orquestación, evidencia cruda y bitácora técnica— vive en el repositorio de código, no en esta wiki:
+
+```
+experiments/ha-08-lectura-siniestro/
+├── api/                    # Implementación de los 3 brazos (A/B/C), FastAPI
+├── projector/              # Proyector de eventos → proyección materializada
+├── db/                     # Esquemas del modelo transaccional y de la proyección
+├── load/k6/                # Scripts de carga (protocolo formal, TTL, alta carga)
+├── observability/          # Provisioning de Prometheus y Grafana (dashboard JSON)
+├── scripts/                # Orquestación: run_experiment.sh, run_serie_*.sh, verify_parity.sh, collect_results.sh
+├── results/
+│   ├── raw/                # summary_*.json, cache_*.txt, lag_*.txt, stats_*.csv de cada corrida — versionado, auditable
+│   ├── evidencia/          # Capturas de Grafana, logs de verify_parity, tamaño del dataset
+│   └── consolidado.csv     # Tabla consolidada de las corridas válidas
+├── docker-compose.yml
+└── INFORME.md              # Bitácora técnica completa: detección del bug, cada corrección, cada corrida
+```
+
+`results/raw/` está versionado en el repositorio (no ignorado por git) específicamente para que las cifras de este informe sean auditables sin necesidad de reproducir las corridas.
+
+---
+
 ## Anexo — Trazabilidad
 
 | Artefacto | Identificador / ubicación |
@@ -196,5 +244,5 @@ En orden de menor a mayor costo:
 | Implementación | `experiments/ha-08-lectura-siniestro/` |
 | Bitácora técnica completa | `experiments/ha-08-lectura-siniestro/INFORME.md` |
 | Evidencia cruda (auditable) | `experiments/ha-08-lectura-siniestro/results/raw/` (versionado en el repositorio) |
-| Capturas de dashboard | `experiments/ha-08-lectura-siniestro/results/evidencia/grafana_*.png` |
+| Capturas de dashboard (embebidas en §10) | `files/HA-08-evidencia/grafana_*.png` (esta wiki) y `experiments/ha-08-lectura-siniestro/results/evidencia/grafana_*.png` (repo de código, fuente original) |
 | Fecha de ejecución válida | 2026-09-09 / 2026-09-11 |
