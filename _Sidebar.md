@@ -133,23 +133,25 @@
 <details>
 <summary><strong>📅 Semana 6</strong></summary>
 
+- [Hoja de trabajo semana 6](Hoja-de-trabajo-semana-6)
+
 ### 1. Avance de la ejecución de los experimentos de arquitectura sobre validación de ASR
-> Avance de ejecución y análisis de resultados frente a los ASR
+- [Avance en la ejecución de los experimentos que se realizaron para la validación de los ASR](Hoja-de-trabajo-semana-6#11-avance-en-la-ejecución-de-los-experimentos-que-se-realizaron-para-la-validación-de-los-asr)
+- [Avance del análisis de resultados y justificación de las decisiones de diseño frente a los ASR](Hoja-de-trabajo-semana-6#12-avance-del-análisis-de-resultados-y-justificación-de-las-decisiones-de-diseño-frente-a-los-asr)
 
 ### 2. Avances del prototipo versión web/móvil
-- [Prototipo web/móvil · Cliente](Prototipo-web-movil)
-  - [Design system](Prototipo-web-movil#design-system)
-  - [Prototipo web](Prototipo-web-movil#2-prototipo-web)
-  - [Prototipo móvil](Prototipo-web-movil#3-prototipo-móvil)
-  - [Usabilidad · accesibilidad, localización e i18n](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n)
+- [Avance de la versión web que incluye navegación a la funcionalidad definida](Prototipo-web-movil#2-prototipo-web)
+- [Avance de la versión móvil que incluye navegación sobre la funcionalidad definida](Prototipo-web-movil#3-prototipo-móvil)
+- [Usabilidad · accesibilidad, localización e i18n](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n)
 
 ### 3. Documento de arquitectura ajustado
-> Modelos ajustados conforme a experimentación
+- [Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-6#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
 
 ### 4. Plan de trabajo y tablero
 - [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
 
 ### 5. Video con evidencias
+- [Video con evidencias](Hoja-de-trabajo-semana-6#5-video-con-evidencias)
 
 </details>
 
