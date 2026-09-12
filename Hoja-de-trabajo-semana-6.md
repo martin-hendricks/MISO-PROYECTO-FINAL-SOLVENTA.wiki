@@ -99,10 +99,4 @@
 - [SA — entregables](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
 - [SOLV — producto](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
 
----
 
-## 5. Video con evidencias
-
-| | |
-|---|---|
-| **Enlace al video** | _(pendiente)_ |
