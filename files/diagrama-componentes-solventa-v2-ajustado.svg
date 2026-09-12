@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2960" height="1520" viewBox="-200 0 2960 1520" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="dep" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <style>
+    .comp { fill:#fff; stroke:#3a414a; stroke-width:1.3; }
+    .compNew { fill:#e3f2fd; stroke:#1565c0; stroke-width:1.5; }
+    .compExt { fill:#fff; stroke:#3a414a; stroke-width:1.3; }
+    .subsys { fill:none; stroke:#3a414a; stroke-width:1.5; }
+    .lollipop { fill:#fff; stroke:#3a414a; stroke-width:1.3; }
+    .socket { fill:none; stroke:#3a414a; stroke-width:1.3; }
+    .conn { stroke:#3a414a; stroke-width:1.3; fill:none; }
+    .connNew { stroke:#2e7d32; stroke-width:2; fill:none; }
+    .connAsync { stroke:#3a414a; stroke-width:1.3; fill:none; stroke-dasharray:6,4; }
+    .lbl { font-size:11px; fill:#222; text-anchor:middle; }
+    .lblSmall { font-size:9.5px; fill:#222; text-anchor:middle; }
+    .stereo { font-size:9.5px; fill:#444; text-anchor:middle; }
+    .title { font-size:13px; fill:#111; font-weight:bold; }
+    .icon { fill:none; stroke:#666; stroke-width:1; }
+    .tagNew { font-size:10px; fill:#1565c0; font-weight:bold; text-anchor:middle; }
+    .tagFix { font-size:9px; fill:#2e7d32; font-style:italic; text-anchor:middle; }
+  </style>
+
+  <!-- ============ helper defs via reused groups (manually inlined) ============ -->
+
+  <!-- Título -->
+  <text x="20" y="26" font-size="18" font-weight="bold" fill="#111">Solventa — Modelo de componentes (v2, ajustado)</text>
+  <text x="20" y="44" font-size="12" fill="#555" font-style="italic">Verde = ajuste aplicado sobre el diagrama original · Azul = componente nuevo (HA-08 CQRS)</text>
+
+  <!-- ============ ApiGateway ============ -->
+  <rect x="20" y="70" width="230" height="1380" class="subsys"/>
+  <text x="30" y="90" class="title">&lt;&lt;component&gt;&gt;</text>
+  <text x="30" y="106" font-size="13" fill="#111">:ApiGateway</text>
+
+  <!-- APISocios -->
+  <rect x="140" y="150" width="90" height="34" class="comp" rx="2"/>
+  <text x="185" y="163" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="185" y="176" class="lbl">:APISocios</text>
+
+  <!-- BFFWeb -->
+  <rect x="140" y="400" width="90" height="34" class="comp" rx="2"/>
+  <text x="185" y="413" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="185" y="426" class="lbl">:BFFWeb</text>
+
+  <!-- BFFMovil -->
+  <rect x="140" y="900" width="90" height="34" class="comp" rx="2"/>
+  <text x="185" y="913" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="185" y="926" class="lbl">:BFFMovil</text>
+
+  <!-- ApiTelemetria -->
+  <rect x="140" y="1080" width="90" height="34" class="comp" rx="2"/>
+  <text x="185" y="1093" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="185" y="1106" class="lbl">:ApiTelemetria</text>
+
+  <!-- IDP -->
+  <rect x="90" y="1400" width="130" height="34" class="comp" rx="2"/>
+  <text x="155" y="1413" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="155" y="1426" class="lbl">:IDP</text>
+  <circle cx="155" cy="1385" r="6" class="lollipop"/>
+  <line x1="155" y1="1391" x2="155" y2="1400" class="conn"/>
+  <line x1="155" y1="1360" x2="155" y2="1379" class="conn"/>
+
+  <!-- canal externos izquierda -->
+  <rect x="-190" y="145" width="150" height="44" class="comp" rx="2"/>
+  <text x="-115" y="160" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="-115" y="176" class="lblSmall">:CanalSocios</text>
+  <line x1="-40" y1="167" x2="140" y2="167" class="conn"/>
+  <circle cx="0" cy="167" r="6" class="socket"/>
+
+  <rect x="-190" y="395" width="150" height="44" class="comp" rx="2"/>
+  <text x="-115" y="410" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="-115" y="426" class="lblSmall">:ClienteWEB</text>
+  <line x1="-40" y1="417" x2="140" y2="417" class="conn"/>
+  <circle cx="0" cy="417" r="6" class="socket"/>
+
+  <rect x="-190" y="895" width="150" height="44" class="comp" rx="2"/>
+  <text x="-115" y="910" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="-115" y="926" class="lblSmall">:ClienteMóvil</text>
+  <line x1="-40" y1="917" x2="140" y2="917" class="conn"/>
+  <circle cx="0" cy="917" r="6" class="socket"/>
+
+  <rect x="-190" y="1075" width="150" height="44" class="comp" rx="2"/>
+  <text x="-115" y="1090" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="-115" y="1106" class="lblSmall">:OrigenTelemetria</text>
+  <line x1="-40" y1="1097" x2="140" y2="1097" class="conn"/>
+  <circle cx="0" cy="1097" r="6" class="socket"/>
+
+  <!-- vertical bus dentro de gateway -->
+  <line x1="260" y1="167" x2="260" y2="1417" class="conn"/>
+  <line x1="230" y1="167" x2="260" y2="167" class="conn"/>
+  <line x1="230" y1="417" x2="260" y2="417" class="conn"/>
+  <line x1="230" y1="917" x2="260" y2="917" class="conn"/>
+  <line x1="230" y1="1097" x2="260" y2="1097" class="conn"/>
+  <line x1="220" y1="1400" x2="220" y2="1360" class="conn" stroke="none"/>
+  <line x1="155" y1="1400" x2="155" y2="1417" class="conn"/>
+
+  <!-- ============ Backend subsystem ============ -->
+  <rect x="290" y="70" width="1750" height="1330" class="subsys"/>
+  <text x="300" y="90" class="title">&lt;&lt;component&gt;&gt; &lt;&lt;subsystem&gt;&gt;</text>
+  <text x="300" y="106" font-size="13" fill="#111">Backend</text>
+
+  <!-- backbone vertical del backend -->
+  <line x1="290" y1="167" x2="290" y2="917" class="conn"/>
+  <path d="M260,167 L290,167" class="conn"/>
+  <path d="M260,417 L290,417" class="conn"/>
+  <path d="M260,917 L290,917" class="conn"/>
+  <path d="M260,1097 L400,1097" class="conn"/>
+
+  <!-- estrella de conexión (nodo ramificador) -->
+  <circle cx="330" cy="480" r="3" fill="#3a414a"/>
+  <path d="M290,167 L330,480 L400,190" class="conn"/>
+  <path d="M330,480 L400,440" class="conn"/>
+  <path d="M330,480 L400,650" class="conn"/>
+  <path d="M290,917 L330,480" class="conn"/>
+  <path d="M330,480 L400,900" class="conn"/>
+
+  <!-- ============ Consentimiento (AJUSTADO: ahora conectado) ============ -->
+  <rect x="420" y="130" width="150" height="46" class="comp" rx="2"/>
+  <text x="495" y="145" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="495" y="158" class="lblSmall">:Consentimiento</text>
+  <text x="495" y="170" class="lblSmall" font-size="8.5">[db-consentimientos]</text>
+
+  <!-- AJUSTE 1: conectores verdes nuevos Consentimiento -> Cotizacion/Perfilamiento/Suscripcion -->
+  <path d="M420,153 C 300,220 300,700 638,580" class="connNew" marker-end="url(#dep)"/>
+  <path d="M420,158 C 340,300 380,400 638,428" class="connNew" marker-end="url(#dep)"/>
+  <path d="M495,176 C 495,220 600,240 640,266" class="connNew" marker-end="url(#dep)"/>
+  <text x="200" y="210" class="tagFix" font-size="11">+3 conectores nuevos</text>
+  <text x="200" y="224" class="tagFix" font-size="11">(HU-46 / HU-53)</text>
+
+  <!-- ============ Dominio Venta ============ -->
+  <rect x="600" y="200" width="330" height="580" class="subsys"/>
+  <text x="765" y="220" class="stereo" font-size="12">&lt;&lt;component&gt;&gt; Dominio · Venta</text>
+
+  <!-- Cotizacion -->
+  <rect x="640" y="245" width="120" height="42" class="comp" rx="2"/>
+  <text x="700" y="262" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="274" class="lblSmall">:Cotizacion / ms-cotizacion</text>
+  <line x1="700" y1="287" x2="700" y2="308" class="conn"/><circle cx="700" cy="308" r="5" class="socket"/>
+
+  <!-- MotorRating -->
+  <rect x="650" y="320" width="100" height="34" class="comp" rx="2"/>
+  <text x="700" y="333" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="346" class="lblSmall">:MotorRating</text>
+  <line x1="700" y1="354" x2="700" y2="375" class="conn"/><circle cx="700" cy="375" r="5" class="socket"/>
+
+  <!-- Perfilamiento -->
+  <rect x="638" y="386" width="124" height="42" class="comp" rx="2"/>
+  <text x="700" y="403" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="415" class="lblSmall">:Perfilamiento / ms-perfilamiento</text>
+  <line x1="700" y1="428" x2="700" y2="449" class="conn"/><circle cx="700" cy="449" r="5" class="socket"/>
+
+  <!-- MotorRiesgo -->
+  <rect x="650" y="460" width="100" height="34" class="comp" rx="2"/>
+  <text x="700" y="473" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="486" class="lblSmall">:MotorRiesgo</text>
+
+  <!-- Suscripcion -->
+  <rect x="640" y="538" width="120" height="42" class="comp" rx="2"/>
+  <text x="700" y="555" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="567" class="lblSmall">:Suscripcion / ms-suscripcion</text>
+  <line x1="700" y1="580" x2="700" y2="601" class="conn"/><circle cx="700" cy="601" r="5" class="socket"/>
+
+  <!-- Polizas -->
+  <rect x="640" y="612" width="120" height="42" class="comp" rx="2"/>
+  <text x="700" y="629" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="641" class="lblSmall">:Polizas / ms-polizas</text>
+  <line x1="700" y1="654" x2="700" y2="675" class="conn"/><circle cx="700" cy="675" r="5" class="socket"/>
+
+  <!-- Pagos -->
+  <rect x="640" y="686" width="120" height="42" class="comp" rx="2"/>
+  <text x="700" y="703" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="715" class="lblSmall">:Pagos / ms-pagos</text>
+
+  <line x1="700" y1="287" x2="700" y2="245" class="conn" stroke="none"/>
+
+  <!-- conectores internos venta -->
+  <line x1="400" y1="190" x2="600" y2="266" class="conn"/>
+  <line x1="400" y1="440" x2="600" y2="407" class="conn"/>
+  <line x1="400" y1="650" x2="600" y2="559" class="conn"/>
+  <line x1="400" y1="650" x2="600" y2="633" class="conn"/>
+
+  <!-- ColaPagos -->
+  <rect x="500" y="750" width="100" height="34" class="comp" rx="2"/>
+  <text x="550" y="763" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="550" y="776" class="lblSmall">:ColaPagos</text>
+  <path d="M700,728 C 700,745 600,745 550,750" class="connAsync"/>
+
+  <!-- AdaptadorOF + CacheOF -->
+  <rect x="800" y="245" width="90" height="34" class="comp" rx="2"/>
+  <text x="845" y="258" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="845" y="271" class="lblSmall">:CacheOF</text>
+  <line x1="760" y1="266" x2="800" y2="262" class="conn"/>
+
+  <rect x="960" y="245" width="100" height="34" class="comp" rx="2"/>
+  <text x="1010" y="258" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="1010" y="271" class="lblSmall">:AdaptadorOF</text>
+  <line x1="890" y1="262" x2="960" y2="262" class="conn"/>
+
+  <!-- AJUSTE 2: marcador de tácticas de disponibilidad en AdaptadorOF -->
+  <rect x="1090" y="252" width="30" height="20" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3" rx="3"/>
+  <text x="1105" y="266" font-size="10" fill="#2e7d32" text-anchor="middle" font-weight="bold">CB</text>
+
+  <!-- AdaptadorDD + CacheDD -->
+  <rect x="960" y="320" width="100" height="34" class="comp" rx="2"/>
+  <text x="1010" y="333" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="1010" y="346" class="lblSmall">:AdaptadorDD</text>
+  <line x1="762" y1="407" x2="960" y2="337" class="conn"/>
+
+  <rect x="1140" y="320" width="90" height="34" class="comp" rx="2"/>
+  <text x="1185" y="333" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="1185" y="346" class="lblSmall">:CacheDD</text>
+  <line x1="1060" y1="337" x2="1140" y2="337" class="conn"/>
+  <rect x="1240" y="327" width="30" height="20" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3" rx="3"/>
+  <text x="1255" y="341" font-size="10" fill="#2e7d32" text-anchor="middle" font-weight="bold">CB</text>
+
+  <!-- AdaptadorPasarela -->
+  <rect x="960" y="546" width="120" height="34" class="comp" rx="2"/>
+  <text x="1020" y="559" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="1020" y="572" class="lblSmall">:AdaptadorPasarela</text>
+  <line x1="760" y1="559" x2="960" y2="563" class="conn"/>
+  <rect x="1090" y="553" width="30" height="20" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3" rx="3"/>
+  <text x="1105" y="567" font-size="10" fill="#2e7d32" text-anchor="middle" font-weight="bold">CB</text>
+
+  <!-- FirmaElectronica adaptador implícito via BusEventos -->
+  <path d="M700,728 C 700,760 900,780 1200,790" class="connAsync"/>
+
+  <!-- ============ Externos derecha (grupo) ============ -->
+  <rect x="2440" y="70" width="270" height="1330" class="subsys"/>
+  <text x="2450" y="90" class="stereo" font-size="12">&lt;&lt;component&gt;&gt; Sistemas externos</text>
+
+  <rect x="2480" y="245" width="140" height="34" class="compExt" rx="2"/>
+  <text x="2550" y="258" class="stereo">&lt;&lt;External&gt;&gt;</text>
+  <text x="2550" y="271" class="lblSmall">:OpenFinance</text>
+  <line x1="1060" y1="262" x2="2480" y2="262" class="conn" stroke-opacity="0.35"/>
+
+  <rect x="2480" y="320" width="140" height="34" class="compExt" rx="2"/>
+  <text x="2550" y="333" class="stereo">&lt;&lt;External&gt;&gt;</text>
+  <text x="2550" y="346" class="lblSmall">:OpenData</text>
+  <line x1="1230" y1="337" x2="2480" y2="337" class="conn" stroke-opacity="0.35"/>
+
+  <rect x="2480" y="546" width="140" height="34" class="compExt" rx="2"/>
+  <text x="2550" y="559" class="stereo">&lt;&lt;External&gt;&gt;</text>
+  <text x="2550" y="572" class="lblSmall">:PasarelasDePago</text>
+  <line x1="1080" y1="563" x2="2480" y2="563" class="conn" stroke-opacity="0.35"/>
+
+  <rect x="2480" y="790" width="140" height="34" class="compExt" rx="2"/>
+  <text x="2550" y="803" class="stereo">&lt;&lt;External&gt;&gt;</text>
+  <text x="2550" y="816" class="lblSmall">:FirmaElectronica</text>
+  <line x1="1200" y1="790" x2="2480" y2="806" class="conn" stroke-opacity="0.35"/>
+
+  <rect x="2480" y="1290" width="140" height="34" class="compExt" rx="2"/>
+  <text x="2550" y="1303" class="stereo">&lt;&lt;External&gt;&gt;</text>
+  <text x="2550" y="1316" class="lblSmall">:KycAmlIdentidad</text>
+  <rect x="1090" y="1297" width="30" height="20" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3" rx="3"/>
+  <text x="1105" y="1311" font-size="10" fill="#2e7d32" text-anchor="middle" font-weight="bold">CB</text>
+  <line x1="1100" y1="1307" x2="2480" y2="1307" class="conn" stroke-opacity="0.35"/>
+
+  <!-- ============ Dominio Operación (AJUSTADO: ColaSiniestros agregada) ============ -->
+  <rect x="600" y="830" width="330" height="480" class="subsys"/>
+  <text x="765" y="850" class="stereo" font-size="12">&lt;&lt;component&gt;&gt; Dominio · Operación</text>
+
+  <!-- Siniestros (comando) -->
+  <rect x="640" y="875" width="120" height="42" class="comp" rx="2"/>
+  <text x="700" y="892" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="904" class="lblSmall">:Siniestros / ms-siniestros</text>
+  <text x="700" y="915" class="tagFix" font-size="8">(comando)</text>
+  <line x1="400" y1="900" x2="640" y2="896" class="conn"/>
+
+  <!-- AJUSTE 3: ColaSiniestros nueva, simétrica a ColaPagos -->
+  <rect x="470" y="1005" width="120" height="36" class="compNew" rx="2"/>
+  <text x="530" y="1018" class="tagNew" font-size="9">&lt;&lt;component&gt;&gt; NUEVO</text>
+  <text x="530" y="1032" class="lblSmall">:ColaSiniestros</text>
+  <path d="M700,917 C 700,960 620,975 560,1005" class="connNew" marker-end="url(#dep)"/>
+
+  <!-- Parametrico -->
+  <rect x="640" y="1005" width="120" height="42" class="comp" rx="2"/>
+  <text x="700" y="1022" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="1034" class="lblSmall">:Parametrico / motor-parametricos</text>
+  <line x1="700" y1="917" x2="700" y2="1005" class="conn"/>
+
+  <!-- TopicoTelemetria -->
+  <rect x="650" y="1070" width="100" height="34" class="comp" rx="2"/>
+  <text x="700" y="1083" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="1096" class="lblSmall">:TopicoTelemetria</text>
+  <line x1="700" y1="1047" x2="700" y2="1070" class="conn"/>
+
+  <!-- AdaptadorTelemetria -->
+  <rect x="640" y="1130" width="120" height="34" class="comp" rx="2"/>
+  <text x="700" y="1143" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="1156" class="lblSmall">:AdaptadorTelemetria</text>
+  <line x1="700" y1="1104" x2="700" y2="1130" class="conn"/>
+  <line x1="400" y1="1097" x2="640" y2="1147" class="conn"/>
+
+  <!-- AdaptadorKYC -->
+  <rect x="640" y="1290" width="120" height="34" class="comp" rx="2"/>
+  <text x="700" y="1303" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="700" y="1316" class="lblSmall">:AdaptadorKYC</text>
+  <line x1="400" y1="900" x2="640" y2="1307" class="conn"/>
+
+  <!-- ============ BusEventos ============ -->
+  <rect x="1750" y="690" width="90" height="350" class="comp" rx="2"/>
+  <text x="1795" y="710" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="1795" y="723" class="lblSmall">:BusEventos</text>
+  <path d="M760,707 C 1200,680 1600,690 1750,750" class="connAsync"/>
+  <path d="M760,896 C 1200,880 1600,860 1750,850" class="connAsync"/>
+  <path d="M560,977 C 900,1000 1400,980 1750,900" class="connAsync"/>
+
+  <rect x="1880" y="740" width="110" height="34" class="comp" rx="2"/>
+  <text x="1935" y="753" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="1935" y="766" class="lblSmall">:Analitica</text>
+  <line x1="1840" y1="757" x2="1880" y2="757" class="conn"/>
+
+  <rect x="1880" y="800" width="110" height="34" class="comp" rx="2"/>
+  <text x="1935" y="813" class="stereo">&lt;&lt;component&gt;&gt;</text>
+  <text x="1935" y="826" class="lblSmall">:Notificaciones</text>
+  <line x1="1840" y1="817" x2="1880" y2="817" class="conn"/>
+
+  <!-- ============ AJUSTE 4: bloque CQRS (HA-08) integrado ============ -->
+  <rect x="980" y="1170" width="700" height="220" fill="#f5faff" stroke="#1565c0" stroke-width="1.8" stroke-dasharray="9,5" rx="10"/>
+  <text x="998" y="1195" font-size="14" fill="#0d47a1" font-weight="bold">&lt;&lt;component&gt;&gt; Lectura Siniestros — CQRS (HA-08)</text>
+
+  <path d="M760,896 C 900,950 940,1050 998,1230" class="connNew" marker-end="url(#dep)"/>
+
+  <rect x="998" y="1225" width="150" height="50" class="compNew" rx="3"/>
+  <text x="1073" y="1244" class="tagNew">&lt;&lt;component&gt;&gt;</text>
+  <text x="1073" y="1258" class="lblSmall">:ProyectorSiniestro</text>
+  <text x="1073" y="1270" class="lblSmall" font-size="8.5">[siniestros_r]</text>
+
+  <path d="M1148,1250 L1190,1250" class="connNew" marker-end="url(#dep)"/>
+
+  <rect x="1190" y="1225" width="150" height="50" class="compNew" rx="3"/>
+  <text x="1265" y="1244" class="tagNew">&lt;&lt;component&gt;&gt;</text>
+  <text x="1265" y="1258" class="lblSmall">:CacheSiniestro</text>
+  <text x="1265" y="1270" class="lblSmall" font-size="8.5">[Redis, TTL 30s]</text>
+
+  <path d="M1073,1275 L1073,1310 L1265,1310 L1265,1280" class="connNew" marker-end="url(#dep)"/>
+
+  <rect x="1420" y="1225" width="170" height="50" class="compNew" rx="3"/>
+  <text x="1505" y="1244" class="tagNew">&lt;&lt;component&gt;&gt;</text>
+  <text x="1505" y="1258" class="lblSmall">:ApiConsultaSiniestro</text>
+  <text x="1505" y="1270" class="lblSmall" font-size="8.5">GET /siniestros/{id}/estado</text>
+  <path d="M1340,1250 L1420,1250" class="connNew" marker-end="url(#dep)"/>
+  <circle cx="1650" cy="1250" r="6" class="socket"/>
+  <line x1="1590" y1="1250" x2="1644" y2="1250" class="conn"/>
+  <path d="M1650,1250 C 1750,1200 1850,1050 1795,1040" class="conn" stroke-opacity="0.4"/>
+
+  <text x="998" y="1355" font-size="12" fill="#0d47a1">EC-LAT-11 · p95 &#8804; 150ms. Desacopla la lectura del</text>
+  <text x="998" y="1372" font-size="12" fill="#0d47a1">modelo de escritura de :Siniestros (ms-siniestros).</text>
+
+  <!-- ============ Leyenda ============ -->
+  <rect x="20" y="1460" width="1000" height="34" fill="#fafafa" stroke="#888" stroke-width="1" rx="4"/>
+  <line x1="35" y1="1477" x2="70" y2="1477" class="connNew" marker-end="url(#dep)"/>
+  <text x="78" y="1481" font-size="12" fill="#222">Ajuste aplicado</text>
+  <rect x="210" y="1467" width="20" height="20" class="compNew" rx="2"/>
+  <text x="238" y="1481" font-size="12" fill="#222">Componente nuevo</text>
+  <rect x="410" y="1467" width="20" height="20" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3" rx="2"/>
+  <text x="438" y="1481" font-size="12" fill="#222">CB = marcador de circuit breaker / timeout / retry (a especificar)</text>
+</svg>

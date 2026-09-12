@@ -1,0 +1,74 @@
+@startuml DiagramaRedundanciaPolizasSiniestros
+skinparam backgroundColor #FFFFFF
+skinparam defaultTextAlignment center
+skinparam ArrowColor #333333
+skinparam ArrowFontColor #333333
+skinparam ArrowFontStyle bold
+skinparam rectangle {
+    BorderColor #333333
+    FontColor #111111
+}
+
+title Estrategia de replicación — MsPolizas (activa) y MsSiniestros (pasiva)
+
+rectangle "APIGateway" as gateway #E8F5E9
+rectangle "Monitor\n(heartbeat / ping-echo)" as monitor #EDE7F6
+
+gateway -[hidden]right-> monitor
+
+' --- Columna Polizas (redundancia activa) ---
+rectangle "MsPolizas" as polizas #FFF3CD
+rectangle "DBPolizas\n(RDS PostgreSQL, primaria)" as dbPolizas #FCE4EC
+rectangle "DBPolizas (Replica)\n(RDS read replica, AZ-b)" as dbPolizasReplica #FCE4EC
+
+polizas -down-> dbPolizas : "Consulta / escribe\n(síncrono)"
+dbPolizas -down-> dbPolizasReplica : "Replica\n(streaming replication,\nRPO ≤ 30 s)"
+dbPolizasReplica -up-> polizas : "Descarga lecturas\n(EC-LAT-10, p95 ≤ 150 ms)"
+
+note bottom of dbPolizasReplica
+  **Redundancia activa**: la réplica
+  atiende lecturas en producción todo el
+  tiempo. Justificada por el volumen de
+  consulta de cobertura vigente (EC-LAT-10)
+  y por servir web y móvil sin tocar el
+  nodo de escritura.
+end note
+
+' --- Columna Siniestros (redundancia pasiva) ---
+rectangle "MsSiniestros\n(Principal)" as siniestros #FFF3CD
+rectangle "DBSiniestros\n(RDS PostgreSQL, principal)" as dbSiniestros #E1F5FE
+rectangle "Sincronizador" as sincronizador #FFFFFF
+rectangle "DBSiniestros (Replica)\n(Multi-AZ standby, AZ-b)" as dbSiniestrosReplica #E1F5FE
+
+siniestros -down-> dbSiniestros : "Consulta / escribe\n(síncrono)"
+siniestros -down-> sincronizador : "Consulta"
+sincronizador -down-> dbSiniestrosReplica : "Replica"
+
+note bottom of dbSiniestrosReplica
+  **Redundancia pasiva**: el Sincronizador
+  mantiene la réplica al día pero no
+  sirve tráfico; solo se promueve ante
+  caída de zona (EC-DISP-06/07). La lectura
+  de baja latencia de estado de siniestro
+  (EC-LAT-11) se resuelve aparte con CQRS
+  — ver experimento HA-08 — no con esta
+  réplica de disponibilidad.
+end note
+
+' --- Entradas y eventos ---
+rectangle "BusEventos" as bus #FFFFFF
+
+gateway -down-> polizas : "Solicita gestión\nde póliza"
+gateway -down-> siniestros : "Solicita gestión\nde siniestro"
+
+polizas -right-> bus : "Publica\nPolizaActualizada"
+siniestros -right-> bus : "Publica\nSiniestroEstadoCambiado"
+bus -left-> siniestros : "Consume evento\nparamétrico"
+
+monitor -down-> polizas : "Heartbeat"
+monitor -down-> siniestros : "Heartbeat"
+monitor -down-> sincronizador : "Promueve réplica\na principal si falla\nla zona (RTO ≤ 10 min)"
+
+polizas -[hidden]right-> siniestros
+
+@enduml

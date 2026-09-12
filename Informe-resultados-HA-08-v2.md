@@ -231,23 +231,23 @@ Cada captura corresponde a los 6 paneles del dashboard (p95 interno por brazo, h
 
 ### Protocolo formal (9 corridas, §3)
 
-![Dashboard de Grafana — protocolo formal](files/HA-08-evidencia/grafana_protocolo_formal.png)
+![Dashboard de Grafana — protocolo formal](files/grafana_protocolo_formal.png)
 
 ### Sensibilidad al TTL (§4)
 
-![Dashboard de Grafana — TTL=0, incluye ttl0_r1 con contención (ver nota en §4)](files/HA-08-evidencia/grafana_ttl0.png)
+![Dashboard de Grafana — TTL=0, incluye ttl0_r1 con contención (ver nota en §4)](files/grafana_ttl0.png)
 
-![Dashboard de Grafana — TTL=300 r1, con contención (ver nota en §4)](files/HA-08-evidencia/grafana_ttl300_r1.png)
+![Dashboard de Grafana — TTL=300 r1, con contención (ver nota en §4)](files/grafana_ttl300_r1.png)
 
-![Dashboard de Grafana — TTL r2/r3, repetición limpia de ambos valores](files/HA-08-evidencia/grafana_ttl_r2_r3.png)
+![Dashboard de Grafana — TTL r2/r3, repetición limpia de ambos valores](files/grafana_ttl_r2_r3.png)
 
-![Dashboard de Grafana — TTL=0 r1b, repetición limpia](files/HA-08-evidencia/grafana_ttl0_r1b.png)
+![Dashboard de Grafana — TTL=0 r1b, repetición limpia](files/grafana_ttl0_r1b.png)
 
-![Dashboard de Grafana — TTL=300 r1b, repetición limpia](files/HA-08-evidencia/grafana_ttl300_r1b.png)
+![Dashboard de Grafana — TTL=300 r1b, repetición limpia](files/grafana_ttl300_r1b.png)
 
 ### Alta carga (§5, §6)
 
-![Dashboard de Grafana — alta carga A/B/C](files/HA-08-evidencia/grafana_alta_carga.png)
+![Dashboard de Grafana — alta carga A/B/C](files/grafana_alta_carga.png)
 
 > Las capturas `grafana_ttl0.png` y `grafana_ttl300_r1.png` (arriba) muestran las corridas originales con contención (`r1`, `http_reqs.rate` ~50% del diseñado); `grafana_ttl0_r1b.png` y `grafana_ttl300_r1b.png` muestran su repetición limpia (`http_reqs.rate` = 30.77 req/s), la que respalda los valores de la tabla de §4. Las 9 capturas de la sesión inválida del 2026-09-08 se conservan como evidencia del proceso de detección del bug, no como validación de resultados — ver `experiments/ha-08-lectura-siniestro/results/evidencia/r{1,2,3}-{a,b,c}.png` y la bitácora técnica §4.2.
 
