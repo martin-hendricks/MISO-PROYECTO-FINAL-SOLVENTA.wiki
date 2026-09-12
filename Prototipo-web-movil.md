@@ -24,15 +24,15 @@ Mismos tokens en web y Android. Los PNG salen de Figma (Style Tile, modos de col
 
 **Style Tile** — color, tipo, Base-4, radio, breakpoints (390 / 768 / 1024 / 1440), elevación.
 
-![Style Tile — Web](images/design-system/ds-web-style-tile.png)
+<img src="images/design-system/ds-web-style-tile.png" alt="Style Tile — Web">
 
 **Color modes** — pares Light / Dark y ejemplo de Inicio 1440.
 
-![Color modes — Light / Dark · Web](images/design-system/ds-web-color-modes.png)
+<img src="images/design-system/ds-web-color-modes.png" alt="Color modes — Light / Dark · Web">
 
 **Component Gallery** — botones, inputs, badges, TopNav, stepper de emisión, patrones login y póliza emitida.
 
-![Component Gallery — Web](images/design-system/ds-web-component-gallery.png)
+<img src="images/design-system/ds-web-component-gallery.png" alt="Component Gallery — Web">
 
 ### Android
 
@@ -40,15 +40,15 @@ Mismos tokens en web y Android. Los PNG salen de Figma (Style Tile, modos de col
 
 **Style Tile** — canvas 390, misma paleta y tipo que web.
 
-![Style Tile — Android](images/design-system/ds-android-style-tile.png)
+<img src="images/design-system/ds-android-style-tile.png" alt="Style Tile — Android">
 
 **Color modes** — pares Light / Dark y ejemplo de Inicio 390 con BottomNav.
 
-![Color modes — Light / Dark · Android](images/design-system/ds-android-color-modes.png)
+<img src="images/design-system/ds-android-color-modes.png" alt="Color modes — Light / Dark · Android">
 
 **Component Gallery** — instancias Button, TextField, BottomNav, sheets.
 
-![Component Gallery — Android](images/design-system/ds-android-component-gallery.png)
+<img src="images/design-system/ds-android-component-gallery.png" alt="Component Gallery — Android">
 
 ---
 
@@ -157,13 +157,13 @@ Objetivo 3 + PL-01. Locales `es-CO`, `es-MX`, `es-CL`, `es-PE`. El **núcleo** s
 
 | es-CO (Colombia · COP) | es-MX (México · MXN) |
 | --- | --- |
-| ![Idioma y región web · es-CO](images/design-system/i18n-web-es-CO.png) | ![Idioma y región web · es-MX](images/design-system/i18n-web-es-MX.png) |
+| <img src="images/design-system/i18n-web-es-CO.png" alt="Idioma y región web · es-CO"> | <img src="images/design-system/i18n-web-es-MX.png" alt="Idioma y región web · es-MX"> |
 
 **Android** — [▶ Ejecutar prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
 
 | es-CO (Colombia · COP) | es-MX (México · MXN) |
 | --- | --- |
-| ![Idioma y región Android · es-CO](images/design-system/i18n-android-es-CO.png) | ![Idioma y región Android · es-MX](images/design-system/i18n-android-es-MX.png) |
+| <img src="images/design-system/i18n-android-es-CO.png" alt="Idioma y región Android · es-CO"> | <img src="images/design-system/i18n-android-es-MX.png" alt="Idioma y región Android · es-MX"> |
 
 Seleccionado = borde primary + check + texto (no solo color). Tocar México cambia fecha y monto; Continuar sigue al registro / onboarding.
 
