@@ -210,28 +210,14 @@ En ambos caminos, **el caché en memoria (C) no aporta valor con el patrón de a
 - **Un solo tipo de consulta.** Se mide únicamente la consulta por identificador de siniestro. El escenario EC-LAT-11 menciona también la consulta de póliza, no cubierta por este experimento.
 - **Punto de quiebre no localizado.** Ninguno de los tres brazos se degradó dentro del rango de carga ensayado (hasta un pico de 600 req/s) — el experimento no puede pronunciarse sobre el comportamiento de ninguna alternativa por encima de ese rango en este montaje.
 
----
-
-## 9. Siguientes iteraciones recomendadas
-
-En orden de menor a mayor costo:
-
-1. ~~Repetir las dos corridas de TTL con contención no resuelta (`TTL=0 r1`, `TTL=300 r1`, §4)~~ — **completado en esta versión** (`ttl0_r1b`/`ttl300_r1b`, ver §4).
-2. **Configurar `PROMETHEUS_MULTIPROC_DIR`** para que los contadores de caché agreguen ambos workers de uvicorn, en vez de reflejar solo uno al azar.
-3. **Instrumentar el número de versión en la respuesta de la API** para cuantificar la carrera de invalidación de caché (§4) — actualmente es un riesgo documentado pero no medido.
-4. **Forzar contención deliberada** (reducir CPU o pool de conexiones de la API) para localizar el punto de quiebre real de cada brazo, en vez de solo confirmar que está por encima del rango ensayado.
-5. **Medir el aislamiento de carga con un experimento dedicado**, con tráfico de escritura concurrente controlado, para cuantificar el "camino 2" del dictamen (§7) más allá de la evidencia indirecta de CPU de Postgres (§6).
-6. **Repetir con un perfil de acceso sesgado (Zipf)** en vez de uniforme, para evaluar si el hit-rate real de producción cambia el resultado de C vs. B (§4).
-
----
-
-## 10. Evidencia visual (dashboard de Grafana)
+## 9. Evidencia visual (dashboard de Grafana)
 
 Cada captura corresponde a los 6 paneles del dashboard (p95 interno por brazo, hit-rate de caché, lag de proyección, p95 de k6, CPU y memoria del proceso), acotados a la ventana de tiempo exacta de la serie indicada. JSON del dashboard, reproducible: `experiments/ha-08-lectura-siniestro/observability/grafana/provisioning/dashboards/ha08-dashboard.json`.
 
 ### Protocolo formal (9 corridas, §3)
 
-![Dashboard de Grafana — protocolo formal](<img width="1080" height="1200" alt="image" src="https://github.com/user-attachments/assets/e3bd77e3-1944-486d-ae07-660a135b4506" />)
+[Dashboard de Grafana — protocolo formal]
+<img width="1080" height="800" alt="image" src="https://github.com/user-attachments/assets/e3bd77e3-1944-486d-ae07-660a135b4506" />
 
 ### Sensibilidad al TTL (§4)
 
@@ -261,7 +247,7 @@ Cada captura corresponde a los 6 paneles del dashboard (p95 interno por brazo, h
 
 ---
 
-## 11. Carpeta completa del experimento en el repositorio de código
+## 10. Carpeta completa del experimento en el repositorio de código
 
 Todo lo ejecutado —implementación, scripts de orquestación, evidencia cruda y bitácora técnica— vive en el repositorio de código, no en esta wiki:
 
