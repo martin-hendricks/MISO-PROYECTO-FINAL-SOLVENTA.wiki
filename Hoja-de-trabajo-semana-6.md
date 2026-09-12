@@ -44,7 +44,7 @@
 > [!IMPORTANT]
 > El análisis completo del experimento HA-08 se encuentra en: [**informe de resultados**](Informe-experimento-HA-08) (ficha, hipótesis, análisis y evidencias) y en el [informe detallado](Informe-resultados-HA-08-v2) se encuentran los resultados por corrida, sensibilidad al TTL, sensibilidad a la carga y amenazas a la validez.
 
-La siguiente tabla resume el resultado y las justificaciones que reflejaran en el diseño de arquitectura:
+**La siguiente tabla resume el resultado y las justificaciones que se reflejaran en el diseño de arquitectura:**
 
 | Experimento | Resultado obtenido | Valor objetivo del ASR | ¿Cumple? | Justificación de la decisión de diseño |
 |---|---|---|---|---|
