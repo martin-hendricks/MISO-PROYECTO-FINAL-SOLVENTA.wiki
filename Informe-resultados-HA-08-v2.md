@@ -1,9 +1,9 @@
 # Informe de resultados — Experimento HA-08
 
-**Módulo 4 — EDA**
-**Maestría en Ingeniería de Software — MISW4501 Arquitectura de Software**
-**Caso de estudio:** Solventa — plataforma insurtech
-**Versión:** 2.0 — 2026-09-11 (v1: `Informe_Resultados_HA-08.md`)
+- **Módulo 4 — EDA**
+- **Maestría en Ingeniería de Software — MISW4501 Arquitectura de Software**
+- **Caso de estudio:** Solventa — plataforma insurtech
+- **Versión:** 2.0 — 2026-09-11 (v1: `Informe_Resultados_HA-08.md`)
 
 ---
 
