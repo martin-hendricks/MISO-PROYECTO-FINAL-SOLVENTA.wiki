@@ -13,7 +13,7 @@
 
 ## 1. Resumen ejecutivo
 
-**A este volumen (1.000.000 de siniestros) y hasta 80 req/s, la lectura directa sobre el modelo transaccional normalizado (brazo A) ya satisface `EC-LAT-11` (p95 ≤ 150 ms) con 19-24× de margen.** La hipótesis de que la separación de modelos de lectura (CQRS) es *necesaria* para cumplir este ASR **no se confirma** en las condiciones ensayadas. Si se implementa de todos modos, la proyección materializada sin caché (brazo B) es preferible al caché en memoria (brazo C): C introduce un costo de escritura neto sin ganancia de latencia bajo el patrón de acceso ensayado. La justificación válida para separar el modelo de lectura no es la latencia — es el aislamiento de carga sobre Postgres, respaldado con evidencia cuantitativa de CPU (§4, Anexo D).
+**A este volumen (1.000.000 de siniestros) y en una rampa de 10 a 80 req/s (media real ~30.8 req/s — el protocolo formal usa `ramping-arrival-rate`, que interpola linealmente entre escalones; 80 req/s solo se toca en el último instante, no se sostiene), la lectura directa sobre el modelo transaccional normalizado (brazo A) ya satisface `EC-LAT-11` (p95 ≤ 150 ms) con 19-24× de margen.** La hipótesis de que la separación de modelos de lectura (CQRS) es *necesaria* para cumplir este ASR **no se confirma** en las condiciones ensayadas. Si se implementa de todos modos, la proyección materializada sin caché (brazo B) es preferible al caché en memoria (brazo C): C introduce un costo de escritura neto sin ganancia de latencia bajo el patrón de acceso ensayado. La justificación válida para separar el modelo de lectura no es la latencia — es el aislamiento de carga sobre Postgres, respaldado con evidencia cuantitativa de CPU (§4, Anexo D).
 
 Este resultado se obtuvo tras corregir un defecto de orquestación que invalidó una primera ejecución completa de 12 corridas (§2) y dos rondas de revisión externa que identificaron errores de interpretación adicionales, ya corregidos en la versión de este informe (ver bitácora técnica para el detalle completo del proceso).
 
@@ -29,7 +29,7 @@ El defecto se detectó, se reprodujo de forma controlada y se corrigió: la veri
 
 ## 3. Resultados por brazo (escalón de operación regular)
 
-Protocolo contrabalanceado (cuadrado latino: R1=A→B→C, R2=B→C→A, R3=C→A→B), 10→80 req/s en 4 escalones de 3 min tras 1 min de warm-up descartado, dataset de 1.000.000 de siniestros.
+Protocolo contrabalanceado (cuadrado latino: R1=A→B→C, R2=B→C→A, R3=C→A→B), rampa de 10→80 req/s en 4 escalones de 3 min (media real ~30.8 req/s — `read_estado.js` no declara *thresholds* por sub-métrica, así que el p95 reportado agrega toda la corrida, incluyendo el minuto de warm-up), dataset de 1.000.000 de siniestros.
 
 | Brazo | Corrida | RPS | p50 (ms) | p95 (ms) | p99 (ms) | Error (%) | Hit-rate (%) | Lag p95 (s) | ¿Cumple? |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
@@ -62,6 +62,24 @@ Protocolo contrabalanceado (cuadrado latino: R1=A→B→C, R2=B→C→A, R3=C→
 
 ---
 
+## 3bis. Latencia interna vs. latencia de transporte
+
+Además del p95 medido por k6 (cliente), la API expone `ha08_read_latency_seconds` — un histograma que mide solo el tiempo *dentro* del servicio, sin el transporte HTTP/ASGI entre k6 y la API. Reconstruido por ventana de tiempo de cada corrida (vía Prometheus, dentro de la retención de 7 días):
+
+| Brazo | p95 interno por corrida (ms) | Promedio interno | p95 de k6 (cliente) | Overhead de transporte |
+|---|---|---:|---:|---:|
+| A | 8.36 / 7.44 / 4.97 | 6.92 | 7.86 | 0.94ms (12%) |
+| B | 4.80 / 4.78 / 4.78 | 4.79 | 6.19 | 1.40ms (23%) |
+| C | 4.84 / 4.85 / 4.83 | 4.84 | 6.72 | 1.88ms (28%) |
+
+**A es el único brazo con variabilidad alta entre corridas (rango de 3.4ms); B y C son extremadamente estables (variación <0.1ms).** Coherente con la arquitectura: A ejecuta `JOIN`s reales sobre el modelo normalizado, sensible al estado de caché de página y planes de consulta de cada arranque de contenedor; B y C resuelven por clave primaria sobre una fila plana, un acceso uniforme sin importar el historial de la corrida.
+
+**Este dato matiza el hallazgo de §3:** medida dentro del servicio, A es ~44% más lenta que B (más marcado que el 27% visto en el p95 de k6), mientras que B y C son prácticamente indistinguibles internamente (0.05ms de diferencia, dentro del ruido). El overhead de transporte crece de A (12%) a C (28%) y diluye parte de esa diferencia en lo que finalmente ve el cliente. En otras palabras: la ventaja de B sobre A es real y algo mayor de lo que sugiere el p95 de k6; la desventaja de C frente a B está casi enteramente en el costo de escritura a Redis y su transporte asociado, no en la resolución interna de la estrategia de lectura.
+
+> Como `ha08_read_latency_seconds` no tiene label `run_id`, la ventana de cada corrida se estimó por timestamp (no por una fuente que confirme el límite exacto) — se verificó que no hay solapamiento entre corridas consecutivas, pero es la misma limitación que afecta al panel "p95 interno por brazo" del dashboard de Grafana (§10). Detalle completo en la bitácora técnica §2.1ter.
+
+---
+
 ## 4. Sensibilidad al TTL del caché (punto de sensibilidad 2)
 
 Brazo C, n=3 por valor de TTL, mismo protocolo de carga que el escalón regular.
@@ -70,7 +88,7 @@ Brazo C, n=3 por valor de TTL, mismo protocolo de carga que el escalón regular.
 |---|---:|---:|---:|---|
 | 0 s (sin caché) | 6.27 | 0.0 | n/a | ✅ — equivale al brazo B sin el `SET` |
 | 30 s (protocolo formal) | 6.72 | 7.6 | ≤0.05⁶ | ✅ — cumple, pero es el peor de los tres TTL medidos |
-| 300 s | 6.50 | 24-33 | hasta 300s⁷ | ⚠️ — cumple latencia, pero introduce riesgo de consistencia no cuantificado |
+| 300 s | 6.50 | 32-33 | hasta 300s⁷ | ⚠️ — cumple latencia, pero introduce riesgo de consistencia no cuantificado |
 
 > **Cambio en v2 respecto a v1:** los valores de TTL=0 y TTL=300 reflejan las 6 corridas completamente limpias (`r1b`/`r2`/`r3` de cada valor), no las 6 originales de v1 donde `r1` de ambos TTL tenía un `http_reqs.rate` real de ~50% del diseñado (14.1/16.5 req/s vs. ~30.8 req/s). Se repitieron `ttl0_r1` y `ttl300_r1` como `ttl0_r1b`/`ttl300_r1b`, confirmadas con `http_reqs.rate` = 30.77 req/s (criterio objetivo de corrida limpia). El patrón no cambia (TTL=300 sigue siendo más lento que TTL=0), pero la desviación estándar de la serie completa bajó de 0.16/0.09ms a 0.06/0.06ms sin las corridas contaminadas. Detalle completo en la bitácora técnica §2.3bis.
 
@@ -79,7 +97,7 @@ Brazo C, n=3 por valor de TTL, mismo protocolo de carga que el escalón regular.
 
 **El costo real de C no está en el `GET` que falla — está en la serialización y el `SET`.** Comparando series (nota: B, TTL=0 y TTL=30 corrieron en corridas distintas, comparación indicativa): B promedia 6.19ms, C con TTL=0 (que hace el GET fallido pero nunca ejecuta el SET) promedia 6.27ms — diferencia de 0.08ms, prácticamente cero. C con TTL=30 (que sí serializa y escribe en cada miss) promedia 6.72ms — 0.45ms más. El costo agregado está en `orjson.dumps` + `SET`, ejecutado en el ~92% de las peticiones dado el hit-rate real. Esto sugiere una mejora no implementada en este experimento: escribir en caché de forma asíncrona, sin bloquear la respuesta al cliente.
 
-**El hit-rate bajo no es falta de calentamiento — es el resultado matemático esperado.** Con tráfico uniforme sobre el *hot set* de 10.000 claves, el hit-rate en estado estacionario para una clave con tasa de llegada λ=0.8·rps/10.000 (el factor 0.8 es la fracción de tráfico dirigida al *hot set*) se aproxima por `λ·TTL / (1 + λ·TTL)`. Ponderado por solicitudes reales de cada escalón, TTL=30s da ~9.6% en estado estacionario — cercano al 7.6% medido. Para TTL=300s la misma fórmula predice ~44% en estado estacionario, pero se midió 24-33%: cada escalón dura 180s, menos que el TTL, y arranca con `FLUSHALL` — el caché nunca alcanza su estado estacionario dentro de la ventana medida. **Correr la corrida más tiempo no cambiaría el hit-rate de TTL=30 (ya en estado estacionario), pero sí el de TTL=300.** Lo que sí cambiaría ambos es la distribución de acceso: este diseño usa selección uniforme, pero el acceso real a un sistema de siniestros probablemente sigue una distribución sesgada (tipo Zipf) donde el hit-rate real de producción podría ser sustancialmente más alto.
+**El hit-rate bajo no es falta de calentamiento — es el resultado matemático esperado.** Con tráfico uniforme sobre el *hot set* de 10.000 claves, el hit-rate en estado estacionario para una clave con tasa de llegada λ=0.8·rps/10.000 (el factor 0.8 es la fracción de tráfico dirigida al *hot set*) se aproxima por `λ·TTL / (1 + λ·TTL)`. Ponderado por solicitudes reales de cada escalón, TTL=30s da ~9.6% en estado estacionario — cercano al 7.6% medido. Para TTL=300s la misma fórmula predice ~44% en estado estacionario, pero se midió 32-33% (en las 3 corridas limpias — `r1b`/`r2`/`r3`): cada escalón dura 180s, menos que el TTL, y arranca con `FLUSHALL` — el caché nunca alcanza su estado estacionario dentro de la ventana medida. **Correr la corrida más tiempo no cambiaría el hit-rate de TTL=30 (ya en estado estacionario), pero sí el de TTL=300.** Lo que sí cambiaría ambos es la distribución de acceso: este diseño usa selección uniforme, pero el acceso real a un sistema de siniestros probablemente sigue una distribución sesgada (tipo Zipf) donde el hit-rate real de producción podría ser sustancialmente más alto.
 
 > **Nota de calidad de dato (resuelta en esta versión):** las corridas originales `TTL=0 r1` y `TTL=300 r1` mostraban una firma de contención del host no detectada en su momento — `http_reqs.rate` real de 14.1 y 16.5 req/s contra ~30.8 req/s en las demás, es decir, la carga aplicada fue ~50% de la diseñada, no solo un outlier de cola. Se repitieron como `ttl0_r1b`/`ttl300_r1b` (confirmadas con `http_reqs.rate` = 30.77 req/s), y la tabla de §4 ya refleja esos valores. Ver bitácora técnica §2.3bis para el detalle completo del proceso.
 
@@ -108,7 +126,7 @@ Brazo C, n=3 por valor de TTL, mismo protocolo de carga que el escalón regular.
 
 > **Nota de método:** los "escalones" de k6 (`ramping-arrival-rate`) son rampas lineales, no mesetas constantes — se confirmó por aritmética (el total de requests observado, 136.499, coincide con la integral de las rampas, 136.500, no con lo que darían mesetas constantes, ≈189.600). "r600" alcanza 600 req/s solo en su último instante, con un promedio real de ~450 req/s en ese tramo. Que r150 tenga el p95 más alto de los tres escalones en los tres brazos no es degradación por carga — es la ventana de arranque en frío tras el `docker compose restart postgres` del inicio de la corrida (`shared_buffers` vacío, planes de consulta sin cachear).
 
-**Tampoco se encontró el punto de quiebre hasta un pico de 600 req/s** (7.5× el máximo del protocolo formal), con 0% de error y 0 iteraciones descartadas en los tres brazos. El p99 de A en el escalón r600 (22.89ms global, 60.16ms en ese tramo) sí muestra degradación de cola que el p95 no captura, señal temprana de que el punto de quiebre está más cerca de lo que sugiere el p95 solo. El punto de quiebre real está por encima de este pico en el montaje actual (1M de filas, índices efectivos, CPU de la API lejos de saturar su límite de 1 core); una vía más económica para localizarlo sería reducir deliberadamente el CPU o el pool de conexiones de la API para forzar contención observable a tasas más bajas — no se ejecutó en esta sesión.
+**Tampoco se encontró el punto de quiebre hasta un pico de 600 req/s** (7.5× el máximo del protocolo formal), con 0% de error y 0 iteraciones descartadas en los tres brazos. El p99 de A en el escalón r600 (22.89ms global, 60.16ms en ese tramo) sí muestra degradación de cola que el p95 no captura, señal temprana de que el punto de quiebre está más cerca de lo que sugiere el p95 solo. El punto de quiebre real está por encima de este pico en el montaje actual (1M de filas, índices efectivos, CPU de la API — límite real de 2 cores, no 1 — lejos de saturarse); una vía más económica para localizarlo sería reducir deliberadamente el CPU o el pool de conexiones de la API para forzar contención observable a tasas más bajas — no se ejecutó en esta sesión.
 
 ---
 
