@@ -5,13 +5,9 @@
 **Caso de estudio:** Solventa — plataforma insurtech
 **Versión:** 2.0 — 2026-09-11 (v1: `Informe_Resultados_HA-08.md`)
 
-> **Cambios respecto a v1:** se repitieron `ttl0_r1` y `ttl300_r1` (guardadas como `ttl0_r1b`/`ttl300_r1b`) tras una tercera ronda de revisión externa que identificó que esas corridas no solo tenían un outlier de cola como `r2`/`r3` — su `http_reqs.rate` real (14.1 y 16.5 req/s, contra ~30.8 req/s de las corridas limpias) muestra que el estímulo de carga aplicado fue ~50% del diseñado, comprometiendo la validez del punto de sensibilidad 2, no solo su medición de cola. v1 documentaba esto como contención menor sin repetir; v2 corrige con la repetición.
->
-> **Documento base:** `Diseno_Experimento_HA-08.md` (diseño e hipótesis). **Implementación:** `experiments/ha-08-lectura-siniestro/` en el repositorio de código. **Bitácora técnica completa de la ejecución:** `experiments/ha-08-lectura-siniestro/INFORME.md` (incluye la detección y corrección de un defecto que invalidó la primera ejecución, y el detalle de cada corrección aplicada tras tres rondas de revisión externa).
-
 ---
 
-## 1. Resumen ejecutivo
+## 1. Resumen
 
 **A este volumen (1.000.000 de siniestros) y en una rampa de 10 a 80 req/s (media real ~30.8 req/s — el protocolo formal usa `ramping-arrival-rate`, que interpola linealmente entre escalones; 80 req/s solo se toca en el último instante, no se sostiene), la lectura directa sobre el modelo transaccional normalizado (brazo A) ya satisface `EC-LAT-11` (p95 ≤ 150 ms) con 19-24× de margen.** La hipótesis de que la separación de modelos de lectura (CQRS) es *necesaria* para cumplir este ASR **no se confirma** en las condiciones ensayadas. Si se implementa de todos modos, la proyección materializada sin caché (brazo B) es preferible al caché en memoria (brazo C): C introduce un costo de escritura neto sin ganancia de latencia bajo el patrón de acceso ensayado. La justificación válida para separar el modelo de lectura no es la latencia — es el aislamiento de carga sobre Postgres, respaldado con evidencia cuantitativa de CPU (§4, Anexo D). **Este dictamen se puso a prueba bajo condiciones deliberadamente más duras que las del montaje original** (`shared_buffers` reducido 4× y el *hot set* dispersado físicamente en vez de contiguo, siguiendo una advertencia explícita de la guía técnica del equipo) y se sostiene: el p95 de A solo sube 4.2%, de 19.1× a 18.3× de margen (§3ter).
 
