@@ -55,8 +55,8 @@ Hay una excepción importante, y es la que sí justifica CQRS: durante la corrid
 
 **Datos crudos auditables:** [`results/raw/`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/main/experiments/ha-08-lectura-siniestro/results/raw) — `summary_*.json` de k6, `stats_*.csv` de recursos por contenedor, `lag_*.txt` y `cache_*.txt` de cada una de las 20 corridas ejecutadas, versionados en el repositorio para que cada cifra de este informe sea recalculable sin reproducir las corridas. Consolidado en [`results/consolidado.csv`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/main/experiments/ha-08-lectura-siniestro/results/consolidado.csv).
 
-**Informe detallado:** [`Informe_Resultados_HA-08_v2.md`](Informe_Resultados_HA-08_v2.md) — resultados por corrida, sensibilidad al TTL, sensibilidad a la carga, amenazas a la validez completas (Anexo D) y capturas del *dashboard* de Grafana por serie.
+**Informe detallado:** [Informe de resultados HA-08 v2](Informe-resultados-HA-08-v2) — resultados por corrida, sensibilidad al TTL, sensibilidad a la carga, amenazas a la validez completas (Anexo D) y capturas del *dashboard* de Grafana por serie.
 
 **Bitácora técnica del proceso:** [`experiments/ha-08-lectura-siniestro/INFORME.md`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/main/experiments/ha-08-lectura-siniestro/INFORME.md) — incluye la detección y corrección de un defecto de orquestación que invalidó una primera ejecución completa de 12 corridas, y el detalle de cada corrección aplicada tras tres rondas de revisión externa.
 
-**Diseño del experimento:** [`Diseno_Experimento_HA-08.md`](Diseno_Experimento_HA-08.md) · **Guía técnica:** [`Guia_Tecnica_HA-08.md`](Guia_Tecnica_HA-08.md)
+**Diseño del experimento:** [`Diseno_Experimento_HA-08.md`](files/Diseno_Experimento_HA-08.md) · **Guía técnica:** [`Guia_Tecnica_HA-08.md`](files/Guia_Tecnica_HA-08.md)
