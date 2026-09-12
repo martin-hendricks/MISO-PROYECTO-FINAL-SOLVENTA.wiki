@@ -88,7 +88,7 @@ El diagrama de contexto vigente está en [Semana 5 §1.1](Hoja-de-trabajo-semana
 Dos niveles, ambos vigentes:
 
 - [Modelo de dominio](Vision-de-arquitectura#modelo-de-dominio) — entidades y relaciones usadas en validación de datos (Cliente, Consentimiento, Oferta, Póliza, Reclamación, Pago).
-- [Vista de información Semana 5](Hoja-de-trabajo-semana-5#14-vista-de-información) — esquema por microservicio, flujo de control, [estrategia de replicación activa/pasiva](Hoja-de-trabajo-semana-5#143-estrategia-de-replicación-activapasiva) y valor de respaldo de `:CacheOF` ([§1.4.4](Hoja-de-trabajo-semana-5#144-razonamiento-sobre-las-decisiones-de-datos)). Para [PR-04](#pr-04-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro) importan los esquemas de escritura y lectura de siniestros (`siniestros_w` / `siniestros_r`) que introduce CQRS ([HA-08](files/Diseno_Experimento_HA-08.md)). Para [PD-01](#pd-01-protección-del-presupuesto-de-latencia-de-la-cotización-embebida) importa la copia local del perfil OF con valor de respaldo, no la réplica de zona.
+- [Vista de información Semana 5](Hoja-de-trabajo-semana-5#14-vista-de-información) — esquema por microservicio, flujo de control, [estrategia de replicación activa/pasiva](Hoja-de-trabajo-semana-5#143-estrategia-de-replicación-activapasiva) y valor de respaldo de `:CacheOF` ([§1.4.4](Hoja-de-trabajo-semana-5#144-razonamiento-sobre-las-decisiones-de-datos)). Para [PR-04](#pr-04-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro) importan los esquemas de escritura y lectura de siniestros (`siniestros_w` / `siniestros_r`) que introduce CQRS ([HA-08](Diseno-experimento-HA-08)). Para [PD-01](#pd-01-protección-del-presupuesto-de-latencia-de-la-cotización-embebida) importa la copia local del perfil OF con valor de respaldo, no la réplica de zona.
 
 ### 1.8. Modelo de GUI
 
@@ -279,7 +279,7 @@ Se **da por satisfactoriamente concluida** la iteración de pruebas cuando, para
 
 Tipos de la rúbrica Semana 2: **manuales**, **automáticas**, **rendimiento**, **usabilidad**, **seguridad** e **internacionalización**. El detalle medible son los experimentos de arquitectura (PR, PD, PS, PI, PM), alineados con las [HA del backlog refinado](Backlog-refinado-semana-3#historias-de-arquitectura-sba) (HA-01…HA-13) y con el TNT de la Sec. 2.4. Para las olas 1–4 se ejecutan primero los experimentos LAT/ESC; los demás quedan diseñados para el corte posterior.
 
-Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta esperada, tecnologías, interpretación y esfuerzo; Semanas 6–7: ejecución. El diseño completo de [PR-04](#pr-04-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro) vive en [Diseño del experimento HA-08](files/Diseno_Experimento_HA-08.md) y en [Semana 5 §3.1](Hoja-de-trabajo-semana-5#31-experimento-1--ha-08-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro). El de [PD-01](#pd-01-protección-del-presupuesto-de-latencia-de-la-cotización-embebida) vive en [Semana 5 §3.2](Hoja-de-trabajo-semana-5#32-experimento-2--ha-01-protección-del-presupuesto-de-latencia-de-la-cotización-embebida).
+Este apartado detalla esos experimentos. Semanas 4–5: propósito, respuesta esperada, tecnologías, interpretación y esfuerzo; Semanas 6–7: ejecución. El diseño completo de [PR-04](#pr-04-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro) vive en [Diseño del experimento HA-08](Diseno-experimento-HA-08) y en [Semana 5 §3.1](Hoja-de-trabajo-semana-5#31-experimento-1--ha-08-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro). El de [PD-01](#pd-01-protección-del-presupuesto-de-latencia-de-la-cotización-embebida) vive en [Semana 5 §3.2](Hoja-de-trabajo-semana-5#32-experimento-2--ha-01-protección-del-presupuesto-de-latencia-de-la-cotización-embebida).
 
 | ID | Atributo | Historias | Tipo (rúbrica / TNT) |
 | --- | --- | --- | --- |
@@ -343,7 +343,7 @@ Validan el comportamiento bajo carga y el aprovisionamiento elástico, asegurand
 
 #### PR-04: Modelo de lectura de baja latencia para el estado de siniestro
 
-Ficha resumida del experimento de arquitectura. Diseño completo (hipótesis, brazos A/B/C, *staleness*, amenazas a validez): [Diseño del experimento HA-08](files/Diseno_Experimento_HA-08.md) y copia final en [Semana 5 §3.1](Hoja-de-trabajo-semana-5#31-experimento-1--ha-08-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro). Guía de montaje: [Guía técnica HA-08](files/Guia_Tecnica_HA-08.md).
+Ficha resumida del experimento de arquitectura. Diseño completo (hipótesis, brazos A/B/C, *staleness*, amenazas a validez): [Diseño del experimento HA-08](Diseno-experimento-HA-08) y copia final en [Semana 5 §3.1](Hoja-de-trabajo-semana-5#31-experimento-1--ha-08-modelo-de-lectura-de-baja-latencia-para-el-estado-de-siniestro). Guía de montaje: [Guía técnica HA-08](files/Guia_Tecnica_HA-08.md).
 
 - **Historias asociadas:** HA-08 (`EC-LAT-11`, p95 ≤ 150 ms), del [backlog refinado](Backlog-refinado-semana-3#relación-ha--hu).
 - **Objetivo:** Determinar el **nivel mínimo de complejidad** (lectura transaccional vs. proyección materializada vs. proyección + caché) que cumple el presupuesto de consulta de estado de siniestro, cuantificando el *lag* de proyección que se acepta a cambio.

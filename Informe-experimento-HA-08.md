@@ -59,4 +59,4 @@ Hay una excepción importante, y es la que sí justifica CQRS: durante la corrid
 
 **Bitácora técnica del proceso:** [`experiments/ha-08-lectura-siniestro/INFORME.md`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/main/experiments/ha-08-lectura-siniestro/INFORME.md) — incluye la detección y corrección de un defecto de orquestación que invalidó una primera ejecución completa de 12 corridas, y el detalle de cada corrección aplicada tras tres rondas de revisión externa.
 
-**Diseño del experimento:** [`Diseno_Experimento_HA-08.md`](files/Diseno_Experimento_HA-08.md) · **Guía técnica:** [`Guia_Tecnica_HA-08.md`](files/Guia_Tecnica_HA-08.md)
+**Diseño del experimento:** [`Diseno_Experimento_HA-08.md`](Diseno-experimento-HA-08) · **Guía técnica:** [`Guia_Tecnica_HA-08.md`](files/Guia_Tecnica_HA-08.md)

@@ -136,6 +136,38 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
 
+> Siguiendo la regla del curso de que una vista es un capítulo con varios modelos complementarios, el modelo estático anterior (VC-004) se completó con tres modelos adicionales en el mismo documento Lucid: flujos de información y control, estructuras de datos (contratos) y replicación/consistencia. Los cuatro viven como zonas separadas de una única página en el documento **"Solventa - Vista de información: modelo de datos, flujos, estructuras y replicación (VC-004/007/008/009)"**: [ver en Lucidchart](https://lucid.app/lucidchart/929b0176-2b4f-48a3-a583-de481485118e/edit).
+
+#### 1.4.1 Modelo de flujos de información y control — VC-007
+
+| | |
+|---|---|
+| **ID** | VC-007 |
+| **Vista** | Información |
+| **Modelo** | Flujos de información y control |
+
+Dos recorridos críticos anotados con dueño del dato (system of record), síncrono/asíncrono, qué se copia vs. qué solo se referencia, y caché con TTL: (a) perfilamiento y oferta de vida hipotecario (Open Finance/Open Data → adaptadores → `ms_perfilamiento` → `ms_cotizacion` → `ms_suscripcion` → `ms_polizas`), y (b) siniestro paramétrico automático (`:AdaptadorTelemetria` → `:TopicoTelemetria` → `:MotorParametrico` → `ms_parametrico` → `ms_siniestros` → `ms_pagos`).
+
+#### 1.4.2 Modelo de estructuras de datos (contratos) — VC-008
+
+| | |
+|---|---|
+| **ID** | VC-008 |
+| **Vista** | Información |
+| **Modelo** | Estructuras de datos — contratos en tránsito |
+
+Envelope + payload polimórfico del evento canónico por `tipoEvento`, claves de deduplicación/idempotencia (`eventoExternoId`, `idempotencyKey`), política de versionado de esquema hacia atrás, tabla de mapeo semántico a estándares ACORD, y estructura de la proyección de lectura desnormalizada del experimento HA-08.
+
+#### 1.4.3 Modelo de replicación y consistencia — VC-009
+
+| | |
+|---|---|
+| **ID** | VC-009 |
+| **Vista** | Información (se toca con Despliegue; el foco es el dato, no el nodo) |
+| **Modelo** | Replicación y consistencia |
+
+Primaria y réplicas por zona de disponibilidad, réplicas de lectura, bus de eventos y cachés, anclado en las metas de continuidad del caso §6.3 (RTO/RPO por zona y región, disponibilidad de pagos e indemnizaciones, journeys críticos). Clasifica cada dato como consistencia fuerte o eventual con su desfase máximo, documenta el TTL/invalidación de `:CacheOF`/`:CacheOD`, la propagación de la revocación de consentimiento (≤ 5 min, habeas data) y el punto de anonimización hacia `analitica`. Nota: la Hoja de trabajo semana 4 no define escenarios `EC-DISP`; este modelo se ancla directamente en el caso §6.3.
+
 ---
 
 ### 1.5 Arquitectura del portal web (MVVM)
