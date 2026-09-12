@@ -83,12 +83,14 @@
 
 ### 3.1 Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación
 
+> **Los modelos se mantienen sin cambios respecto a la semana 5.** El experimento HA-08 refutó que CQRS fuera necesario para cumplir `EC-LAT-11` (la línea base sin separación de modelos ya alcanza el umbral con 19× de margen, ver [§1.2](#12-avance-del-análisis-de-resultados-y-justificación-de-las-decisiones-de-diseño-frente-a-los-asr)). Como las vistas publicadas **nunca incorporaron** el proyector, la proyección materializada ni el caché de estado —CQRS aparecía únicamente como hipótesis dentro del diseño del experimento, no como decisión adoptada en los modelos—, el resultado **no obliga a modificar ningún diagrama**: confirma la arquitectura vigente en lugar de cambiarla. Lo que sí queda pendiente es cerrar el hueco de trazabilidad que el experimento dejó al descubierto (última fila).
+
 | Vista / modelo | Ajuste realizado conforme a la experimentación | Modelo actualizado |
 |---|---|---|
-| Vista funcional — componentes | _(pendiente)_ | [Ver modelo](Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes) |
-| Vista de despliegue — AWS | _(pendiente)_ | [Ver modelo](Hoja-de-trabajo-semana-5#13-vista-de-despliegue--aws) |
-| Vista de información | _(pendiente)_ | [Ver modelo](Hoja-de-trabajo-semana-5#14-vista-de-información) |
-| Diseño detallado (tácticas y patrones) | _(pendiente)_ | [Ver diseño detallado](Hoja-de-trabajo-semana-5#2-diseño-detallado-de-arquitectura) |
+| Vista funcional — componentes | **Sin cambios.** El modelo publicado resuelve la consulta de estado de siniestro con `:MsSiniestros` sobre `:DBSiniestros`, sin proyector ni almacén de proyección — que es exactamente el brazo **A** validado por el experimento. La réplica de `:DBSiniestros` se mantiene **pasiva** (fuera del camino de lectura), decisión que el resultado refuerza: no hace falta poner una copia a servir lecturas para cumplir la latencia. | [Ver modelo](Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes) |
+| Vista de despliegue — AWS | **Sin cambios.** No se introducen nodos nuevos: el experimento descarta el caché en memoria para este camino de lectura (brazo C es 9 % más lento que B), por lo que no se agrega una instancia de Redis para el estado de siniestro ni un nodo para el proyector. | [Ver modelo](Hoja-de-trabajo-semana-5#13-vista-de-despliegue--aws) |
+| Vista de información | **Sin cambios.** El modelo de datos conserva únicamente el esquema transaccional normalizado de siniestros. El esquema de lectura desnormalizado (`siniestros_r`) existía solo en el montaje del experimento y **no se promueve** al modelo, al no justificarse por latencia. | [Ver modelo](Hoja-de-trabajo-semana-5#14-vista-de-información) |
+| Diseño detallado (tácticas y patrones) | **Ajuste pendiente de trazabilidad.** El catálogo de tácticas de latencia cubre hoy `EC-LAT-03` y `EC-LAT-05`, pero **no asigna tácticas a `EC-LAT-11`** pese a ser un ASR (A,A): el escenario se remitía al experimento como promesa a futuro. Con el dictamen ya disponible, corresponde registrar explícitamente que `EC-LAT-11` se satisface **sin tácticas de separación de modelo de lectura**, y dejar constancia de que la evidencia de aislamiento de carga (~2,5× de CPU sobre PostgreSQL en el brazo A) queda como insumo para un experimento futuro sobre ese atributo, no de latencia. | [Ver diseño detallado](Hoja-de-trabajo-semana-5#2-diseño-detallado-de-arquitectura) |
 
 ---
 
