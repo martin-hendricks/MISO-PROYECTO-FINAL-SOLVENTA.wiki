@@ -235,23 +235,23 @@ Cada captura corresponde a los 6 paneles del dashboard (p95 interno por brazo, h
 
 ### Sensibilidad al TTL (§4)
 
-![Dashboard de Grafana — TTL=0, incluye ttl0_r1 con contención (ver nota en §4)](<img width="4112" height="3780" alt="image" src="https://github.com/user-attachments/assets/e482cbf7-0cb7-4a32-a0ed-9b02ff588e03" />)
+[Dashboard de Grafana — TTL=0, incluye ttl0_r1 con contención (ver nota en §4)](<img width="4112" height="3780" alt="image" src="https://github.com/user-attachments/assets/e482cbf7-0cb7-4a32-a0ed-9b02ff588e03" />)
 
-![Dashboard de Grafana — TTL=300 r1, con contención (ver nota en §4)](
+[Dashboard de Grafana — TTL=300 r1, con contención (ver nota en §4)](
 <img width="4112" height="3780" alt="image" src="https://github.com/user-attachments/assets/a11027ed-9be8-4a80-bd25-c144e783b518" />
 )
 
-![Dashboard de Grafana — TTL r2/r3, repetición limpia de ambos valores](<img width="4112" height="3780" alt="image" src="https://github.com/user-attachments/assets/05eb6342-501f-4506-a370-f76017fb71d7" />)
+[Dashboard de Grafana — TTL r2/r3, repetición limpia de ambos valores](<img width="4112" height="3780" alt="image" src="https://github.com/user-attachments/assets/05eb6342-501f-4506-a370-f76017fb71d7" />)
 
-![Dashboard de Grafana — TTL=0 r1b, repetición limpia](
+[Dashboard de Grafana — TTL=0 r1b, repetición limpia](
 <img width="4112" height="3552" alt="image" src="https://github.com/user-attachments/assets/0b0b173d-9031-4911-b993-9985ed4b8a55" />
 )
 
-![Dashboard de Grafana — TTL=300 r1b, repetición limpia](<img width="4112" height="3552" alt="image" src="https://github.com/user-attachments/assets/5c6e24c3-9ec4-47fe-b537-7259250d848a" />)
+[Dashboard de Grafana — TTL=300 r1b, repetición limpia](<img width="4112" height="3552" alt="image" src="https://github.com/user-attachments/assets/5c6e24c3-9ec4-47fe-b537-7259250d848a" />)
 
 ### Alta carga (§5, §6)
 
-![Dashboard de Grafana — alta carga A/B/C](
+[Dashboard de Grafana — alta carga A/B/C](
 <img width="4112" height="3780" alt="image" src="https://github.com/user-attachments/assets/b34ddc93-d29c-4bc2-9069-1ed9e3a57508" />
 )
 
