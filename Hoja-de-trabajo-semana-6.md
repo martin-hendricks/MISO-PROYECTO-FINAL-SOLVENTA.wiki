@@ -51,16 +51,6 @@
 | **HA-08** · lag de proyección | p95 ≤ **50 ms** | HD-08.4: lag ≤ 2 s | ✅ **Sí** | La proyección asíncrona se mantiene acotada bajo carga concurrente de lectura y escritura (~5 eventos/s sostenidos durante toda la medición). |
 | **HA-01** | _(sin corridas ejecutadas)_ | `EC-LAT-01`/`EC-LAT-02`: p95 ≤ 225 ms, p99 ≤ 475 ms en el servicio | ⏳ **Pendiente** | Montaje implementado y listo para ejecutar. El análisis de resultados se completará en la siguiente iteración. |
 
-**Decisiones que merecen ser corregidas y/o revisadas**
-
-| Decisión | Motivo | Acción (corregir / revisar) | Responsable |
-|---|---|---|---|
-| Adoptar CQRS con proyección materializada para `EC-LAT-11` | El experimento refuta que la separación del modelo de lectura sea **necesaria por latencia**: la línea base cumple con 19× de margen. La justificación válida que sí emerge de los datos es el **aislamiento de carga** sobre el almacén transaccional (~2,5× de CPU en PostgreSQL con el brazo A), un atributo que este experimento no midió directamente. | **Revisar** — mantener la proyección (brazo B) pero **re-justificarla por aislamiento de carga y margen de crecimiento**, no por latencia. Actualizar la tabla de tácticas y la vista funcional en consecuencia (§3.1). | Equipo de arquitectura |
-| Incluir caché en memoria (Redis) en el camino de lectura del estado de siniestro | C resulta **9 % más lento que B** con el patrón de acceso ensayado. El costo está en la serialización y el `SET` tras cada fallo de caché, que supera el ahorro de los aciertos. Además introduce una ventana de carrera entre la invalidación del proyector y la escritura del brazo C que puede servir datos obsoletos hasta que expire el TTL. | **Corregir** — **descartar el caché** para este camino de lectura. Si se reintrodujera, sería obligatorio escribir de forma asíncrona y cerrar la carrera de invalidación. | Equipo de arquitectura |
-| Escenario `EC-LAT-11` sin volumetría de negocio | El umbral de 150 ms está fijado, pero la **carga de operación regular** no está anclada a ninguna cifra de negocio (siniestros activos × consultas/siniestro/día × factor de pico). Sin ella, la conclusión «A es suficiente» no es falsable ni extrapolable a producción. | **Corregir** — definir la volumetría en el escenario de calidad antes de trasladar esta conclusión a la implementación. | Equipo de producto + arquitectura |
-| Componentes de CQRS ausentes en las vistas publicadas | El proyector, la proyección y el caché de estado de siniestro **no aparecen** en la vista funcional ni en la de información de la semana 5, y `EC-LAT-11` no tiene tácticas asignadas en el catálogo de latencia. El resultado del experimento debe reflejarse en los modelos. | **Revisar** — ajustar las vistas conforme al dictamen (§3.1) y resolver la tensión sobre *staleness* del estado de siniestro entre §1.2.4 de la semana 5 y la hipótesis HD-08. | Equipo de arquitectura |
-| Ejecución del experimento HA-01 | Implementación completa pero sin corridas. Los ASR `EC-LAT-01`, `EC-LAT-02` y `EC-LAT-09` siguen sin validación empírica. | **Revisar** — ejecutar el protocolo en la siguiente iteración. | Equipo de arquitectura |
-
 ---
 
 ## 2. Avances del prototipo versión web/móvil
