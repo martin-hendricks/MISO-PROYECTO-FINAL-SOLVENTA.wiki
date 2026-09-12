@@ -13,9 +13,9 @@
 
 ## 1. Resumen ejecutivo
 
-**A este volumen (1.000.000 de siniestros) y en una rampa de 10 a 80 req/s (media real ~30.8 req/s — el protocolo formal usa `ramping-arrival-rate`, que interpola linealmente entre escalones; 80 req/s solo se toca en el último instante, no se sostiene), la lectura directa sobre el modelo transaccional normalizado (brazo A) ya satisface `EC-LAT-11` (p95 ≤ 150 ms) con 19-24× de margen.** La hipótesis de que la separación de modelos de lectura (CQRS) es *necesaria* para cumplir este ASR **no se confirma** en las condiciones ensayadas. Si se implementa de todos modos, la proyección materializada sin caché (brazo B) es preferible al caché en memoria (brazo C): C introduce un costo de escritura neto sin ganancia de latencia bajo el patrón de acceso ensayado. La justificación válida para separar el modelo de lectura no es la latencia — es el aislamiento de carga sobre Postgres, respaldado con evidencia cuantitativa de CPU (§4, Anexo D).
+**A este volumen (1.000.000 de siniestros) y en una rampa de 10 a 80 req/s (media real ~30.8 req/s — el protocolo formal usa `ramping-arrival-rate`, que interpola linealmente entre escalones; 80 req/s solo se toca en el último instante, no se sostiene), la lectura directa sobre el modelo transaccional normalizado (brazo A) ya satisface `EC-LAT-11` (p95 ≤ 150 ms) con 19-24× de margen.** La hipótesis de que la separación de modelos de lectura (CQRS) es *necesaria* para cumplir este ASR **no se confirma** en las condiciones ensayadas. Si se implementa de todos modos, la proyección materializada sin caché (brazo B) es preferible al caché en memoria (brazo C): C introduce un costo de escritura neto sin ganancia de latencia bajo el patrón de acceso ensayado. La justificación válida para separar el modelo de lectura no es la latencia — es el aislamiento de carga sobre Postgres, respaldado con evidencia cuantitativa de CPU (§4, Anexo D). **Este dictamen se puso a prueba bajo condiciones deliberadamente más duras que las del montaje original** (`shared_buffers` reducido 4× y el *hot set* dispersado físicamente en vez de contiguo, siguiendo una advertencia explícita de la guía técnica del equipo) y se sostiene: el p95 de A solo sube 4.2%, de 19.1× a 18.3× de margen (§3ter).
 
-Este resultado se obtuvo tras corregir un defecto de orquestación que invalidó una primera ejecución completa de 12 corridas (§2) y dos rondas de revisión externa que identificaron errores de interpretación adicionales, ya corregidos en la versión de este informe (ver bitácora técnica para el detalle completo del proceso).
+Este resultado se obtuvo tras corregir un defecto de orquestación que invalidó una primera ejecución completa de 12 corridas (§2) y tres rondas de revisión externa que identificaron errores de interpretación adicionales, ya corregidos en la versión de este informe (ver bitácora técnica para el detalle completo del proceso).
 
 ---
 
@@ -62,21 +62,38 @@ Protocolo contrabalanceado (cuadrado latino: R1=A→B→C, R2=B→C→A, R3=C→
 
 ---
 
-## 3bis. Latencia interna vs. latencia de transporte
+## 3bis. Latencia interna media
 
-Además del p95 medido por k6 (cliente), la API expone `ha08_read_latency_seconds` — un histograma que mide solo el tiempo *dentro* del servicio, sin el transporte HTTP/ASGI entre k6 y la API. Reconstruido por ventana de tiempo de cada corrida (vía Prometheus, dentro de la retención de 7 días):
+Además del p95 medido por k6 (cliente), la API expone `ha08_read_latency_seconds`, un histograma que mide el tiempo dentro del bloque `with REQUEST_LATENCY.labels(arm=arm).time():` de `main.py` — desde que empieza a resolver la estrategia de lectura hasta el `return`. El bucket más fino de ese histograma es 5ms, y las latencias internas reales caen casi todas por debajo, así que un percentil calculado sobre esos buckets no es válido (se intentó en una versión anterior de este informe y se descartó). Los contadores `_sum`/`_count` sí son exactos y dan la **latencia media** (no un percentil) sin depender de buckets:
 
-| Brazo | p95 interno por corrida (ms) | Promedio interno | p95 de k6 (cliente) | Overhead de transporte |
-|---|---|---:|---:|---:|
-| A | 8.36 / 7.44 / 4.97 | 6.92 | 7.86 | 0.94ms (12%) |
-| B | 4.80 / 4.78 / 4.78 | 4.79 | 6.19 | 1.40ms (23%) |
-| C | 4.84 / 4.85 / 4.83 | 4.84 | 6.72 | 1.88ms (28%) |
+| Brazo | Latencia interna media por corrida (ms) | Promedio |
+|---|---|---:|
+| A | 2.50 / 2.45 / 2.08 | 2.34 |
+| B | 1.70 / 1.50 / 1.49 | 1.56 |
+| C | 2.02 / 2.03 / 1.91 | 1.99 |
 
-**A es el único brazo con variabilidad alta entre corridas (rango de 3.4ms); B y C son extremadamente estables (variación <0.1ms).** Coherente con la arquitectura: A ejecuta `JOIN`s reales sobre el modelo normalizado, sensible al estado de caché de página y planes de consulta de cada arranque de contenedor; B y C resuelven por clave primaria sobre una fila plana, un acceso uniforme sin importar el historial de la corrida.
+**C−B = 0.42ms, consistente con el costo de escritura de 0.45ms ya establecido en §4** (comparando C-TTL0 vs. C-TTL30) — es una confirmación independiente, con otra métrica, de que el costo del `SET`+serialización en cada miss de caché es real y de esa magnitud.
 
-**Este dato matiza el hallazgo de §3:** medida dentro del servicio, A es ~44% más lenta que B (más marcado que el 27% visto en el p95 de k6), mientras que B y C son prácticamente indistinguibles internamente (0.05ms de diferencia, dentro del ruido). El overhead de transporte crece de A (12%) a C (28%) y diluye parte de esa diferencia en lo que finalmente ve el cliente. En otras palabras: la ventaja de B sobre A es real y algo mayor de lo que sugiere el p95 de k6; la desventaja de C frente a B está casi enteramente en el costo de escritura a Redis y su transporte asociado, no en la resolución interna de la estrategia de lectura.
+**Esta métrica no mide "overhead de transporte".** El cronómetro termina antes de la validación Pydantic (`response_model=EstadoSiniestro`) y de `ORJSONResponse` — la diferencia entre esta latencia interna (1.56-2.34ms) y el p95 de k6 (6.19-7.86ms) incluye esa serialización completa, no solo el transporte HTTP. Aislar ese costo específico requeriría el brazo C' (bypass de serialización), pendiente de correr con el script corregido (§9).
 
-> Como `ha08_read_latency_seconds` no tiene label `run_id`, la ventana de cada corrida se estimó por timestamp (no por una fuente que confirme el límite exacto) — se verificó que no hay solapamiento entre corridas consecutivas, pero es la misma limitación que afecta al panel "p95 interno por brazo" del dashboard de Grafana (§10). Detalle completo en la bitácora técnica §2.1ter.
+> Como `ha08_read_latency_seconds` no tiene label `run_id`, la ventana de cada corrida se estimó por timestamp (no por una fuente que confirme el límite exacto) — se verificó que no hay solapamiento entre corridas consecutivas, pero es la misma limitación que afecta al panel "p95 interno por brazo" del dashboard de Grafana (§10). Detalle completo en la bitácora técnica §2.1quater.
+
+---
+
+## 3ter. Validación del dictamen bajo condiciones más duras
+
+La auditoría externa señaló un hallazgo crítico: `Guia_Tecnica_HA-08.md` §14 clasifica explícitamente un "p95 del brazo A sospechosamente bajo (< 20ms)" como **síntoma a corregir**, con acción prescrita "reducir `shared_buffers`" — A midió 7.86ms, dentro de esa zona de alarma, y esa acción nunca se había ejecutado. Además, el *hot set* (80% del tráfico, IDs 1-10.000) corresponde a las primeras filas insertadas en el seed script — físicamente contiguas en el heap, la disposición más favorable posible para los `JOIN` de A.
+
+Se repitió el brazo A bajo ambas condiciones simultáneamente: `shared_buffers` reducido 4× (256MB→64MB, recreando el contenedor de Postgres para aplicar el cambio) y el *hot set* disperso (múltiplos de 100 en el rango 1-1.000.000, en vez de 1-10.000 consecutivos — mismo tamaño, distribuido por todo el heap).
+
+| | A original | A validación (64MB, hot set disperso) | Diferencia |
+|---|---:|---:|---:|
+| p95 | 7.86ms | 8.19ms | +0.33ms (+4.2%) |
+| Margen sobre el umbral | 19.1× | 18.3× | — |
+| Error | 0% | 0% | — |
+| CPU Postgres (avg/max) | 4.9-5.5% / 9.3-11.1% | 8.6% / 30.2% | ~3× más I/O real |
+
+**El dictamen se sostiene.** El cambio de configuración sí tuvo efecto real (CPU de Postgres casi se triplicó, confirmando que se forzó I/O real en vez de resolver todo desde caché de página), pero el impacto en el p95 es marginal — A no se acerca al umbral de 150ms ni bajo las condiciones que la propia guía técnica del equipo señalaba como necesarias para descartar que el resultado fuera un artefacto del montaje.
 
 ---
 
