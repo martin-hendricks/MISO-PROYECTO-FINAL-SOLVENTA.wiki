@@ -2,6 +2,8 @@
 
 Historias de usuario **adicionales** para el cliente asegurado en Android (carril L1). No reescriben [Backlog-refinado-semana-3.md](Backlog-refinado-semana-3.md). Los ids continúan después de **HU-89**.
 
+Gherkin de HU-90–HU-92 y el resto de vistas L1 (web + móvil, HU-93+): [Backlog UI · Cliente asegurado (L1)](Backlog-UI-cliente-L1).
+
 Canal: app Solventa (Kotlin / Android). Ola **3**, labels `mobile` `mvp`, **3** SP cada una. No se crean tickets Jira en este documento.
 
 Stitch: proyecto [2626278273579805728](https://stitch.withgoogle.com/projects/2626278273579805728). Navegación: [Solventa — Navegación por rol y canal](https://lucid.app/lucidchart/21e26450-b8a6-44b3-814a-038e61a1fa5d/edit). Design Scope L1: [Solventa — Design Scope (cliente asegurado)](https://lucid.app/lucidchart/889e7067-51ab-4318-9f17-ba2aca1ae04a/edit).
@@ -30,7 +32,7 @@ Stitch: proyecto [2626278273579805728](https://stitch.withgoogle.com/projects/26
 
 **Como** cliente con cuenta, **quiero** ingresar con correo y contraseña, **para** abrir Inicio sin repetir onboarding.
 
-**Chrome (pre-login):** TopAppBar Solventa, sin `NavigationBar`. CTA sticky **Ingresar**. Texto **Crear cuenta** → HU-45.
+**Navegación Android (pre-login):** TopAppBar Solventa, sin `NavigationBar`. CTA sticky **Ingresar**. Texto **Crear cuenta** → HU-45.
 
 **Aceptación**
 
@@ -45,7 +47,7 @@ Stitch: proyecto [2626278273579805728](https://stitch.withgoogle.com/projects/26
 
 **Como** cliente, **quiero** un Perfil con consentimiento y cerrar sesión, **para** que el tab no quede vacío.
 
-**Chrome (post-login):** `Scaffold` + TopAppBar + `NavigationBar` con **Perfil** seleccionado.
+**Navegación Android (post-login):** `Scaffold` + TopAppBar + `NavigationBar` con **Perfil** seleccionado.
 
 **Aceptación**
 
@@ -61,7 +63,7 @@ Stitch: proyecto [2626278273579805728](https://stitch.withgoogle.com/projects/26
 
 **Nota de producto:** camino **opcional**. El recorrido PDF §5.1 #1 sigue siendo: socio [HU-3](Backlog-refinado-semana-3.md) o asesor [HU-10](Backlog-refinado-semana-3.md) crean `cotizacionId`; [HU-11](Backlog-refinado-semana-3.md) solo muestra precio. Esta HU no sustituye esos contratos: llama el mismo núcleo (HU-3 → [HU-6](Backlog-refinado-semana-3.md) → [HU-7](Backlog-refinado-semana-3.md)).
 
-**Chrome (post-login):** TopAppBar *Nueva cotización* + atrás. `NavigationBar` con **Inicio** seleccionado. CTA desde Inicio **debajo** de la tarjeta de oferta vigente; no reemplaza Aceptar oferta.
+**Navegación Android (post-login):** TopAppBar *Nueva cotización* + atrás. `NavigationBar` con **Inicio** seleccionado. CTA desde Inicio **debajo** de la tarjeta de oferta vigente; no reemplaza Aceptar oferta.
 
 **Aceptación**
 
@@ -70,4 +72,4 @@ Stitch: proyecto [2626278273579805728](https://stitch.withgoogle.com/projects/26
 - **Cotizar** muestra progreso en esta vista; éxito navega a **Ver oferta** existente (prima, `venceEn`, mismo precio al reconsultar). Fallback de factor usa el banner ya diseñado en Ver oferta.
 - Validación y error de red se quedan aquí. Cancelar → Inicio.
 
-**Fuera:** UI de aceptación/emisión (sigue [HU-20](Backlog-refinado-semana-3.md)), pasarela real ([HU-21](Backlog-refinado-semana-3.md)), chrome de checkout del socio.
+**Fuera:** UI de aceptación/emisión (sigue [HU-20](Backlog-refinado-semana-3.md)), pasarela real ([HU-21](Backlog-refinado-semana-3.md)), navegación del checkout del socio.

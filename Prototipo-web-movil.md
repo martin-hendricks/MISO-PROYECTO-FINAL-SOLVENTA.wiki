@@ -77,7 +77,7 @@ Post-login  Inicio | Pólizas | Siniestros | Perfil
             CTA Nueva cotización (no es un quinto destino)
 ```
 
-| Shell | Pantallas | Chrome |
+| Shell | Pantallas | Web |
 | --- | --- | --- |
 | A Auth | login, idioma-region, registro, consentimiento (alta) | Split brand (1440) / stacked (390). Sin TopNav de destinos. |
 | B Destino raíz | Inicio, lista pólizas, lista siniestros, Perfil | TopNav; este destino subrayado. |
@@ -178,7 +178,7 @@ Seleccionado = borde primary + check + texto (no solo color). Tocar México camb
 
 ## 5. Recorridos críticos cubiertos
 
-Paridad de producto cliente (§5.1). Chrome distinto por canal.
+Paridad de producto cliente (§5.1). La navegación es distinta por canal (web TopNav / Android BottomNav).
 
 | §5.1 | Entrada web | Entrada móvil | HUs |
 | --- | --- | --- | --- |
