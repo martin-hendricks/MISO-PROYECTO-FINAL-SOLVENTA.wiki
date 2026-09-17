@@ -1,4 +1,4 @@
-# Prototipo web/móvil · Cliente
+# Prototipo web/móvil · Cliente y back-office
 
 ## Índice
 
@@ -7,6 +7,7 @@
 3. [Prototipo móvil](#3-prototipo-móvil)
 4. [Usabilidad · accesibilidad, localización e i18n](#4-usabilidad--accesibilidad-localización-e-i18n)
 5. [Recorridos críticos cubiertos](#5-recorridos-críticos-cubiertos)
+6. [Prototipo back-office · Asesor / Operador](#6-prototipo-back-office--asesor--operador)
 
 ---
 
@@ -191,8 +192,141 @@ Paridad de producto cliente (§5.1). La navegación es distinta por canal (web T
 
 ---
 
+## 6. Prototipo back-office · Asesor / Operador
+
+Cubre las **8 HU del grupo A** de [HU pendientes de refinamiento](HU-pendientes-refinamiento-PF2.md): las pantallas web de asesor y operador que en Lucid figuraban como *Falta UI* y que bloqueaban S2 y S3.
+
+Vive en la página **Back-office · Asesor / Operador** del mismo archivo web, para heredar los tokens y los componentes del design system de cliente. Las páginas del prototipo de cliente no se modificaron.
+
+**Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Mi cartera](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+> Se abre en el navegador y es clickeable de punta a punta. Empieza en el shell del asesor; desde el TopNav y los CTA se llega a los tres flujos. Si no se ven las zonas clickeables, presiona la tecla `E`.
+
+**✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — 16 frames y 4 componentes propios.
+
+### Por qué el shell del asesor no es el del cliente
+
+El cliente administra **sus** pólizas; el asesor y el operador trabajan carteras y colas de **terceros**. La arquitectura de información cambia, así que el back-office usa `TopNavAdmin` y no el `TopNav` de cliente.
+
+| | Cliente | Back-office |
+| --- | --- | --- |
+| Destinos | Inicio · Pólizas · Siniestros · Perfil | Clientes · Cotizaciones · Pólizas · Avisos |
+| Identidad | avatar y Perfil | tag **Back-office**, selector de rol y cerrar sesión |
+| Acción principal | CTA Nueva cotización | CTA Nueva cotización (asesor) / decisión sobre el caso (operador) |
+| Breakpoints | 1440 · 768 · 390 | **solo 1440** — es una herramienta de escritorio |
+
+### Componentes nuevos
+
+Los cuatro se construyeron sobre la colección de variables `Color` existente (modos Light y Dark), reutilizando `Button` y `Footer` como instancias.
+
+| Componente | Variantes | Para qué |
+| --- | --- | --- |
+| `TopNavAdmin` | 4 destinos | Shell de asesor y operador (HU-8) |
+| `BadgeBO` | En revisión · Aprobada · Rechazada · Pagada · Cancelada | Estados que los badges de cliente no cubrían |
+| `DialogConfirm` | Default · MotivoVacio | Confirmación destructiva con motivo obligatorio (HU-27, HU-61) |
+| `EmptyState` | ColaVacia · SinPermiso | Cola sin pendientes (HU-26) y rol sin acceso (HU-8) |
+
+### Recorridos
+
+| Flujo | Abrir prototipo | Qué demuestra |
+| --- | --- | --- |
+| **Asesor · cartera y cotización** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Mi cartera con KPIs y cola → nueva cotización → prima en firme → emisión. |
+| **Operador · avisos** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=135-129&starting-point-node-id=135-129&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola con filtros → detalle del caso → aprobar (pago) o rechazar (diálogo con motivo). |
+| **Operador · ciclo de vida** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=137-312&starting-point-node-id=137-312&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Renovar y cancelar póliza, con sus estados de bloqueo. |
+
+### Pantallas y trazabilidad
+
+Cada HU tiene su pantalla de camino feliz y su estado alterno: el segundo escenario Gherkin que el refinamiento exigía y que no existía.
+
+| HU | Jira | Pantalla · camino feliz | Estado alterno | Escenario que cubre |
+| --- | --- | --- | --- | --- |
+| HU-8 | [SOLV-101](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-101) | [`shell-asesor`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=131-2) | [`shell-asesor-sin-permiso`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-591) | Rol sin permiso sobre la sección |
+| HU-10 | [SOLV-103](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-103) | [`asesor-cotizacion`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-31) | [`asesor-cotizacion-error`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-126) | Entrada inválida (cilindraje fuera de rango) |
+| HU-19 | [SOLV-112](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-112) | [`asesor-emision`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=134-79) | [`asesor-emision-rechazo`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=134-161) | Suscripción rechazada con motivo |
+| HU-26 | [SOLV-119](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-119) | [`bo-cola-avisos`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=135-129) | [`bo-cola-avisos-vacia`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=135-247) | Cola sin avisos pendientes |
+| HU-27 | [SOLV-120](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-120) | [`bo-aviso-decision`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-189) | [`bo-aviso-decision-sin-motivo`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-235) | Rechazo sin motivo: CTA bloqueado |
+| HU-29 | [SOLV-122](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-122) | [`bo-pago-parametrico`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-282) | [`bo-pago-reintento`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-357) | Reintento idempotente: mismo comprobante |
+| HU-59 | [SOLV-152](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-152) | [`bo-renovar-poliza`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-312) | [`bo-renovar-no-vigente`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-381) | Póliza no vigente: no se renueva |
+| HU-61 | [SOLV-154](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-154) | [`bo-cancelar-poliza`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-450) | [`bo-cancelar-ya-cancelada`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-519) | Póliza ya cancelada: acción no se repite |
+
+### Navegación (back-office)
+
+```
+Shell       Clientes | Cotizaciones | Pólizas | Avisos
+Asesor      cartera → cotización → emisión → (póliza | rechazo)
+Operador    cola de avisos → detalle → decisión → (pago | rechazo)
+            pólizas → renovar | cancelar → confirmación
+```
+
+| Shell | Pantallas | TopNavAdmin |
+| --- | --- | --- |
+| A Destino raíz | Mi cartera, cotizaciones, pólizas, avisos | Visible, este destino subrayado |
+| B Anidada | cotización, emisión, detalle del caso, renovar, cancelar | Visible, destino **padre**. ← Volver |
+| C Modal | decisión de aviso (aprobar / rechazar) | Visible bajo el scrim; el diálogo bloquea el fondo |
+| D Bloqueado | sin permiso, cola vacía, póliza ya cancelada | Visible; el contenido se sustituye por `EmptyState` o nota de bloqueo |
+
+### Asesor
+
+**Mi cartera** — KPIs de la cola de trabajo y tabla con los cinco estados de `BadgeBO`.
+
+![Shell asesor](images/design-system/bo-shell-asesor.png)
+
+**Rol sin permiso** — el asesor entra a Avisos, sección exclusiva del operador. Misma ruta, contenido sustituido.
+
+![Shell asesor sin permiso](images/design-system/bo-shell-asesor-sin-permiso.png)
+
+**Cotización** — formulario y panel de oferta en firme. A la derecha, entrada inválida: campo en error, CTA deshabilitado y panel degradado a *Sin oferta*.
+
+| Camino feliz | Entrada inválida |
+| --- | --- |
+| ![Cotización asesor](images/design-system/bo-asesor-cotizacion.png) | ![Cotización con error](images/design-system/bo-asesor-cotizacion-error.png) |
+
+**Suscripción y emisión** — stepper Cotizar → Oferta → Emisión → Póliza. En el rechazo el paso se marca en `error` y las acciones cambian a cotizar otro producto.
+
+| Aprobada | Rechazada |
+| --- | --- |
+| ![Emisión](images/design-system/bo-asesor-emision.png) | ![Emisión rechazada](images/design-system/bo-asesor-emision-rechazo.png) |
+
+### Operador
+
+**Cola de avisos** — filtros por estado, fila seleccionada con barra de acento y panel de detalle con evidencia.
+
+| Con casos | Cola vacía |
+| --- | --- |
+| ![Cola de avisos](images/design-system/bo-cola-avisos.png) | ![Cola vacía](images/design-system/bo-cola-avisos-vacia.png) |
+
+**Decisión sobre el aviso** — el diálogo se abre sobre la cola, de modo que el caso sigue visible. Sin motivo, el CTA de rechazo queda bloqueado.
+
+| Con motivo | Sin motivo |
+| --- | --- |
+| ![Decisión del aviso](images/design-system/bo-aviso-decision.png) | ![Decisión sin motivo](images/design-system/bo-aviso-decision-sin-motivo.png) |
+
+**Pago de bajo monto** — pago automático bajo el umbral. El reintento devuelve el mismo comprobante: la clave de idempotencia evita el segundo desembolso y la trazabilidad lo registra.
+
+| Pago pendiente | Reintento idempotente |
+| --- | --- |
+| ![Pago paramétrico](images/design-system/bo-pago-parametrico.png) | ![Reintento idempotente](images/design-system/bo-pago-reintento.png) |
+
+**Ciclo de vida de la póliza** — renovar y cancelar, cada una con su bloqueo. La cancelación es destructiva y exige motivo.
+
+| Renovar | Póliza no vigente |
+| --- | --- |
+| ![Renovar póliza](images/design-system/bo-renovar-poliza.png) | ![Póliza no vigente](images/design-system/bo-renovar-no-vigente.png) |
+
+| Cancelar | Ya cancelada |
+| --- | --- |
+| ![Cancelar póliza](images/design-system/bo-cancelar-poliza.png) | ![Póliza ya cancelada](images/design-system/bo-cancelar-ya-cancelada.png) |
+
+### Accesibilidad y localización
+
+Se aplican las mismas condiciones de la [sección 4](#4-usabilidad--accesibilidad-localización-e-i18n): pares Light/Dark por variables, hotspots nombrados como los pronuncia el lector y estado nunca comunicado solo por color — cada `BadgeBO` lleva texto, y los bloqueos suman nota escrita al color del contenedor.
+
+Montos y referencias usan **JetBrains Mono** (`$148.900 COP`, `POL-88421`, `idem-9f2c41a7`), igual que en el canal de cliente. El formato regional lo aplica el canal, no el núcleo.
+
+---
+
 ## Fuera de este avance
 
-- Prototipos de **asesor / operador / socio** (web back-office).
+- Prototipo de **socio** (portal de aliados). El back-office de **asesor / operador** ya está cubierto en la [sección 6](#6-prototipo-back-office--asesor--operador).
+- Back-office en **768 / 390**: es una herramienta de escritorio; solo se diseñó 1440.
 - Código Angular / Compose (este entregable es el prototipo navegable en Figma).
 - Semana 7: versión final del prototipo con las mismas condiciones de usabilidad ya cerradas en producto.

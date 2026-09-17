@@ -143,6 +143,7 @@
 - [Avance de la versión web que incluye navegación a la funcionalidad definida](Prototipo-web-movil#2-prototipo-web)
 - [Avance de la versión móvil que incluye navegación sobre la funcionalidad definida](Prototipo-web-movil#3-prototipo-móvil)
 - [Usabilidad · accesibilidad, localización e i18n](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n)
+- [Back-office · Asesor / Operador](Prototipo-web-movil#6-prototipo-back-office--asesor--operador)
 
 ### 3. Documento de arquitectura ajustado
 - [Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-6#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
@@ -161,4 +162,5 @@
 - [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
 - [📋 Backlog Jira](Backlog-Jira)
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
-- [🖥 Prototipo web/móvil · Cliente](Prototipo-web-movil)
+- [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+- [📝 HU pendientes de refinamiento · PF2](HU-pendientes-refinamiento-PF2)
