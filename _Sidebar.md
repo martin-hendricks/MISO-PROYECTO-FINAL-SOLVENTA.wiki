@@ -155,6 +155,33 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 7</strong></summary>
+
+- [Hoja de trabajo semana 7](Hoja-de-trabajo-semana-7)
+
+### 1. Cierre de la ejecución de los experimentos de arquitectura
+- [Ejecución de los experimentos](Hoja-de-trabajo-semana-7#11-ejecución-de-los-experimentos)
+- [Análisis de resultados y justificación de las decisiones de diseño](Hoja-de-trabajo-semana-7#12-análisis-de-resultados-y-justificación-de-las-decisiones-de-diseño-frente-a-los-asr)
+
+### 🧪 Experimento HA-01
+- [Diseño del experimento](Diseno-experimento-HA-01)
+- [Informe del experimento](Informe-experimento-HA-01)
+- [Informe detallado](Informe-resultados-HA-01)
+
+### 2. Plan de trabajo del Proyecto Final 2
+- [Plan de trabajo PF2 · tres sprints](Plan-de-trabajo-PF2-Solventa)
+
+### 3. Documento de arquitectura ajustado
+- [Modelos ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-7#31-modelos-ajustados-conforme-a-los-resultados-de-experimentación)
+
+### 4. Plan de trabajo y tablero
+- [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
+
+### 5. Video con evidencias
+
+</details>
+
 ---
 
 ### 📎 Documentos
