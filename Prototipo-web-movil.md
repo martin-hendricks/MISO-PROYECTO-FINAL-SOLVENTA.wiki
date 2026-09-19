@@ -328,5 +328,13 @@ Montos y referencias usan **JetBrains Mono** (`$148.900 COP`, `POL-88421`, `idem
 
 - Prototipo de **socio** (portal de aliados). El back-office de **asesor / operador** ya está cubierto en la [sección 6](#6-prototipo-back-office--asesor--operador).
 - Back-office en **768 / 390**: es una herramienta de escritorio; solo se diseñó 1440.
-- Código Angular / Compose (este entregable es el prototipo navegable en Figma).
-- Semana 7: versión final del prototipo con las mismas condiciones de usabilidad ya cerradas en producto.
+- Código Angular / Compose (este entregable es el prototipo navegable en Figma). Se construye en el Proyecto Final 2: ver [Plan de trabajo PF2](Plan-de-trabajo-PF2-Solventa).
+- Validación de accesibilidad en código (axe / TalkBack) sobre el canal implementado: el prototipo **especifica** las condiciones, no las valida en ejecución.
+
+---
+
+## Estado del entregable
+
+**Versión final — semana 7.** Este prototipo se cierra como la versión final del Proyecto Final 1. Frente al avance de la [semana 6](Hoja-de-trabajo-semana-6#2-avances-del-prototipo-versión-webmóvil), incorpora el [back-office de asesor y operador](#6-prototipo-back-office--asesor--operador) —las 8 pantallas que figuraban como *Falta UI* y bloqueaban los sprints 2 y 3 del PF2— y deja las condiciones de usabilidad especificadas en ambos canales.
+
+Entregable de la semana 7: [Hoja de trabajo semana 7 · §1 Versión final del prototipo](Hoja-de-trabajo-semana-7#1-versión-final-del-prototipo).

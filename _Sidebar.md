@@ -156,6 +156,37 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 7</strong></summary>
+
+- [Hoja de trabajo semana 7](Hoja-de-trabajo-semana-7)
+
+### 1. Versión final del prototipo
+- [Versión web · navegación y condiciones de usabilidad](Hoja-de-trabajo-semana-7#11-versión-web-que-incluye-navegación-a-la-funcionalidad-definida-y-condiciones-de-usabilidad)
+- [Versión móvil · navegación y condiciones de usabilidad](Hoja-de-trabajo-semana-7#12-versión-móvil-que-incluye-navegación-sobre-la-funcionalidad-definida-y-condiciones-de-usabilidad)
+- [Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+
+### 2. Resultados finales de experimentación
+- [Evidencias de la experimentación](Hoja-de-trabajo-semana-7#21-evidencias-de-la-experimentación)
+- [Análisis: ¿se cumplieron las hipótesis de diseño?](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño)
+- [Informe experimento HA-08](Informe-experimento-HA-08)
+- [Informe experimento HA-01](Informe-experimento-HA-01)
+
+### 3. Documento de arquitectura ajustado
+- [Modelos y diseño ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
+
+### 4. Versión inicial del plan de trabajo PF2
+- [Plan de trabajo · sprints 1, 2 y 3](Plan-de-trabajo-PF2-Solventa)
+- [HU refinadas para el Sprint 1](HU-pendientes-refinamiento-PF2)
+
+### 5. Plan de trabajo y tablero
+- [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
+
+### 6. Video con evidencias
+- [Video con evidencias](Hoja-de-trabajo-semana-7#6-video-con-evidencias)
+
+</details>
+
 ---
 
 ### 📎 Documentos
@@ -163,4 +194,5 @@
 - [📋 Backlog Jira](Backlog-Jira)
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
 - [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+- [🗓 Plan de trabajo · Proyecto Final 2](Plan-de-trabajo-PF2-Solventa)
 - [📝 HU pendientes de refinamiento · PF2](HU-pendientes-refinamiento-PF2)
