@@ -87,6 +87,5 @@ A ello se suman las amenazas declaradas en el [informe detallado](Informe-result
 
 **Informe detallado:** [Informe de resultados HA-01](Informe-resultados-HA-01) — resultados por brazo y estado, las cinco sensibilidades, dictamen por sub-hipótesis, amenazas a la validez y desviaciones declaradas respecto del diseño.
 
-**Auditoría independiente:** [`AUDITORIA_HA01.md`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/feature/experimento-h01/experimentos/ha01/AUDITORIA_HA01.md) — revisión de la ejecución contra el diseño publicado, con cinco hallazgos y su corrección. Dos de ellos afectaban a conclusiones publicadas y están corregidos en este informe.
 
 **Diseño del experimento:** [Diseño de experimento HA-01](Diseno-experimento-HA-01)
