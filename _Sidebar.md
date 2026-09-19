@@ -143,6 +143,7 @@
 - [Avance de la versión web que incluye navegación a la funcionalidad definida](Prototipo-web-movil#2-prototipo-web)
 - [Avance de la versión móvil que incluye navegación sobre la funcionalidad definida](Prototipo-web-movil#3-prototipo-móvil)
 - [Usabilidad · accesibilidad, localización e i18n](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n)
+- [Back-office · Asesor / Operador](Prototipo-web-movil#6-prototipo-back-office--asesor--operador)
 
 ### 3. Documento de arquitectura ajustado
 - [Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-6#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
@@ -160,25 +161,29 @@
 
 - [Hoja de trabajo semana 7](Hoja-de-trabajo-semana-7)
 
-### 1. Cierre de la ejecución de los experimentos de arquitectura
-- [Ejecución de los experimentos](Hoja-de-trabajo-semana-7#11-ejecución-de-los-experimentos)
-- [Análisis de resultados y justificación de las decisiones de diseño](Hoja-de-trabajo-semana-7#12-análisis-de-resultados-y-justificación-de-las-decisiones-de-diseño-frente-a-los-asr)
+### 1. Versión final del prototipo
+- [Versión web · navegación y condiciones de usabilidad](Hoja-de-trabajo-semana-7#11-versión-web-que-incluye-navegación-a-la-funcionalidad-definida-y-condiciones-de-usabilidad)
+- [Versión móvil · navegación y condiciones de usabilidad](Hoja-de-trabajo-semana-7#12-versión-móvil-que-incluye-navegación-sobre-la-funcionalidad-definida-y-condiciones-de-usabilidad)
+- [Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
 
-### 🧪 Experimento HA-01
-- [Diseño del experimento](Diseno-experimento-HA-01)
-- [Informe del experimento](Informe-experimento-HA-01)
-- [Informe detallado](Informe-resultados-HA-01)
-
-### 2. Plan de trabajo del Proyecto Final 2
-- [Plan de trabajo PF2 · tres sprints](Plan-de-trabajo-PF2-Solventa)
+### 2. Resultados finales de experimentación
+- [Evidencias de la experimentación](Hoja-de-trabajo-semana-7#21-evidencias-de-la-experimentación)
+- [Análisis: ¿se cumplieron las hipótesis de diseño?](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño)
+- [Informe experimento HA-08](Informe-experimento-HA-08)
+- [Informe experimento HA-01](Informe-experimento-HA-01)
 
 ### 3. Documento de arquitectura ajustado
-- [Modelos ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-7#31-modelos-ajustados-conforme-a-los-resultados-de-experimentación)
+- [Modelos y diseño ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
 
-### 4. Plan de trabajo y tablero
+### 4. Versión inicial del plan de trabajo PF2
+- [Plan de trabajo · sprints 1, 2 y 3](Plan-de-trabajo-PF2-Solventa)
+- [HU refinadas para el Sprint 1](HU-pendientes-refinamiento-PF2)
+
+### 5. Plan de trabajo y tablero
 - [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
 
-### 5. Video con evidencias
+### 6. Video con evidencias
+- [Video con evidencias](Hoja-de-trabajo-semana-7#6-video-con-evidencias)
 
 </details>
 
@@ -188,4 +193,6 @@
 - [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
 - [📋 Backlog Jira](Backlog-Jira)
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
-- [🖥 Prototipo web/móvil · Cliente](Prototipo-web-movil)
+- [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+- [🗓 Plan de trabajo · Proyecto Final 2](Plan-de-trabajo-PF2-Solventa)
+- [📝 HU pendientes de refinamiento · PF2](HU-pendientes-refinamiento-PF2)
