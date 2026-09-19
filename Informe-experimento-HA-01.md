@@ -32,6 +32,16 @@
 
 ---
 
+## Resultado principal en una figura
+
+![Bloque 1 — estrategia contra estado del proveedor: p95 y p99 de la cotización en fase degradada, con los umbrales de 225 y 475 ms](images/ha01/fig1_brazo_x_estado.png)
+
+La barra verde (**C**, actualización oportunista) es **plana en los cinco estados**: 64–65 ms de p95 y 65–186 ms de p99, siempre por debajo de los umbrales. La azul (**A**, invocación bloqueante) se dispara a **545 ms** de p95 con el proveedor lento, y la naranja (**B**, caché bloqueante) rompe el p99 en ese mismo estado con **490 ms** contra los 475 permitidos.
+
+Nótese que en `degradado` y `sin respuesta` B vuelve a 65 ms: ahí el interruptor abre y la rescata. Esa diferencia entre estados es el hallazgo que se analiza abajo.
+
+---
+
 ## Análisis de los resultados obtenidos
 
 *1- Indique si la hipótesis de diseño pudo ser confirmada o no*
@@ -72,6 +82,8 @@ A ello se suman las amenazas declaradas en el [informe detallado](Informe-result
 **Datos crudos auditables:** [`results/raw/`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/feature/experimento-h01/experimentos/ha01/results/raw) — **56 corridas**, cada una con `api_metrics.txt`, `provider_metrics.txt`, `api_info.json` (configuración efectiva), `env.txt`, `fases.json` (cortes temporales), `sanidad.txt` (nueve verificaciones), `k6_summary.json` y `stats.csv`. Consolidado por fase en [`results/analysis/resultados_por_fase.csv`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/feature/experimento-h01/experimentos/ha01/results/analysis/resultados_por_fase.csv) — 224 filas, una por fase de cada corrida.
 
 **Series temporales completas:** [`results/prometheus/`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/feature/experimento-h01/experimentos/ha01/results/prometheus) — instantánea consistente de la base de Prometheus (20 MB comprimidos, raspado de 1 s) que cubre la campaña completa. Es lo que permite recalcular **cualquier** percentil por fase sin reproducir las corridas.
+
+**Evidencia visual:** seis figuras generadas por el pipeline de análisis acompañan al [informe detallado](Informe-resultados-HA-01) en sus secciones correspondientes — estrategia contra estado del proveedor, latencia por camino, sensibilidad a la tasa de acierto, latencia contra carga, el *trade-off* de frescura y la saturación del pool. Las once figuras de serie por corrida (`fig4_serie_*.png`), con el estado del interruptor superpuesto a la latencia segundo a segundo, están en [`results/analysis/figuras/`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/feature/experimento-h01/experimentos/ha01/results/analysis/figuras). Todas se regeneran con `graficas.py` desde el consolidado.
 
 **Informe detallado:** [Informe de resultados HA-01](Informe-resultados-HA-01) — resultados por brazo y estado, las cinco sensibilidades, dictamen por sub-hipótesis, amenazas a la validez y desviaciones declaradas respecto del diseño.
 

@@ -47,6 +47,10 @@ Porcentaje de cotizaciones por encima de 475 ms en la fase degradada (tráfico a
 
 ¹ Cumple la latencia por un camino que el propio diseño declara inaceptable. Ver §3.2.
 
+![Bloque 1 — estrategia contra estado del proveedor: p95 y p99 de la cotización en fase degradada, con los umbrales de 225 y 475 ms](images/ha01/fig1_brazo_x_estado.png)
+
+La figura hace visible de un vistazo el resultado central: **la barra verde (C) es plana en los cinco estados** mientras la azul (A) se dispara a 545 ms de p95 con el proveedor lento y la naranja (B) rompe el p99 en ese mismo estado con 490 ms. En `degradado` y `sin respuesta`, donde el interruptor abre, B vuelve a 65 ms — es el rescate por el interruptor que se analiza en §3.1.
+
 Con el proveedor **sano**, HD-01.1 se confirma: p95 de **A 174,1 ms · B 64,9 ms · C 64,9 ms** contra un umbral de 225 ms, replicado en la fase sana de todas las corridas (A entre 173,3 y 174,6 ms).
 
 ### 3.1 El interruptor y el desacople hacen cosas distintas
@@ -88,6 +92,12 @@ El criterio de refutación del Anexo B —*«se refuta la hipótesis si el brazo
 
 > **Conclusión.** La proporción con respaldo debe ser **medida de respuesta de primera clase** en `EC-LAT-09`, junto al percentil.
 
+![El trade-off cuantificado: proporción de cotizaciones resueltas con respaldo y edad p95 del dato con que se tarifica, por brazo y fase](images/ha01/fig6_frescura.png)
+
+Es el precio del brazo C, y lo que el diseño declaraba sin cuantificar. El panel izquierdo muestra que en la fase degradada A resuelve con respaldo el **59,5 %** y C el **18,2 %**; el derecho, que C tarifa con datos de **896 s de antigüedad** en el p95 mientras A no tiene dato antiguo porque sencillamente no tiene dato.
+
+> **Atención al leer estas cifras.** La figura promedia **los cinco estados del proveedor** del bloque 1, así que no coincide con la tabla de arriba, que es por estado. El 59,5 % de A es la media de 0 % (sano), 0 % (lento) y ~99 % (degradado, sin respuesta, caído). La tabla por estado es la que debe citarse en una conclusión; la figura sirve para ver la forma del intercambio.
+
 ---
 
 ## 4. Sensibilidad a la tasa de acierto de caché (punto de sensibilidad 3)
@@ -107,6 +117,8 @@ Con el proveedor lento:
 HD-01.4 queda por tanto **refutada** en su forma publicada. Redacción propuesta:
 
 > **HD-01.4** — Con el proveedor lento, el p99 de B cumple sólo con acierto ≥ 97 %. El p99 de C cumple con cualquier acierto; lo que depende del acierto es la **proporción resuelta con respaldo**.
+
+![HD-01.4 — sensibilidad a la tasa de acierto de caché: p99 y fracción sobre 475 ms en B y C](images/ha01/fig3_acierto.png)
 
 **Advertencia sobre la segunda cláusula.** Cuando el proveedor no responde dentro del presupuesto, la proporción con respaldo es ≈ 1 − acierto (3,7 % con 96 %, 9,2 % con 90 %, 49,2 % con 50 %). Exigir *«respaldo ≤ 5 %»* equivale a exigir *«acierto ≥ 95 %»*: es aritmética, no un resultado experimental. Lo que falta es el umbral de respaldo que actuaría considere aceptable; ese número fija directamente el acierto necesario.
 
@@ -144,6 +156,8 @@ Con los pools de claves normales hubo **0 coalescencias** en las ocho corridas d
 
 Sin coalescencia el pool se satura —101 invocaciones en vuelo sobre un pool de 40—; con coalescencia queda en 20, una por clave. **La latencia apenas cambia** (183 contra 184 ms).
 
+![HD-01.7 — saturación del pool del adaptador: invocaciones en vuelo con y sin coalescencia, contra el tamaño del pool](images/ha01/fig7_pool.png)
+
 > La coalescencia se justifica por **protección de recursos**, no por latencia. HD-01.7 se confirma en su parte de saturación del pool y se matiza en su parte de percentil.
 
 ---
@@ -159,6 +173,8 @@ El diseño declaraba la tasa de llegada como variable independiente sin llegar a
 | 100 sol/s | 65 ms | 138–149 ms |
 | 200 sol/s | 65 ms | 138–149 ms |
 
+![Bloque 4 — latencia contra carga: p95 y p99 en los cuatro escalones de llegada](images/ha01/fig5_carga.png)
+
 **La latencia es plana de 20 a 200 sol/s**, en B y en C. Multiplicar la carga por diez no mueve el percentil. `EC-LAT-02` (horario pico) se cumple.
 
 ---
@@ -172,6 +188,8 @@ Al restaurar el proveedor:
 - El pico de invocaciones al proveedor **no supera la línea base**: 8,4 contra 10,3/s, y 16,7 contra 16,6/s en la celda de estampida (criterio: ≤ 3×).
 
 No se produce estampida de repoblado. HD-01.8 se acepta.
+
+La dinámica segundo a segundo de cada corrida —estado del interruptor superpuesto a la latencia, invocaciones al proveedor y proporción con respaldo a lo largo de las tres fases— está en las **once figuras de serie** `fig4_serie_*.png` del repositorio, una por celda del bloque 3. No se reproducen aquí por volumen: [`results/analysis/figuras/`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/feature/experimento-h01/experimentos/ha01/results/analysis/figuras).
 
 ---
 
@@ -220,6 +238,8 @@ El Anexo G del diseño estimaba el reparto del presupuesto de 225 ms por camino.
 | Frío (fallo, proveedor sano) | 210 ms | **164,8 – 168,9 ms** | −21 % |
 | Degradado, **interruptor abierto** | 110 ms | **64,3 ms** | −42 % |
 | Degradado, **interruptor cerrado** | *no previsto* | **189,3 ms** | — |
+
+![HD-01.3 — latencia por camino de resolución del perfil: caché, camino frío y respaldo, por estado del proveedor](images/ha01/fig2_camino.png)
 
 Tres correcciones al Anexo G:
 
