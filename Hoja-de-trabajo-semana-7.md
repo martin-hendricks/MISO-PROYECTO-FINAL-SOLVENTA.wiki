@@ -12,19 +12,22 @@
 
 ## Índice
 
-1. [Versión final del prototipo](#1-versión-final-del-prototipo)
-   - [1.1 Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad](#11-versión-web-que-incluye-navegación-a-la-funcionalidad-definida-y-condiciones-de-usabilidad)
-   - [1.2 Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad](#12-versión-móvil-que-incluye-navegación-sobre-la-funcionalidad-definida-y-condiciones-de-usabilidad)
-2. [Resultados finales de experimentación](#2-resultados-finales-de-experimentación)
-   - [2.1 Evidencias de la experimentación](#21-evidencias-de-la-experimentación)
-   - [2.2 Análisis de resultados: ¿se cumplieron las hipótesis de diseño?](#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño)
-3. [Documento de arquitectura ajustado](#3-documento-de-arquitectura-ajustado)
-   - [3.1 Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación](#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
-4. [Versión inicial del plan de trabajo Proyecto Final 2](#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
-   - [4.1 Plan de trabajo para los sprints 1, 2 y 3](#41-plan-de-trabajo-para-los-sprints-1-2-y-3)
-   - [4.2 Detalle de historias de usuario refinadas para el Sprint 1](#42-detalle-de-historias-de-usuario-refinadas-para-el-sprint-1)
-5. [Plan de trabajo y tablero](#5-plan-de-trabajo-y-tablero)
-6. [Video con evidencias](#6-video-con-evidencias)
+- [Hoja de trabajo semana 7](#hoja-de-trabajo-semana-7)
+  - [Índice](#índice)
+  - [1. Versión final del prototipo](#1-versión-final-del-prototipo)
+    - [1.1 Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad](#11-versión-web-que-incluye-navegación-a-la-funcionalidad-definida-y-condiciones-de-usabilidad)
+    - [1.2 Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad](#12-versión-móvil-que-incluye-navegación-sobre-la-funcionalidad-definida-y-condiciones-de-usabilidad)
+  - [2. Resultados finales de experimentación](#2-resultados-finales-de-experimentación)
+    - [2.1 Evidencias de la experimentación](#21-evidencias-de-la-experimentación)
+    - [2.2 Análisis de resultados: ¿se cumplieron las hipótesis de diseño?](#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño)
+  - [3. Documento de arquitectura ajustado](#3-documento-de-arquitectura-ajustado)
+    - [3.1 Modelos de arquitectura y diseño ajustados conforme a los resultados de experimentación](#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
+  - [4. Versión inicial del plan de trabajo Proyecto Final 2](#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
+    - [4.1 Plan de trabajo para los sprints 1, 2 y 3](#41-plan-de-trabajo-para-los-sprints-1-2-y-3)
+      - [Carga comprometida por sprint](#carga-comprometida-por-sprint)
+    - [4.2 Detalle de historias de usuario refinadas para el Sprint 1](#42-detalle-de-historias-de-usuario-refinadas-para-el-sprint-1)
+  - [5. Plan de trabajo y tablero](#5-plan-de-trabajo-y-tablero)
+  - [6. Video con evidencias](#6-video-con-evidencias)
 
 ---
 
@@ -183,11 +186,6 @@ En la [semana 6](Hoja-de-trabajo-semana-6#31-modelos-de-arquitectura-y-diseño-a
 | [Diseño de experimento HA-01](Diseno-experimento-HA-01) · Anexo G | Se rehace el reparto interno del brazo C con los valores medidos: el Anexo predecía 110 ms para el camino degradado y 210 ms para el frío; **el camino frío cuesta ~160 ms** y el degradado depende de si el interruptor abrió. |
 | [Diseño de experimento HA-01](Diseno-experimento-HA-01) · Anexo B | Se unifican los estados del proveedor con el Anexo A y se declara el umbral de respaldo como segunda medida de respuesta de `EC-LAT-09`. |
 
-**Brechas abiertas declaradas.** Tres asuntos que la experimentación deja identificados y que **no se cierran con más corridas**:
-
-1. **El umbral de respaldo aceptable.** El experimento mide la proporción; cuánto es admisible lo decide actuaría. Sin ese número, el brazo C gana por definición y el criterio de refutación del Anexo B es inaplicable. Nótese además que cuando el proveedor no responde dentro del presupuesto, la proporción con respaldo es ≈ 1 − acierto: exigir «respaldo ≤ 5 %» equivale a exigir «acierto ≥ 95 %» — es aritmética, no un resultado experimental.
-2. **La volumetría de negocio que ancla `EC-LAT-11`.** Para que el dictamen de HA-08 («A cumple en estas condiciones») sea falsable hace falta cifrar siniestros activos × consultas por siniestro/día × factor de pico, dato que hoy no existe en el escenario de calidad.
-3. **La nomenclatura de tácticas** según el material del curso, y el identificador de HA-01 en Jira, que `Estrategia-de-pruebas.md` asocia hoy a HA-07.
 
 ---
 
