@@ -176,8 +176,8 @@
 - [Modelos y diseño ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
 
 ### 4. Versión inicial del plan de trabajo PF2
-- [Plan de trabajo · sprints 1, 2 y 3](Plan-de-trabajo-PF2-Solventa)
-- [HU refinadas para el Sprint 1](HU-pendientes-refinamiento-PF2)
+- [Plan de trabajo · sprints 1, 2 y 3](Hoja-de-trabajo-semana-7#41-plan-de-trabajo-para-los-sprints-1-2-y-3)
+- [HU refinadas para el Sprint 1](Hoja-de-trabajo-semana-7#42-detalle-de-historias-de-usuario-refinadas-para-el-sprint-1)
 
 ### 5. Plan de trabajo y tablero
 - [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
@@ -194,5 +194,4 @@
 - [📋 Backlog Jira](Backlog-Jira)
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
 - [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
-- [🗓 Plan de trabajo · Proyecto Final 2](Plan-de-trabajo-PF2-Solventa)
-- [📝 HU pendientes de refinamiento · PF2](HU-pendientes-refinamiento-PF2)
+- [🗓 Plan de trabajo · Proyecto Final 2](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
