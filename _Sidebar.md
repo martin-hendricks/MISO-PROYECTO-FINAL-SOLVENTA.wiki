@@ -169,8 +169,8 @@
 ### 2. Resultados finales de experimentación
 - [Evidencias de la experimentación](Hoja-de-trabajo-semana-7#21-evidencias-de-la-experimentación)
 - [Análisis: ¿se cumplieron las hipótesis de diseño?](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño)
-- [Informe experimento HA-08](Informe-experimento-HA-08)
-- [Informe experimento HA-01](Informe-experimento-HA-01)
+- [Informe experimento HA-08](Informe-experimento-HA-08) · [detallado](Informe-resultados-HA-08-v2)
+- [Informe experimento HA-01](Informe-experimento-HA-01) · [detallado](Informe-resultados-HA-01)
 
 ### 3. Documento de arquitectura ajustado
 - [Modelos y diseño ajustados conforme a los resultados de experimentación](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación)
