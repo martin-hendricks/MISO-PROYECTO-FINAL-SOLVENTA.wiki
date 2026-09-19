@@ -16,7 +16,7 @@ Resumen ejecutivo y formato guiado en el [Informe del experimento HA-01](Informe
 
 El brazo **C** (caché con actualización oportunista y valor de respaldo) cumple el ASR en los **seis** estados del proveedor con un p99 acotado entre 178 y 190 ms, independiente de la tasa de acierto de caché. Los brazos A y B fallan en al menos un estado. La hipótesis HD-01 **se confirma**.
 
-El experimento aporta además una corrección que el diseño no anticipaba: **el interruptor de circuito y el desacople protegen frente a fallos distintos**, y confundirlos lleva a atribuir al desacople un mérito que en algunos estados es del interruptor, y viceversa.
+El experimento aporta además una corrección que el diseño no anticipaba: **el circuit breaker y el desacople protegen frente a fallos distintos**, y confundirlos lleva a atribuir al desacople un mérito que en algunos estados es del interruptor, y viceversa.
 
 Dos sub-hipótesis quedan refutadas en su forma publicada (HD-01.3 y HD-01.4) y dos requirieron un cambio de emplazamiento para poder decidir algo (HD-01.5 y HD-01.6).
 
