@@ -169,10 +169,6 @@ En la [semana 6](Hoja-de-trabajo-semana-6#31-modelos-de-arquitectura-y-diseño-a
 
 **Ninguna vista cambia: no se añade, quita ni mueve un solo componente, conector, nodo ni entidad.** Los modelos publicados se confirman tal como están y los ajustes se concentran íntegramente en el **diseño detallado** —parametrización de tácticas, razonamiento y redacción de escenarios—, que es donde la evidencia del experimento tiene efecto.
 
-![Modelo de componentes — Solventa](files/componentes_semana5.svg)
-
-**El brazo C validado es exactamente este modelo.** El montaje de HA-01 no introdujo ningún componente: `:MsCotización`, `:CacheOF`, `:AdaptadorOF` y `:MotorRaiting` son los `«component»` ya publicados. [Modelo vigente](Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes); aquí se reproduce para poder seguir el razonamiento sin salir de la página.
-
 > **Alcance de lo validado.** HA-01 ejercitó el **camino de cotización** (`:MsCotización` → `:CacheOF` → `:AdaptadorOF`). El **camino de perfilamiento** —el *fan-out* de `:MsPerfilamiento` hacia `:AdaptadorOF` **y** `:AdaptadorOD`, visible en el diagrama— comparte ese mismo adaptador y **no se ejercitó**.
 
 **Ajustes por vista y modelo**
