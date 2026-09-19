@@ -98,8 +98,6 @@ Los **dos experimentos de arquitectura quedan ejecutados y cerrados**. En la sem
 
 **Trazabilidad de la evidencia cruda.** En ambos experimentos cada cifra citada es recalculable sin reproducir las corridas: los datos crudos por corrida están versionados en el repositorio de código (métricas finales, configuración efectiva, verificaciones de sanidad, resumen de k6 y series temporales segundo a segundo), junto con el consolidado en CSV y las figuras del informe. En HA-01 se versiona además una **instantánea completa de la base de Prometheus** (raspado de 1 s, 20 MB comprimidos) que cubre toda la campaña, de modo que cualquier percentil puede recalcularse **por fase** sin volver a correr nada.
 
-> [!NOTE]
-> Los enlaces de HA-01 apuntan a la rama **`feature/experimento-h01`**, no a `main`: la carpeta `experimentos/ha01` sólo existe en esa rama mientras se resuelve su integración, porque `main` mantiene otra estructura de directorios (`experiments/ha-01-cotizacion-openfinance`, con la implementación previa a la campaña). Los enlaces a esa rama son estables; los mismos enlaces contra `main` devuelven 404.
 
 ### 2.2 Análisis de resultados: ¿se cumplieron las hipótesis de diseño?
 
@@ -168,10 +166,6 @@ En la [semana 6](Hoja-de-trabajo-semana-6#31-modelos-de-arquitectura-y-diseño-a
 **Con HA-01 cerrado la situación es distinta.** Su evidencia no contradice la topología publicada —el montaje no introdujo componentes nuevos: cada pieza corresponde a un `«component»` o `«datastore»` ya publicado—, pero **sí obliga a corregir el razonamiento, el modelo de fallas, la redacción de dos escenarios de calidad y la parametrización de tres tácticas**.
 
 **Ninguna vista cambia: no se añade, quita ni mueve un solo componente, conector, nodo ni entidad.** Los modelos publicados se confirman tal como están y los ajustes se concentran íntegramente en el **diseño detallado** —parametrización de tácticas, razonamiento y redacción de escenarios—, que es donde la evidencia del experimento tiene efecto.
-
-![Modelo de componentes — Solventa](files/componentes_semana5.svg)
-
-**El brazo C validado es exactamente este modelo.** El montaje de HA-01 no introdujo ningún componente: `:MsCotización`, `:CacheOF`, `:AdaptadorOF` y `:MotorRaiting` son los `«component»` ya publicados. [Modelo vigente](Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes); aquí se reproduce para poder seguir el razonamiento sin salir de la página.
 
 > **Alcance de lo validado.** HA-01 ejercitó el **camino de cotización** (`:MsCotización` → `:CacheOF` → `:AdaptadorOF`). El **camino de perfilamiento** —el *fan-out* de `:MsPerfilamiento` hacia `:AdaptadorOF` **y** `:AdaptadorOD`, visible en el diagrama— comparte ese mismo adaptador y **no se ejercitó**.
 
