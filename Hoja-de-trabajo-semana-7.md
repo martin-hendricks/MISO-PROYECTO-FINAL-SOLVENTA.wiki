@@ -98,8 +98,6 @@ Los **dos experimentos de arquitectura quedan ejecutados y cerrados**. En la sem
 
 **Trazabilidad de la evidencia cruda.** En ambos experimentos cada cifra citada es recalculable sin reproducir las corridas: los datos crudos por corrida están versionados en el repositorio de código (métricas finales, configuración efectiva, verificaciones de sanidad, resumen de k6 y series temporales segundo a segundo), junto con el consolidado en CSV y las figuras del informe. En HA-01 se versiona además una **instantánea completa de la base de Prometheus** (raspado de 1 s, 20 MB comprimidos) que cubre toda la campaña, de modo que cualquier percentil puede recalcularse **por fase** sin volver a correr nada.
 
-> [!NOTE]
-> Los enlaces de HA-01 apuntan a la rama **`feature/experimento-h01`**, no a `main`: la carpeta `experimentos/ha01` sólo existe en esa rama mientras se resuelve su integración, porque `main` mantiene otra estructura de directorios (`experiments/ha-01-cotizacion-openfinance`, con la implementación previa a la campaña). Los enlaces a esa rama son estables; los mismos enlaces contra `main` devuelven 404.
 
 ### 2.2 Análisis de resultados: ¿se cumplieron las hipótesis de diseño?
 
