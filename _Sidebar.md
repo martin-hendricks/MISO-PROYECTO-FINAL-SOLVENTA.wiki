@@ -165,6 +165,8 @@
 - [Versión web · navegación y condiciones de usabilidad](Hoja-de-trabajo-semana-7#11-versión-web-que-incluye-navegación-a-la-funcionalidad-definida-y-condiciones-de-usabilidad)
 - [Versión móvil · navegación y condiciones de usabilidad](Hoja-de-trabajo-semana-7#12-versión-móvil-que-incluye-navegación-sobre-la-funcionalidad-definida-y-condiciones-de-usabilidad)
 - [Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+- [Arquitectura de información · Cliente L1](Arquitectura-de-informacion-cliente-L1)
+- [Resultado de validación usabilidad de usuario](Resultado-de-validacion-usabilidad-de-usuario)
 
 ### 2. Resultados finales de experimentación
 - [Evidencias de la experimentación](Hoja-de-trabajo-semana-7#21-evidencias-de-la-experimentación)
