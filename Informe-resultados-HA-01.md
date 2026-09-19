@@ -188,7 +188,9 @@ Medido **por fase** sobre la latencia del adaptador, agregado por estado del pro
 | **lento** | 5 | 490,3 – 495,6 ms | 99,1 – 100,0 % | ❌ |
 | intermitente | 8 | 947,9 – 952,0 ms | 31,1 – 34,2 % | ❌ |
 | sin respuesta | 3 | 981,7 – 983,8 ms | 81,8 – 93,2 % | ❌ |
-| degradado | 3 | 982,3 – 984,5 ms | 85,0 – 96,9 % | ❌ |
+| degradado ¹ | 3 | 982,3 – 984,5 ms | 85,0 – 96,9 % | ❌ |
+
+¹ **Muestra pequeña en B y C.** En la celda `degradado` el adaptador registra sólo **25 llamadas en B y 32 en C**, frente a 650 en A: al abrir el interruptor a los ~7 s, el resto de las invocaciones se corta sin llegar a cronometrarse. Ese p95 no debe citarse aislado. El incumplimiento **no depende de esa celda**: se sostiene sobre `lento`, con 452 llamadas y el 99,78 % fuera de presupuesto.
 
 Dos lecturas importan:
 
@@ -203,6 +205,28 @@ Dos lecturas importan:
 ### 9.2 `EC-LAT-08` (timeout duro de 700 ms) ✅
 
 Verificado en el adaptador y en los p95 por camino (~700–795 ms en los estados donde el proveedor no responde).
+
+### 9.3 Reparto interno del brazo C — el Anexo G rehecho con valores medidos
+
+El Anexo G del diseño estimaba el reparto del presupuesto de 225 ms por camino. Contrastado con lo medido (p95 por `origen` en el brazo C, bloque 1):
+
+| Camino | Anexo G (predicho) | Medido | Diferencia |
+| --- | ---: | ---: | --- |
+| Caliente (acierto de caché) | 110 ms | **64,2 – 64,3 ms** | −42 % |
+| Frío (fallo, proveedor sano) | 210 ms | **164,8 – 168,9 ms** | −21 % |
+| Degradado, **interruptor abierto** | 110 ms | **64,3 ms** | −42 % |
+| Degradado, **interruptor cerrado** | *no previsto* | **189,3 ms** | — |
+
+Tres correcciones al Anexo G:
+
+1. **Las tres estimaciones eran pesimistas.** Los tres caminos previstos cuestan menos de lo presupuestado, lo que amplía el margen real del brazo C.
+2. **Falta una fila.** El Anexo G modelaba el camino degradado **sólo con el interruptor abierto**. El caso que de verdad decide —proveedor **lento**, donde el interruptor nunca abre y la petición espera el presupuesto íntegro antes de resolver con respaldo— cuesta **189,3 ms** y no estaba contemplado. Es exactamente el caso que refuta HD-01.3: el camino degradado (189,3 ms) resulta **más lento** que el camino frío con proveedor sano (164,8 ms).
+3. **El camino frío no consume el 93 % del presupuesto, sino el 73 %** (164,8 sobre 225 ms). Sigue siendo el camino dominante y la justificación del punto de sensibilidad 3 se mantiene, pero el margen es mayor de lo que el diseño suponía.
+
+> **Advertencia del propio Anexo G que sigue vigente.** Los 25 ms de presupuesto de borde son *«una estimación, no una medición»*. Como el brazo C queda en 64–190 ms según el camino —holgadamente por debajo de los 225 ms— la advertencia no compromete el dictamen: no estamos en la franja de 225 a 250 ms donde habría que medir el gateway antes de comprometerse.
+
+> [!NOTE]
+> El **Anexo G no está publicado en la wiki**: la página [Diseño de experimento HA-01](Diseno-experimento-HA-01) lo referencia cuatro veces pero no lo contiene. La versión completa del diseño, con el anexo, existe como documento aparte. Conviene incorporarlo a la wiki con esta tabla ya corregida.
 
 ---
 
@@ -260,8 +284,8 @@ Se documentan porque varios habrían invalidado la medición de haber pasado ina
 
 1. **El umbral de respaldo aceptable.** El experimento mide la proporción; cuánto es admisible lo decide actuaría. **Sin ese número el criterio de refutación del Anexo B es inaplicable y C gana por definición.** Es la brecha más importante y no se cierra con más corridas.
 2. **Trazabilidad en Jira.** `Estrategia-de-pruebas.md` asocia `EC-LAT-09` a **HA-07** y el diseño lo asocia a **HA-01**.
-3. **Incoherencias del diseño.** El Anexo B dice «los cuatro estados» cuando el modelo define cinco (hoy seis con `intermitente`); el Anexo F lista «HD-01.1 a HD-01.7» habiendo ocho sub-hipótesis.
-4. **El Anexo G debe rehacerse.** Predecía 110 ms para el camino degradado y 210 ms para el frío; lo medido es ~160 ms el frío y un degradado que depende del interruptor.
+3. **Publicar el Anexo G en la wiki.** La página del diseño lo referencia cuatro veces sin contenerlo. La tabla ya corregida con valores medidos está en §9.3 de este informe.
+4. **Conteo de estados en el diseño.** El modelo de fallas define cinco estados y hoy son **seis** con `intermitente`; conviene declararlo explícitamente en el Anexo A y señalar cuál materializa el estímulo de `EC-LAT-09` — es **`lento`**, no `degradado`.
 
 ---
 
