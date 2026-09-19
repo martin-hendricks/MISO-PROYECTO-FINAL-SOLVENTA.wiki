@@ -24,28 +24,32 @@ Leyenda: ✅ tiene · ❌ falta · ⚠️ incompleto (p. ej. un solo escenario) 
 
 | Grupo | HU | Qué hacer |
 | --- | ---: | --- |
-| **A. Pantallas web de asesor / operador sin diseño** | 8 | Diseñar frame (wireframe), subir imagen y Figma, escribir navegación, aceptación, 2º escenario y Fuera |
+| ~~**A. Pantallas web de asesor / operador sin diseño**~~ | ~~8~~ | ✅ **Cerrado.** Frames diseñados, imágenes y Figma enlazados, navegación, aceptación, 2º escenario y Fuera escritos en Jira |
 | **B. Historias técnicas (harness / E2E)** | 3 | Escribir criterios de aceptación y Gherkin (no llevan Figma) |
 | **C. Pantallas móviles/web con Figma pero incompletas** | 14 | Agregar navegación, criterios de aceptación, 2º escenario, Fuera y ajustar al alcance negociado del plan v2 |
-| **Ya refinada** | 1 | HU-90 (SOLV-215) |
-| **Total pendientes** | **25** | |
+| **Ya refinadas** | 9 | HU-90 (SOLV-215) + las 8 del grupo A |
+| **Total pendientes** | **17** | Grupos B y C |
 
 ---
 
-## A. Pantallas web sin diseño en Figma — prioridad alta
+## A. Pantallas web de asesor / operador — ✅ cerrado
 
-No existe frame en Figma (Lucid: *Falta UI*). Bloquean S2 y S3 si no se diseñan en el refinamiento previo.
+~~No existe frame en Figma (Lucid: *Falta UI*). Bloquean S2 y S3 si no se diseñan en el refinamiento previo.~~
 
-| Sprint | Jira | HU | Nombre | Canal | Figma | Imagen | Navegación | Aceptación | Gherkin | Paridad / Fuera | Qué falta |
+**Resuelto.** Las 8 pantallas se diseñaron en la página **Back-office · Asesor / Operador** del archivo web, cada una con su camino feliz y su estado alterno (el 2º escenario que faltaba). Las descripciones de Jira ya traen las 7 piezas: Figma, imagen, navegación, aceptación, dos escenarios Gherkin, y paridad / fuera.
+
+Detalle del diseño: [Prototipo web/móvil · sección 6](Prototipo-web-movil#6-prototipo-back-office--asesor--operador) · [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+
+| Sprint | Jira | HU | Nombre | Canal | Figma | Imagen | Navegación | Aceptación | Gherkin | Paridad / Fuera | Pantalla · estado alterno |
 | :---: | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| **S2** | [SOLV-101](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-101) | HU-8 | Shell UI Web (asesor) | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño del shell asesor, destinos, aceptación, escenario de rol sin permiso |
-| **S2** | [SOLV-103](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-103) | HU-10 | UI web cotización (asesor) | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño formulario + oferta, aceptación, escenario de entrada inválida |
-| **S3** | [SOLV-112](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-112) | HU-19 | UI web suscripción y emisión (asesor) | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño de estados de emisión, aceptación, escenario de rechazo |
-| **S3** | [SOLV-119](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-119) | HU-26 | Ver aviso en back-office | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño de cola + detalle del caso, aceptación, escenario cola vacía/aviso inexistente |
-| **S3** | [SOLV-120](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-120) | HU-27 | Aprobar o rechazar aviso | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño de acción + motivo, aceptación, escenario de rechazo sin motivo |
-| **S3** | [SOLV-122](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-122) | HU-29 | Pagar siniestro de bajo monto (stub) | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño de confirmación de pago, aceptación, escenario de reintento idempotente |
-| **S3** | [SOLV-152](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-152) | HU-59 | Renovar póliza (operador) | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño de acción renovar, aceptación, escenario póliza no vigente |
-| **S3** | [SOLV-154](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-154) | HU-61 | Cancelar póliza (operador) | web | ❌ | ❌ | ❌ | ❌ | ⚠️ 1 esc. | ❌ | Diseño de confirmación de cancelación, aceptación, escenario póliza ya cancelada |
+| **S2** | [SOLV-101](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-101) | HU-8 | Shell UI Web (asesor) | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `shell-asesor` · rol sin permiso |
+| **S2** | [SOLV-103](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-103) | HU-10 | UI web cotización (asesor) | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `asesor-cotizacion` · entrada inválida |
+| **S3** | [SOLV-112](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-112) | HU-19 | UI web suscripción y emisión (asesor) | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `asesor-emision` · suscripción rechazada |
+| **S3** | [SOLV-119](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-119) | HU-26 | Ver aviso en back-office | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `bo-cola-avisos` · cola vacía |
+| **S3** | [SOLV-120](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-120) | HU-27 | Aprobar o rechazar aviso | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `bo-aviso-decision` · rechazo sin motivo |
+| **S3** | [SOLV-122](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-122) | HU-29 | Pagar siniestro de bajo monto (stub) | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `bo-pago-parametrico` · reintento idempotente |
+| **S3** | [SOLV-152](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-152) | HU-59 | Renovar póliza (operador) | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `bo-renovar-poliza` · póliza no vigente |
+| **S3** | [SOLV-154](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-154) | HU-61 | Cancelar póliza (operador) | web | ✅ | ✅ | ✅ | ✅ | ✅ 2 esc. | ✅ | `bo-cancelar-poliza` · póliza ya cancelada |
 
 ---
 
@@ -84,7 +88,7 @@ Ya tienen Figma, imagen y Gherkin. Les falta la parte escrita y, en varias, **al
 
 ---
 
-## Ya refinada (referencia)
+## Ya refinada (modelo de referencia)
 
 | Sprint | Jira | HU | Nombre | Canal | Figma | Imagen | Navegación | Aceptación | Gherkin | Paridad / Fuera |
 | :---: | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
