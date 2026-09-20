@@ -5,11 +5,11 @@
 1. [Design system](#design-system)
 2. [Prototipo web](#2-prototipo-web)
 3. [Prototipo móvil](#3-prototipo-móvil)
-4. [Usabilidad · accesibilidad, localización e i18n](#4-usabilidad--accesibilidad-localización-e-i18n)
+4. [Usabilidad · accesibilidad, localización e i18n](#4-usabilidad--accesibilidad-localización-e-i18n) — [Play web S7](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [Play móvil S7](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
 5. [Recorridos críticos cubiertos](#5-recorridos-críticos-cubiertos)
 6. [Prototipo back-office · Asesor / Operador](#6-prototipo-back-office--asesor--operador)
 
-**Para el evaluador (semana 7):** abrir estas páginas y estos Play, no `Screens` de S6.
+**Nota (semana 7):** abrir estas páginas y estos Play, no `Screens` de S6.
 
 | Superficie | Figma Design | Figma Play |
 | --- | --- | --- |
@@ -142,7 +142,9 @@ Docs de tokens: [Style Tile](#android) y [Component Gallery](#android) (exportac
 
 ## 4. Usabilidad · accesibilidad, localización e i18n
 
-Rúbrica S6.2.3 (10 puntos). El prototipo **especifica** las condiciones; la validación en código (axe / TalkBack) queda para el canal implementado.
+**Versión final (S7):** [Abrir y recorrer el prototipo web](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [Abrir y recorrer el prototipo móvil](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) · [Design web S7](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) · [Design Android S7](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810)
+
+Rúbrica S6.2.3 (10 puntos), inspeccionada sobre **S7**. El prototipo **especifica** las condiciones; la validación en código (axe / TalkBack) queda para el canal implementado.
 
 ### Accesibilidad
 
@@ -153,7 +155,7 @@ Rúbrica S6.2.3 (10 puntos). El prototipo **especifica** las condiciones; la val
 
 Pares Light/Dark del DS (fill `primary` → texto `on-primary`; nunca texto primary sobre fill primary). Hotspots nombrados como los pronuncia el lector (`Continuar`, `Volver`). Locale seleccionado = borde + check + texto, no solo color.
 
-Tableros: [Web · Prototype a11y](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=60-2) · [Android · Prototype a11y](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=126-2).
+Inspección sobre **S7** (no el tablero S6): [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) · [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810). Tokens del DS: [Web a11y `60:2`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=60-2) · [Android a11y `126:2`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=126-2).
 
 Inspección WCAG 2.2 A–AA sobre las páginas Figma S7 (contraste de tokens, hit targets, estado no solo por color) y matriz de las 10 heurísticas de Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente). `axe-core` y TalkBack quedan para el canal en código (PF2): un prototipo Figma no tiene DOM.
 
@@ -186,6 +188,8 @@ Seleccionado = borde primary + check + texto (no solo color). Tocar México camb
 | --- | --- | --- |
 | Web | Dirección escrita siempre. Geolocalización **opcional** del navegador al adjuntar archivo. | El aviso se envía sin geoetiqueta. |
 | Android | Permiso nativo **JIT** (just-in-time) al geoetiquetar la foto (HU-24, PDF §5.2): el SO pregunta entonces, no antes. No hay rastreo en segundo plano. | `evidencia-geo-denegada`: misma ruta, UI distinta. |
+
+**Web (S7)** — [Abrir prototipo · evidencia](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-779&starting-point-node-id=174-779&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · **Android (S7)** — [Abrir prototipo · ubicación JIT](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
 
 ---
 

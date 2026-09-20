@@ -33,9 +33,11 @@
 
 ## 1. Versión final del prototipo
 
-El prototipo navegable en Figma se cierra en esta semana. Frente al avance de la [semana 6](Hoja-de-trabajo-semana-6#2-avances-del-prototipo-versión-webmóvil), la versión final incorpora el **back-office de asesor y operador** —las 8 pantallas que en el avance figuraban como *Falta UI* y que bloqueaban los sprints 2 y 3 del PF2— y deja las condiciones de usabilidad especificadas en ambos canales.
+El prototipo navegable en Figma se cierra en esta semana. La versión final del **cliente** es **Screens · S7 validación** (web y Android). `Screens` de S6 no se toca. Frente al avance de la [semana 6](Hoja-de-trabajo-semana-6#2-avances-del-prototipo-versión-webmóvil), S7 incorpora el contexto de ramo y estado de la validación del 18 sep, y el archivo web suma el **back-office de asesor y operador**.
 
 > **Página completa del entregable:** [Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+
+**Versión final (S7):** [Abrir y recorrer el prototipo web](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [Abrir y recorrer el prototipo móvil](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) · [Design web S7](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) · [Design Android S7](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810)
 
 | Alcance del prototipo final | Cliente web | Cliente móvil | Back-office |
 | --- | :---: | :---: | :---: |
@@ -50,8 +52,10 @@ El prototipo navegable en Figma se cierra en esta semana. Frente al avance de la
 
 **Navegación a la funcionalidad definida**
 
-- [**Abrir y recorrer el prototipo web**](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) — inicia en Login (1440 px), clickeable de punta a punta, sin cuenta de Figma ni instalación.
+- [**Abrir y recorrer el prototipo web**](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) — **S7**, inicia en Login (1440). Clickeable de punta a punta, sin cuenta de Figma.
+- [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) — archivo de diseño de la versión final.
 - [Detalle del prototipo web · pantallas y navegación](Prototipo-web-movil#2-prototipo-web) — recorridos, TopNav y trazabilidad pantalla ↔ HU.
+- [**Abrir y recorrer el back-office**](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) — inicia en Login del asesor.
 - [Back-office · Asesor / Operador](Prototipo-web-movil#6-prototipo-back-office--asesor--operador) — cierra las 8 HU del grupo A pendientes de diseño.
 - [Recorridos críticos cubiertos](Prototipo-web-movil#5-recorridos-críticos-cubiertos) — paridad con los seis recorridos del enunciado §5.1.
 
@@ -59,27 +63,28 @@ El prototipo navegable en Figma se cierra en esta semana. Frente al avance de la
 
 | Condición | Cómo se resuelve en el canal web | Evidencia |
 | --- | --- | --- |
-| **Accesibilidad** | Pares Light/Dark del design system con contraste garantizado (fill `primary` → texto `on-primary`); *hotspots* nombrados como los pronuncia el lector de pantalla (`Continuar`, `Volver`); orden de tabulación derivado del orden de capas; el estado seleccionado se marca con **borde + check + texto**, nunca solo con color. Verificable con *Adapt content for screen readers* y VoiceOver / NVDA / JAWS. | [Tablero Web · Prototype a11y](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=60-2) · [§4](Prototipo-web-movil#accesibilidad) |
-| **Internacionalización** | Locales `es-CO`, `es-MX`, `es-CL` y `es-PE`. Selección en el primer arranque (`idioma-region`) y luego desde Perfil. El **núcleo solo entrega prima y código de moneda**; el formateo de monto y fecha es responsabilidad del canal. | [§4 · i18n](Prototipo-web-movil#internacionalización-y-localización) |
-| **Localización** | Mismo monto con distinto formato según locale: es-CO `$48.900 COP` · `07/09/2026` frente a es-MX `$1,234.56 MXN` · `09/07/2026`. | Capturas comparadas en [§4](Prototipo-web-movil#internacionalización-y-localización) |
-| **Ubicación geográfica** | Dirección escrita siempre disponible; geolocalización del navegador **opcional** al adjuntar archivo. Si el usuario la niega, el aviso se envía sin geoetiqueta. | [§4 · Ubicación](Prototipo-web-movil#ubicación-localización-geográfica) |
+| **Accesibilidad** | Pares Light/Dark del design system con contraste garantizado (fill `primary` → texto `on-primary`); *hotspots* nombrados como los pronuncia el lector de pantalla (`Continuar`, `Volver`); orden de tabulación derivado del orden de capas; el estado seleccionado se marca con **borde + check + texto**, nunca solo con color. Verificable con *Adapt content for screen readers* y VoiceOver / NVDA / JAWS. | [S7 web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) · [§4](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n) · [Cumplimiento Axe y Nielsen · cliente](Cumplimiento-axe-nielsen-prototipo-cliente) |
+| **Internacionalización** | Locales `es-CO`, `es-MX`, `es-CL` y `es-PE`. Selección en el primer arranque (`idioma-region`) y luego desde Perfil. El **núcleo solo entrega prima y código de moneda**; el formateo de monto y fecha es responsabilidad del canal. | [Play S7 · i18n](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-404&starting-point-node-id=174-404&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [§4 · i18n](Prototipo-web-movil#internacionalización-y-localización) |
+| **Localización** | Mismo monto con distinto formato según locale: es-CO `$48.900 COP` · `07/09/2026` frente a es-MX `$1,234.56 MXN` · `09/07/2026`. | [§4](Prototipo-web-movil#internacionalización-y-localización) |
+| **Ubicación geográfica** | Dirección escrita siempre disponible; geolocalización del navegador **opcional** al adjuntar archivo. Si el usuario la niega, el aviso se envía sin geoetiqueta. | [Play S7 · evidencia](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-779&starting-point-node-id=174-779&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [§4 · Ubicación](Prototipo-web-movil#ubicación-localización-geográfica) |
 | **Responsividad** | Cuatro *breakpoints* diseñados como frames independientes: **390** (teléfono), **768** (tablet), **1024** y **1440** (escritorio), con cambio de gutters, columnas y TopNav ↔ hamburguesa. | [Design system · Web](Prototipo-web-movil#web) |
 
 ### 1.2 Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad
 
 **Navegación sobre la funcionalidad definida**
 
-- [**Abrir y recorrer el prototipo móvil**](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) — canvas 390, navegación con BottomNav y *sheets*.
+- [**Abrir y recorrer el prototipo móvil**](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) — **S7**, inicia en Splash (390). BottomNav y *sheets*.
+- [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) — archivo de diseño de la versión final.
 - [Detalle del prototipo móvil · pantallas y navegación](Prototipo-web-movil#3-prototipo-móvil) — recorridos y trazabilidad pantalla ↔ HU.
 
 **Condiciones de usabilidad**
 
 | Condición | Cómo se resuelve en el canal móvil | Evidencia |
 | --- | --- | --- |
-| **Accesibilidad** | Mismos tokens y pares Light/Dark que web; nombres de capa usados como especificación para el lector de pantalla; estado seleccionado con borde + check + texto. **Limitación declarada:** TalkBack y VoiceOver iOS no leen prototipos de Figma en el teléfono, así que la validación con lector real queda para el canal implementado (Compose). | [Tablero Android · Prototype a11y](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=126-2) |
-| **Internacionalización** | Selección de locale en Splash → `idioma-region` y luego desde Perfil (*sheet*). Recursos previstos `values-es-rMX` / `rCL` / `rPE`. Se implementa en PF2 como **HU-94**, comprometida en el Sprint 2. | [§4 · i18n](Prototipo-web-movil#internacionalización-y-localización) |
-| **Localización** | Misma prima con distinto formato de monto y fecha según el locale elegido. | Capturas comparadas en [§4](Prototipo-web-movil#internacionalización-y-localización) |
-| **Ubicación geográfica** | Permiso nativo **JIT** (*just-in-time*): el sistema pregunta **en el momento** de geoetiquetar la foto del siniestro (HU-24, enunciado §5.2), no en el *splash* ni en la instalación. **No hay rastreo en segundo plano.** Si el usuario niega, la ruta `evidencia-geo-denegada` continúa el recorrido con UI distinta. | [§4 · Ubicación](Prototipo-web-movil#ubicación-localización-geográfica) |
+| **Accesibilidad** | Mismos tokens y pares Light/Dark que web; nombres de capa usados como especificación para el lector de pantalla; estado seleccionado con borde + check + texto. **Limitación declarada:** TalkBack y VoiceOver iOS no leen prototipos de Figma en el teléfono, así que la validación con lector real queda para el canal implementado (Compose). | [S7 Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) · [§4](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n) · [Cumplimiento Axe y Nielsen · cliente](Cumplimiento-axe-nielsen-prototipo-cliente) |
+| **Internacionalización** | Selección de locale en Splash → `idioma-region` y luego desde Perfil (*sheet*). Recursos previstos `values-es-rMX` / `rCL` / `rPE`. Se implementa en PF2 como **HU-94**, comprometida en el Sprint 2. | [Play S7 · i18n](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) · [§4 · i18n](Prototipo-web-movil#internacionalización-y-localización) |
+| **Localización** | Misma prima con distinto formato de monto y fecha según el locale elegido. | [§4](Prototipo-web-movil#internacionalización-y-localización) |
+| **Ubicación geográfica** | Permiso nativo **JIT** (*just-in-time*): el sistema pregunta **en el momento** de geoetiquetar la foto del siniestro (HU-24, enunciado §5.2), no en el *splash* ni en la instalación. **No hay rastreo en segundo plano.** Si el usuario niega, la ruta `evidencia-geo-denegada` continúa el recorrido con UI distinta. | [Play S7 · ubicación JIT](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) · [§4 · Ubicación](Prototipo-web-movil#ubicación-localización-geográfica) |
 
 > **Fuera del alcance del prototipo**, declarado explícitamente: portal de **socio** (aliados), back-office en 768/390 —es una herramienta de escritorio, solo se diseñó 1440— y el código Angular / Compose, que es objeto del Proyecto Final 2. Ver [Fuera de este avance](Prototipo-web-movil#fuera-de-este-avance).
 
