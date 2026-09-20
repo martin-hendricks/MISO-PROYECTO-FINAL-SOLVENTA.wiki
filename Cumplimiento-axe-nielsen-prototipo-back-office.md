@@ -61,28 +61,28 @@ De la [validación del 18 sep 2026](Resultado-de-validacion-usabilidad-de-usuari
 
 ## 3. Figma Play
 
-**Starting points en el archivo:** uno. `Back-office · Asesor / Operador` → `shell-asesor` (`131:2`), ahora lista de clientes.
+**Starting points en el archivo:** uno. `Back-office · Asesor / Operador` → `bo-login` (`221:1128`). **Entrar** abre `shell-asesor` (Clientes). **Cerrar sesión** vuelve al login.
 
 El TopNav **sí reacciona** en los shells (Clientes, Cotizaciones, Pólizas, Avisos). CRUD: Nuevo → form → lista; fila → ficha; Editar / Dar de baja / Cotizar.
 
 Queda: `BtnCalcular` en el camino feliz sigue yendo a `asesor-cotizacion-error`. Los starting points de operador no se añadieron al archivo (los deep links del wiki siguen).
 
 ```
-shell-asesor (Clientes)
+bo-login --Entrar--> shell-asesor (Clientes)
   --Nuevo cliente-->  cliente-form --> shell-asesor
   --fila-->           cliente-detalle --Editar--> cliente-form-editar
                                  --Dar de baja--> cliente-baja --> shell
                                  --Cotizar--> asesor-cotizacion
 TopNav --> lista-cotizaciones | lista-polizas | shell-asesor-sin-permiso
-lista-cotizaciones --Nueva cotización--> asesor-cotizacion
-lista-polizas --Renovar/Cancelar--> bo-renovar / bo-cancelar
+Cerrar sesión --> bo-login
 ```
 
 Play del wiki:
 
 | Flujo | URL | En el archivo |
 | --- | --- | --- |
-| Asesor · clientes | [proto `131-2`](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Único starting point |
+| Asesor · login | [proto `221-1128`](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Único starting point |
+| Asesor · clientes | [proto `131-2`](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Deep link a la lista; Play arranca en login |
 | Asesor · cotizaciones | [proto `213-465`](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=213-465&starting-point-node-id=213-465&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Deep link; TopNav también llega |
 | Operador · avisos | [proto `135-129`](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=135-129&starting-point-node-id=135-129&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Deep link; no está en Flow |
 | Operador · ciclo de vida | [proto `137-312`](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=137-312&starting-point-node-id=137-312&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Deep link; no está en Flow |

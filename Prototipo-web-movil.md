@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | **Web · S7 validación** | [Screens · S7 validación](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) | [Recorrer — inicia en Login](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
 | **Móvil · S7 validación** | [Screens · S7 validación](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) | [Recorrer — inicia en Splash](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
-| **Back-office · Asesor / Operador** | [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) | [Recorrer — inicia en Clientes](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+| **Back-office · Asesor / Operador** | [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) | [Recorrer — inicia en Login](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
 
 `Screens` (S6) no se toca: es la línea base de la validación del 18 sep. S7 es la página clonada con el contexto de ramo y estado.
 
@@ -212,10 +212,10 @@ Vive en la página **Back-office · Asesor / Operador** del mismo archivo web, p
 
 **Auditoría:** [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). **Clientes** es CRUD de usuarios web/móvil (persona). **Cotizaciones** y **Pólizas** cargan las colas `COT-*` / `POL-*`. El TopNav cambia de destino en Play.
 
-**Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Clientes](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
-> Se abre en el navegador. Empieza en la lista de clientes. **Nuevo cliente** y la fila abren ficha / alta / baja. El TopNav lleva a Cotizaciones, Pólizas y Avisos (el asesor ve sin permiso en Avisos). Si no se ven las zonas clickeables, presiona la tecla `E`.
+**Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Login](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+> Se abre en el navegador. Empieza en **Iniciar sesión** (`bo-login`). **Entrar** abre Clientes. **Nuevo cliente** y la fila abren ficha / alta / baja. El TopNav lleva a Cotizaciones, Pólizas y Avisos (el asesor ve sin permiso en Avisos). **Cerrar sesión** vuelve al login. Si no se ven las zonas clickeables, presiona la tecla `E`.
 
-**✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — pantallas de asesor/operador y CRUD de clientes; 4 componentes propios.
+**✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — pantallas de asesor/operador, login y CRUD de clientes; 4 componentes propios.
 
 ### Por qué el shell del asesor no es el del cliente
 
@@ -243,7 +243,8 @@ Los cuatro se construyeron sobre la colección de variables `Color` existente (m
 
 | Flujo | Abrir prototipo | Qué demuestra |
 | --- | --- | --- |
-| **Asesor · clientes (CRUD)** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Lista de personas (web/Android) → ficha → editar / dar de baja / cotizar. |
+| **Asesor · login** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Iniciar sesión (correo corporativo). **Entrar** → Clientes. No hay alta de cuenta: el rol lo asigna Solventa. |
+| **Asesor · clientes (CRUD)** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Lista de personas (web/Android) → ficha → editar / dar de baja / cotizar. |
 | **Asesor · cotizaciones** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=213-465&starting-point-node-id=213-465&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola `COT-*` (ramos L1) → nueva cotización → prima en firme → emisión. |
 | **Asesor · pólizas** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=213-534&starting-point-node-id=213-534&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola `POL-*`. Renovar / Cancelar desde la fila. |
 | **Operador · avisos** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=135-129&starting-point-node-id=135-129&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola con filtros → detalle del caso → aprobar (pago) o rechazar (diálogo con motivo). |
@@ -267,6 +268,7 @@ Cada HU tiene su pantalla de camino feliz y su estado alterno: el segundo escena
 ### Navegación (back-office)
 
 ```
+Pre-login   bo-login
 Shell       Clientes | Cotizaciones | Pólizas | Avisos
 Asesor      clientes (CRUD) → ficha → (editar | baja | cotizar)
             cotizaciones → cotización → emisión → (póliza | rechazo)
@@ -276,12 +278,17 @@ Operador    cola de avisos → detalle → decisión → (pago | rechazo)
 
 | Shell | Pantallas | TopNavAdmin |
 | --- | --- | --- |
-| A Destino raíz | clientes, cotizaciones, pólizas, avisos | Visible, este destino subrayado |
+| Auth | `bo-login` | Oculto. **Entrar** → Clientes |
+| A Destino raíz | clientes, cotizaciones, pólizas, avisos | Visible, este destino subrayado. **Cerrar sesión** → login |
 | B Anidada | ficha / form de cliente, cotización, emisión, detalle del caso, renovar, cancelar | Visible, destino **padre**. ← Volver |
 | C Modal | decisión de aviso; dar de baja al cliente | Visible bajo el scrim; el diálogo bloquea el fondo |
 | D Bloqueado | sin permiso, cola vacía, sin clientes, póliza ya cancelada | Visible; el contenido se sustituye por `EmptyState` o nota de bloqueo |
 
 ### Asesor
+
+**Login** — correo corporativo. No hay *Crear cuenta*: el rol (asesor u operador) lo asigna Solventa. **Entrar** abre Clientes.
+
+![Login back-office](images/design-system/bo-login.png)
 
 **Clientes** — personas que usan **web o Android**: documento, canal, estado, consentimiento. CTA **Nuevo cliente**. La fila abre ficha; Editar / Dar de baja / Cotizar.
 
