@@ -10,7 +10,7 @@ Validación de los prototipos Figma del **cliente asegurado** (Android y web) co
 | **Sesión** | Solventa app · Validación interfaz gráfica |
 | **Facilitador** | John Edwin Guerrero Ayala (grupo 8, MISW4501) |
 | **Participante** | Karen Guerrero — diseño gráfico; maestría en diseño, experiencia de usuario e interfaz; liderazgo técnico y de producto. Industrias: seguros, fintech, banca, alimentos, educación, entre otras. |
-| **Artefactos** | [Design System / Screens (Android)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=1-122) · [Web Customer Experience / Screens](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=1-5) |
+| **Artefactos** | **S6 (sin tocar):** [Screens Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=1-122) · [Screens web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=1-5) · **S7 (tras la sesión):** [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) · [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) |
 
 La transcripción (VTT) no se versiona en el wiki. Las **notas del facilitador** de la misma sesión se integran aquí; no sustituyen los hallazgos de Karen.
 
@@ -133,3 +133,144 @@ No se convierten en destinos ni en ramos nuevos:
 - SOAT / Hogar como productos de la web: ruido de prototipo; el portafolio del caso es viaje, dispositivos, microvida, clima/vuelos y protección de pagos (PDF §2.2).
 
 Las reglas de IA que salen de esta sesión están en [Arquitectura de información · Cliente L1](Arquitectura-de-informacion-cliente-L1#5-validación-de-usabilidad-karen-18-sep-2026).
+
+---
+
+## Cambios de UI · Screens vs S7 validación
+
+Comparación visual del prototipo **S6** (`Screens`) con las vistas editadas en **S7** (`Screens · S7 validación`). `Screens` no se modifica: es la línea base de la sesión del 18 Sep 2026. Las capturas son del 20 Sep 2026.
+
+**Figma:** [Android S6](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=1-122) · [Android S7](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) · [web S6](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=1-5) · [web S7](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382)
+
+| Vista | S6 (Screens) | S7 validación |
+| --- | --- | --- |
+| **Inicio** | Lista plana de CTAs; en web SOAT/Hogar | Resumen por objeto (cotización / póliza / siniestro / hipotecario) con ramo + estado. CTA Nueva cotización. Reportar es FAB (Android) o atajo al tab (web). |
+| **Nueva cotización** | Un solo form (dispositivo en Android; SOAT en web) | Selector de ramo + descripción + campos de ese riesgo. Prima = precio del seguro, no valor del bien. Stepper paso 1 de 4. |
+| **Ver oferta** | Título de oferta sin paso ni ramo | Ramo + paso 2 de 4; aceptar emite la póliza. |
+| **Póliza emitida** | Éxito genérico | Paso 4 de 4, ramo + número; el objeto vive en Pólizas. |
+| **Lista pólizas** | Título de producto; web con Hogar/SOAT | Columna/fila con **ramo + estado**; recs de siniestro. |
+| **Lista siniestros** | FAB en el flujo (Android); «paramétrico» | FAB Material 56 dp anclado; **Pago automático**. |
+| **Pago automático** | *Pago paramétrico* | Título de canal + umbral en lenguaje de usuario. |
+| **Vida hipotecario** | Consentimiento como otro producto | Paso 1 de 3 del mismo flujo + enlace al texto legal. |
+
+---
+
+### Móvil (Android)
+
+Capturas 390×844. Izquierda = `Screens`. Derecha = `Screens · S7 validación`.
+
+#### Inicio
+
+S6 no agrupa ni nombra el objeto. S7 resume por cotización, póliza, siniestro e hipotecario. Reportar siniestro pasa al FAB.
+
+<table>
+<tr><th>Screens (S6)</th><th>S7 validación</th></tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-inicio.png" width="280" alt="Inicio Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-inicio.png" width="280" alt="Inicio Android S7"></td>
+</tr>
+</table>
+
+#### Nueva cotización
+
+S6: un formulario de dispositivo. S7: el ramo explica qué cubre y pide solo los datos de ese riesgo.
+
+<table>
+<tr><th>Screens (S6)</th><th>S7 validación</th></tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-nueva-cotizacion.png" width="280" alt="Nueva cotización Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-nueva-cotizacion.png" width="280" alt="Nueva cotización Android S7"></td>
+</tr>
+</table>
+
+#### Ver oferta
+
+<table>
+<tr><th>Screens (S6)</th><th>S7 validación</th></tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-ver-oferta.png" width="280" alt="Ver oferta Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-ver-oferta.png" width="280" alt="Ver oferta Android S7"></td>
+</tr>
+</table>
+
+#### Pólizas · Siniestros · Póliza emitida · Pago automático · Hipotecario
+
+<table>
+<tr><th>Screens (S6)</th><th>S7 validación</th></tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-lista-polizas.png" width="280" alt="Pólizas Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-lista-polizas.png" width="280" alt="Pólizas Android S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-lista-siniestros.png" width="280" alt="Siniestros Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-lista-siniestros.png" width="280" alt="Siniestros Android S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-poliza-emitida.png" width="280" alt="Póliza emitida Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-poliza-emitida.png" width="280" alt="Póliza emitida Android S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-parametrico.png" width="280" alt="Pago paramétrico Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-parametrico.png" width="280" alt="Pago automático Android S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/android-s6-consentimiento-hipotecario.png" width="280" alt="Consentimiento hipotecario Android S6"></td>
+<td><img src="files/figma/s7-validacion/android-s7-consentimiento-hipotecario.png" width="280" alt="Consentimiento hipotecario Android S7"></td>
+</tr>
+</table>
+
+---
+
+### Web
+
+Capturas 1440×1080. Misma regla de contenido que Android. S6 nombraba SOAT/Hogar (ruido de prototipo); S7 usa el catálogo L1 (PDF §2.2).
+
+#### Inicio
+
+<table>
+<tr><th>Screens (S6)</th><th>S7 validación</th></tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-inicio.png" width="420" alt="Inicio web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-inicio.png" width="420" alt="Inicio web S7"></td>
+</tr>
+</table>
+
+#### Nueva cotización · Ver oferta
+
+<table>
+<tr><th>Screens (S6)</th><th>S7 validación</th></tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-nueva-cotizacion.png" width="420" alt="Nueva cotización web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-nueva-cotizacion.png" width="420" alt="Nueva cotización web S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-ver-oferta.png" width="420" alt="Ver oferta web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-ver-oferta.png" width="420" alt="Ver oferta web S7"></td>
+</tr>
+</table>
+
+#### Pólizas · Siniestros · Póliza emitida · Pago automático · Hipotecario
+
+<table>
+<tr><th>Screens (S6)</th><th>S7 validación</th></tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-lista-polizas.png" width="420" alt="Pólizas web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-lista-polizas.png" width="420" alt="Pólizas web S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-lista-siniestros.png" width="420" alt="Siniestros web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-lista-siniestros.png" width="420" alt="Siniestros web S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-poliza-emitida.png" width="420" alt="Póliza emitida web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-poliza-emitida.png" width="420" alt="Póliza emitida web S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-parametrico.png" width="420" alt="Pago paramétrico web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-parametrico.png" width="420" alt="Pago automático web S7"></td>
+</tr>
+<tr>
+<td><img src="files/figma/s7-validacion/web-s6-consentimiento-hipotecario.png" width="420" alt="Consentimiento hipotecario web S6"></td>
+<td><img src="files/figma/s7-validacion/web-s7-consentimiento-hipotecario.png" width="420" alt="Consentimiento hipotecario web S7"></td>
+</tr>
+</table>

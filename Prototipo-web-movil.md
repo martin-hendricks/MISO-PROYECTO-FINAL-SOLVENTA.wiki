@@ -145,6 +145,8 @@ Pares Light/Dark del DS (fill `primary` → texto `on-primary`; nunca texto prim
 
 Tableros: [Web · Prototype a11y](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=60-2) · [Android · Prototype a11y](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=126-2).
 
+Inspección WCAG 2.2 A–AA sobre las páginas Figma S7 (contraste de tokens, hit targets, estado no solo por color) y matriz de las 10 heurísticas de Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente). `axe-core` y TalkBack quedan para el canal en código (PF2): un prototipo Figma no tiene DOM.
+
 ### Internacionalización y localización
 
 Objetivo 3 + PL-01. Locales `es-CO`, `es-MX`, `es-CL`, `es-PE`. El **núcleo** solo recibe prima y código de moneda; el **canal** formatea monto y fecha.
