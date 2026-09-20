@@ -5,9 +5,19 @@
 1. [Design system](#design-system)
 2. [Prototipo web](#2-prototipo-web)
 3. [Prototipo móvil](#3-prototipo-móvil)
-4. [Usabilidad · accesibilidad, localización e i18n](#4-usabilidad--accesibilidad-localización-e-i18n)
+4. [Usabilidad · accesibilidad, localización e i18n](#4-usabilidad--accesibilidad-localización-e-i18n) — [Play web S7](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [Play móvil S7](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
 5. [Recorridos críticos cubiertos](#5-recorridos-críticos-cubiertos)
 6. [Prototipo back-office · Asesor / Operador](#6-prototipo-back-office--asesor--operador)
+
+**Nota (semana 7):** abrir estas páginas y estos Play, no `Screens` de S6.
+
+| Superficie | Figma Design | Figma Play |
+| --- | --- | --- |
+| **Web · S7 validación** | [Screens · S7 validación](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) | [Recorrer — inicia en Login](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+| **Móvil · S7 validación** | [Screens · S7 validación](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) | [Recorrer — inicia en Splash](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
+| **Back-office · Asesor / Operador** | [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) | [Recorrer — inicia en Login](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+
+`Screens` (S6) no se toca: es la línea base de la validación del 18 sep. S7 es la página clonada con el contexto de ramo y estado.
 
 ---
 
@@ -55,27 +65,27 @@ Mismos tokens en web y Android. Los PNG salen de Figma (Style Tile, modos de col
 
 ## 2. Prototipo web
 
-**Abrir prototipo:** [Abrir y recorrer el prototipo web — inicia en Login 1440](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
-> Se abre en el navegador y es clickeable de punta a punta: no requiere cuenta de Figma ni instalar nada. Empieza en la pantalla de Login (1440 px) y desde ahí se navega a toda la funcionalidad definida. Si no se ven las zonas clickeables, presiona la tecla `E` (o Options → Show hotspot hints).
+**Abrir prototipo (S7):** [Abrir y recorrer el prototipo web — inicia en Login 1440](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+> Se abre en el navegador y es clickeable de punta a punta: no requiere cuenta de Figma ni instalar nada. Empieza en Login (1440) de **Screens · S7 validación**. Si no se ven las zonas clickeables, presiona la tecla `E`.
 
-**✎ Archivo de diseño editable (Figma Design):** [Solventa — Web Customer Experience](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience) — capas, componentes y páginas Style Tile / Component Gallery. Solo para inspeccionar o editar el diseño, no para recorrerlo.
+**✎ Archivo de diseño (S7):** [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382). `Screens` S6 no se edita. Tokens: [Style Tile / Component Gallery](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience).
 
 ### Recorridos
 
 | Flujo | Abrir prototipo | Qué demuestra |
 | --- | --- | --- |
-| **Web customer L1 · Desktop** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-15&starting-point-node-id=4-15&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Auth → Inicio. TopNav cambia destinos. Perfil abre **diálogos** (Close). Emisión hace timeout a póliza emitida. |
-| **Web customer L1 · 768** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=30-117&starting-point-node-id=30-117&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Misma IA, gutters condensados. |
-| **Web customer L1 · 390** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=28-49&starting-point-node-id=28-49&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Hamburger → `nav-menu / 390`. Una columna. |
-| **i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-32&starting-point-node-id=4-32&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | México → `idioma-region-mx` (`$1,234.56 MXN` · `09/07/2026`). Continuar → registro. |
-| **Ubicación · evidencia** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=7-216&starting-point-node-id=7-216&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Dropzone de archivo. **Usar ubicación del navegador** (prompt del browser, no Android). Permitir → coordenadas; Bloquear = el aviso sigue. |
+| **S7 · Web customer L1 · Desktop** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Auth → Inicio con ramo + estado. TopNav cambia destinos. Perfil abre **diálogos** (Close). |
+| **S7 · i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-404&starting-point-node-id=174-404&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | `idioma-region` (paso 1 de 3). México → formato MXN. Continuar → registro. |
+| **S7 · Ubicación · evidencia** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-779&starting-point-node-id=174-779&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Dropzone. **Usar ubicación del navegador**. Permitir → coordenadas; Bloquear = el aviso sigue. |
+| **S6 · L1 768** (línea base, no clonada en S7) | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=30-117&starting-point-node-id=30-117&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Misma IA, gutters condensados. |
+| **S6 · L1 390** (línea base, no clonada en S7) | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=28-48&node-id=28-49&starting-point-node-id=28-49&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Hamburger → `nav-menu / 390`. Una columna. |
 
 ### Navegación (cliente web)
 
 ```
 Pre-login   login · idioma-region · registro · consentimiento-datos
 Post-login  Inicio | Pólizas | Siniestros | Perfil
-            CTA Nueva cotización (no es un quinto destino)
+            CTA Nueva cotización en Inicio y Pólizas (no es un quinto destino ni va en el TopNav)
 ```
 
 | Shell | Pantallas | Web |
@@ -93,10 +103,10 @@ Docs de tokens: [Style Tile](#web) y [Component Gallery](#web) (exportaciones en
 
 ## 3. Prototipo móvil
 
-**Abrir prototipo:** [Abrir y recorrer el prototipo móvil — inicia en Splash](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
-> Se abre en el navegador simulando el teléfono (390 px) y es clickeable de punta a punta: no requiere cuenta de Figma ni instalar nada. Empieza en el Splash y desde ahí se navega a toda la funcionalidad definida. Si no se ven las zonas clickeables, presiona la tecla `E` (o Options → Show hotspot hints).
+**Abrir prototipo (S7):** [Abrir y recorrer el prototipo móvil — inicia en Splash](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
+> Se abre en el navegador simulando el teléfono (390 px). Empieza en el Splash de **Screens · S7 validación**. Si no se ven las zonas clickeables, presiona la tecla `E`.
 
-**✎ Archivo de diseño editable (Figma Design):** [Solventa — Design System](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System) — capas, componentes y páginas Style Tile / Component Gallery. Solo para inspeccionar o editar el diseño, no para recorrerlo.
+**✎ Archivo de diseño (S7):** [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810). `Screens` S6 no se edita. Tokens: [Style Tile / Component Gallery](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System).
 
 App Android (Compose / M3) a 390. Bottom **NavigationBar** de cuatro tabs. Permisos de cámara / fotos / GPS **JIT** (just-in-time: al usar la función), nunca en splash.
 
@@ -104,9 +114,9 @@ App Android (Compose / M3) a 390. Bottom **NavigationBar** de cuatro tabs. Permi
 
 | Flujo | Abrir prototipo | Qué demuestra |
 | --- | --- | --- |
-| **Solventa app** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=4-3&starting-point-node-id=4-3&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Splash → idioma-region → onboarding \| login → Inicio. Tabs Inicio · Pólizas · Siniestros · Perfil. |
-| **i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | México → `idioma-region-mx`. Continuar → onboarding. Perfil sheet = Close. |
-| **Ubicación JIT** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-592&starting-point-node-id=66-592&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Diálogo de sistema mock. Permitir → evidencia con GPS. No permitir → `evidencia-geo-denegada` (misma ruta, otra UI). |
+| **S7 · Solventa app** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Splash → idioma → onboarding \| login → habeas data → Inicio. Tabs Inicio · Pólizas · Siniestros · Perfil. |
+| **S7 · i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | `idioma-region` (paso 1 de 3). Continuar → onboarding. Perfil sheet = Close. |
+| **S7 · Ubicación JIT** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Diálogo de sistema mock. Permitir → evidencia con GPS. No permitir → `evidencia-geo-denegada`. |
 
 Mapa de navegación: [Solventa — Mobile Navigation Map](https://www.figma.com/design/8nbXOjX41qyJsbxfmn5rsG/Solventa-%E2%80%94-Mobile-Navigation-Map--L1---gaps-?node-id=0-1).
 
@@ -132,7 +142,9 @@ Docs de tokens: [Style Tile](#android) y [Component Gallery](#android) (exportac
 
 ## 4. Usabilidad · accesibilidad, localización e i18n
 
-Rúbrica S6.2.3 (10 puntos). El prototipo **especifica** las condiciones; la validación en código (axe / TalkBack) queda para el canal implementado.
+**Versión final (S7):** [Abrir y recorrer el prototipo web](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [Abrir y recorrer el prototipo móvil](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) · [Design web S7](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) · [Design Android S7](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810)
+
+Rúbrica S6.2.3 (10 puntos), inspeccionada sobre **S7**. El prototipo **especifica** las condiciones; la validación en código (axe / TalkBack) queda para el canal implementado.
 
 ### Accesibilidad
 
@@ -143,7 +155,7 @@ Rúbrica S6.2.3 (10 puntos). El prototipo **especifica** las condiciones; la val
 
 Pares Light/Dark del DS (fill `primary` → texto `on-primary`; nunca texto primary sobre fill primary). Hotspots nombrados como los pronuncia el lector (`Continuar`, `Volver`). Locale seleccionado = borde + check + texto, no solo color.
 
-Tableros: [Web · Prototype a11y](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=60-2) · [Android · Prototype a11y](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=126-2).
+Inspección sobre **S7** (no el tablero S6): [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) · [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810). Tokens del DS: [Web a11y `60:2`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=60-2) · [Android a11y `126:2`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=126-2).
 
 Inspección WCAG 2.2 A–AA sobre las páginas Figma S7 (contraste de tokens, hit targets, estado no solo por color) y matriz de las 10 heurísticas de Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente). `axe-core` y TalkBack quedan para el canal en código (PF2): un prototipo Figma no tiene DOM.
 
@@ -156,13 +168,13 @@ Objetivo 3 + PL-01. Locales `es-CO`, `es-MX`, `es-CL`, `es-PE`. El **núcleo** s
 | Web | Primer arranque `idioma-region`. Luego Perfil (diálogo Close). | es-CO `$48.900 COP` · `07/09/2026` vs es-MX `$1,234.56 MXN` · `09/07/2026` |
 | Android | Splash → `idioma-region`. Luego Perfil (sheet Close). Recursos `values-es-rMX` / `rCL` / `rPE`. | Misma prima, distinto formato |
 
-**Web** — [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=1-5&node-id=4-32&starting-point-node-id=4-32&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+**Web (S7)** — [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-404&starting-point-node-id=174-404&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
 
 | es-CO (Colombia · COP) | es-MX (México · MXN) |
 | --- | --- |
 | ![Idioma y región web · es-CO](images/design-system/i18n-web-es-CO.png) | ![Idioma y región web · es-MX](images/design-system/i18n-web-es-MX.png) |
 
-**Android** — [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=1-122&node-id=66-585&starting-point-node-id=66-585&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
+**Android (S7)** — [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
 
 | es-CO (Colombia · COP) | es-MX (México · MXN) |
 | --- | --- |
@@ -177,6 +189,8 @@ Seleccionado = borde primary + check + texto (no solo color). Tocar México camb
 | Web | Dirección escrita siempre. Geolocalización **opcional** del navegador al adjuntar archivo. | El aviso se envía sin geoetiqueta. |
 | Android | Permiso nativo **JIT** (just-in-time) al geoetiquetar la foto (HU-24, PDF §5.2): el SO pregunta entonces, no antes. No hay rastreo en segundo plano. | `evidencia-geo-denegada`: misma ruta, UI distinta. |
 
+**Web (S7)** — [Abrir prototipo · evidencia](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-779&starting-point-node-id=174-779&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · **Android (S7)** — [Abrir prototipo · ubicación JIT](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
+
 ---
 
 ## 5. Recorridos críticos cubiertos
@@ -185,7 +199,7 @@ Paridad de producto cliente (§5.1). La navegación es distinta por canal (web T
 
 | §5.1 | Entrada web | Entrada móvil | HUs |
 | --- | --- | --- | --- |
-| 1 Cotización | CTA header o Inicio | Inicio → Ver oferta / Nueva cotización | HU-11, HU-6, HU-7, HU-92 |
+| 1 Cotización | CTA en Inicio o Pólizas | Inicio → Ver oferta / Nueva cotización | HU-11, HU-6, HU-7, HU-92 |
 | 2 Emisión | Oferta → Aceptar | Igual | HU-20, HU-12–17 |
 | 3 Siniestro | Nav Siniestros · dropzone | Nav / FAB · cámara + GPS JIT | HU-22–25, HU-31 |
 | 4 Paramétrico | Lista siniestros | Aviso / lista | HU-35, HU-36 |
@@ -200,12 +214,12 @@ Cubre las **8 HU del grupo A** de [HU pendientes de refinamiento](HU-pendientes-
 
 Vive en la página **Back-office · Asesor / Operador** del mismo archivo web, para heredar los tokens y los componentes del design system de cliente. Las páginas del prototipo de cliente no se modificaron.
 
-**Auditoría (20 sep 2026):** [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). El destino **Clientes** no administra clientes (es *Mi cartera*). En Play el TopNav no cambia de destino; desde el shell solo está cableado **Nueva cotización**.
+**Auditoría:** [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). **Clientes** es CRUD de usuarios web/móvil (persona). **Cotizaciones** y **Pólizas** cargan las colas `COT-*` / `POL-*`. El TopNav cambia de destino en Play.
 
-**Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Mi cartera](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
-> Se abre en el navegador. Empieza en el shell del asesor. El CTA **Nueva cotización** recorre cotizar → emitir. Avisos y ciclo de vida se abren por los enlaces de la tabla siguiente (deep link), no por el TopNav. Si no se ven las zonas clickeables, presiona la tecla `E`.
+**Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Login](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+> Se abre en el navegador. Empieza en **Iniciar sesión** (`bo-login`). **Entrar** abre Clientes. **Nuevo cliente** y la fila abren ficha / alta / baja. El TopNav lleva a Cotizaciones, Pólizas y Avisos (el asesor ve sin permiso en Avisos). **Cerrar sesión** vuelve al login. Si no se ven las zonas clickeables, presiona la tecla `E`.
 
-**✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — 16 frames y 4 componentes propios.
+**✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — pantallas de asesor/operador, login y CRUD de clientes; 4 componentes propios.
 
 ### Por qué el shell del asesor no es el del cliente
 
@@ -215,7 +229,7 @@ El cliente administra **sus** pólizas; el asesor y el operador trabajan cartera
 | --- | --- | --- |
 | Destinos | Inicio · Pólizas · Siniestros · Perfil | Clientes · Cotizaciones · Pólizas · Avisos |
 | Identidad | avatar y Perfil | tag **Back-office**, selector de rol y cerrar sesión |
-| Acción principal | CTA Nueva cotización | CTA Nueva cotización (asesor) / decisión sobre el caso (operador) |
+| Acción principal | CTA Nueva cotización | **Nuevo cliente** (CRUD) / **Nueva cotización** en Cotizaciones / decisión sobre el caso (operador) |
 | Breakpoints | 1440 · 768 · 390 | **solo 1440** — es una herramienta de escritorio |
 
 ### Componentes nuevos
@@ -225,15 +239,18 @@ Los cuatro se construyeron sobre la colección de variables `Color` existente (m
 | Componente | Variantes | Para qué |
 | --- | --- | --- |
 | `TopNavAdmin` | 4 destinos | Shell de asesor y operador (HU-8) |
-| `BadgeBO` | En revisión · Aprobada · Rechazada · Pagada · Cancelada | Estados que los badges de cliente no cubrían |
+| `BadgeBO` | En revisión · Aprobada · Rechazada · Pagada · Cancelada · Activo · Inactivo | Estados de cola y de ficha de cliente |
 | `DialogConfirm` | Default · MotivoVacio | Confirmación destructiva con motivo obligatorio (HU-27, HU-61) |
-| `EmptyState` | ColaVacia · SinPermiso | Cola sin pendientes (HU-26) y rol sin acceso (HU-8) |
+| `EmptyState` | ColaVacia · SinPermiso · SinClientes | Cola sin pendientes (HU-26), rol sin acceso (HU-8) y cartera de terceros vacía |
 
 ### Recorridos
 
 | Flujo | Abrir prototipo | Qué demuestra |
 | --- | --- | --- |
-| **Asesor · cartera y cotización** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Mi cartera con KPIs y cola → nueva cotización → prima en firme → emisión. |
+| **Asesor · login** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Iniciar sesión (correo corporativo). **Entrar** → Clientes. No hay alta de cuenta: el rol lo asigna Solventa. |
+| **Asesor · clientes (CRUD)** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Lista de personas (web/Android) → ficha → editar / dar de baja / cotizar. |
+| **Asesor · cotizaciones** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=213-465&starting-point-node-id=213-465&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola `COT-*` (ramos L1) → nueva cotización → prima en firme → emisión. |
+| **Asesor · pólizas** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=213-534&starting-point-node-id=213-534&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola `POL-*`. Renovar / Cancelar desde la fila. |
 | **Operador · avisos** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=135-129&starting-point-node-id=135-129&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola con filtros → detalle del caso → aprobar (pago) o rechazar (diálogo con motivo). |
 | **Operador · ciclo de vida** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=137-312&starting-point-node-id=137-312&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Renovar y cancelar póliza, con sus estados de bloqueo. |
 
@@ -243,8 +260,8 @@ Cada HU tiene su pantalla de camino feliz y su estado alterno: el segundo escena
 
 | HU | Jira | Pantalla · camino feliz | Estado alterno | Escenario que cubre |
 | --- | --- | --- | --- | --- |
-| HU-8 | [SOLV-101](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-101) | [`shell-asesor`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=131-2) | [`shell-asesor-sin-permiso`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-591) | Rol sin permiso sobre la sección |
-| HU-10 | [SOLV-103](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-103) | [`asesor-cotizacion`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-31) | [`asesor-cotizacion-error`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-126) | Entrada inválida (cilindraje fuera de rango) |
+| HU-8 | [SOLV-101](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-101) | [`shell-asesor`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=131-2) (lista clientes) | [`shell-asesor-sin-permiso`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-591) · [`lista-clientes-vacia`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=213-879) | Rol sin permiso en Avisos; cartera de terceros vacía |
+| HU-10 | [SOLV-103](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-103) | [`asesor-cotizacion`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-31) | [`asesor-cotizacion-error`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-126) | Entrada inválida (valor asegurado fuera de rango) |
 | HU-19 | [SOLV-112](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-112) | [`asesor-emision`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=134-79) | [`asesor-emision-rechazo`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=134-161) | Suscripción rechazada con motivo |
 | HU-26 | [SOLV-119](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-119) | [`bo-cola-avisos`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=135-129) | [`bo-cola-avisos-vacia`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=135-247) | Cola sin avisos pendientes |
 | HU-27 | [SOLV-120](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-120) | [`bo-aviso-decision`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-189) | [`bo-aviso-decision-sin-motivo`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-235) | Rechazo sin motivo: CTA bloqueado |
@@ -255,24 +272,43 @@ Cada HU tiene su pantalla de camino feliz y su estado alterno: el segundo escena
 ### Navegación (back-office)
 
 ```
+Pre-login   bo-login
 Shell       Clientes | Cotizaciones | Pólizas | Avisos
-Asesor      cartera → cotización → emisión → (póliza | rechazo)
+Asesor      clientes (CRUD) → ficha → (editar | baja | cotizar)
+            cotizaciones → cotización → emisión → (póliza | rechazo)
 Operador    cola de avisos → detalle → decisión → (pago | rechazo)
             pólizas → renovar | cancelar → confirmación
 ```
 
 | Shell | Pantallas | TopNavAdmin |
 | --- | --- | --- |
-| A Destino raíz | Mi cartera, cotizaciones, pólizas, avisos | Visible, este destino subrayado |
-| B Anidada | cotización, emisión, detalle del caso, renovar, cancelar | Visible, destino **padre**. ← Volver |
-| C Modal | decisión de aviso (aprobar / rechazar) | Visible bajo el scrim; el diálogo bloquea el fondo |
-| D Bloqueado | sin permiso, cola vacía, póliza ya cancelada | Visible; el contenido se sustituye por `EmptyState` o nota de bloqueo |
+| Auth | `bo-login` | Oculto. **Entrar** → Clientes |
+| A Destino raíz | clientes, cotizaciones, pólizas, avisos | Visible, este destino subrayado. **Cerrar sesión** → login |
+| B Anidada | ficha / form de cliente, cotización, emisión, detalle del caso, renovar, cancelar | Visible, destino **padre**. ← Volver |
+| C Modal | decisión de aviso; dar de baja al cliente | Visible bajo el scrim; el diálogo bloquea el fondo |
+| D Bloqueado | sin permiso, cola vacía, sin clientes, póliza ya cancelada | Visible; el contenido se sustituye por `EmptyState` o nota de bloqueo |
 
 ### Asesor
 
-**Mi cartera** — KPIs de la cola de trabajo y tabla con los cinco estados de `BadgeBO`.
+**Login** — correo corporativo. No hay *Crear cuenta*: el rol (asesor u operador) lo asigna Solventa. **Entrar** abre Clientes.
 
-![Shell asesor](images/design-system/bo-shell-asesor.png)
+![Login back-office](images/design-system/bo-login.png)
+
+**Clientes** — personas que usan **web o Android**: documento, canal, estado, consentimiento. CTA **Nuevo cliente**. La fila abre ficha; Editar / Dar de baja / Cotizar.
+
+![Shell asesor · lista de clientes](images/design-system/bo-shell-asesor.png)
+
+| Ficha | Alta | Baja |
+| --- | --- | --- |
+| ![Detalle cliente](images/design-system/bo-cliente-detalle.png) | ![Nuevo cliente](images/design-system/bo-cliente-form.png) | ![Dar de baja](images/design-system/bo-cliente-baja.png) |
+
+**Cotizaciones** — cola `COT-*` con ramos L1 (dispositivo, vida, clima y vuelos, hipotecario). CTA **Nueva cotización**.
+
+![Lista cotizaciones](images/design-system/bo-lista-cotizaciones.png)
+
+**Pólizas** — cola `POL-*`. Renovar / Cancelar en la fila.
+
+![Lista pólizas](images/design-system/bo-lista-polizas.png)
 
 **Rol sin permiso** — el asesor entra a Avisos, sección exclusiva del operador. Misma ruta, contenido sustituido.
 
@@ -324,7 +360,7 @@ Operador    cola de avisos → detalle → decisión → (pago | rechazo)
 
 Se aplican las mismas condiciones de la [sección 4](#4-usabilidad--accesibilidad-localización-e-i18n): pares Light/Dark por variables, hotspots nombrados como los pronuncia el lector y estado nunca comunicado solo por color — cada `BadgeBO` lleva texto, y los bloqueos suman nota escrita al color del contenedor.
 
-Inspección WCAG y Nielsen del 20 sep 2026, Figma Play y el destino Clientes: [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office).
+Inspección WCAG y Nielsen: [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). El tab **Clientes** coincide con el H1 *Clientes*.
 
 Montos y referencias usan **JetBrains Mono** (`$148.900 COP`, `POL-88421`, `idem-9f2c41a7`), igual que en el canal de cliente. El formato regional lo aplica el canal, no el núcleo.
 
