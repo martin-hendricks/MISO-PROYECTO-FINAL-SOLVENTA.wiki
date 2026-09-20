@@ -195,15 +195,17 @@ El alcance del Proyecto Final 2 se reparte en **tres sprints** (S1 de 2 semanas,
 
 | | |
 | --- | --- |
-| Historias de usuario en SOLV (sin etiqueta `ha`) | **120 HU · 399 SP** (89 del backlog refinado + 31 de pantallas del cliente, HU-90–HU-120) |
-| De ellas, MVP (`mvp`) | **100 HU · 304 SP** |
+| Historias de usuario en SOLV (sin etiqueta `ha`) | **120 HU · 339 SP** (89 del backlog refinado + 31 de pantallas del cliente, HU-90–HU-120) |
+| De ellas, MVP (`mvp`) | **100 HU · 244 SP** |
 | Capacidad de los tres sprints (velocidad calculada) | **137 SP** |
-| Comprometido en el plan | **131 SP · 58 HU** |
-| Holgura reservada | **6 SP** (colchón de arranque en S1) |
+| Comprometido en el plan | **127 SP · 58 HU** |
+| Holgura reservada | **10 SP** (6 de colchón de arranque en S1 + 4 liberados en S3) |
 
 Las **historias de arquitectura (etiqueta `ha`, 23 en SOLV del catálogo HA-01–HA-31)** quedan fuera de este conteo: no se desarrollan como producto. Cada una se evidencia con un experimento o spike sobre las HU que ya están en el sprint correspondiente (§7).
 
-El catálogo MVP (304 SP) **no cabe** en 137 SP de capacidad. El plan no infla la velocidad ni recorta recorridos: **acota el alcance de cada historia** hasta que los seis recorridos del enunciado §5.1 quepan en la capacidad real, y declara explícitamente qué queda fuera (§6).
+El catálogo MVP **no cabe** en 137 SP de capacidad. El plan no infla la velocidad ni recorta recorridos: **acota el alcance de cada historia** hasta que los seis recorridos del enunciado §5.1 quepan en la capacidad real, y declara explícitamente qué queda fuera (§6).
+
+> **Los puntos de este documento son los del alcance acotado y son los mismos que están cargados en el tablero.** No se maneja una doble cifra: el reestimado sustituyó al valor original del catálogo en cada historia de Jira, de modo que el tablero suma exactamente lo que dice §3.
 
 #### 2. Velocidad del equipo
 
@@ -236,10 +238,11 @@ Se aplica la recomendación de la clase: el Sprint 1 no se carga igual que el Sp
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Sprint 1** | 2 | 39 | **33** | 6 | 85 % |
 | **Sprint 2** | 2 | 39 | **39** | 0 | 100 % |
-| **Sprint 3** | 3 | 59 | **59** | 0 | 100 % |
-| **Total** | 7 | **137** | **131** | 6 | 96 % |
+| **Sprint 3** | 3 | 59 | **55** | 4 | 93 % |
+| **Total** | 7 | **137** | **127** | 10 | 93 % |
 
 **Colchón de S1: 15 %.** El Sprint 1 carga 33 de sus 39 SP. Las 6 SP de colchón **no se redistribuyen**: absorben el arranque del equipo. La semana de receso se usa para dejar instalado el tutorial, las imágenes base y una corrida de prueba de los GitHub Actions; si eso se cumple, el colchón queda disponible para adelantar historias de S2.
+
 
 **Tema de cada sprint**
 
@@ -265,7 +268,7 @@ En este orden:
 
 #### 5. Alcance acotado por historia
 
-304 SP de MVP contra 137 SP de capacidad. La diferencia se cierra **adelgazando el alcance de cada historia**, no eliminando recorridos. Tres movimientos:
+El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **adelgazando el alcance de cada historia**, no eliminando recorridos. Tres movimientos:
 
 **a) Historias ya resueltas en Proyecto Final 1.** Los mockups navegables web y móvil ya se construyeron y se validaron con usuarios en las semanas 6–7; la infraestructura IaC y el ambiente de experimentos ya están montados y corriendo. Esas historias se cierran con la evidencia existente o se reestiman a lo que falta (versionar, hacer destruible, documentar).
 
@@ -275,129 +278,132 @@ En este orden:
 
 ##### Alcance por historia
 
-| HU | SP catálogo | SP plan | Alcance comprometido |
-| --- | ---: | ---: | --- |
-| HU-3 Recibir solicitud de cotización | 3 | 2 | Contrato mínimo; el `cotizacionId` no persiste histórico en MVP |
-| HU-5 Combinar factor de riesgo (stub) | 3 | 2 | Stub de 2 atributos + valor de respaldo; sin caché de perfil (eso es HA-07) |
-| HU-11 Ver oferta (Android) | 5 | 3 | Una pantalla de precio firme; formato por locale de HU-94 |
-| HU-13 Decisión automática de suscripción | 3 | 2 | Regla única aceptar/rechazar con motivo |
-| HU-15 Cobro de prima (stub) | 3 | 2 | Solo clave de idempotencia; sin conciliación |
-| HU-19 UI web suscripción y emisión | 3 | 2 | Canal delgado |
-| HU-20 UI móvil aceptar y póliza | 5 | 3 | Emitiendo → póliza emitida, sin navegación visible |
-| HU-22 Reportar siniestro | 5 | 3 | Formulario único que absorbe HU-23 (foto); permiso y confirmación van en HU-101 / HU-97 |
-| HU-26 Ver aviso en back-office | 3 | 2 | Una pantalla de lectura |
-| HU-29 Pagar siniestro de bajo monto | 3 | 2 | Stub idempotente, sin autorización por montos |
-| HU-31 Lista de siniestros (Android) | 3 | 2 | Lista con estado; absorbe el aviso in-app de HU-35 |
-| HU-32 / HU-34 Evento y pago paramétrico | 3 / 3 | 2 / 2 | Stub con un valor comparable; **la historia no implementa reintentos ni DLQ**: esa capacidad se diseña y se mide en HA-11 / HA-12, aunque el criterio de aceptación cite la meta del escenario |
-| HU-36 Vista móvil paramétrico | 3 | 2 | Canal delgado; absorbe la traza de HU-37 |
-| HU-45 Onboarding con datos y documento | 5 | 2 | Sin OCR ni validación externa del documento |
-| HU-46 Consentimiento de datos | 3 | 2 | Otorgar/revocar con auditoría; la propagación es HA-21 |
-| HU-54 Adaptadores stub OF/OD | 3 | 2 | Dos atributos propios detrás del adaptador |
-| HU-55 Perfil y oferta explicable | 5 | 3 | Factores internos en lista, sin visualización |
-| HU-56 Degradar perfilamiento lento | 3 | 2 | Timeout + valor de respaldo |
-| HU-59 Renovar póliza | 3 | 2 | Un verbo, un comando, sin recálculo de prima |
-| HU-71 Imágenes Docker base | 3 | 2 | Base ya construida en PF1; se documenta y se versiona |
-| HU-72 / HU-73 Contratos BFF web y móvil | 5 / 5 | 3 / 3 | Solo los endpoints de los recorridos comprometidos |
-| HU-74 / HU-75 JWT y roles web | 3 / 3 | 2 / 2 | Validación y RBAC sobre el gateway existente |
-| HU-76 Validar JWT Móvil | 2 | 2 | Absorbe HU-77 (mismo validador, misma política de roles) |
-| HU-78 Red y clúster cloud | 5 | 3 | IaC de PF1; falta versionarlo y hacerlo destruible |
-| HU-79 Pruebas de carga de cotización | 5 | 3 | Script K6 del experimento PR-01 reutilizado |
-| HU-83 Framework E2E | 8 | 3 | Runner + un recorrido feliz web; el E2E móvil pasa a operación |
-| HU-86 / HU-87 Harness Karma y JUnit | 3 / 3 | 2 / 2 | CI ya existe; se agrega el runner y un caso semilla |
-| HU-88 Ambiente de integración con dobles | 5 | 3 | Los dobles ya existen del experimento PI-01; falta Pact |
-| HU-89 Ambiente cloud de experimentos | 5 | 3 | Ya montado en PF1; se versiona y se documenta |
-| HU-8 / HU-10 / HU-57 UIs web y móvil | 3 c/u | 2 c/u | Canal delgado |
-| **HU-90 Login con correo y contraseña** | 3 | **2** | Correo + contraseña; error de credenciales y de red inline en la misma vista; sin recuperación de contraseña ni biometría |
-| **HU-93 Shell de navegación cliente (Android)** | 3 | **2** | NavigationBar de 4 destinos que alojan las pantallas ya comprometidas; Inicio con los CTA de los recorridos (sin el Inicio rico de HU-96); Perfil solo con la entrada a Idioma y región |
-| **HU-94 Idioma y región (Android)** | 3 | **3** | Sin recorte: selector al primer arranque + cambio desde Perfil, 4 locales y formato de moneda y fecha en todas las pantallas móviles |
-| **HU-97 Confirmación de aviso de siniestro (Android)** | 2 | **1** | Estado final de HU-22 con `siniestroId` y salida a la lista |
-| **HU-99 UI de suscripción rechazada (Android)** | 2 | **1** | Estado de rechazo dentro del flujo de HU-20 con motivo y volver a Inicio |
-| **HU-101 Permisos JIT de cámara y fotos** | 3 | **2** | Rationale + diálogo del SO al evidenciar; estado de permiso denegado en la misma ruta |
+| HU | SP | Alcance comprometido |
+| --- | ---: | --- |
+| HU-3 Recibir solicitud de cotización | 2 | Contrato mínimo; el `cotizacionId` no persiste histórico en MVP |
+| HU-5 Combinar factor de riesgo (stub) | 2 | Stub de 2 atributos + valor de respaldo; sin caché de perfil (eso es HA-07) |
+| HU-11 Ver oferta (Android) | 3 | Una pantalla de precio firme; formato por locale de HU-94 |
+| HU-13 Decisión automática de suscripción | 2 | Regla única aceptar/rechazar con motivo |
+| HU-15 Cobro de prima (stub) | 2 | Solo clave de idempotencia; sin conciliación |
+| HU-19 UI web suscripción y emisión | 2 | Canal delgado |
+| HU-20 UI móvil aceptar y póliza | 3 | Emitiendo → póliza emitida, sin navegación visible |
+| HU-22 Reportar siniestro | 2 | Formulario único que absorbe HU-23 (foto); permiso y confirmación van en HU-101 / HU-97 |
+| HU-26 Ver aviso en back-office | 2 | Una pantalla de lectura |
+| HU-29 Pagar siniestro de bajo monto | 2 | Stub idempotente, sin autorización por montos |
+| HU-31 Lista de siniestros (Android) | 2 | Lista con estado; absorbe el aviso in-app de HU-35 |
+| HU-32 / HU-34 Evento y pago paramétrico | 2 / 2 | Stub con un valor comparable; **la historia no implementa reintentos ni DLQ**: esa capacidad se diseña y se mide en HA-11, aunque el criterio de aceptación cite la meta del escenario |
+| HU-36 Vista móvil paramétrico | 2 | Canal delgado; absorbe la traza de HU-37 |
+| HU-45 Onboarding con datos y documento | 2 | Sin OCR ni validación externa del documento |
+| HU-46 Consentimiento de datos | 2 | Otorgar/revocar con auditoría; la propagación es HA-21 |
+| HU-54 Adaptadores stub OF/OD | 2 | Dos atributos propios detrás del adaptador |
+| HU-55 Perfil y oferta explicable | 3 | Factores internos en lista, sin visualización |
+| HU-56 Degradar perfilamiento lento | 2 | Timeout + valor de respaldo |
+| HU-59 Renovar póliza | 2 | Un verbo, un comando, sin recálculo de prima |
+| HU-71 Imágenes Docker base | 2 | Base ya construida en PF1; se documenta y se versiona |
+| HU-72 / HU-73 Contratos BFF web y móvil | 3 / 3 | Solo los endpoints de los recorridos comprometidos |
+| HU-74 Validar JWT Web | 1 | Validación sobre el gateway existente; sin emisión ni rotación de token |
+| HU-75 Autorizar roles Web | 2 | RBAC sobre el gateway existente |
+| HU-76 Validar JWT Móvil | 2 | Absorbe HU-77 (mismo validador, misma política de roles) |
+| HU-78 Red y clúster cloud | 3 | IaC de PF1; falta versionarlo y hacerlo destruible |
+| HU-79 Pruebas de carga de cotización | 3 | Script K6 del experimento PR-01 reutilizado |
+| HU-83 Framework E2E | 1 | Runner instalado y un recorrido feliz web corriendo en CI; el E2E móvil pasa a operación |
+| HU-86 / HU-87 Harness Karma y JUnit | 2 / 2 | CI ya existe; se agrega el runner y un caso semilla |
+| HU-88 Ambiente de integración con dobles | 3 | Los dobles ya existen del experimento PI-01; falta Pact |
+| HU-89 Ambiente cloud de experimentos | 3 | Ya montado en PF1; se versiona y se documenta |
+| HU-8 / HU-10 / HU-57 UIs web y móvil | 2 c/u | Canal delgado |
+| **HU-90 Login con correo y contraseña** | **2** | Correo + contraseña; error de credenciales y de red inline en la misma vista; sin recuperación de contraseña ni biometría |
+| **HU-93 Shell de navegación cliente (Android)** | **2** | NavigationBar de 4 destinos que alojan las pantallas ya comprometidas; Inicio con los CTA de los recorridos (sin el Inicio rico de HU-96); Perfil solo con la entrada a Idioma y región |
+| **HU-94 Idioma y región (Android)** | **3** | Sin recorte: selector al primer arranque + cambio desde Perfil, 4 locales y formato de moneda y fecha en todas las pantallas móviles |
+| **HU-97 Confirmación de aviso de siniestro (Android)** | **1** | Estado final de HU-22 con `siniestroId` y salida a la lista |
+| **HU-99 UI de suscripción rechazada (Android)** | **1** | Estado de rechazo dentro del flujo de HU-20 con motivo y volver a Inicio |
+| **HU-101 Permisos JIT de cámara y fotos** | **2** | Rationale + diálogo del SO al evidenciar; estado de permiso denegado en la misma ruta |
 
-**Efecto:** 304 SP de MVP → **131 SP comprometidos** (187 SP de catálogo) + **117 SP declarados fuera**. Los seis recorridos del enunciado §5.1 siguen cerrando.
+**Efecto:** **127 SP comprometidos** en 58 HU + **117 SP declarados fuera** (§6). Los seis recorridos del enunciado §5.1 siguen cerrando.
 
 ---
 
 #### 6. Plan por sprint
 
+> **Cómo leer estas tablas.** La columna **SP** es el valor comprometido, el mismo que está cargado en el tablero. La columna **Nivel de dependencia** dice qué tan abajo en la cadena está la historia: las de nivel 1 no dependen de ninguna otra y arrancan primero; una de nivel 3 necesita que las de nivel 1 y 2 estén terminadas. No es prioridad de negocio ni orden de ejecución dentro del sprint — eso está en §9.
+
 ##### Sprint 1 — 33 SP · 14 HU
 
-| Jira | HU | Nombre | Épica | Ola | SP catálogo | SP plan |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| SOLV-94 | HU-1 | Catálogo mínimo (1 ramo) | E1 | 1 | 2 | **2** |
-| SOLV-95 | HU-2 | Publicar catálogo al socio | E1 | 1 | 2 | **2** |
-| SOLV-96 | HU-3 | Recibir solicitud de cotización | E1 | 1 | 3 | **2** |
-| SOLV-97 | HU-4 | Calcular prima con reglas | E1 | 1 | 5 | **5** |
-| SOLV-98 | HU-5 | Combinar factor de riesgo (stub) | E1 | 1 | 3 | **2** |
-| SOLV-99 | HU-6 | Devolver oferta en firme | E1 | 1 | 2 | **2** |
-| SOLV-100 | HU-7 | Reconsultar oferta por id | E1 | 2 | 2 | **2** |
-| SOLV-163 | HU-70 | Repositorios del equipo | E7 | 1 | 2 | **2** |
-| SOLV-164 | HU-71 | Imágenes Docker base | E7 | 1 | 3 | **2** |
-| SOLV-171 | HU-78 | Red y clúster cloud (mínimo) | E7 | 1 | 5 | **3** |
-| SOLV-178 | HU-85 | Harness unitario del núcleo (PyTest) | E7 | 1 | 2 | **2** |
-| SOLV-179 | HU-86 | Harness unitario web (Karma) | E7 | 2 | 3 | **2** |
-| SOLV-180 | HU-87 | Harness unitario móvil (JUnit) | E7 | 2 | 3 | **2** |
-| SOLV-182 | HU-89 | Ambiente cloud de experimentos | E7 | 1 | 5 | **3** |
+| Jira | HU | Nombre | Épica | Nivel de dependencia | SP |
+| --- | --- | --- | --- | ---: | ---: |
+| SOLV-94 | HU-1 | Catálogo mínimo (1 ramo) | E1 | 1 | **2** |
+| SOLV-95 | HU-2 | Publicar catálogo al socio | E1 | 1 | **2** |
+| SOLV-96 | HU-3 | Recibir solicitud de cotización | E1 | 1 | **2** |
+| SOLV-97 | HU-4 | Calcular prima con reglas | E1 | 1 | **5** |
+| SOLV-98 | HU-5 | Combinar factor de riesgo (stub) | E1 | 1 | **2** |
+| SOLV-99 | HU-6 | Devolver oferta en firme | E1 | 1 | **2** |
+| SOLV-100 | HU-7 | Reconsultar oferta por id | E1 | 2 | **2** |
+| SOLV-163 | HU-70 | Repositorios del equipo | E7 | 1 | **2** |
+| SOLV-164 | HU-71 | Imágenes Docker base | E7 | 1 | **2** |
+| SOLV-171 | HU-78 | Red y clúster cloud (mínimo) | E7 | 1 | **3** |
+| SOLV-178 | HU-85 | Harness unitario del núcleo (PyTest) | E7 | 1 | **2** |
+| SOLV-179 | HU-86 | Harness unitario web (Karma) | E7 | 2 | **2** |
+| SOLV-180 | HU-87 | Harness unitario móvil (JUnit) | E7 | 2 | **2** |
+| SOLV-182 | HU-89 | Ambiente cloud de experimentos | E7 | 1 | **3** |
 
 ##### Sprint 2 — 39 SP · 16 HU
 
-| Jira | HU | Nombre | Épica | Ola | SP catálogo | SP plan |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| SOLV-101 | HU-8 | Shell UI Web | E1 | 3 | 3 | **2** |
-| SOLV-103 | HU-10 | UI web cotización | E1 | 3 | 3 | **2** |
-| SOLV-104 | HU-11 | Ver oferta (Android) | E1 | 3 | 5 | **3** |
-| SOLV-105 | HU-12 | Aceptar oferta vigente | E2 | 2 | 2 | **2** |
-| SOLV-106 | HU-13 | Decisión automática de suscripción | E2 | 2 | 3 | **2** |
-| SOLV-108 | HU-15 | Cobro de prima (stub idempotente) | E2 | 2 | 3 | **2** |
-| SOLV-109 | HU-16 | Emitir póliza | E2 | 2 | 3 | **3** |
-| SOLV-110 | HU-17 | Firma electrónica (stub) | E2 | 2 | 2 | **2** |
-| SOLV-138 | HU-45 | Onboarding con datos y documento | E4 | 3 | 5 | **2** |
-| SOLV-139 | HU-46 | Consentimiento de datos | E4 | 3 | 3 | **2** |
-| SOLV-218 | HU-93 | Shell de navegación cliente (Android) | E4 | 3 | 3 | **2** |
-| SOLV-219 | HU-94 | Idioma y región (Android) | E4 | 3 | 3 | **3** |
-| SOLV-165 | HU-72 | Contrato BFF Web | E7 | 2 | 5 | **3** |
-| SOLV-166 | HU-73 | Contrato BFF Móvil | E7 | 2 | 5 | **3** |
-| SOLV-172 | HU-79 | Pruebas de carga de cotización | E7 | 1 | 5 | **3** |
-| SOLV-181 | HU-88 | Ambiente de integración con dobles | E7 | 1 | 5 | **3** |
+| Jira | HU | Nombre | Épica | Nivel de dependencia | SP |
+| --- | --- | --- | --- | ---: | ---: |
+| SOLV-101 | HU-8 | Shell UI Web | E1 | 3 | **2** |
+| SOLV-103 | HU-10 | UI web cotización | E1 | 3 | **2** |
+| SOLV-104 | HU-11 | Ver oferta (Android) | E1 | 3 | **3** |
+| SOLV-105 | HU-12 | Aceptar oferta vigente | E2 | 2 | **2** |
+| SOLV-106 | HU-13 | Decisión automática de suscripción | E2 | 2 | **2** |
+| SOLV-108 | HU-15 | Cobro de prima (stub idempotente) | E2 | 2 | **2** |
+| SOLV-109 | HU-16 | Emitir póliza | E2 | 2 | **3** |
+| SOLV-110 | HU-17 | Firma electrónica (stub) | E2 | 2 | **2** |
+| SOLV-138 | HU-45 | Onboarding con datos y documento | E4 | 3 | **2** |
+| SOLV-139 | HU-46 | Consentimiento de datos | E4 | 3 | **2** |
+| SOLV-218 | HU-93 | Shell de navegación cliente (Android) | E4 | 3 | **2** |
+| SOLV-219 | HU-94 | Idioma y región (Android) | E4 | 3 | **3** |
+| SOLV-165 | HU-72 | Contrato BFF Web | E7 | 2 | **3** |
+| SOLV-166 | HU-73 | Contrato BFF Móvil | E7 | 2 | **3** |
+| SOLV-172 | HU-79 | Pruebas de carga de cotización | E7 | 1 | **3** |
+| SOLV-181 | HU-88 | Ambiente de integración con dobles | E7 | 1 | **3** |
 
-##### Sprint 3 — 59 SP · 28 HU
+##### Sprint 3 — 55 SP · 28 HU
 
-| Jira | HU | Nombre | Épica | Ola | SP catálogo | SP plan |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| SOLV-111 | HU-18 | Consultar póliza emitida | E2 | 3 | 2 | **2** |
-| SOLV-112 | HU-19 | UI web suscripción y emisión | E2 | 3 | 3 | **2** |
-| SOLV-113 | HU-20 | UI móvil aceptar y póliza | E2 | 3 | 5 | **3** |
-| SOLV-223 | HU-99 | UI de suscripción rechazada (Android) | E2 | 3 | 2 | **1** |
-| SOLV-115 | HU-22 | Reportar siniestro | E3 | 3 | 5 | **3** |
-| SOLV-224 | HU-101 | Permisos JIT de cámara y fotos | E3 | 3 | 3 | **2** |
-| SOLV-221 | HU-97 | Confirmación de aviso de siniestro (Android) | E3 | 3 | 2 | **1** |
-| SOLV-119 | HU-26 | Ver aviso en back-office | E3 | 3 | 3 | **2** |
-| SOLV-120 | HU-27 | Aprobar o rechazar aviso | E3 | 3 | 2 | **2** |
-| SOLV-122 | HU-29 | Pagar siniestro de bajo monto (stub) | E3 | 3 | 3 | **2** |
-| SOLV-123 | HU-30 | Estados del siniestro | E3 | 3 | 3 | **3** |
-| SOLV-124 | HU-31 | Lista de siniestros (Android) | E3 | 3 | 3 | **2** |
-| SOLV-125 | HU-32 | Recibir evento paramétrico (stub) | E3 | 3 | 3 | **2** |
-| SOLV-126 | HU-33 | Evaluar umbral paramétrico | E3 | 3 | 2 | **2** |
-| SOLV-127 | HU-34 | Disparar pago paramétrico (stub) | E3 | 3 | 3 | **2** |
-| SOLV-129 | HU-36 | Vista móvil paramétrico | E3 | 3 | 3 | **2** |
-| SOLV-146 | HU-53 | Consentimiento de perfilamiento | E5 | 2 | 2 | **2** |
-| SOLV-147 | HU-54 | Adaptadores stub Open Finance / Open Data | E5 | 2 | 3 | **2** |
-| SOLV-148 | HU-55 | Perfil y oferta explicable | E5 | 2 | 5 | **3** |
-| SOLV-149 | HU-56 | Degradar perfilamiento lento | E5 | 2 | 3 | **2** |
-| SOLV-150 | HU-57 | UI móvil oferta vida hipotecario | E5 | 3 | 3 | **2** |
-| SOLV-152 | HU-59 | Renovar póliza | E6 | 4 | 3 | **2** |
-| SOLV-154 | HU-61 | Cancelar póliza | E6 | 4 | 2 | **2** |
-| SOLV-215 | HU-90 | Login con correo y contraseña | E4 | 3 | 3 | **2** |
-| SOLV-167 | HU-74 | Validar JWT Web | E7 | 3 | 3 | **2** |
-| SOLV-168 | HU-75 | Autorizar roles Web | E7 | 3 | 3 | **2** |
-| SOLV-169 | HU-76 | Validar JWT Móvil | E7 | 3 | 2 | **2** |
-| SOLV-176 | HU-83 | Framework E2E | E7 | 1 | 8 | **3** |
+| Jira | HU | Nombre | Épica | Nivel de dependencia | SP |
+| --- | --- | --- | --- | ---: | ---: |
+| SOLV-111 | HU-18 | Consultar póliza emitida | E2 | 3 | **2** |
+| SOLV-112 | HU-19 | UI web suscripción y emisión | E2 | 3 | **2** |
+| SOLV-113 | HU-20 | UI móvil aceptar y póliza | E2 | 3 | **3** |
+| SOLV-223 | HU-99 | UI de suscripción rechazada (Android) | E2 | 3 | **1** |
+| SOLV-115 | HU-22 | Reportar siniestro | E3 | 3 | **2** |
+| SOLV-224 | HU-101 | Permisos JIT de cámara y fotos | E3 | 3 | **2** |
+| SOLV-221 | HU-97 | Confirmación de aviso de siniestro (Android) | E3 | 3 | **1** |
+| SOLV-119 | HU-26 | Ver aviso en back-office | E3 | 3 | **2** |
+| SOLV-120 | HU-27 | Aprobar o rechazar aviso | E3 | 3 | **2** |
+| SOLV-122 | HU-29 | Pagar siniestro de bajo monto (stub) | E3 | 3 | **2** |
+| SOLV-123 | HU-30 | Estados del siniestro | E3 | 3 | **3** |
+| SOLV-124 | HU-31 | Lista de siniestros (Android) | E3 | 3 | **2** |
+| SOLV-125 | HU-32 | Recibir evento paramétrico (stub) | E3 | 3 | **2** |
+| SOLV-126 | HU-33 | Evaluar umbral paramétrico | E3 | 3 | **2** |
+| SOLV-127 | HU-34 | Disparar pago paramétrico (stub) | E3 | 3 | **2** |
+| SOLV-129 | HU-36 | Vista móvil paramétrico | E3 | 3 | **2** |
+| SOLV-146 | HU-53 | Consentimiento de perfilamiento | E5 | 2 | **2** |
+| SOLV-147 | HU-54 | Adaptadores stub Open Finance / Open Data | E5 | 2 | **2** |
+| SOLV-148 | HU-55 | Perfil y oferta explicable | E5 | 2 | **3** |
+| SOLV-149 | HU-56 | Degradar perfilamiento lento | E5 | 2 | **2** |
+| SOLV-150 | HU-57 | UI móvil oferta vida hipotecario | E5 | 3 | **2** |
+| SOLV-152 | HU-59 | Renovar póliza | E6 | 4 | **2** |
+| SOLV-154 | HU-61 | Cancelar póliza | E6 | 4 | **2** |
+| SOLV-215 | HU-90 | Login con correo y contraseña | E4 | 3 | **2** |
+| SOLV-167 | HU-74 | Validar JWT Web | E7 | 3 | **1** |
+| SOLV-168 | HU-75 | Autorizar roles Web | E7 | 3 | **2** |
+| SOLV-169 | HU-76 | Validar JWT Móvil | E7 | 3 | **2** |
+| SOLV-176 | HU-83 | Framework E2E | E7 | 1 | **1** |
 
-##### Fuera del compromiso — 117 SP del catálogo
+##### Fuera del compromiso — 117 SP
 
 **Backlog refinado (47 SP)**
 
-| Jira | HU | Nombre | SP catálogo | Motivo |
+| Jira | HU | Nombre | SP | Motivo |
 | --- | --- | --- | ---: | --- |
 | SOLV-102 | HU-9 | Mockup Web | 3 | Resuelta en PF1 |
 | SOLV-107 | HU-14 | Reconstruir decisión de suscripción | 3 | Diferida |
@@ -419,7 +425,7 @@ En este orden:
 
 **Pantallas del cliente no comprometidas (70 SP)**
 
-| HU | Nombre | SP catálogo | Motivo |
+| HU | Nombre | SP | Motivo |
 | --- | --- | ---: | --- |
 | HU-91 | Hub Perfil y cierre de sesión | 3 | Perfil mínimo vive en HU-93 |
 | HU-92 | Cotización in-app (1 ramo) | 3 | Opcional: el #1 lo inicia socio (HU-3) o asesor (HU-10) |
@@ -434,15 +440,15 @@ Estas 117 SP no son deuda oculta: son historias `mvp` que el equipo **decide no 
 
 #### 7. Evidencia de los ASR por sprint
 
-Las HA no consumen velocidad de producto. Cada una se ejecuta como experimento sobre las HU que ya están en el sprint; el esfuerzo (50 SP de HA-01–HA-12) es diseño, corrida, análisis y nota de arquitectura, y se reparte entre los cuatro integrantes fuera del compromiso de producto.
+Las HA no consumen velocidad de producto. Cada una se ejecuta como experimento sobre las HU que ya están en el sprint; el esfuerzo (45 SP de HA-01–HA-11) es diseño, corrida, análisis y nota de arquitectura, y se reparte entre los cuatro integrantes fuera del compromiso de producto.
 
 | Sprint | HA que se evidencian | HU habilitadoras ya en el sprint | Qué se corre |
 | --- | --- | --- | --- |
 | **S1** | — | HU-1…HU-7, HU-78, HU-89 | Línea base de latencia en local y en el ambiente de experimentos (no es aún evidencia formal) |
 | **S2** | **HA-01** p95 ≤ 250 ms · **HA-02** p99 ≤ 500 ms · **HA-07** degradación · **HA-09** 50k cot/min · **HA-10** autoescalado ≤ 60 s | HU-1…HU-7, HU-79, HU-88, HU-89 | Campaña K6 sobre cotización en el ambiente de experimentos; stub lento para HA-07 |
-| **S3** | **HA-05** p95 aceptación→póliza ≤ 1,5 s · **HA-06** p99 ≤ 3 s · **HA-03** p95 perfilamiento ≤ 400 ms · **HA-04** p99 ≤ 800 ms · **HA-08** p95 estado de siniestro ≤ 150 ms · **HA-11** 1M eventos/10 min · **HA-12** exactamente una vez | HU-12…HU-17, HU-53…HU-56, HU-26, HU-30, HU-31, HU-32…HU-34 | Reloj extremo a extremo del recorrido #2; medición sobre el stub OF/OD; ráfaga de eventos contra el canal paramétrico |
+| **S3** | **HA-05** p95 aceptación→póliza ≤ 1,5 s · **HA-06** p99 ≤ 3 s · **HA-03** p95 perfilamiento ≤ 400 ms · **HA-04** p99 ≤ 800 ms · **HA-08** p95 estado de siniestro ≤ 150 ms · **HA-11** 1M eventos/10 min | HU-12…HU-17, HU-53…HU-56, HU-26, HU-30, HU-31, HU-32…HU-34 | Reloj extremo a extremo del recorrido #2; medición sobre el stub OF/OD; ráfaga de eventos contra el canal paramétrico |
 
-**Correspondencia de códigos.** Las historias de arquitectura se nombran `HA-xx` en el tablero y `EC-*` en la hoja de escenarios de calidad: son el mismo escenario con dos numeraciones. HA-01 ↔ EC-LAT-01, HA-02 ↔ EC-LAT-02, HA-03 ↔ EC-LAT-03, HA-04 ↔ EC-LAT-04, HA-05 ↔ EC-LAT-05, HA-06 ↔ EC-LAT-06, HA-07 ↔ EC-LAT-08, HA-08 ↔ EC-LAT-11 y HA-11 ↔ EC-ESC-03. El procesamiento exactamente una vez (EC-ESC-04) y la consulta de póliza (EC-LAT-10) no tienen historia de arquitectura propia.
+**Correspondencia de códigos.** Las historias de arquitectura se nombran `HA-xx` en el tablero y `EC-*` en la hoja de escenarios de calidad: son el mismo escenario con dos numeraciones. HA-01 ↔ EC-LAT-01, HA-02 ↔ EC-LAT-02, HA-03 ↔ EC-LAT-03, HA-04 ↔ EC-LAT-04, HA-05 ↔ EC-LAT-05, HA-06 ↔ EC-LAT-06, HA-07 ↔ EC-LAT-08, HA-08 ↔ EC-LAT-11 y HA-11 ↔ EC-ESC-03. El procesamiento exactamente una vez (EC-ESC-04) y la consulta de póliza (EC-LAT-10) no tienen historia de arquitectura propia: se verifican dentro de la aceptación de HU-32/HU-34 y HU-18 respectivamente.
 
 **HA-13** (aislamiento de cuota entre socios) queda como spike de SBA solo si sobra cupo en S3: su producto, HU-81, es ola 5 y está fuera del MVP. **HA-14–HA-31** (disponibilidad, seguridad, modificabilidad, integrabilidad) no ordenan el tablero SOLV en este corte. HU-94 no altera HA-01/HA-02: el núcleo sigue devolviendo solo prima y código de moneda, y el formato ocurre en el canal (PL-01).
 
@@ -456,9 +462,9 @@ El canal móvil tiene **bus factor 1** (John es el único con Kotlin/Jetpack y S
 | --- | --- | ---: |
 | **S1** | HU-87 harness JUnit de Kotlin en CI, sin emulador | 2 |
 | **S2** | HU-73 BFF móvil (3) + HU-93 shell de navegación (2) + HU-94 idioma y región (3) + HU-45 onboarding (2) + HU-46 consentimiento (2) + HU-11 ver oferta (3) | 15 |
-| **S3** | HU-90 login (2) + HU-76 JWT móvil (2) + HU-20 aceptar y póliza (3) + HU-99 rechazo (1) + HU-22 reportar siniestro (3) + HU-101 permisos (2) + HU-97 confirmación (1) + HU-31 lista de siniestros (2) + HU-36 paramétrico (2) + HU-57 hipotecario (2) + HU-53 consentimiento hipotecario (2) | 22 |
+| **S3** | HU-90 login (2) + HU-76 JWT móvil (2) + HU-20 aceptar y póliza (3) + HU-99 rechazo (1) + HU-22 reportar siniestro (2) + HU-101 permisos (2) + HU-97 confirmación (1) + HU-31 lista de siniestros (2) + HU-36 paramétrico (2) + HU-57 hipotecario (2) + HU-53 consentimiento hipotecario (2) | 21 |
 
-**39 SP de los 131** son móvil. HU-53 lleva etiqueta de núcleo en el tablero, pero su pantalla de consentimiento hipotecario la construye el canal Android, así que cuenta como carga móvil. La carga supera lo que una sola persona entrega en S2 y S3, así que **el trabajo en pareja es obligatorio desde S2**: cada HU móvil tiene a John como revisor y a un segundo integrante (Python/React) como autor en las de menor riesgo técnico (HU-94, HU-97, HU-99, HU-31). El harness JUnit de S1 existe precisamente para que ese segundo integrante pueda tocar el módulo con red de seguridad. El E2E móvil se sacrifica conscientemente antes que el producto móvil.
+**38 SP de los 127** son móvil. HU-53 lleva etiqueta de núcleo en el tablero, pero su pantalla de consentimiento hipotecario la construye el canal Android, así que cuenta como carga móvil. La carga supera lo que una sola persona entrega en S2 y S3, así que **el trabajo en pareja es obligatorio desde S2**: cada HU móvil tiene a John como revisor y a un segundo integrante (Python/React) como autor en las de menor riesgo técnico (HU-94, HU-97, HU-99, HU-31). El harness JUnit de S1 existe precisamente para que ese segundo integrante pueda tocar el módulo con red de seguridad. El E2E móvil se sacrifica conscientemente antes que el producto móvil.
 
 **Recorrido del cliente en Android:**
 
