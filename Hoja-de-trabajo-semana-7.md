@@ -131,37 +131,37 @@ Los **dos experimentos de arquitectura quedan ejecutados y cerrados**. En la sem
 
 | Experimento | Hipótesis de diseño | ¿Se cumplió? | Lectura |
 |---|---|:---:|---|
-| **HA-08** | **HD-08** — La separación del modelo de lectura (CQRS) es **necesaria** para cumplir `EC-LAT-11` (p95 ≤ 150 ms) | ❌ **No se confirma** | La línea base sin CQRS ya satisface el ASR con **19× de margen**. El experimento no fracasó: su aportación es precisamente demostrar que la complejidad propuesta no hace falta al volumen ensayado. |
-| **HA-01** | **HD-01** — Tratar la invocación de Open Finance como **actualización oportunista** permite cumplir `EC-LAT-01`/`EC-LAT-02` con el proveedor sano **y también degradado** (`EC-LAT-09`) | ✅ **Se confirma**, con un matiz que el diseño no anticipaba | El brazo C cumple en los **seis** estados del proveedor. El matiz: el desacople no hace falta frente a *cualquier* degradación, sino frente al proveedor que **falla a medias** —lento o intermitente—. Con el proveedor caído, el circuit breaker basta por sí solo. |
+| **HA-08** | **HD-08** — La separación del modelo de lectura (CQRS) es **necesaria** para cumplir `EC-LAT-11` (p95 ≤ 150 ms) |  **No se confirma** | La línea base sin CQRS ya satisface el ASR con **19× de margen**. El experimento no fracasó: su aportación es precisamente demostrar que la complejidad propuesta no hace falta al volumen ensayado. |
+| **HA-01** | **HD-01** — Tratar la invocación de Open Finance como **actualización oportunista** permite cumplir `EC-LAT-01`/`EC-LAT-02` con el proveedor sano **y también degradado** (`EC-LAT-09`) |  **Se confirma**, con un matiz que el diseño no anticipaba | El brazo C cumple en los **seis** estados del proveedor. El matiz: el desacople no hace falta frente a *cualquier* degradación, sino frente al proveedor que **falla a medias** —lento o intermitente—. Con el proveedor caído, el circuit breaker basta por sí solo. |
 
 **Detalle por sub-hipótesis — HA-08** *(informe completo: [Informe HA-08](Informe-experimento-HA-08) · [detallado](Informe-resultados-HA-08-v2))*
 
 | Sub-hipótesis | Veredicto | Evidencia |
 |---|:---:|---|
-| **HD-08.1** — La lectura directa sobre el modelo normalizado no alcanza el p95 objetivo | ❌ **Refutada** | Brazo A: **p95 = 7,86 ms** contra un umbral de 150 ms — 19× de margen, 0 % de error en las 9 corridas contrabalanceadas. Validado además con `shared_buffers` reducido 4× y el conjunto caliente dispersado: el p95 solo sube a 8,19 ms (+4,2 %). |
-| **HD-08.2** — La proyección materializada reduce el p95 en ≥ 60 % | ❌ **Refutada en magnitud** | Brazo B: p95 = 6,19 ms. La reducción real frente a A es del **21 %**, no del 60 %, y representa **< 1,2 % del umbral**. |
-| **HD-08.3** — El caché en memoria aporta una mejora adicional | ❌ **Refutada en la dirección contraria** | Brazo C: p95 = 6,72 ms — **9 % peor que B**. Con el *hit-rate* real (7,6 % a TTL 30 s) la mayoría de peticiones paga la serialización y escritura a Redis sin beneficiarse. Subir el TTL a 300 s eleva el *hit-rate* a 32-33 % pero **empeora** el p95. |
-| **HD-08.4** — El lag de la proyección se mantiene ≤ 2 s | ✅ **Aceptada** | Lag p95 ≤ **50 ms** bajo carga concurrente de lectura y escritura (~5 eventos/s sostenidos). |
+| **HD-08.1** — La lectura directa sobre el modelo normalizado no alcanza el p95 objetivo |  **Refutada** | Brazo A: **p95 = 7,86 ms** contra un umbral de 150 ms — 19× de margen, 0 % de error en las 9 corridas contrabalanceadas. Validado además con `shared_buffers` reducido 4× y el conjunto caliente dispersado: el p95 solo sube a 8,19 ms (+4,2 %). |
+| **HD-08.2** — La proyección materializada reduce el p95 en ≥ 60 % |  **Refutada en magnitud** | Brazo B: p95 = 6,19 ms. La reducción real frente a A es del **21 %**, no del 60 %, y representa **< 1,2 % del umbral**. |
+| **HD-08.3** — El caché en memoria aporta una mejora adicional |  **Refutada en la dirección contraria** | Brazo C: p95 = 6,72 ms — **9 % peor que B**. Con el *hit-rate* real (7,6 % a TTL 30 s) la mayoría de peticiones paga la serialización y escritura a Redis sin beneficiarse. Subir el TTL a 300 s eleva el *hit-rate* a 32-33 % pero **empeora** el p95. |
+| **HD-08.4** — El lag de la proyección se mantiene ≤ 2 s |  **Aceptada** | Lag p95 ≤ **50 ms** bajo carga concurrente de lectura y escritura (~5 eventos/s sostenidos). |
 
 **Detalle por sub-hipótesis — HA-01** *(informe completo: [Informe HA-01](Informe-experimento-HA-01))*
 
 | Sub-hipótesis | Veredicto | Evidencia |
 |---|:---:|---|
-| **HD-01.1** — Con el proveedor sano cumplen los tres brazos | ✅ **Confirmada** | p95: A 174,1 ms · B 64,9 ms · C 64,9 ms, contra un umbral de 225 ms. |
-| **HD-01.2** — Con el proveedor degradado solo cumple el brazo C | ⚠️ **Confirmada solo en parte** | C cumple en los seis estados. **B también cumple** en `degradado`, `sin respuesta` y `caído`; solo incumple con el proveedor `lento` (1,28 % sobre 475 ms) e `intermitente` (1,10–1,25 %). |
-| **HD-01.3** — El camino degradado es más rápido que el camino frío | ⚠️ **Depende del estado** | Solo se cumple con el interruptor abierto. Con el proveedor `lento` el interruptor **nunca abre**, y el camino degradado (189 ms) resulta **más lento** que el frío con proveedor sano (159 ms). |
-| **HD-01.4** — C sostiene el umbral con tasa de acierto ≥ 96 % | ❌ **Refutada** | En C el acierto **no decide el percentil**: el peor caso es ~190 ms con cualquier acierto, incluso al 50 %. Quien depende del acierto es **B**, cuyo mínimo está alrededor del **97 %**. |
-| **HD-01.5** — Las peticiones sacrificadas hasta abrir el interruptor son < 1 % con tráfico alto | ⚠️ **Se mide en B, no en C** | En C las cuatro celdas cumplen con holgura porque ninguna petición espera más que el presupuesto: el efecto es invisible. En C el interruptor **no protege la latencia**, protege el pool y al proveedor. |
-| **HD-01.6** — Con tráfico bajo el umbral por conteo no mantiene las sacrificadas bajo el 1 %, y el de tasa sí | ✅ **Confirmada** | Política **por conteo** con tráfico bajo: **1,19 % sobre 475 ms y p99 de 716 ms** — rompe el ASR. Política **por tasa**: 0,24 % (alto) y 0,77 % (bajo), nunca incumple. |
-| **HD-01.7** — Sin coalescencia, los fallos concurrentes sobre la misma clave saturan el pool | ✅ **Confirmada** | Celda de estampida (20 claves, TTL 2 s): C llega a **101 invocaciones en vuelo sobre un pool de 40**; C′ coalesce 577 y queda en **20**. La latencia apenas cambia (183 contra 184 ms). |
-| **HD-01.8** — Al recuperarse el proveedor, el interruptor cierra sin estampida en ≤ 60 s | ✅ **Confirmada** | El interruptor cierra entre 5 y 14 s; el respaldo vuelve bajo el 5 % entre 0 y 26 s; el pico de invocaciones **no supera la línea base** (8,4 contra 10,3/s). |
+| **HD-01.1** — Con el proveedor sano cumplen los tres brazos |  **Confirmada** | p95: A 174,1 ms · B 64,9 ms · C 64,9 ms, contra un umbral de 225 ms. |
+| **HD-01.2** — Con el proveedor degradado solo cumple el brazo C |  **Confirmada solo en parte** | C cumple en los seis estados. **B también cumple** en `degradado`, `sin respuesta` y `caído`; solo incumple con el proveedor `lento` (1,28 % sobre 475 ms) e `intermitente` (1,10–1,25 %). |
+| **HD-01.3** — El camino degradado es más rápido que el camino frío | **Depende del estado** | Solo se cumple con el interruptor abierto. Con el proveedor `lento` el interruptor **nunca abre**, y el camino degradado (189 ms) resulta **más lento** que el frío con proveedor sano (159 ms). |
+| **HD-01.4** — C sostiene el umbral con tasa de acierto ≥ 96 % |  **Refutada** | En C el acierto **no decide el percentil**: el peor caso es ~190 ms con cualquier acierto, incluso al 50 %. Quien depende del acierto es **B**, cuyo mínimo está alrededor del **97 %**. |
+| **HD-01.5** — Las peticiones sacrificadas hasta abrir el interruptor son < 1 % con tráfico alto |  **Se mide en B, no en C** | En C las cuatro celdas cumplen con holgura porque ninguna petición espera más que el presupuesto: el efecto es invisible. En C el interruptor **no protege la latencia**, protege el pool y al proveedor. |
+| **HD-01.6** — Con tráfico bajo el umbral por conteo no mantiene las sacrificadas bajo el 1 %, y el de tasa sí |  **Confirmada** | Política **por conteo** con tráfico bajo: **1,19 % sobre 475 ms y p99 de 716 ms** — rompe el ASR. Política **por tasa**: 0,24 % (alto) y 0,77 % (bajo), nunca incumple. |
+| **HD-01.7** — Sin coalescencia, los fallos concurrentes sobre la misma clave saturan el pool |  **Confirmada** | Celda de estampida (20 claves, TTL 2 s): C llega a **101 invocaciones en vuelo sobre un pool de 40**; C′ coalesce 577 y queda en **20**. La latencia apenas cambia (183 contra 184 ms). |
+| **HD-01.8** — Al recuperarse el proveedor, el interruptor cierra sin estampida en ≤ 60 s |  **Confirmada** | El interruptor cierra entre 5 y 14 s; el respaldo vuelve bajo el 5 % entre 0 y 26 s; el pico de invocaciones **no supera la línea base** (8,4 contra 10,3/s). |
 
 **Restricciones de presupuesto evaluadas en HA-01**
 
 | Restricción | Veredicto | Evidencia |
 |---|:---:|---|
-| `EC-LAT-08` — timeout duro de 700 ms en el adaptador | ✅ **Se cumple** | Aplicado de forma idéntica en los cuatro brazos; ninguna llamada lo excede. |
-| `EC-LAT-07` — ≤ 120 ms por dependencia externa | ❌ **Se incumple** | Con el proveedor **lento**, el p95 del adaptador cortado por fase es de **495,6 ms y el 99,78 % de sus llamadas excede el presupuesto**. El único estado degradado en que se cumple es `caído` (19,7–85,1 ms), y se cumple **por el interruptor**, que al abrir corta las llamadas sin tocar al proveedor. Con el proveedor sano se cumple **al filo**: 114,9–121,8 ms. |
+| `EC-LAT-08` — timeout duro de 700 ms en el adaptador |  **Se cumple** | Aplicado de forma idéntica en los cuatro brazos; ninguna llamada lo excede. |
+| `EC-LAT-07` — ≤ 120 ms por dependencia externa |  **Se incumple** | Con el proveedor **lento**, el p95 del adaptador cortado por fase es de **495,6 ms y el 99,78 % de sus llamadas excede el presupuesto**. El único estado degradado en que se cumple es `caído` (19,7–85,1 ms), y se cumple **por el interruptor**, que al abrir corta las llamadas sin tocar al proveedor. Con el proveedor sano se cumple **al filo**: 114,9–121,8 ms. |
 
 > **El incumplimiento de `EC-LAT-07` no debilita HD-01, la refuerza.** Si la dependencia cupiera en 120 ms cabría preguntar para qué hace falta la actualización oportunista. Lo que muestra la evidencia es lo contrario: con el proveedor degradado la dependencia **no cabe**, y por eso el desacople no es una optimización sino **la condición para cumplir el ASR de cotización**. El brazo C cumple justamente porque *abandona* al agotar el presupuesto, que es el mecanismo bajo prueba.
 
@@ -177,8 +177,8 @@ Con fallos intermitentes del 30 %, **el circuit breaker no llega a abrir en ning
 | 2 | Modelo de fallas de cinco estados del proveedor | 🔧 **Corregir** — añadir `intermitente`; `lento` es el que materializa `EC-LAT-09`; `degradado` es en la práctica una caída |
 | 3 | Política del interruptor sin definir | 🔧 **Decidir** — adoptar **por tasa sobre ventana deslizante**; la de conteo rompe el ASR con tráfico bajo |
 | 4 | `EC-LAT-09` medido solo por latencia | 🔧 **Revisar** — añadir la **proporción con respaldo** como segunda medida de respuesta |
-| 5 | `EC-LAT-07` como restricción de diseño (≤ 120 ms) | ⚠️ **Revisar** — se incumple con el proveedor degradado; el diseño lo absorbe por abandono, pero la restricción debe redactarse con esa salvedad |
-| 6 | CQRS para el estado de siniestro | ✅ **Confirmada su no adopción** — HA-08 demuestra que no hace falta para `EC-LAT-11` |
+| 5 | `EC-LAT-07` como restricción de diseño (≤ 120 ms) |  **Revisar** — se incumple con el proveedor degradado; el diseño lo absorbe por abandono, pero la restricción debe redactarse con esa salvedad |
+| 6 | CQRS para el estado de siniestro |  **Confirmada su no adopción** — HA-08 demuestra que no hace falta para `EC-LAT-11` |
 | 7 | Umbral de respaldo aceptable para actuaría | ⏳ **Brecha abierta** — no se resuelve con más corridas; requiere decisión de negocio |
 
 ---
