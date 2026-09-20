@@ -85,7 +85,7 @@ Mismos tokens en web y Android. Los PNG salen de Figma (Style Tile, modos de col
 ```
 Pre-login   login · idioma-region · registro · consentimiento-datos
 Post-login  Inicio | Pólizas | Siniestros | Perfil
-            CTA Nueva cotización (no es un quinto destino)
+            CTA Nueva cotización en Inicio y Pólizas (no es un quinto destino ni va en el TopNav)
 ```
 
 | Shell | Pantallas | Web |
@@ -199,7 +199,7 @@ Paridad de producto cliente (§5.1). La navegación es distinta por canal (web T
 
 | §5.1 | Entrada web | Entrada móvil | HUs |
 | --- | --- | --- | --- |
-| 1 Cotización | CTA header o Inicio | Inicio → Ver oferta / Nueva cotización | HU-11, HU-6, HU-7, HU-92 |
+| 1 Cotización | CTA en Inicio o Pólizas | Inicio → Ver oferta / Nueva cotización | HU-11, HU-6, HU-7, HU-92 |
 | 2 Emisión | Oferta → Aceptar | Igual | HU-20, HU-12–17 |
 | 3 Siniestro | Nav Siniestros · dropzone | Nav / FAB · cámara + GPS JIT | HU-22–25, HU-31 |
 | 4 Paramétrico | Lista siniestros | Aviso / lista | HU-35, HU-36 |
