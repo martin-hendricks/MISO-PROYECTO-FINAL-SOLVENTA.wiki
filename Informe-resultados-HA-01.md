@@ -323,6 +323,4 @@ Se documentan porque varios habrían invalidado la medición de haber pasado ina
 | Implementación y datos crudos | [`experimentos/ha01/`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/feature/experimento-h01/experimentos/ha01) |
 | Consolidado por fase (224 filas) | [`resultados_por_fase.csv`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/feature/experimento-h01/experimentos/ha01/results/analysis/resultados_por_fase.csv) |
 | Series temporales completas | [`results/prometheus/`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/feature/experimento-h01/experimentos/ha01/results/prometheus) |
-| Auditoría independiente de la ejecución | [`AUDITORIA_HA01.md`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/feature/experimento-h01/experimentos/ha01/AUDITORIA_HA01.md) |
-| Evaluación y desviaciones declaradas | [`EVALUACION_AVANCE_HA01.md`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/feature/experimento-h01/experimentos/ha01/EVALUACION_AVANCE_HA01.md) |
 | Protocolo y desviaciones del montaje | [`README.md`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/feature/experimento-h01/experimentos/ha01/README.md) |
