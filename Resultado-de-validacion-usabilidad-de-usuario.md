@@ -2,17 +2,17 @@
 
 Validación de los prototipos Figma del **cliente asegurado** (Android y web) con una experta en UX/UI y producto. No es un test con usuario final asegurado. El Design System es común a ambos canales; el recorrido principal fue **móvil**; web se recorrió de forma corta para comparar.
 
-**IA de referencia:** [Arquitectura de información · Cliente L1](Arquitectura-de-informacion-cliente-L1).
+**IA de referencia:** [Arquitectura de información · Cliente L1](Arquitectura-de-informacion-cliente-L1). Auditorías posteriores (20 sep 2026): [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente) · [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office).
 
 | | |
 | --- | --- |
 | **Fecha** | 18 de septiembre de 2026 |
-| **Sesión** | Solventa app · Validación interfaz gráfica |
+| **Sesión** | [Solventa app · Validación interfaz gráfica](https://drive.google.com/file/d/1aCLV_vlA1MXqj9UdObbM8guxw_YqdLWo/view?usp=sharing) — grabación, 18 sep 2026, 17:45 GMT-05 |
 | **Facilitador** | John Edwin Guerrero Ayala (grupo 8, MISW4501) |
 | **Participante** | Karen Guerrero — diseño gráfico; maestría en diseño, experiencia de usuario e interfaz; liderazgo técnico y de producto. Industrias: seguros, fintech, banca, alimentos, educación, entre otras. |
 | **Artefactos** | **S6 (sin tocar):** [Screens Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=1-122) · [Screens web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=1-5) · **S7 (tras la sesión):** [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) · [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) |
 
-La transcripción (VTT) no se versiona en el wiki. Las **notas del facilitador** de la misma sesión se integran aquí; no sustituyen los hallazgos de Karen.
+La transcripción (VTT) no se versiona en el wiki. La [grabación de la sesión](https://drive.google.com/file/d/1aCLV_vlA1MXqj9UdObbM8guxw_YqdLWo/view?usp=sharing) está en Drive. Las **notas del facilitador** de la misma sesión se integran aquí; no sustituyen los hallazgos de Karen.
 
 ---
 
@@ -21,6 +21,8 @@ La transcripción (VTT) no se versiona en el wiki. Las **notas del facilitador**
 Los **cuatro destinos** (Inicio, Pólizas, Siniestros, Perfil) se entienden cuando el chrome es visible. El fallo no es el sitemap: es **falta de contexto en las vistas** (qué ramo, qué estado, en qué paso) y **CTAs sueltos** en Inicio. Web se percibió **más clara y más cómoda** que Android porque nombra el producto y el estado; Android dejó a Karen perdida hasta que vio el tab bar y la lista de pólizas.
 
 En ambos canales **no se leen los pasos** cotización → oferta en firme → póliza → pago, ni si se puede dejar renovación automática. La navegación mezcla **cards** y **tabs** sin dejar claro si es el mismo flujo.
+
+El prototipo **S7 del cliente** y el **back-office** no se recorrieron en esta sesión. Las auditorías posteriores (20 sep 2026) cruzan estos hallazgos con WCAG y Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente) · [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). En el back-office aparece la misma mezcla de contextos, y **Clientes** no administra clientes.
 
 ---
 

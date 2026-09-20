@@ -2,8 +2,6 @@
 
 Auditoría de accesibilidad (**WCAG 2.2** niveles A y AA, criterios que se pueden inspeccionar en diseño) y de usabilidad (**10 heurísticas de Nielsen**) sobre el prototipo Figma del **cliente asegurado**, después de la [validación del 18 sep 2026](Resultado-de-validacion-usabilidad-de-usuario).
 
-**No está en** [_Sidebar.md](_Sidebar.md).
-
 **Fuentes:** [Resultado de validación usabilidad de usuario](Resultado-de-validacion-usabilidad-de-usuario) · [Vistas a actualizar](Vistas-a-actualizar-prototipo-web-movil) · [Arquitectura de información · Cliente L1](Arquitectura-de-informacion-cliente-L1) · [Prototipo web/móvil](Prototipo-web-movil)
 
 **Figma S7 (páginas nuevas, no pisan el prototipo S6):** [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810) · [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382)
@@ -89,4 +87,4 @@ Ninguna pantalla S7 baja el contraste con `opacity` sobre el texto: `emision-pro
 
 ## 4. Fuera de alcance
 
-Navegación por teclado en Figma Play, mapa de asistencia y abogado en sitio (G-07), configuración de renovación automática como autoservicio (HU-66 / HU-67), ramos SOAT y Hogar, rediseño de los cuatro destinos, prototipo back-office. La validación con axe y TalkBack **sobre el canal implementado** es de PF2: aquí se inspecciona el prototipo Figma S7.
+Navegación por teclado en Figma Play, mapa de asistencia y abogado en sitio (G-07), configuración de renovación automática como autoservicio (HU-66 / HU-67), ramos SOAT y Hogar en el **cliente S6**, rediseño de los cuatro destinos del asegurado. El prototipo **back-office** se audita aparte: [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). La validación con axe y TalkBack **sobre el canal implementado** es de PF2: aquí se inspecciona el prototipo Figma S7 del cliente.

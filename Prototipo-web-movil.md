@@ -200,8 +200,10 @@ Cubre las **8 HU del grupo A** de [HU pendientes de refinamiento](HU-pendientes-
 
 Vive en la página **Back-office · Asesor / Operador** del mismo archivo web, para heredar los tokens y los componentes del design system de cliente. Las páginas del prototipo de cliente no se modificaron.
 
+**Auditoría (20 sep 2026):** [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). El destino **Clientes** no administra clientes (es *Mi cartera*). En Play el TopNav no cambia de destino; desde el shell solo está cableado **Nueva cotización**.
+
 **Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Mi cartera](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
-> Se abre en el navegador y es clickeable de punta a punta. Empieza en el shell del asesor; desde el TopNav y los CTA se llega a los tres flujos. Si no se ven las zonas clickeables, presiona la tecla `E`.
+> Se abre en el navegador. Empieza en el shell del asesor. El CTA **Nueva cotización** recorre cotizar → emitir. Avisos y ciclo de vida se abren por los enlaces de la tabla siguiente (deep link), no por el TopNav. Si no se ven las zonas clickeables, presiona la tecla `E`.
 
 **✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — 16 frames y 4 componentes propios.
 
@@ -321,6 +323,8 @@ Operador    cola de avisos → detalle → decisión → (pago | rechazo)
 ### Accesibilidad y localización
 
 Se aplican las mismas condiciones de la [sección 4](#4-usabilidad--accesibilidad-localización-e-i18n): pares Light/Dark por variables, hotspots nombrados como los pronuncia el lector y estado nunca comunicado solo por color — cada `BadgeBO` lleva texto, y los bloqueos suman nota escrita al color del contenedor.
+
+Inspección WCAG y Nielsen del 20 sep 2026, Figma Play y el destino Clientes: [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office).
 
 Montos y referencias usan **JetBrains Mono** (`$148.900 COP`, `POL-88421`, `idem-9f2c41a7`), igual que en el canal de cliente. El formato regional lo aplica el canal, no el núcleo.
 
