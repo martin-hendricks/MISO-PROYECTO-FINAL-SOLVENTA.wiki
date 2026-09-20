@@ -22,7 +22,7 @@ Los **cuatro destinos** (Inicio, Pólizas, Siniestros, Perfil) se entienden cuan
 
 En ambos canales **no se leen los pasos** cotización → oferta en firme → póliza → pago, ni si se puede dejar renovación automática. La navegación mezcla **cards** y **tabs** sin dejar claro si es el mismo flujo.
 
-El prototipo **S7 del cliente** y el **back-office** no se recorrieron en esta sesión. Las auditorías posteriores (20 sep 2026) cruzan estos hallazgos con WCAG y Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente) · [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). En el back-office aparece la misma mezcla de contextos, y **Clientes** no administra clientes.
+El prototipo **S7 del cliente** y el **back-office** no se recorrieron en esta sesión. Las auditorías posteriores (20 sep 2026) cruzan estos hallazgos con WCAG y Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente) · [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). En el back-office, **Clientes** pasó a ser CRUD de usuarios web/móvil; Cotizaciones y Pólizas cargan cada una su cola.
 
 ---
 

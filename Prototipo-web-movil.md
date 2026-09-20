@@ -200,12 +200,12 @@ Cubre las **8 HU del grupo A** de [HU pendientes de refinamiento](HU-pendientes-
 
 Vive en la página **Back-office · Asesor / Operador** del mismo archivo web, para heredar los tokens y los componentes del design system de cliente. Las páginas del prototipo de cliente no se modificaron.
 
-**Auditoría (20 sep 2026):** [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). El destino **Clientes** no administra clientes (es *Mi cartera*). En Play el TopNav no cambia de destino; desde el shell solo está cableado **Nueva cotización**.
+**Auditoría:** [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). **Clientes** es CRUD de usuarios web/móvil (persona). **Cotizaciones** y **Pólizas** cargan las colas `COT-*` / `POL-*`. El TopNav cambia de destino en Play.
 
-**Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Mi cartera](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
-> Se abre en el navegador. Empieza en el shell del asesor. El CTA **Nueva cotización** recorre cotizar → emitir. Avisos y ciclo de vida se abren por los enlaces de la tabla siguiente (deep link), no por el TopNav. Si no se ven las zonas clickeables, presiona la tecla `E`.
+**Abrir prototipo:** [Abrir y recorrer el back-office — inicia en Clientes](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1)
+> Se abre en el navegador. Empieza en la lista de clientes. **Nuevo cliente** y la fila abren ficha / alta / baja. El TopNav lleva a Cotizaciones, Pólizas y Avisos (el asesor ve sin permiso en Avisos). Si no se ven las zonas clickeables, presiona la tecla `E`.
 
-**✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — 16 frames y 4 componentes propios.
+**✎ Archivo de diseño editable:** [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — pantallas de asesor/operador y CRUD de clientes; 4 componentes propios.
 
 ### Por qué el shell del asesor no es el del cliente
 
@@ -215,7 +215,7 @@ El cliente administra **sus** pólizas; el asesor y el operador trabajan cartera
 | --- | --- | --- |
 | Destinos | Inicio · Pólizas · Siniestros · Perfil | Clientes · Cotizaciones · Pólizas · Avisos |
 | Identidad | avatar y Perfil | tag **Back-office**, selector de rol y cerrar sesión |
-| Acción principal | CTA Nueva cotización | CTA Nueva cotización (asesor) / decisión sobre el caso (operador) |
+| Acción principal | CTA Nueva cotización | **Nuevo cliente** (CRUD) / **Nueva cotización** en Cotizaciones / decisión sobre el caso (operador) |
 | Breakpoints | 1440 · 768 · 390 | **solo 1440** — es una herramienta de escritorio |
 
 ### Componentes nuevos
@@ -225,15 +225,16 @@ Los cuatro se construyeron sobre la colección de variables `Color` existente (m
 | Componente | Variantes | Para qué |
 | --- | --- | --- |
 | `TopNavAdmin` | 4 destinos | Shell de asesor y operador (HU-8) |
-| `BadgeBO` | En revisión · Aprobada · Rechazada · Pagada · Cancelada | Estados que los badges de cliente no cubrían |
+| `BadgeBO` | En revisión · Aprobada · Rechazada · Pagada · Cancelada · Activo · Inactivo | Estados de cola y de ficha de cliente |
 | `DialogConfirm` | Default · MotivoVacio | Confirmación destructiva con motivo obligatorio (HU-27, HU-61) |
-| `EmptyState` | ColaVacia · SinPermiso | Cola sin pendientes (HU-26) y rol sin acceso (HU-8) |
+| `EmptyState` | ColaVacia · SinPermiso · SinClientes | Cola sin pendientes (HU-26), rol sin acceso (HU-8) y cartera de terceros vacía |
 
 ### Recorridos
 
 | Flujo | Abrir prototipo | Qué demuestra |
 | --- | --- | --- |
-| **Asesor · cartera y cotización** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Mi cartera con KPIs y cola → nueva cotización → prima en firme → emisión. |
+| **Asesor · clientes (CRUD)** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=131-2&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Lista de personas (web/Android) → ficha → editar / dar de baja / cotizar. |
+| **Asesor · cotización** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=213-465&starting-point-node-id=213-465&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola `COT-*` (ramos L1) → nueva cotización → prima en firme → emisión. |
 | **Operador · avisos** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=135-129&starting-point-node-id=135-129&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Cola con filtros → detalle del caso → aprobar (pago) o rechazar (diálogo con motivo). |
 | **Operador · ciclo de vida** | [Abrir prototipo](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=137-312&starting-point-node-id=137-312&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) | Renovar y cancelar póliza, con sus estados de bloqueo. |
 
@@ -243,8 +244,8 @@ Cada HU tiene su pantalla de camino feliz y su estado alterno: el segundo escena
 
 | HU | Jira | Pantalla · camino feliz | Estado alterno | Escenario que cubre |
 | --- | --- | --- | --- | --- |
-| HU-8 | [SOLV-101](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-101) | [`shell-asesor`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=131-2) | [`shell-asesor-sin-permiso`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-591) | Rol sin permiso sobre la sección |
-| HU-10 | [SOLV-103](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-103) | [`asesor-cotizacion`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-31) | [`asesor-cotizacion-error`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-126) | Entrada inválida (cilindraje fuera de rango) |
+| HU-8 | [SOLV-101](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-101) | [`shell-asesor`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=131-2) (lista clientes) | [`shell-asesor-sin-permiso`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=137-591) · [`lista-clientes-vacia`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=213-879) | Rol sin permiso en Avisos; cartera de terceros vacía |
+| HU-10 | [SOLV-103](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-103) | [`asesor-cotizacion`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-31) | [`asesor-cotizacion-error`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=132-126) | Entrada inválida (valor asegurado fuera de rango) |
 | HU-19 | [SOLV-112](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-112) | [`asesor-emision`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=134-79) | [`asesor-emision-rechazo`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=134-161) | Suscripción rechazada con motivo |
 | HU-26 | [SOLV-119](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-119) | [`bo-cola-avisos`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=135-129) | [`bo-cola-avisos-vacia`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=135-247) | Cola sin avisos pendientes |
 | HU-27 | [SOLV-120](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-120) | [`bo-aviso-decision`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-189) | [`bo-aviso-decision-sin-motivo`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=136-235) | Rechazo sin motivo: CTA bloqueado |
@@ -256,23 +257,36 @@ Cada HU tiene su pantalla de camino feliz y su estado alterno: el segundo escena
 
 ```
 Shell       Clientes | Cotizaciones | Pólizas | Avisos
-Asesor      cartera → cotización → emisión → (póliza | rechazo)
+Asesor      clientes (CRUD) → ficha → (editar | baja | cotizar)
+            cotizaciones → cotización → emisión → (póliza | rechazo)
 Operador    cola de avisos → detalle → decisión → (pago | rechazo)
             pólizas → renovar | cancelar → confirmación
 ```
 
 | Shell | Pantallas | TopNavAdmin |
 | --- | --- | --- |
-| A Destino raíz | Mi cartera, cotizaciones, pólizas, avisos | Visible, este destino subrayado |
-| B Anidada | cotización, emisión, detalle del caso, renovar, cancelar | Visible, destino **padre**. ← Volver |
-| C Modal | decisión de aviso (aprobar / rechazar) | Visible bajo el scrim; el diálogo bloquea el fondo |
-| D Bloqueado | sin permiso, cola vacía, póliza ya cancelada | Visible; el contenido se sustituye por `EmptyState` o nota de bloqueo |
+| A Destino raíz | clientes, cotizaciones, pólizas, avisos | Visible, este destino subrayado |
+| B Anidada | ficha / form de cliente, cotización, emisión, detalle del caso, renovar, cancelar | Visible, destino **padre**. ← Volver |
+| C Modal | decisión de aviso; dar de baja al cliente | Visible bajo el scrim; el diálogo bloquea el fondo |
+| D Bloqueado | sin permiso, cola vacía, sin clientes, póliza ya cancelada | Visible; el contenido se sustituye por `EmptyState` o nota de bloqueo |
 
 ### Asesor
 
-**Mi cartera** — KPIs de la cola de trabajo y tabla con los cinco estados de `BadgeBO`.
+**Clientes** — personas que usan **web o Android**: documento, canal, estado, consentimiento. CTA **Nuevo cliente**. La fila abre ficha; Editar / Dar de baja / Cotizar.
 
-![Shell asesor](images/design-system/bo-shell-asesor.png)
+![Shell asesor · lista de clientes](images/design-system/bo-shell-asesor.png)
+
+| Ficha | Alta | Baja |
+| --- | --- | --- |
+| ![Detalle cliente](images/design-system/bo-cliente-detalle.png) | ![Nuevo cliente](images/design-system/bo-cliente-form.png) | ![Dar de baja](images/design-system/bo-cliente-baja.png) |
+
+**Cotizaciones** — cola `COT-*` con ramos L1 (dispositivo, vida, clima y vuelos, hipotecario). CTA **Nueva cotización**.
+
+![Lista cotizaciones](images/design-system/bo-lista-cotizaciones.png)
+
+**Pólizas** — cola `POL-*`. Renovar / Cancelar en la fila.
+
+![Lista pólizas](images/design-system/bo-lista-polizas.png)
 
 **Rol sin permiso** — el asesor entra a Avisos, sección exclusiva del operador. Misma ruta, contenido sustituido.
 
@@ -324,7 +338,7 @@ Operador    cola de avisos → detalle → decisión → (pago | rechazo)
 
 Se aplican las mismas condiciones de la [sección 4](#4-usabilidad--accesibilidad-localización-e-i18n): pares Light/Dark por variables, hotspots nombrados como los pronuncia el lector y estado nunca comunicado solo por color — cada `BadgeBO` lleva texto, y los bloqueos suman nota escrita al color del contenedor.
 
-Inspección WCAG y Nielsen del 20 sep 2026, Figma Play y el destino Clientes: [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office).
+Inspección WCAG y Nielsen: [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). El tab **Clientes** coincide con el H1 *Clientes*.
 
 Montos y referencias usan **JetBrains Mono** (`$148.900 COP`, `POL-88421`, `idem-9f2c41a7`), igual que en el canal de cliente. El formato regional lo aplica el canal, no el núcleo.
 
