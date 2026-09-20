@@ -169,6 +169,7 @@
 - [Resultado de validación usabilidad de usuario](Resultado-de-validacion-usabilidad-de-usuario)
 - [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente)
 - [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office)
+- [Historias BFF · Web / Móvil y back-office](Backlog-BFF-web-movil)
 
 ### 2. Resultados finales de experimentación
 - [Evidencias de la experimentación](Hoja-de-trabajo-semana-7#21-evidencias-de-la-experimentación)
@@ -182,6 +183,7 @@
 ### 4. Versión inicial del plan de trabajo PF2
 - [Plan de trabajo · sprints 1, 2 y 3](Hoja-de-trabajo-semana-7#41-plan-de-trabajo-para-los-sprints-1-2-y-3)
 - [HU refinadas para el Sprint 1](Hoja-de-trabajo-semana-7#42-detalle-de-historias-de-usuario-refinadas-para-el-sprint-1)
+- [Historias BFF · Web / Móvil y back-office](Backlog-BFF-web-movil)
 
 ### 5. Plan de trabajo y tablero
 - [Actualización del plan de trabajo y tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none)
@@ -197,5 +199,6 @@
 - [📄 MISW4501-202614-Proyecto.pdf](files/MISW4501-202614-Proyecto.pdf)
 - [📋 Backlog Jira](Backlog-Jira)
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
+- [📋 Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil)
 - [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
 - [🗓 Plan de trabajo · Proyecto Final 2](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
