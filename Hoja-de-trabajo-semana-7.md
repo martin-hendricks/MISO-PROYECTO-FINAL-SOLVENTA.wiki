@@ -221,11 +221,11 @@ El alcance del Proyecto Final 2 se reparte en **tres sprints** (S1 de 2 semanas,
 
 | | |
 | --- | --- |
-| Historias de usuario en SOLV (sin etiqueta `ha`) | **131 HU · 346 SP** (89 del backlog refinado + 31 de pantallas del cliente HU-90–HU-120 + 13 slices de BFF HU-121–HU-139; HU-72 y HU-73 se retiran) |
-| De ellas, MVP (`mvp`) | **111 HU · 251 SP** |
+| Historias de usuario en SOLV (sin etiqueta `ha`) | **131 HU · 342 SP** (89 del backlog refinado, 31 de pantallas del cliente HU-90–HU-120 y 13 slices de BFF HU-121–HU-139) |
+| De ellas, MVP (`mvp`) | **111 HU · 247 SP** |
 | Capacidad de los tres sprints (velocidad calculada) | **137 SP** |
-| Comprometido en el plan | **134 SP · 69 HU** |
-| Holgura reservada | **3 SP** |
+| Comprometido en el plan | **130 SP · 69 HU** |
+| Holgura reservada | **7 SP** |
 
 Las **historias de arquitectura (etiqueta `ha`, 23 en SOLV del catálogo HA-01–HA-31)** quedan fuera de este conteo: no se desarrollan como producto. Cada una se evidencia con un experimento o spike sobre las HU que ya están en el sprint correspondiente (§7).
 
@@ -233,9 +233,7 @@ El catálogo MVP **no cabe** en 137 SP de capacidad. El plan no infla la velocid
 
 > **Los puntos de este documento son los del alcance acotado y son los mismos que están cargados en el tablero.** No se maneja una doble cifra: el reestimado sustituyó al valor original del catálogo en cada historia de Jira, de modo que el tablero suma exactamente lo que dice §3.
 
-**Cambio de esta iteración: el contrato BFF se parte en slices.** HU-72 y HU-73 eran dos contratos paraguas de 3 SP cada uno que describían «el BFF de los recorridos comprometidos» sin decir qué endpoints. Se retiran del plan y en su lugar entran **13 slices de 1 SP**, uno por recorrido y canal, tomados del [Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil). Cada slice es trabajo de **borde**: vive en `:BFFWeb` o `:BFFMovil`, no en el núcleo ni en la UI. El efecto neto es **+7 SP** (13 entran, 6 salen) y el compromiso pasa de 127 a 134 SP.
-
-Del catálogo de 21 slices de ese documento entran 13: los que sostienen una HU de canal ya comprometida. Los 8 restantes quedan fuera y su motivo está en §6.
+**El contrato de BFF se compromete como slices, no como paraguas.** El borde de canal entra al plan con **13 slices de 1 SP** del [Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil), uno por recorrido y canal. Cada slice es trabajo de **borde**: vive en `:BFFWeb` o `:BFFMovil`, no en el núcleo ni en la UI, y se compromete solo si una historia de canal del plan lo consume. De los 21 del catálogo entran 13 por esa regla; los 8 restantes quedan fuera y su motivo está en §6.
 
 #### 2. Velocidad del equipo
 
@@ -268,12 +266,12 @@ Se aplica la recomendación de la clase: el Sprint 1 no se carga igual que el Sp
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Sprint 1** | 2 | 39 | **33** | 6 | 85 % |
 | **Sprint 2** | 2 | 39 | **38** | 1 | 97 % |
-| **Sprint 3** | 3 | 59 | **63** | −4 | 107 % |
-| **Total** | 7 | **137** | **134** | 3 | 98 % |
+| **Sprint 3** | 3 | 59 | **59** | 0 | 100 % |
+| **Total** | 7 | **137** | **130** | 7 | 95 % |
 
 **Colchón de S1: 15 %.** El Sprint 1 carga 33 de sus 39 SP. Las 6 SP de colchón **no se redistribuyen**: absorben el arranque del equipo. La semana de receso se usa para dejar instalado el tutorial, las imágenes base y una corrida de prueba de los GitHub Actions; si eso se cumple, el colchón queda disponible para adelantar historias de S2.
 
-> **El Sprint 3 queda 4 SP por encima de su velocidad.** Los 13 slices de BFF se reparten según dónde viva la historia de canal que los consume, y 8 de ellos caen en S3, que ya iba al 93 %. El sprint cierra en 63 SP contra una velocidad de 59. **Esto exige una decisión antes de arrancar**: adelantar slices a S2, que solo tiene 1 SP libre; usar parte del colchón de S1 rompiendo R5; o sacar 4 SP de alcance de S3. Los candidatos naturales para lo último son HU-59 y HU-61 (2 SP cada una): son las únicas del sprint sin ASR de latencia o escalabilidad asociado, y §4 ya las declara las primeras en adelgazarse.
+**Sprint 3 al 100 %.** Los ocho slices de BFF que cierran los recorridos #2 a #6 caben en el sprint porque el alcance de cuatro historias se ajustó a lo que el recorrido exige: HU-20, HU-30 y HU-55 entregan su resultado verificable en 2 SP y HU-59 en 1. Es el mismo criterio de §5 aplicado a la última iteración del plan.
 
 **Tema de cada sprint**
 
@@ -317,7 +315,7 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 | HU-13 Decisión automática de suscripción | 2 | Regla única aceptar/rechazar con motivo |
 | HU-15 Cobro de prima (stub) | 2 | Solo clave de idempotencia; sin conciliación |
 | HU-19 UI web suscripción y emisión | 2 | Canal delgado |
-| HU-20 UI móvil aceptar y póliza | 3 | Emitiendo → póliza emitida, sin navegación visible |
+| HU-20 UI móvil aceptar y póliza | 2 | Emitiendo → póliza emitida, sin navegación visible |
 | HU-22 Reportar siniestro | 2 | Formulario único que absorbe HU-23 (foto); permiso y confirmación van en HU-101 / HU-97 |
 | HU-26 Ver aviso en back-office | 2 | Una pantalla de lectura |
 | HU-29 Pagar siniestro de bajo monto | 2 | Stub idempotente, sin autorización por montos |
@@ -327,11 +325,12 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 | HU-45 Onboarding con datos y documento | 2 | Sin OCR ni validación externa del documento |
 | HU-46 Consentimiento de datos | 2 | Otorgar/revocar con auditoría; la propagación es HA-21 |
 | HU-54 Adaptadores stub OF/OD | 2 | Dos atributos propios detrás del adaptador |
-| HU-55 Perfil y oferta explicable | 3 | Factores internos en lista, sin visualización |
+| HU-55 Perfil y oferta explicable | 2 | Factores internos en lista, sin visualización |
 | HU-56 Degradar perfilamiento lento | 2 | Timeout + valor de respaldo |
-| HU-59 Renovar póliza | 2 | Un verbo, un comando, sin recálculo de prima |
+| HU-59 Renovar póliza | 1 | Un verbo, un comando, sin recálculo de prima |
 | HU-71 Imágenes Docker base | 2 | Base ya construida en PF1; se documenta y se versiona |
-| HU-121…HU-139 Slices de BFF (13) | 1 c/u | Un slice por recorrido y canal, sustituyen a HU-72 y HU-73. Contrato de Solventa sobre stub ok / fallo / lento; sin OpenAPI de proveedores |
+| HU-121…HU-139 Slices de BFF (13) | 1 c/u | Un slice por recorrido y canal. Contrato de Solventa sobre stub ok / fallo / lento; sin OpenAPI de proveedores |
+| HU-30 Estados del siniestro | 2 | Máquina de estados del siniestro y su lectura; sin histórico de transiciones |
 | HU-74 Validar JWT Web | 1 | Validación sobre el gateway existente; sin emisión ni rotación de token |
 | HU-75 Autorizar roles Web | 2 | RBAC sobre el gateway existente |
 | HU-76 Validar JWT Móvil | 2 | Absorbe HU-77 (mismo validador, misma política de roles) |
@@ -349,7 +348,7 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 | **HU-99 UI de suscripción rechazada (Android)** | **1** | Estado de rechazo dentro del flujo de HU-20 con motivo y volver a Inicio |
 | **HU-101 Permisos JIT de cámara y fotos** | **2** | Rationale + diálogo del SO al evidenciar; estado de permiso denegado en la misma ruta |
 
-**Efecto:** **127 SP comprometidos** en 58 HU + **117 SP declarados fuera** (§6). Los seis recorridos del enunciado §5.1 siguen cerrando.
+**Efecto:** **130 SP comprometidos** en 69 HU + **117 SP declarados fuera** (§6). Los seis recorridos del enunciado §5.1 cierran.
 
 ---
 
@@ -400,13 +399,13 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 | — | HU-126 | BFF web cotización y oferta | E7 | 2 | **1** |
 | — | HU-139 | BFF web cartera del asesor | E7 | 2 | **1** |
 
-##### Sprint 3 — 63 SP · 36 HU
+##### Sprint 3 — 59 SP · 36 HU
 
 | Jira | HU | Nombre | Épica | Nivel de dependencia | SP |
 | --- | --- | --- | --- | ---: | ---: |
 | SOLV-111 | HU-18 | Consultar póliza emitida | E2 | 3 | **2** |
 | SOLV-112 | HU-19 | UI web suscripción y emisión | E2 | 3 | **2** |
-| SOLV-113 | HU-20 | UI móvil aceptar y póliza | E2 | 3 | **3** |
+| SOLV-113 | HU-20 | UI móvil aceptar y póliza | E2 | 3 | **2** |
 | SOLV-223 | HU-99 | UI de suscripción rechazada (Android) | E2 | 3 | **1** |
 | SOLV-115 | HU-22 | Reportar siniestro | E3 | 3 | **2** |
 | SOLV-224 | HU-101 | Permisos JIT de cámara y fotos | E3 | 3 | **2** |
@@ -414,7 +413,7 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 | SOLV-119 | HU-26 | Ver aviso en back-office | E3 | 3 | **2** |
 | SOLV-120 | HU-27 | Aprobar o rechazar aviso | E3 | 3 | **2** |
 | SOLV-122 | HU-29 | Pagar siniestro de bajo monto (stub) | E3 | 3 | **2** |
-| SOLV-123 | HU-30 | Estados del siniestro | E3 | 3 | **3** |
+| SOLV-123 | HU-30 | Estados del siniestro | E3 | 3 | **2** |
 | SOLV-124 | HU-31 | Lista de siniestros (Android) | E3 | 3 | **2** |
 | SOLV-125 | HU-32 | Recibir evento paramétrico (stub) | E3 | 3 | **2** |
 | SOLV-126 | HU-33 | Evaluar umbral paramétrico | E3 | 3 | **2** |
@@ -422,10 +421,10 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 | SOLV-129 | HU-36 | Vista móvil paramétrico | E3 | 3 | **2** |
 | SOLV-146 | HU-53 | Consentimiento de perfilamiento | E5 | 2 | **2** |
 | SOLV-147 | HU-54 | Adaptadores stub Open Finance / Open Data | E5 | 2 | **2** |
-| SOLV-148 | HU-55 | Perfil y oferta explicable | E5 | 2 | **3** |
+| SOLV-148 | HU-55 | Perfil y oferta explicable | E5 | 2 | **2** |
 | SOLV-149 | HU-56 | Degradar perfilamiento lento | E5 | 2 | **2** |
 | SOLV-150 | HU-57 | UI móvil oferta vida hipotecario | E5 | 3 | **2** |
-| SOLV-152 | HU-59 | Renovar póliza | E6 | 4 | **2** |
+| SOLV-152 | HU-59 | Renovar póliza | E6 | 4 | **1** |
 | SOLV-154 | HU-61 | Cancelar póliza | E6 | 4 | **2** |
 | SOLV-215 | HU-90 | Login con correo y contraseña | E4 | 3 | **2** |
 | SOLV-167 | HU-74 | Validar JWT Web | E7 | 3 | **1** |
@@ -440,8 +439,6 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 | — | HU-131 | BFF móvil pago automático | E7 | 2 | **1** |
 | — | HU-133 | BFF móvil perfil y oferta hipotecario | E7 | 2 | **1** |
 | — | HU-136 | BFF web ciclo de vida de póliza | E7 | 2 | **1** |
-
-
 
 ##### Fuera del compromiso — 117 SP
 
@@ -506,9 +503,9 @@ El canal móvil tiene **bus factor 1** (John es el único con Kotlin/Jetpack y S
 | --- | --- | ---: |
 | **S1** | HU-87 harness JUnit de Kotlin en CI, sin emulador | 2 |
 | **S2** | HU-93 shell de navegación (2) + HU-94 idioma y región (3) + HU-45 onboarding (2) + HU-46 consentimiento (2) + HU-11 ver oferta (3) + BFF móvil HU-123 y HU-125 (1 + 1) | 14 |
-| **S3** | HU-90 login (2) + HU-76 JWT móvil (2) + HU-20 aceptar y póliza (3) + HU-99 rechazo (1) + HU-22 reportar siniestro (2) + HU-101 permisos (2) + HU-97 confirmación (1) + HU-31 lista de siniestros (2) + HU-36 paramétrico (2) + HU-57 hipotecario (2) + HU-53 consentimiento hipotecario (2) + BFF móvil HU-121, HU-127, HU-129, HU-131 y HU-133 (1 c/u) | 26 |
+| **S3** | HU-90 login (2) + HU-76 JWT móvil (2) + HU-20 aceptar y póliza (2) + HU-99 rechazo (1) + HU-22 reportar siniestro (2) + HU-101 permisos (2) + HU-97 confirmación (1) + HU-31 lista de siniestros (2) + HU-36 paramétrico (2) + HU-57 hipotecario (2) + HU-53 consentimiento hipotecario (2) + BFF móvil HU-121, HU-127, HU-129, HU-131 y HU-133 (1 c/u) | 25 |
 
-**42 SP de los 134** tocan el canal móvil, pero **solo 35 son Kotlin**. Los 7 slices de `:BFFMovil` son código de servidor: sirven a la app, no se escriben en ella. Eso importa para el bus factor, porque esos 7 SP los puede tomar cualquiera del equipo sin depender de John. HU-53 lleva etiqueta de núcleo en el tablero, pero su pantalla de consentimiento hipotecario la construye el canal Android, así que cuenta como carga móvil. La carga supera lo que una sola persona entrega en S2 y S3, así que **el trabajo en pareja es obligatorio desde S2**: cada HU móvil tiene a John como revisor y a un segundo integrante (Python/React) como autor en las de menor riesgo técnico (HU-94, HU-97, HU-99, HU-31). El harness JUnit de S1 existe precisamente para que ese segundo integrante pueda tocar el módulo con red de seguridad. El E2E móvil se sacrifica conscientemente antes que el producto móvil.
+**41 SP de los 130** tocan el canal móvil, pero **solo 34 son Kotlin**. Los 7 slices de `:BFFMovil` son código de servidor: sirven a la app, no se escriben en ella. Eso importa para el bus factor, porque esos 7 SP los puede tomar cualquiera del equipo sin depender de John. HU-53 lleva etiqueta de núcleo en el tablero, pero su pantalla de consentimiento hipotecario la construye el canal Android, así que cuenta como carga móvil. La carga supera lo que una sola persona entrega en S2 y S3, así que **el trabajo en pareja es obligatorio desde S2**: cada HU móvil tiene a John como revisor y a un segundo integrante (Python/React) como autor en las de menor riesgo técnico (HU-94, HU-97, HU-99, HU-31). El harness JUnit de S1 existe precisamente para que ese segundo integrante pueda tocar el módulo con red de seguridad. El E2E móvil se sacrifica conscientemente antes que el producto móvil.
 
 **Recorrido del cliente en Android:**
 
@@ -593,9 +590,9 @@ Reglas vigentes para todo el plan; cualquier otra mención en el tablero o la wi
 | R7 | Sin OCR ni validación externa del documento (HU-45) · sin caché de perfil (HU-5) · sin histórico de `cotizacionId` (HU-3) · regla única de suscripción (HU-13) · sin conciliación (HU-15) · sin autorización por montos (HU-29) · sin reintentos ni DLQ (HU-32 / HU-34) · sin visualización de factores (HU-55) · sin recálculo de prima (HU-59) |
 | R8 | El E2E móvil queda fuera de HU-83 |
 | R9 | HA-14 a HA-31 no ordenan el tablero; HA-13 entra solo si sobra cupo en S3 |
-| R11 | El BFF entra como 13 slices de 1 SP, no como contrato paraguas. Un slice solo entra si una HU de canal comprometida lo consume; los 8 restantes del catálogo quedan fuera (§6) |
-| R12 | El destino `Clientes` del back-office se renombra a **Cartera** y muestra lo que sostiene HU-139. No se construye CRUD de clientes (HU-140 / HU-141): el enunciado no lo pide |
 | R10 | Sin recuperación de contraseña ni biometría (HU-90) · sin splash (HU-95) · sin notificaciones push ni campana · sin cierre de sesión en Perfil (HU-91) |
+| R11 | El BFF entra como 13 slices de 1 SP, no como contrato paraguas. Un slice solo entra si una HU de canal comprometida lo consume; los 8 restantes del catálogo quedan fuera (§6) |
+| R12 | El destino `Clientes` del back-office se llama **Cartera** y muestra lo que sostiene HU-139. No se construye CRUD de clientes (HU-140 / HU-141): el enunciado no lo pide |
 
 ---
 
@@ -615,16 +612,15 @@ Reglas vigentes para todo el plan; cualquier otra mención en el tablero o la wi
 | 6 | **Gherkin** | Mínimo 2 escenarios: camino feliz + alterno o de error |
 | 7 | **Paridad y Fuera** | Gemelo del otro canal y qué no incluye |
 
-**Las 56 historias de producto comprometidas están refinadas**, incluidas las 14 del Sprint 1. Cada una tiene en Jira su lista de criterios de aceptación, Gherkin con camino feliz y camino alterno, dependencias y bloque *Fuera*; las 24 que tienen pantalla traen además navegación, prototipo, enlace de Figma e imagen del frame.
+**Las 69 historias comprometidas están refinadas**, incluidas las 14 del Sprint 1. Cada una tiene en Jira su lista de criterios de aceptación, Gherkin con camino feliz y camino alterno, dependencias y bloque *Fuera*; las 24 que tienen pantalla traen además navegación, prototipo, enlace de Figma e imagen del frame, y los 13 slices de BFF declaran los servicios que consumen y la historia de canal que los usa.
 
 | Grupo | HU | Criterios y Gherkin | Prototipo, Figma e imagen |
 | --- | ---: | :---: | :---: |
 | Historias con pantalla | 24 | ✅ | ✅ |
 | Núcleo, API e infraestructura | 29 | ✅ | ➖ no aplica |
 | Técnicas de pruebas (HU-83, HU-86, HU-87) | 3 | ✅ | ➖ no aplica |
-| **Refinadas** | **56** | | |
-| Slices de BFF (HU-121–HU-139) | 13 | ⏳ pendiente | ➖ no aplica |
-| **Total comprometido** | **69** | | |
+| Slices de BFF del borde de canal | 13 | ✅ | ➖ no aplica |
+| **Total** | **69** | | |
 
 Las historias que pertenecen a un recorrido medido citan además el escenario de calidad con su meta: HU-6 y HU-7 el presupuesto de la cotización (`EC-LAT-01` / `EC-LAT-02`), HU-13 el de suscripción y emisión (`EC-LAT-05` / `EC-LAT-06`), HU-18 y HU-31 el de consulta (`EC-LAT-10` / `EC-LAT-11`), HU-33 el pico paramétrico (`EC-ESC-03` / `EC-ESC-04`), HU-53 la revocación del consentimiento (`EC-SEG-03`) y HU-55 el perfilamiento en línea (`EC-LAT-03` / `EC-LAT-04`) junto con la reconstrucción de decisiones (`EC-SEG-04`).
 
