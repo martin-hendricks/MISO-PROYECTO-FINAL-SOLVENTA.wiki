@@ -95,6 +95,7 @@ Herramienta de escritorio para **asesor y operador**. Vive en la página **Back-
 - [Back-office · Asesor / Operador](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2) — archivo de diseño (login, CRUD de clientes, colas COT/POL, avisos).
 - [Detalle del prototipo back-office · pantallas y navegación](Prototipo-web-movil#6-prototipo-back-office--asesor--operador) — `TopNavAdmin`, trazabilidad HU y estados alternos.
 - [Asesor · clientes (CRUD)](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=131-2&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) — lista de personas (web/Android) → ficha → editar / dar de baja / cotizar.
+- [Asesor · nueva cotización](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=132-31&starting-point-node-id=132-31&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) — picker de ramo (Dispositivo · Viaje · Vida · Clima y vuelos · Pagos · Hipotecario); los datos de riesgo cambian como en el canal del asegurado.
 - [Operador · avisos](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=135-129&starting-point-node-id=135-129&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) — cola con filtros → detalle → aprobar o rechazar.
 
 **Condiciones de usabilidad**
