@@ -205,6 +205,15 @@
 - [Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
 - [Manual de usuario · Back-office · Asesor / Operador](Manual-Usuario-Backoffice)
 
+### 4. Documento de lecciones aprendidas
+- [Lecciones aprendidas · Proyecto Final 1](Lecciones-aprendidas-PF1)
+  - [Contexto de la iteración](Lecciones-aprendidas-PF1#3-contexto-de-la-iteración)
+  - [Métricas de la iteración](Lecciones-aprendidas-PF1#4-métricas-de-la-iteración)
+  - [Registro de lecciones aprendidas (LA-01–LA-19)](Lecciones-aprendidas-PF1#5-registro-de-lecciones-aprendidas)
+  - [Retrospectiva · continuar / empezar / dejar de hacer](Lecciones-aprendidas-PF1#6-retrospectiva-del-equipo)
+  - [Plan de acción para el Proyecto Final 2](Lecciones-aprendidas-PF1#7-plan-de-acción-para-el-proyecto-final-2)
+  - [Riesgos y brechas que se trasladan al PF2](Lecciones-aprendidas-PF1#8-riesgos-y-brechas-que-se-trasladan-al-pf2)
+
 </details>
 
 ---
@@ -219,4 +228,5 @@
 - [📖 Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web)
 - [📖 Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
 - [📖 Manual de usuario · Back-office](Manual-Usuario-Backoffice)
+- [📝 Lecciones aprendidas · Proyecto Final 1](Lecciones-aprendidas-PF1)
 - [🗓 Plan de trabajo · Proyecto Final 2](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
