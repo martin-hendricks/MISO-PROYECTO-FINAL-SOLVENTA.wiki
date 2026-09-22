@@ -196,9 +196,19 @@
 <details>
 <summary><strong>📅 Semana 8</strong></summary>
 
+- [Hoja de trabajo semana 8](Hoja-de-trabajo-semana-8)
+
+### 1. Documento final de arquitectura Proyecto I
+- [Documento final de arquitectura (semana 5, íntegro)](Hoja-de-trabajo-semana-8#1-documento-final-de-arquitectura-proyecto-i)
+
+### 2. Historias de usuario detalladas del Sprint 1 del Proyecto 2
+- [Backlog Sprint 1 en Jira](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
+- [Detalle de HU refinadas para el Sprint 1](Hoja-de-trabajo-semana-8#2-historias-de-usuario-detalladas-del-sprint-1-del-proyecto-2)
+
 ### 3. Presentación del prototipo web/móvil final
 - [Prototipo final · Cliente web, móvil y back-office](Prototipo-web-movil)
 - [Guías de usuario en el prototipo](Prototipo-web-movil#guías-de-usuario--semana-8)
+- [Documentación Técnica UX/UI](Documentacion-Tecnica-UX-UI)
 
 #### Guías de usuario
 - [Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web)
@@ -213,6 +223,13 @@
   - [Retrospectiva · continuar / empezar / dejar de hacer](Lecciones-aprendidas-PF1#6-retrospectiva-del-equipo)
   - [Plan de acción para el Proyecto Final 2](Lecciones-aprendidas-PF1#7-plan-de-acción-para-el-proyecto-final-2)
   - [Riesgos y brechas que se trasladan al PF2](Lecciones-aprendidas-PF1#8-riesgos-y-brechas-que-se-trasladan-al-pf2)
+
+### 5. Plan de trabajo y tablero cerrados
+- [Plan de trabajo · sprints 1, 2 y 3](Hoja-de-trabajo-semana-8#51-plan-de-trabajo)
+- [Tablero cerrado · Sprint 4](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=Sprint%20%3D%204&groupBy=none)
+
+### 6. Video con evidencias
+- [Video con evidencias](Hoja-de-trabajo-semana-8#6-video-con-evidencias)
 
 </details>
 
