@@ -8,6 +8,7 @@
 4. [Usabilidad · accesibilidad, localización e i18n](#4-usabilidad--accesibilidad-localización-e-i18n) — [Play web S7](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [Play móvil S7](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1)
 5. [Recorridos críticos cubiertos](#5-recorridos-críticos-cubiertos)
 6. [Prototipo back-office · Asesor / Operador](#6-prototipo-back-office--asesor--operador)
+7. [Guías de usuario · Semana 8](#guías-de-usuario--semana-8)
 
 **Nota (semana 7):** abrir estas páginas y estos Play, no `Screens` de S6.
 
@@ -363,6 +364,18 @@ Se aplican las mismas condiciones de la [sección 4](#4-usabilidad--accesibilida
 Inspección WCAG y Nielsen: [Cumplimiento Axe y Nielsen · prototipo back-office](Cumplimiento-axe-nielsen-prototipo-back-office). El tab **Clientes** coincide con el H1 *Clientes*.
 
 Montos y referencias usan **JetBrains Mono** (`$148.900 COP`, `POL-88421`, `idem-9f2c41a7`), igual que en el canal de cliente. El formato regional lo aplica el canal, no el núcleo.
+
+---
+
+## Guías de usuario · Semana 8
+
+La rúbrica de la Semana 8, §3.c, pide la guía de usuario junto con la presentación del prototipo final. Cada guía explica una superficie de este prototipo, con los recorridos, los controles y los estados que el prototipo especifica.
+
+| Guía | Para quién | Prototipo |
+| --- | --- | --- |
+| [Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web) | Persona asegurada en el navegador | [Play web S7](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
+| [Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil) | Persona asegurada en Android | [Play móvil S7](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) |
+| [Manual de usuario · Back-office](Manual-Usuario-Backoffice) | Asesor y operador en escritorio | [Play back-office](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&node-id=221-1128&starting-point-node-id=221-1128&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) |
 
 ---
 

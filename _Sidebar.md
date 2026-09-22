@@ -193,6 +193,20 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 8</strong></summary>
+
+### 3. Presentación del prototipo web/móvil final
+- [Prototipo final · Cliente web, móvil y back-office](Prototipo-web-movil)
+- [Guías de usuario en el prototipo](Prototipo-web-movil#guías-de-usuario--semana-8)
+
+#### Guías de usuario
+- [Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web)
+- [Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
+- [Manual de usuario · Back-office · Asesor / Operador](Manual-Usuario-Backoffice)
+
+</details>
+
 ---
 
 ### 📎 Documentos
@@ -201,4 +215,7 @@
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
 - [📋 Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil)
 - [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+- [📖 Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web)
+- [📖 Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
+- [📖 Manual de usuario · Back-office](Manual-Usuario-Backoffice)
 - [🗓 Plan de trabajo · Proyecto Final 2](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
