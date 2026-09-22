@@ -27,42 +27,20 @@
 
 ## 1. Documento final de arquitectura Proyecto I
 
-> **Nota de trazabilidad.** Las hojas de trabajo de [semana 6](Hoja-de-trabajo-semana-6#3-documento-de-arquitectura-ajustado) y [semana 7](Hoja-de-trabajo-semana-7#3-documento-de-arquitectura-ajustado) remiten sus modelos de arquitectura y su diseño detallado directamente a lo publicado en la semana 5: *"Los modelos se mantienen sin cambios respecto a la semana 5"* (semana 6) y *"Ninguna vista cambia: no se añade, quita ni mueve un solo componente, conector, nodo ni entidad. (...) los ajustes se concentran íntegramente en el diseño detallado"* (semana 7). Por tratarse de un entregable final, a continuación se trae **la totalidad del contenido de la [Hoja de trabajo semana 5](Hoja-de-trabajo-semana-5) tal cual**, sin resumir, sin omitir información y sin remitir solo al enlace.
-
-# Hoja de trabajo semana 5
-
-| | |
-| --- | --- |
-| **Proyecto** | Solventa — Aseguradora digital |
-| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
-| **Versión** | 1.0 |
-| **Atributos priorizados** | **Escalabilidad** y **Latencia** (desempeño) |
-| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` ·  |
-
-> Consolidado de la semana 5: modelos de arquitectura, diseño detallado con tácticas y patrones, y diseño del experimento de arquitectura.
-
-## Índice
-
-1. [Modelos de arquitectura](#1-modelos-de-arquitectura)
-2. [Diseño detallado de arquitectura](#2-diseño-detallado-de-arquitectura)
-3. [Diseño del experimento de arquitectura](#3-diseño-del-experimento-de-arquitectura)
-
----
-
-## 1. Modelos de arquitectura
+### 1.1 Modelos de arquitectura
 
 > Diagramas embebidos de las tres vistas actualizadas (funcional, despliegue, información). Si el embebido no se ve bien en tu navegador (los SVG grandes a veces se recortan en la vista de wiki), usa el link "Abrir el SVG completo" debajo de cada uno para verlo en tamaño real con zoom/scroll.
 
-- [1.1 Modelo de contexto](#11-modelo-de-contexto)
-- [1.2 Vista funcional — Modelo de componentes](#12-vista-funcional--modelo-de-componentes)
-- [1.3 Vista de despliegue — AWS](#13-vista-de-despliegue--aws)
-- [1.4 Vista de información](#14-vista-de-información)
-- [1.5 Arquitectura del portal web (MVVM)](#15-arquitectura-del-portal-web-mvvm)
-- [1.6 Arquitectura del cliente móvil (Android)](#16-arquitectura-del-cliente-móvil-android)
+- [1.1.1 Modelo de contexto](#111-modelo-de-contexto)
+- [1.1.2 Vista funcional — Modelo de componentes](#112-vista-funcional--modelo-de-componentes)
+- [1.1.3 Vista de despliegue — AWS](#113-vista-de-despliegue--aws)
+- [1.1.4 Vista de información](#114-vista-de-información)
+- [1.1.5 Arquitectura del portal web (MVVM)](#115-arquitectura-del-portal-web-mvvm)
+- [1.1.6 Arquitectura del cliente móvil (Android)](#116-arquitectura-del-cliente-móvil-android)
 
 ---
 
-### 1.1 Modelo de contexto
+#### 1.1.1 Modelo de contexto
 
 | | |
 |---|---|
@@ -94,7 +72,7 @@
 
 ---
 
-### 1.2 Vista funcional — Modelo de componentes
+#### 1.1.2 Vista funcional — Modelo de componentes
 
 | | |
 | --- | --- |
@@ -105,13 +83,13 @@
 | **Vista** | Funcional |
 | **Modelo** | Componentes |
 
-Incluye `:Consentimiento` como precondición de la salida a Open Finance —conectado a `:AdaptadorOF`—, el `Dominio · Transversal` (Documentos, Analítica, Notificaciones) separado de Venta y Operación, interfaces nombradas (`ICotizacion`, `IPerfilamiento`, `IPublicacion`, `ISuscripcion`, etc.) y los almacenes replicados de `:MsPolizas` y `:MsSiniestros (Principal)`, que hacen visible sobre el modelo C&C la política de redundancia que se razona en [§1.4.3](#143-estrategia-de-replicación-activapasiva).
+Incluye `:Consentimiento` como precondición de la salida a Open Finance —conectado a `:AdaptadorOF`—, el `Dominio · Transversal` (Documentos, Analítica, Notificaciones) separado de Venta y Operación, interfaces nombradas (`ICotizacion`, `IPerfilamiento`, `IPublicacion`, `ISuscripcion`, etc.) y los almacenes replicados de `:MsPolizas` y `:MsSiniestros (Principal)`, que hacen visible sobre el modelo C&C la política de redundancia que se razona en [§1.1.4.3](#1143-estrategia-de-replicación-activapasiva).
 
 ![Modelo de componentes — Solventa](files/componentes_semana5.svg)
 
 **Abrir el SVG completo:** [files/componentes_semana5.svg](files/componentes_semana5.svg)
 
-#### 1.2.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
+##### 1.1.2.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
 
 | Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
 | --- | --- | --- | --- |
@@ -119,21 +97,21 @@ Incluye `:Consentimiento` como precondición de la salida a Open Finance —cone
 | **Limitar la respuesta a los eventos** | I | `:MsPolizas` confirma y publica en `:BusEventos`; firma y notificación salen del camino crítico. `:ColaPagos` entre `:MsPagos` y el flujo asíncrono | [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) / [`EC-LAT-06`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-06--horario-pico) — p95 ≤ 1,5 s · p99 ≤ 3 s |
 | **Introducción de concurrencia** | II | Nota `consulta paralelo` sobre el fan-out de `:MsPerfilamiento` hacia `:AdaptadorOF` **y** `:AdaptadorOD` | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) / [`EC-LAT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-04--pico-de-originación) — p95 ≤ 400 ms · p99 ≤ 800 ms |
 
-> La **decisión** de invocar los dos adaptadores en paralelo se declara aquí, sobre el conector; la **asignación** de ese fan-out a nodos de ejecución y la aritmética que la obliga se documentan en [§1.3.1](#131-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia).
+> La **decisión** de invocar los dos adaptadores en paralelo se declara aquí, sobre el conector; la **asignación** de ese fan-out a nodos de ejecución y la aritmética que la obliga se documentan en [§1.1.3.1](#1131-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia).
 
-#### 1.2.2 Tácticas de arquitectura utilizadas para favorecer la ESCALABILIDAD
+##### 1.1.2.2 Tácticas de arquitectura utilizadas para favorecer la ESCALABILIDAD
 
 | Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
 | --- | --- | --- | --- |
 | **Introducción de concurrencia + contrapresión** | II | `:AdaptadorTelemetria` → `:TopicoTelemetria` → `:MotorParametrico`: el tópico desacopla al productor del consumidor y absorbe el pico | [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico) — ≥ 1.000.000 eventos en 10 min, con procesamiento exactamente una vez |
 
-> Lo que este modelo hace evidente es el **conector asíncrono** y la dirección de sus interfaces (`IPublicacion` / `ISuscripcion`). El **grupo de consumidores** no está dibujado aquí porque es una decisión de asignación: vive en [§1.3.2](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad), junto a las réplicas y los nodos de ejecución.
+> Lo que este modelo hace evidente es el **conector asíncrono** y la dirección de sus interfaces (`IPublicacion` / `ISuscripcion`). El **grupo de consumidores** no está dibujado aquí porque es una decisión de asignación: vive en [§1.1.3.2](#1132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad), junto a las réplicas y los nodos de ejecución.
 
-> Junto con la **introducción de concurrencia** de [§1.2.1](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia), son las dos tácticas que se hacen evidentes en dos modelos a la vez: el conector en el modelo C&C, su asignación en el de despliegue.
+> Junto con la **introducción de concurrencia** de [§1.1.2.1](#1121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia), son las dos tácticas que se hacen evidentes en dos modelos a la vez: el conector en el modelo C&C, su asignación en el de despliegue.
 
-#### 1.2.3 Tácticas de arquitectura utilizadas para favorecer la MODIFICABILIDAD y otros atributos
+##### 1.1.2.3 Tácticas de arquitectura utilizadas para favorecer la MODIFICABILIDAD y otros atributos
 
-Los patrones de [§2.7](#27-patrones-de-diseño-que-aterrizan-las-tácticas) aterrizan mayoritariamente tácticas de **modificabilidad**, no de desempeño. Se documentan sobre este modelo para que la trazabilidad *táctica → patrón* quede completa. No son los atributos priorizados, pero sostienen a los que sí lo son — el bajo acoplamiento, en particular, es precondición del escalamiento selectivo. Se suman aquí las dos tácticas de **disponibilidad** que el diagrama hace explícitas con componentes propios: las dos políticas de redundancia sobre los almacenes de pólizas y de siniestros.
+Los patrones de [§1.2.7](#127-patrones-de-diseño-que-aterrizan-las-tácticas) aterrizan mayoritariamente tácticas de **modificabilidad**, no de desempeño. Se documentan sobre este modelo para que la trazabilidad *táctica → patrón* quede completa. No son los atributos priorizados, pero sostienen a los que sí lo son — el bajo acoplamiento, en particular, es precondición del escalamiento selectivo. Se suman aquí las dos tácticas de **disponibilidad** que el diagrama hace explícitas con componentes propios: las dos políticas de redundancia sobre los almacenes de pólizas y de siniestros.
 
 | Táctica (nombre del catálogo) | Atributo | Componente del diagrama | Escenario |
 | --- | --- | --- | --- |
@@ -143,9 +121,9 @@ Los patrones de [§2.7](#27-patrones-de-diseño-que-aterrizan-las-tácticas) ate
 | **Redundancia activa** | Disponibilidad y latencia | `:MsPolizas` —`IDB`→ `:DBPolizas` y —`Replica`→ `:DBPolizas (Replica)`; la réplica está *en* el camino de lectura | `EC-LAT-10` — p95 ≤ 150 ms · RPO ≤ 30 s |
 | **Redundancia pasiva + sincronización de estado** | Disponibilidad | `:MsSiniestros (Principal)` —`IDB`→ `:DBSiniestros` —`Sincronización`→ `:Sincronizador` —`Replica`→ `:DBSiniestros (Replica)`; la réplica no sirve tráfico | `EC-DISP-06` / `EC-DISP-07` — RTO ≤ 10 min |
 
-> Las dos tácticas de redundancia se catalogan sobre este modelo —y no sobre el de despliegue— porque `:Sincronizador` y las réplicas son **componentes con conectores propios**, no instancias de un mismo nodo. El razonamiento de por qué son dos políticas distintas, y no una sola, está en [§1.4.3](#143-estrategia-de-replicación-activapasiva). El detector de fallas (`Monitor`, *heartbeat* / *ping-echo*) que promueve la réplica pasiva **no** aparece en este diagrama: se documenta en ese mismo apartado.
+> Las dos tácticas de redundancia se catalogan sobre este modelo —y no sobre el de despliegue— porque `:Sincronizador` y las réplicas son **componentes con conectores propios**, no instancias de un mismo nodo. El razonamiento de por qué son dos políticas distintas, y no una sola, está en [§1.1.4.3](#1143-estrategia-de-replicación-activapasiva). El detector de fallas (`Monitor`, *heartbeat* / *ping-echo*) que promueve la réplica pasiva **no** aparece en este diagrama: se documenta en ese mismo apartado.
 
-#### 1.2.4 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
+##### 1.1.2.4 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
 **Por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados.** No es modularidad estética: sus curvas de carga no coinciden. `:MsCotización` escala con la campaña de un socio ([`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido), pico inducido y previsible); `:MsPerfilamiento` escala con el cierre de mes de los bancos aliados ([`EC-LAT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-04--pico-de-originación), pico de originación). Escalarlos juntos obliga a dimensionar por el máximo de ambos. **Esta es la justificación de fondo del estilo de microservicios en este caso.**
 
@@ -153,13 +131,13 @@ Los patrones de [§2.7](#27-patrones-de-diseño-que-aterrizan-las-tácticas) ate
 
 **Por qué las réplicas de datos son componentes de este modelo y no solo del de despliegue.** `:DBPolizas (Replica)` y `:DBSiniestros (Replica)` no son la misma decisión repetida en dos servicios: son **dos políticas de redundancia distintas**, y lo que las separa es el conector, no el nodo. En pólizas se aplica **redundancia activa**: la réplica cuelga directamente de `:DBPolizas` y queda *dentro* del camino de lectura, atendiendo tráfico en producción. En siniestros se aplica **redundancia pasiva**: aparece un componente intermedio, `:Sincronizador`, precisamente porque la réplica **no** debe servir tráfico y solo se promueve ante la caída de la zona. Un modelo de despliegue mostraría en ambos casos dos instancias en zonas distintas y perdería esa diferencia, que es justo la decisión relevante.
 
-**Por qué activa en pólizas y pasiva en siniestros.** El criterio no es la criticidad del dato sino la naturaleza del problema. En pólizas el problema es de **volumen de lectura** —la consulta de cobertura vigente llega desde web y desde móvil sobre el mismo dato—, así que una réplica ociosa sería capacidad pagada y desaprovechada: se pone a trabajar y se acepta el desfase acotado del RPO. En siniestros el problema es de **continuidad**, no de volumen: poner la réplica a servir lecturas introduciría *staleness* sobre un dato que el cliente lee como el estado vigente de su reclamación, así que se mantiene fuera del tráfico. Los mecanismos, las medidas y el disparador de la promoción están en [§1.4.3](#143-estrategia-de-replicación-activapasiva).
+**Por qué activa en pólizas y pasiva en siniestros.** El criterio no es la criticidad del dato sino la naturaleza del problema. En pólizas el problema es de **volumen de lectura** —la consulta de cobertura vigente llega desde web y desde móvil sobre el mismo dato—, así que una réplica ociosa sería capacidad pagada y desaprovechada: se pone a trabajar y se acepta el desfase acotado del RPO. En siniestros el problema es de **continuidad**, no de volumen: poner la réplica a servir lecturas introduciría *staleness* sobre un dato que el cliente lee como el estado vigente de su reclamación, así que se mantiene fuera del tráfico. Los mecanismos, las medidas y el disparador de la promoción están en [§1.1.4.3](#1143-estrategia-de-replicación-activapasiva).
 
 **Por qué el bajo acoplamiento no es un tema secundario aquí.** Solo se puede replicar de forma independiente aquello que no arrastra a sus vecinos. Si `:MsCotización` dependiera de la implementación de sus colaboradores, escalarla obligaría a escalarlos con ella y desaparecería la ventaja de tener curvas de carga separadas. Es decir: la táctica de modificabilidad es la que hace posible la de escalabilidad.
 
 ---
 
-### 1.3 Vista de despliegue — AWS
+#### 1.1.3 Vista de despliegue — AWS
 
 | | |
 | --- | --- |
@@ -176,13 +154,13 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 
 **Abrir el SVG completo:** [files/DiagramaDespliegueSolventa.svg](files/DiagramaDespliegueSolventa.svg)
 
-#### 1.3.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
+##### 1.1.3.1 Tácticas de arquitectura utilizadas para favorecer la LATENCIA
 
 | Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
 | --- | --- | --- | --- |
 | **Introducción de concurrencia** | II | Fan-out paralelo de `:MsPerfilamiento` hacia `:AdaptadorOF` **y** `:AdaptadorOD` | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) / [`EC-LAT-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-04--pico-de-originación) — p95 ≤ 400 ms · p99 ≤ 800 ms |
 
-#### 1.3.2 Tácticas de arquitectura utilizadas para favorecer la ESCALABILIDAD
+##### 1.1.3.2 Tácticas de arquitectura utilizadas para favorecer la ESCALABILIDAD
 
 | Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
 | --- | --- | --- | --- |
@@ -192,7 +170,7 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 
 > Las dos primeras son decisiones de la familia de **asignación**: su evidencia se documenta en este modelo de despliegue, no en el de componentes.
 
-#### 1.3.3 Tácticas de arquitectura utilizadas para favorecer la DISPONIBILIDAD
+##### 1.1.3.3 Tácticas de arquitectura utilizadas para favorecer la DISPONIBILIDAD
 
 | Táctica (nombre del catálogo) | Familia | Componente del diagrama | Escenario |
 | --- | --- | --- | --- |
@@ -201,9 +179,9 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 | **Monitor (heartbeat / ping-echo)** | Detección de fallas | `:Monitor` vigilando `:MsPolizas`, `:MsSiniestros` y `:Sincronizador`; dispara la promoción de la réplica pasiva | [`EC-DISP-06`](Escenarios-de-calidad-ajustados-hoja-de-trabajo#ec-disp-06--continuidad-del-servicio) |
 | **Multi-AZ activo-activo (cómputo)** | Redundancia | `EKS Node Group` replicado en AZ-a y AZ-b para los grupos de escalado A y B | [`EC-DISP-06`](Escenarios-de-calidad-ajustados-hoja-de-trabajo#ec-disp-06--continuidad-del-servicio) — RTO ≤ 10 min ante falla zonal |
 
-> El detalle de por qué pólizas usa redundancia activa y siniestros pasiva —incluyendo la tabla comparativa completa y el rol del `:Sincronizador`— está desarrollado en [§1.4.3](#143-estrategia-de-replicación-activapasiva), porque es una decisión sobre el dato, no sobre el nodo de cómputo que lo aloja.
+> El detalle de por qué pólizas usa redundancia activa y siniestros pasiva —incluyendo la tabla comparativa completa y el rol del `:Sincronizador`— está desarrollado en [§1.1.4.3](#1143-estrategia-de-replicación-activapasiva), porque es una decisión sobre el dato, no sobre el nodo de cómputo que lo aloja.
 
-#### 1.3.4 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
+##### 1.1.3.4 Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo
 
 **Aritmética que justifica la concurrencia.** `EC-LAT-07` fija ≤ 120 ms por dependencia externa y [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) fija 400 ms para todo el perfilamiento. Invocar `:AdaptadorOF` y `:AdaptadorOD` en serie consume 240 ms de los 400; en paralelo, 120 ms. El fan-out paralelo es, por tanto, condición necesaria para cumplir el escenario **con los proveedores sanos**.
 
@@ -215,12 +193,12 @@ VPC con subred pública (ALB, WAF, CloudFront) y subredes privadas multi-AZ (EKS
 
 **Por qué la disponibilidad no se resuelve con una sola política de redundancia.** El diagrama de despliegue por sí solo mostraría dos instancias en zonas distintas para pólizas y para siniestros, y esa vista perdería la decisión relevante: **cuál de las dos réplicas sirve tráfico**. En pólizas el problema es de volumen de lectura (web y móvil consultando la misma cobertura vigente), así que la réplica se pone a trabajar y se acepta el desfase acotado del RPO — es redundancia **activa**. En siniestros el problema es de continuidad, no de volumen: dejar que la réplica sirva lecturas introduciría *staleness* sobre un dato que el cliente interpreta como el estado vigente de su reclamación, así que se mantiene fuera del tráfico y solo se promueve cuando el `:Monitor` detecta la caída de la zona — es redundancia **pasiva**. El `:Sincronizador` es el componente que hace esa diferencia visible en el despliegue: sin él, ambas réplicas se verían idénticas.
 
-**Qué no resuelve esta redundancia.** La disponibilidad ante falla de zona (este modelo) y la latencia de consulta del estado de siniestro ([`EC-LAT-11`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-11--consulta-de-estado-de-siniestro), resuelta con CQRS en el experimento **HA-08** de [§3](#3-diseño-del-experimento-de-arquitectura)) son dos problemas distintos que comparten componente pero no solución: la réplica pasiva de `:DBSiniestros` no está diseñada para servir el p95 ≤ 150 ms que exige la consulta de estado, solo para sobrevivir a la caída de la zona.
+**Qué no resuelve esta redundancia.** La disponibilidad ante falla de zona (este modelo) y la latencia de consulta del estado de siniestro ([`EC-LAT-11`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-11--consulta-de-estado-de-siniestro), resuelta con CQRS en el experimento **HA-08** de [§1.3](#13-resultados-finales-de-experimentación)) son dos problemas distintos que comparten componente pero no solución: la réplica pasiva de `:DBSiniestros` no está diseñada para servir el p95 ≤ 150 ms que exige la consulta de estado, solo para sobrevivir a la caída de la zona.
 
 ---
 
-### 1.4 Vista de información
-#### 1.4.1 Modelo de datos
+#### 1.1.4 Vista de información
+##### 1.1.4.1 Modelo de datos
 
 | | |
 |---|---|
@@ -255,7 +233,7 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 **Abrir el SVG completo:** [files/ModeloDatosSolventa.svg](files/ModeloDatosSolventa.svg)
 
-#### 1.4.2 Flujo de control sobre el modelo de información
+##### 1.1.4.2 Flujo de control sobre el modelo de información
 
 | | |
 |---|---|
@@ -284,9 +262,9 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 
 **Abrir la imagen completa:** [out/images/vista_informacion_flujo_control/Solventa_Vista_Informacion_Flujo_Control.png](out/images/vista_informacion_flujo_control/Solventa_Vista_Informacion_Flujo_Control.png) · **Fuente PlantUML:** [images/vista_informacion_flujo_control.puml](images/vista_informacion_flujo_control.puml)
 
-**Recorrido 1 — Cotización y perfilamiento (pasos 1 a 13).** El control entra por el `API Gateway / BFF` y baja al microservicio de `Cotización & Rating`, que **primero consulta la caché de perfiles**. Con acierto de caché (perfil válido < 24 h) el recorrido termina ahí y no hay salida a la red externa. Con fallo o perfil desactualizado se invoca al `Adaptador Open Finance` contra el proveedor, con **timeout duro de 700 ms**; si el proveedor responde dentro del presupuesto de ≤ 120 ms por dependencia externa, el perfil se enriquece, y si falla o excede el corte, el adaptador devuelve un **perfil estándar por defecto** y el flujo continúa. En ambas ramas el perfil calculado se reescribe en caché con TTL de 24 h antes de calcular la prima. Es el mismo comportamiento que fija [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) y que se argumenta en [§1.4.4](#144-razonamiento-sobre-las-decisiones-de-datos).
+**Recorrido 1 — Cotización y perfilamiento (pasos 1 a 13).** El control entra por el `API Gateway / BFF` y baja al microservicio de `Cotización & Rating`, que **primero consulta la caché de perfiles**. Con acierto de caché (perfil válido < 24 h) el recorrido termina ahí y no hay salida a la red externa. Con fallo o perfil desactualizado se invoca al `Adaptador Open Finance` contra el proveedor, con **timeout duro de 700 ms**; si el proveedor responde dentro del presupuesto de ≤ 120 ms por dependencia externa, el perfil se enriquece, y si falla o excede el corte, el adaptador devuelve un **perfil estándar por defecto** y el flujo continúa. En ambas ramas el perfil calculado se reescribe en caché con TTL de 24 h antes de calcular la prima. Es el mismo comportamiento que fija [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) y que se argumenta en [§1.1.4.4](#1144-razonamiento-sobre-las-decisiones-de-datos).
 
-**Recorrido 2 — Emisión, persistencia y consistencia eventual (pasos 14 a 20).** `Emisión & Pólizas` escribe la póliza en su propio almacén y **espera el commit**; solo después publica `PolizaEmitidaEvent` en el broker y responde al socio. Notificación legal, conciliación de recaudo y auditoría regulatoria (SFC) quedan del lado asíncrono, fuera del camino crítico de la respuesta — es la táctica *limitar la respuesta a los eventos* de [§1.2.1](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) vista desde los datos, y sostiene tanto [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) como la trazabilidad que exige [`EC-SEG-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-seg-04--auditoría-interna).
+**Recorrido 2 — Emisión, persistencia y consistencia eventual (pasos 14 a 20).** `Emisión & Pólizas` escribe la póliza en su propio almacén y **espera el commit**; solo después publica `PolizaEmitidaEvent` en el broker y responde al socio. Notificación legal, conciliación de recaudo y auditoría regulatoria (SFC) quedan del lado asíncrono, fuera del camino crítico de la respuesta — es la táctica *limitar la respuesta a los eventos* de [§1.1.2.1](#1121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) vista desde los datos, y sostiene tanto [`EC-LAT-05`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-05--operación-normal) como la trazabilidad que exige [`EC-SEG-04`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-seg-04--auditoría-interna).
 
 **Estructuras de datos que atraviesan el flujo**
 
@@ -303,9 +281,9 @@ Modelo entidad-relación por microservicio (`ms_identidad`, `ms_consentimiento`,
 | `PolizaEmitidaDTO` | Retorno de la emisión | `NumeroPoliza`, estado, `HashFirmaLegal` |
 
 
-#### 1.4.3 Estrategia de replicación (activa/pasiva)
+##### 1.1.4.3 Estrategia de replicación (activa/pasiva)
 
-Cada almacén propio se replica sobre las subredes privadas multi-AZ de [§1.3](#13-vista-de-despliegue--aws), pero **no con la misma política en todos los servicios**: la decisión se fija en este modelo.
+Cada almacén propio se replica sobre las subredes privadas multi-AZ de [§1.1.3](#113-vista-de-despliegue--aws), pero **no con la misma política en todos los servicios**: la decisión se fija en este modelo.
 
 ![Estrategia de replicación — MsPolizas (activa) y MsSiniestros (pasiva)](out/images/DiagramaRedundanciaPolizasSiniestros/DiagramaRedundanciaPolizasSiniestros.png)
 
@@ -322,24 +300,24 @@ Cada almacén propio se replica sobre las subredes privadas multi-AZ de [§1.3](
 
 **Por qué dos políticas de redundancia y no una sola.** En pólizas el problema es de **volumen de lectura**: la consulta de cobertura vigente llega desde web y desde móvil sobre el mismo dato, y mantener una réplica ociosa sería pagar capacidad que hoy alivia al nodo de escritura. Por eso la réplica está *en* el camino de lectura y se acepta el desfase acotado del RPO. En siniestros el problema no es volumen sino **continuidad**: poner una réplica a servir lecturas ahí introduciría *staleness* sobre un dato que el cliente interpreta como estado vigente de su reclamación, así que la réplica se mantiene fuera del tráfico y solo se promueve cuando el `Monitor` (heartbeat / ping-echo) detecta la caída de la zona.
 
-**Qué no resuelve esta réplica.** La lectura de baja latencia del estado de siniestro ([`EC-LAT-11`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-11--consulta-de-estado-de-siniestro)) **no** se atiende con la réplica de disponibilidad: se atiende con un modelo de lectura separado (CQRS), que es precisamente la hipótesis que valida el experimento de [§3](#3-diseño-del-experimento-de-arquitectura) sobre la historia **HA-08**. Separar los dos problemas —disponibilidad de la zona por un lado, latencia de consulta por el otro— es la decisión de fondo de este modelo: mezclarlos habría llevado a exigirle a una réplica de failover un objetivo de desempeño que no está diseñada para cumplir.
+**Qué no resuelve esta réplica.** La lectura de baja latencia del estado de siniestro ([`EC-LAT-11`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-11--consulta-de-estado-de-siniestro)) **no** se atiende con la réplica de disponibilidad: se atiende con un modelo de lectura separado (CQRS), que es precisamente la hipótesis que valida el experimento de [§1.3](#13-resultados-finales-de-experimentación) sobre la historia **HA-08**. Separar los dos problemas —disponibilidad de la zona por un lado, latencia de consulta por el otro— es la decisión de fondo de este modelo: mezclarlos habría llevado a exigirle a una réplica de failover un objetivo de desempeño que no está diseñada para cumplir.
 
-**Dónde queda el detector de fallas.** Las dos políticas de redundancia sí quedan catalogadas como tácticas sobre el modelo C&C, en [§1.2.3](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos), porque las réplicas y el `Sincronizador` son componentes del diagrama de componentes. El `Monitor` que emite *heartbeat* / *ping-echo* hacia `:MsPolizas`, `:MsSiniestros` y el `Sincronizador` **solo** aparece en este modelo de replicación: es una táctica de **disponibilidad**, no de desempeño, y por eso no figura en el catálogo de [§2.4](#24-tácticas-de-latencia) ni de [§2.5](#25-tácticas-de-escalabilidad).
+**Dónde queda el detector de fallas.** Las dos políticas de redundancia sí quedan catalogadas como tácticas sobre el modelo C&C, en [§1.1.2.3](#1123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos), porque las réplicas y el `Sincronizador` son componentes del diagrama de componentes. El `Monitor` que emite *heartbeat* / *ping-echo* hacia `:MsPolizas`, `:MsSiniestros` y el `Sincronizador` **solo** aparece en este modelo de replicación: es una táctica de **disponibilidad**, no de desempeño, y por eso no figura en el catálogo de [§1.2.4](#124-tácticas-de-latencia) ni de [§1.2.5](#125-tácticas-de-escalabilidad).
 
 
-#### 1.4.4 Razonamiento sobre las decisiones de datos
+##### 1.1.4.4 Razonamiento sobre las decisiones de datos
 
-> Este modelo no aporta tácticas propias: el catálogo clasifica como **Modelo C&C** la única táctica que actúa sobre los datos (**múltiples copias de datos**), de modo que su ficha vive en [§1.2.1](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia). Lo que sigue es el razonamiento sobre las decisiones de información que ese reparto implica. La estrategia de replicación entre zonas se desarrolla en el apartado anterior, [§1.4.3](#143-estrategia-de-replicación-activapasiva).
+> Este modelo no aporta tácticas propias: el catálogo clasifica como **Modelo C&C** la única táctica que actúa sobre los datos (**múltiples copias de datos**), de modo que su ficha vive en [§1.1.2.1](#1121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia). Lo que sigue es el razonamiento sobre las decisiones de información que ese reparto implica. La estrategia de replicación entre zonas se desarrolla en el apartado anterior, [§1.1.4.3](#1143-estrategia-de-replicación-activapasiva).
 
-**Un almacén por servicio, no un esquema compartido.** El estilo de microservicios de [§2.3](#23-estilos-arquitectónicos) define cada unidad desplegable **con almacén propio**; por eso el modelo entidad-relación está agrupado por microservicio (`ms_identidad`, `ms_consentimiento`, `ms_cotizacion`, `ms_perfilamiento`, `ms_suscripcion`, `ms_polizas`, `ms_siniestros`, `ms_pagos`, `ms_parametrico`, `ms_socios`, `analitica`, `notificaciones`) y no como un esquema único. Lo que se paga a cambio está declarado en el mismo estilo: **consistencia distribuida**. Las claves foráneas que cruzan límites de servicio son la excepción explícita del modelo, no la regla.
+**Un almacén por servicio, no un esquema compartido.** El estilo de microservicios de [§1.2.3](#123-estilos-arquitectónicos) define cada unidad desplegable **con almacén propio**; por eso el modelo entidad-relación está agrupado por microservicio (`ms_identidad`, `ms_consentimiento`, `ms_cotizacion`, `ms_perfilamiento`, `ms_suscripcion`, `ms_polizas`, `ms_siniestros`, `ms_pagos`, `ms_parametrico`, `ms_socios`, `analitica`, `notificaciones`) y no como un esquema único. Lo que se paga a cambio está declarado en el mismo estilo: **consistencia distribuida**. Las claves foráneas que cruzan límites de servicio son la excepción explícita del modelo, no la regla.
 
-**Dónde se acepta consistencia eventual y dónde no.** Aplica la regla de reparto de [§2.3](#23-estilos-arquitectónicos): es síncrono lo que el usuario espera mirando la pantalla (cotizar, perfilar, suscribir, emitir) y asíncrono lo que puede converger después (notificar, analizar, conciliar, telemetría paramétrica). Por eso la información que alimenta a `:Analitica`, `:Notificaciones` y `:Documentos` se propaga por `:BusEventos` y se lee con consistencia eventual, mientras que la cadena cotización → póliza → siniestro / pago mantiene consistencia inmediata dentro de su propio almacén. El costo declarado del estilo publicador-suscriptor —consistencia eventual e **idempotencia**— se paga solo de ese lado, y es el mismo requisito de procesamiento *exactamente una vez* que fija [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico).
+**Dónde se acepta consistencia eventual y dónde no.** Aplica la regla de reparto de [§1.2.3](#123-estilos-arquitectónicos): es síncrono lo que el usuario espera mirando la pantalla (cotizar, perfilar, suscribir, emitir) y asíncrono lo que puede converger después (notificar, analizar, conciliar, telemetría paramétrica). Por eso la información que alimenta a `:Analitica`, `:Notificaciones` y `:Documentos` se propaga por `:BusEventos` y se lee con consistencia eventual, mientras que la cadena cotización → póliza → siniestro / pago mantiene consistencia inmediata dentro de su propio almacén. El costo declarado del estilo publicador-suscriptor —consistencia eventual e **idempotencia**— se paga solo de ese lado, y es el mismo requisito de procesamiento *exactamente una vez* que fija [`EC-ESC-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-03--absorción-del-pico).
 
-**Copias hacia proveedores externos.** Además de la replicación entre zonas ([§1.4.3](#143-estrategia-de-replicación-activapasiva)), `:CacheOF` y `:CacheOD` conservan una **copia local con valor de respaldo** del perfil de Open Finance / Open Data: la llamada al adaptador es una actualización oportunista y no una dependencia bloqueante, que es lo que permite resolver [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) sin depender de la disponibilidad del tercero.
+**Copias hacia proveedores externos.** Además de la replicación entre zonas ([§1.1.4.3](#1143-estrategia-de-replicación-activapasiva)), `:CacheOF` y `:CacheOD` conservan una **copia local con valor de respaldo** del perfil de Open Finance / Open Data: la llamada al adaptador es una actualización oportunista y no una dependencia bloqueante, que es lo que permite resolver [`EC-LAT-09`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-09--cotización-con-dependencia-degradada) sin depender de la disponibilidad del tercero.
 
 ---
 
-### 1.5 Arquitectura del portal web (MVVM)
+#### 1.1.5 Arquitectura del portal web (MVVM)
 
 | | |
 | --- | --- |
@@ -359,7 +337,7 @@ Diagrama de **componentes** del portal web Angular: View (componentes `standalon
 
 ---
 
-### 1.6 Arquitectura del cliente móvil (Android)
+#### 1.1.6 Arquitectura del cliente móvil (Android)
 
 | | |
 | --- | --- |
@@ -386,10 +364,9 @@ Diagrama de **capas en tiempo de ejecución** de la app Android (Kotlin / Jetpac
 **Abrir el SVG completo:** [images/android-arquitectura-runtime.svg](images/android-arquitectura-runtime.svg)
 
 ---
+### 1.2 Diseño detallado de arquitectura
 
-## 2. Diseño detallado de arquitectura
-
-### 2.1 Marco conceptual
+#### 1.2.1 Marco conceptual
 
 | Nivel | Qué es | Qué gobierna |
 | --- | --- | --- |
@@ -416,19 +393,19 @@ La **utilización de un API gateway** está catalogada por el material como tác
 
 ---
 
-### 2.2 Modelos de referencia
+#### 1.2.2 Modelos de referencia
 
 Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 | Modelo | Vista | Enlace |
 | --- | --- | --- |
-| **Modelo de componentes** | Funcional — Componente y Conector | [§1.2 Vista funcional — Modelo de componentes](#12-vista-funcional--modelo-de-componentes) |
-| **Modelo de despliegue** | Asignación | [§1.3 Vista de despliegue — AWS](#13-vista-de-despliegue--aws) |
-| **Modelo de datos** | Información | [§1.4 Vista de información](#14-vista-de-información) |
+| **Modelo de componentes** | Funcional — Componente y Conector | [§1.1.2 Vista funcional — Modelo de componentes](#112-vista-funcional--modelo-de-componentes) |
+| **Modelo de despliegue** | Asignación | [§1.1.3 Vista de despliegue — AWS](#113-vista-de-despliegue--aws) |
+| **Modelo de datos** | Información | [§1.1.4 Vista de información](#114-vista-de-información) |
 
 ---
 
-### 2.3 Estilos arquitectónicos
+#### 1.2.3 Estilos arquitectónicos
 
 | Estilo | Familia | Dónde vive | Favorece | Sacrifica |
 | --- | --- | --- | --- | --- |
@@ -441,57 +418,57 @@ Las decisiones de este documento se sustentan sobre los siguientes modelos:
 
 ---
 
-### 2.4 Tácticas de LATENCIA
+#### 1.2.4 Tácticas de LATENCIA
 
 > Esta sección queda como **índice de trazabilidad**: cada táctica se detalla ahora dentro del modelo que la hace evidente, junto al diagrama correspondiente.
 
 | Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Detalle |
 | --- | --- | --- | --- |
-| **Múltiples copias de datos** | II | Modelo C&C | [§1.2.1 — Vista funcional](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
-| **Limitar la respuesta a los eventos** | I | Modelo C&C | [§1.2.1 — Vista funcional](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
-| **Introducción de concurrencia** | II | Modelo C&C y de Asignación | [§1.2.1 — Vista funcional](#121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) · [§1.3.1 — Vista de despliegue](#131-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
+| **Múltiples copias de datos** | II | Modelo C&C | [§1.1.2.1 — Vista funcional](#1121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
+| **Limitar la respuesta a los eventos** | I | Modelo C&C | [§1.1.2.1 — Vista funcional](#1121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
+| **Introducción de concurrencia** | II | Modelo C&C y de Asignación | [§1.1.2.1 — Vista funcional](#1121-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) · [§1.1.3.1 — Vista de despliegue](#1131-tácticas-de-arquitectura-utilizadas-para-favorecer-la-latencia) |
 
-Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — protección del presupuesto de latencia frente a Open Finance — y [§1.3.4](#134-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — aritmética que justifica la concurrencia.
+Razonamiento asociado: [§1.1.2.4](#1124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — protección del presupuesto de latencia frente a Open Finance — y [§1.1.3.4](#1134-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — aritmética que justifica la concurrencia.
 
 ---
 
-### 2.5 Tácticas de ESCALABILIDAD
+#### 1.2.5 Tácticas de ESCALABILIDAD
 
 > Esta sección queda como **índice de trazabilidad**: cada táctica se detalla ahora dentro del modelo que la hace evidente, junto al diagrama correspondiente.
 
 | Táctica (nombre del catálogo) | Familia | Modelo donde está presente | Detalle |
 | --- | --- | --- | --- |
-| **Múltiples copias de computación** | II | Modelo de Asignación (despliegue) | [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
-| **Incrementar los recursos de computación** | II | Modelo de Asignación (despliegue) | [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
-| **Introducción de concurrencia + contrapresión** | II | Modelo C&C y de Asignación | [§1.2.2 — Vista funcional](#122-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) · [§1.3.2 — Vista de despliegue](#132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
+| **Múltiples copias de computación** | II | Modelo de Asignación (despliegue) | [§1.1.3.2 — Vista de despliegue](#1132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
+| **Incrementar los recursos de computación** | II | Modelo de Asignación (despliegue) | [§1.1.3.2 — Vista de despliegue](#1132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
+| **Introducción de concurrencia + contrapresión** | II | Modelo C&C y de Asignación | [§1.1.2.2 — Vista funcional](#1122-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) · [§1.1.3.2 — Vista de despliegue](#1132-tácticas-de-arquitectura-utilizadas-para-favorecer-la-escalabilidad) |
 
-Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados — y [§1.3.4](#134-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — cómo se combinan los dos escalamientos.
+Razonamiento asociado: [§1.1.2.4](#1124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué `:MsCotización` y `:MsPerfilamiento` son componentes separados — y [§1.1.3.4](#1134-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — cómo se combinan los dos escalamientos.
 
 ---
 
-### 2.6 Tácticas de MODIFICABILIDAD y otras del catálogo
+#### 1.2.6 Tácticas de MODIFICABILIDAD y otras del catálogo
 
 > Esta sección queda como **índice de trazabilidad**: cada táctica se detalla ahora dentro del modelo que la hace evidente, junto al diagrama correspondiente.
 
 | Táctica (nombre del catálogo) | Atributo | Modelo donde está presente | Detalle |
 | --- | --- | --- | --- |
-| **Reducción del acoplamiento** | Modificabilidad | Modelo de Módulo | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
-| **Mantener alta cohesión** | Modificabilidad | Modelo de Módulo | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
-| **Utilización de un API Gateway** | Disponibilidad y seguridad | Modelo C&C | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
-| **Redundancia activa** | Disponibilidad y latencia | Modelo C&C | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) · [§1.4.3 — Estrategia de replicación](#143-estrategia-de-replicación-activapasiva) |
-| **Redundancia pasiva + sincronización de estado** | Disponibilidad | Modelo C&C | [§1.2.3 — Vista funcional](#123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) · [§1.4.3 — Estrategia de replicación](#143-estrategia-de-replicación-activapasiva) |
+| **Reducción del acoplamiento** | Modificabilidad | Modelo de Módulo | [§1.1.2.3 — Vista funcional](#1123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
+| **Mantener alta cohesión** | Modificabilidad | Modelo de Módulo | [§1.1.2.3 — Vista funcional](#1123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
+| **Utilización de un API Gateway** | Disponibilidad y seguridad | Modelo C&C | [§1.1.2.3 — Vista funcional](#1123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) |
+| **Redundancia activa** | Disponibilidad y latencia | Modelo C&C | [§1.1.2.3 — Vista funcional](#1123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) · [§1.1.4.3 — Estrategia de replicación](#1143-estrategia-de-replicación-activapasiva) |
+| **Redundancia pasiva + sincronización de estado** | Disponibilidad | Modelo C&C | [§1.1.2.3 — Vista funcional](#1123-tácticas-de-arquitectura-utilizadas-para-favorecer-la-modificabilidad-y-otros-atributos) · [§1.1.4.3 — Estrategia de replicación](#1143-estrategia-de-replicación-activapasiva) |
 
-Razonamiento asociado: [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué el bajo acoplamiento no es un tema secundario aquí, y por qué la redundancia es activa en pólizas y pasiva en siniestros — [§1.4.3](#143-estrategia-de-replicación-activapasiva) — mecanismos, medidas y disparador de la promoción — y [§1.4.4](#144-razonamiento-sobre-las-decisiones-de-datos) — consecuencias sobre el modelo de información.
-
----
-
-### 2.7 Patrones de diseño que aterrizan las tácticas
-
-Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §2.5 o §2.6), el componente donde vive, el modelo que lo hace evidente, el escenario que sostiene y **la razón por la que se tomó la decisión** — no solo qué hace, sino qué alternativa se descartó y qué se aceptó a cambio.
+Razonamiento asociado: [§1.1.2.4](#1124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) — por qué el bajo acoplamiento no es un tema secundario aquí, y por qué la redundancia es activa en pólizas y pasiva en siniestros — [§1.1.4.3](#1143-estrategia-de-replicación-activapasiva) — mecanismos, medidas y disparador de la promoción — y [§1.1.4.4](#1144-razonamiento-sobre-las-decisiones-de-datos) — consecuencias sobre el modelo de información.
 
 ---
 
-#### 2.7.1 Fachada (GoF)
+#### 1.2.7 Patrones de diseño que aterrizan las tácticas
+
+Cada patrón se presenta con **la táctica que aterriza** (descrita en §1.2.4, §1.2.5 o §1.2.6), el componente donde vive, el modelo que lo hace evidente, el escenario que sostiene y **la razón por la que se tomó la decisión** — no solo qué hace, sino qué alternativa se descartó y qué se aceptó a cambio.
+
+---
+
+##### 1.2.7.1 Fachada (GoF)
 
 | | |
 | --- | --- |
@@ -507,7 +484,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.2 BFF — Backend for Frontend (patrón de canal)
+##### 1.2.7.2 BFF — Backend for Frontend (patrón de canal)
 
 | | |
 | --- | --- |
@@ -523,7 +500,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.3 Adaptador / Capa anticorrupción (GoF + DIP)
+##### 1.2.7.3 Adaptador / Capa anticorrupción (GoF + DIP)
 
 | | |
 | --- | --- |
@@ -539,7 +516,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.4 Mediador (GoF)
+##### 1.2.7.4 Mediador (GoF)
 
 | | |
 | --- | --- |
@@ -555,11 +532,11 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.5 Singleton (GoF)
+##### 1.2.7.5 Singleton (GoF)
 
 | | |
 | --- | --- |
-| **Táctica que aterriza** | Es consecuencia obligada de **Introducción de concurrencia** (§2.4) y **Múltiples copias de computación** (§2.5), ambas de familia II: sin él, esas dos tácticas se anulan entre sí. |
+| **Táctica que aterriza** | Es consecuencia obligada de **Introducción de concurrencia** (§1.2.4) y **Múltiples copias de computación** (§1.2.5), ambas de familia II: sin él, esas dos tácticas se anulan entre sí. |
 | **Componente del diagrama** | Pool de conexiones dentro de cada réplica de `:MotorRaiting` y `:MotorRiesgo` |
 | **Modelo donde está presente** | Modelo de Asignación (concurrencia y despliegue) |
 | **Escenarios** | [`EC-LAT-03`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-lat-03--operación-normal) · [`EC-ESC-01`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo#ec-esc-01--caudal-sostenido) |
@@ -571,7 +548,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.6 Experto (GRASP)
+##### 1.2.7.6 Experto (GRASP)
 
 | | |
 | --- | --- |
@@ -587,7 +564,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.7 Alta Cohesión (GRASP)
+##### 1.2.7.7 Alta Cohesión (GRASP)
 
 | | |
 | --- | --- |
@@ -603,7 +580,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.8 Bajo Acoplamiento (GRASP)
+##### 1.2.7.8 Bajo Acoplamiento (GRASP)
 
 | | |
 | --- | --- |
@@ -619,7 +596,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.9 Inversión de dependencias (SOLID)
+##### 1.2.7.9 Inversión de dependencias (SOLID)
 
 | | |
 | --- | --- |
@@ -635,7 +612,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.10 Creador (GRASP)
+##### 1.2.7.10 Creador (GRASP)
 
 | | |
 | --- | --- |
@@ -651,7 +628,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-#### 2.7.11 Única Responsabilidad (SRP) y Abierto/Cerrado (OCP)
+##### 1.2.7.11 Única Responsabilidad (SRP) y Abierto/Cerrado (OCP)
 
 | | |
 | --- | --- |
@@ -667,7 +644,7 @@ Cada patrón se presenta con **la táctica que aterriza** (descrita en §2.4, §
 
 ---
 
-### 2.8 Trade-offs asumidos
+#### 1.2.8 Trade-offs asumidos
 
 Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mejora todos los atributos a la vez; lo que sigue no son defectos ni deuda pendiente, sino decisiones conscientes con su mitigación.
 
@@ -682,337 +659,88 @@ Un *trade-off* es lo que se sacrifica para conseguir algo. Ninguna decisión mej
 
 ---
 
-### 2.9 Fuentes
+#### 1.2.9 Fuentes
 
 - Enunciado del caso: `files/MISW4501-202614-Proyecto.pdf` — §4 Ecosistema de integraciones, §6.1 Latencia, §6.2 Escalabilidad, §8 Decisiones de arquitectura, §9 Preguntas de discusión.
 - [Hoja de trabajo](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo) — objetivos de negocio y escenarios de calidad `EC-*`.
 - [Visión de arquitectura](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Vision-de-arquitectura) — modelos de contexto, dominio, componentes, datos y despliegue.
 
 ---
+### 1.3 Resultados finales de experimentación
 
-## 3. Diseño del experimento de arquitectura
+Los **dos experimentos de arquitectura quedan ejecutados y cerrados**. En la semana 6, HA-01 estaba al 60 % —montaje implementado, sin corridas—; en esta semana se ejecutó la campaña completa y ambos experimentos llegan al **100 %**.
 
----
+#### 1.3.1 Evidencias de la experimentación
 
-### 3.1 Experimento 1 — HA-08: Modelo de lectura de baja latencia para el estado de siniestro
+| Experimento | ASR que valida | Montaje y carga ejecutada | Métricas medidas | % de avance | Evidencias |
+|---|---|---|---|---|---|
+| **HA-08** — Modelo de lectura de baja latencia para el estado de siniestro (CQRS con proyección materializada y caché) | `EC-LAT-11` — Latencia, prioridad (A,A) | Docker Compose con API de consulta (tres brazos: **A** lectura directa normalizada, **B** proyección materializada, **C** proyección + caché), proyector, simulador de eventos, PostgreSQL, Redis, Redpanda, Prometheus y Grafana. Dataset de 1.000.000 de siniestros. **20 corridas ejecutadas**: 9 contrabalanceadas (cuadrado latino, rampa 10→80 req/s), 8 de sensibilidad al TTL (0 s / 300 s, n=3 cada una) y 3 de alta carga (pico de 600 req/s). | p95, p50 y p99 extremo a extremo (k6); latencia interna del servicio; *hit-rate* de caché; lag de proyección; CPU y memoria por contenedor en serie; tasa de error y `dropped_iterations`. | **100 %** | · [Diseño del experimento](Diseno-experimento-HA-08) <br> · [Informe del experimento](Informe-experimento-HA-08) <br> · [Informe detallado](Informe-resultados-HA-08-v2) <br> · [Implementación y datos crudos](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/main/experiments/ha-08-lectura-siniestro) |
+| **HA-01** — Protección del presupuesto de latencia de la cotización embebida | `EC-LAT-01`, `EC-LAT-02` y `EC-LAT-09` — Latencia, prioridad (A,A); restricciones `EC-LAT-07` (≤ 120 ms por dependencia) y `EC-LAT-08` (timeout duro de 700 ms) | Docker Compose con `:MsCotización` (cuatro brazos: **A** invocación bloqueante sin caché, **B** *cache-aside* bloqueante en fallo, **C** actualización oportunista con valor de respaldo, **C′** C + coalescencia), `:AdaptadorOF` con circuit breaker y aislamiento por proveedor, doble del proveedor con latencia log-normal, Toxiproxy para inyección de fallas, Redis, PostgreSQL, Prometheus y Grafana. **56 corridas ejecutadas** sobre un protocolo de tres fases (120 s sana + 120 s degradada + 60 s de recuperación): seis estados del proveedor, cinco tasas de acierto (99/98/96/90/50 %), dos políticas de interruptor en dos niveles de tráfico, cuatro escalones de llegada (20/50/100/200 sol/s) y celdas de estampida para aislar la coalescencia. | p95 y p99 en el servicio; **fracción exacta de cotizaciones por encima de 475 ms** (conteo directo de buckets, métrica decisoria); proporción resuelta con valor de respaldo; latencia del adaptador cortada por fase; tiempo hasta la apertura del interruptor; invocaciones en vuelo y coalescidas; lag del bucle de eventos. | **100 %** | · [Diseño del experimento](Diseno-experimento-HA-01) <br> · [Informe del experimento](Informe-experimento-HA-01) <br> · [Informe detallado](Informe-resultados-HA-01) <br> · [Estado de las corridas](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/feature/experimento-h01/experimentos/ha01/ESTADO_EXPERIMENTO.md) <br> · [Implementación y datos crudos](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/feature/experimento-h01/experimentos/ha01) |
 
----
+**Trazabilidad de la evidencia cruda.** En ambos experimentos cada cifra citada es recalculable sin reproducir las corridas: los datos crudos por corrida están versionados en el repositorio de código (métricas finales, configuración efectiva, verificaciones de sanidad, resumen de k6 y series temporales segundo a segundo), junto con el consolidado en CSV y las figuras del informe. En HA-01 se versiona además una **instantánea completa de la base de Prometheus** (raspado de 1 s, 20 MB comprimidos) que cubre toda la campaña, de modo que cualquier percentil puede recalcularse **por fase** sin volver a correr nada.
 
-#### 3.1.1 Ficha del experimento
 
-| Campo | Detalle |
-|---|---|
-| **Título del experimento** | Modelo de lectura de baja latencia para el estado de siniestro mediante CQRS con proyección materializada y caché |
-| **Propósito del experimento** | Evaluar si las tácticas de latencia propuestas para la consulta de estado de siniestro —desacoplar el modelo de lectura del de escritura, materializar una proyección desnormalizada y servirla desde un almacén en memoria— permiten cumplir el ASR EC-LAT-11 (p95 ≤ 150 ms), y determinar cuál es el **nivel mínimo de complejidad** que lo satisface. |
-| **Resultados esperados** | Se espera que la lectura directa sobre el modelo transaccional normalizado **no** alcance el umbral bajo la carga de operación regular, que la proyección materializada reduzca el p95 de forma sustancial, y que el caché en memoria aporte una mejora adicional. El experimento debe además cuantificar el costo de esas tácticas en términos de *staleness* (lag de proyección) para determinar si la consistencia eventual resultante es aceptable para el escenario. |
-| **Elementos de arquitectura involucrados** | **ASR asociado:** EC-LAT-11 — Latencia, prioridad (A,A).<br>**Historia de arquitectura:** HA-08.<br>**Vistas y modelos:** Vista funcional (modelo de componentes: API de consulta, almacenes de lectura y escritura); Vista de información ; Vista de despliegue (modelo de contenedores).<br>**Puntos de sensibilidad que se desean probar:** separación del modelo de lectura, política de caché (TTL e invalidación) y tasa de llegada de consultas. |
-| **Esfuerzo estimado** | Tiempo: 1,5 semanas — 60 horas<br>Horas hombre: 15 horas/hombre (4 integrantes) |
+#### 1.3.2 Análisis de resultados: ¿se cumplieron las hipótesis de diseño?
 
-##### Recursos requeridos
+**Dictamen global**
 
-Lista de recursos requeridos para ejecutar el experimento (software, librerías, hardware):
+| Experimento | Hipótesis de diseño | ¿Se cumplió? | Lectura |
+|---|---|:---:|---|
+| **HA-08** | **HD-08** — La separación del modelo de lectura (CQRS) es **necesaria** para cumplir `EC-LAT-11` (p95 ≤ 150 ms) |  **No se confirma** | La línea base sin CQRS ya satisface el ASR con **19× de margen**. El experimento no fracasó: su aportación es precisamente demostrar que la complejidad propuesta no hace falta al volumen ensayado. |
+| **HA-01** | **HD-01** — Tratar la invocación de Open Finance como **actualización oportunista** permite cumplir `EC-LAT-01`/`EC-LAT-02` con el proveedor sano **y también degradado** (`EC-LAT-09`) |  **Se confirma**, con un matiz que el diseño no anticipaba | El brazo C cumple en los **seis** estados del proveedor. El matiz: el desacople no hace falta frente a *cualquier* degradación, sino frente al proveedor que **falla a medias** —lento o intermitente—. Con el proveedor caído, el circuit breaker basta por sí solo. |
 
-- **Lenguaje y framework:** Python 3.12, FastAPI, Uvicorn
-- **Contenerización:** Docker y Docker Compose V2
-- **Almacenamiento:** PostgreSQL 16 (modelo transaccional y proyección), Redis 7 (caché)
-- **Mensajería:** Redpanda (API compatible con Kafka)
-- **Librerías:** `asyncpg`, `redis-py` (asyncio), `aiokafka`, `orjson`, `pydantic`, `prometheus-client`
-- **Generación de carga:** k6
-- **Observabilidad:** Prometheus, Grafana
-- **Hardware:** estación de desarrollo con mínimo 16 GB de RAM, 4 núcleos y 20 GB de disco libre (el dataset sintético ocupa ~2 GB más índices)
+**Detalle por sub-hipótesis — HA-08** *(informe completo: [Informe HA-08](Informe-experimento-HA-08) · [detallado](Informe-resultados-HA-08-v2))*
 
----
+| Sub-hipótesis | Veredicto | Evidencia |
+|---|:---:|---|
+| **HD-08.1** — La lectura directa sobre el modelo normalizado no alcanza el p95 objetivo |  **Refutada** | Brazo A: **p95 = 7,86 ms** contra un umbral de 150 ms — 19× de margen, 0 % de error en las 9 corridas contrabalanceadas. Validado además con `shared_buffers` reducido 4× y el conjunto caliente dispersado: el p95 solo sube a 8,19 ms (+4,2 %). |
+| **HD-08.2** — La proyección materializada reduce el p95 en ≥ 60 % |  **Refutada en magnitud** | Brazo B: p95 = 6,19 ms. La reducción real frente a A es del **21 %**, no del 60 %, y representa **< 1,2 % del umbral**. |
+| **HD-08.3** — El caché en memoria aporta una mejora adicional |  **Refutada en la dirección contraria** | Brazo C: p95 = 6,72 ms — **9 % peor que B**. Con el *hit-rate* real (7,6 % a TTL 30 s) la mayoría de peticiones paga la serialización y escritura a Redis sin beneficiarse. Subir el TTL a 300 s eleva el *hit-rate* a 32-33 % pero **empeora** el p95. |
+| **HD-08.4** — El lag de la proyección se mantiene ≤ 2 s |  **Aceptada** | Lag p95 ≤ **50 ms** bajo carga concurrente de lectura y escritura (~5 eventos/s sostenidos). |
 
-#### 3.1.2 Hipótesis de diseño
+**Detalle por sub-hipótesis — HA-01** *(informe completo: [Informe HA-01](Informe-experimento-HA-01))*
 
-##### Enunciado
+| Sub-hipótesis | Veredicto | Evidencia |
+|---|:---:|---|
+| **HD-01.1** — Con el proveedor sano cumplen los tres brazos |  **Confirmada** | p95: A 174,1 ms · B 64,9 ms · C 64,9 ms, contra un umbral de 225 ms. |
+| **HD-01.2** — Con el proveedor degradado solo cumple el brazo C |  **Confirmada solo en parte** | C cumple en los seis estados. **B también cumple** en `degradado`, `sin respuesta` y `caído`; solo incumple con el proveedor `lento` (1,28 % sobre 475 ms) e `intermitente` (1,10–1,25 %). |
+| **HD-01.3** — El camino degradado es más rápido que el camino frío | **Depende del estado** | Solo se cumple con el interruptor abierto. Con el proveedor `lento` el interruptor **nunca abre**, y el camino degradado (189 ms) resulta **más lento** que el frío con proveedor sano (159 ms). |
+| **HD-01.4** — C sostiene el umbral con tasa de acierto ≥ 96 % |  **Refutada** | En C el acierto **no decide el percentil**: el peor caso es ~190 ms con cualquier acierto, incluso al 50 %. Quien depende del acierto es **B**, cuyo mínimo está alrededor del **97 %**. |
+| **HD-01.5** — Las peticiones sacrificadas hasta abrir el interruptor son < 1 % con tráfico alto |  **Se mide en B, no en C** | En C las cuatro celdas cumplen con holgura porque ninguna petición espera más que el presupuesto: el efecto es invisible. En C el interruptor **no protege la latencia**, protege el pool y al proveedor. |
+| **HD-01.6** — Con tráfico bajo el umbral por conteo no mantiene las sacrificadas bajo el 1 %, y el de tasa sí |  **Confirmada** | Política **por conteo** con tráfico bajo: **1,19 % sobre 475 ms y p99 de 716 ms** — rompe el ASR. Política **por tasa**: 0,24 % (alto) y 0,77 % (bajo), nunca incumple. |
+| **HD-01.7** — Sin coalescencia, los fallos concurrentes sobre la misma clave saturan el pool |  **Confirmada** | Celda de estampida (20 claves, TTL 2 s): C llega a **101 invocaciones en vuelo sobre un pool de 40**; C′ coalesce 577 y queda en **20**. La latencia apenas cambia (183 contra 184 ms). |
+| **HD-01.8** — Al recuperarse el proveedor, el interruptor cierra sin estampida en ≤ 60 s |  **Confirmada** | El interruptor cierra entre 5 y 14 s; el respaldo vuelve bajo el 5 % entre 0 y 26 s; el pico de invocaciones **no supera la línea base** (8,4 contra 10,3/s). |
 
-> **Si** separamos el modelo de lectura del de escritura mediante CQRS, materializando el estado del siniestro en una proyección desnormalizada (un registro autocontenido por siniestro) mantenida de forma asíncrona por un proyector que consume los eventos de dominio del proceso de evaluación, y servimos esa proyección desde un almacén clave-valor en memoria con *fallback* a la proyección persistente,
->
-> **entonces** la consulta de estado de siniestro alcanzará un **p95 ≤ 150 ms** bajo la carga esperada en producción regular,
->
-> **aceptando como contrapartida** consistencia eventual acotada (*lag* de proyección p95 ≤ 2 s), duplicación de datos y mayor complejidad operativa.
+**Restricciones de presupuesto evaluadas en HA-01**
 
-| Campo | Detalle |
-|---|---|
-| **Historia de arquitectura asociada** | HA-08 — Modelo de lectura de baja latencia para el estado de siniestro |
-| **Escenario de calidad** | EC-LAT-11 — Latencia, prioridad (A,A), clasificado como ASR |
-| **Nivel de incertidumbre** | **Medio-Alto.** El equipo tiene experiencia previa con CQRS, pero desconoce (a) si la proyección por sí sola basta o si el caché es indispensable, (b) cuánto lag introduce el proyector bajo carga concurrente de lectura, y (c) cuál es el punto de quiebre de cada alternativa. El costo de equivocarse es alto: revertir CQRS una vez adoptado implica reescribir el camino de lectura y el proceso de evaluación completo. |
+| Restricción | Veredicto | Evidencia |
+|---|:---:|---|
+| `EC-LAT-08` — timeout duro de 700 ms en el adaptador |  **Se cumple** | Aplicado de forma idéntica en los cuatro brazos; ninguna llamada lo excede. |
+| `EC-LAT-07` — ≤ 120 ms por dependencia externa |  **Se incumple** | Con el proveedor **lento**, el p95 del adaptador cortado por fase es de **495,6 ms y el 99,78 % de sus llamadas excede el presupuesto**. El único estado degradado en que se cumple es `caído` (19,7–85,1 ms), y se cumple **por el interruptor**, que al abrir corta las llamadas sin tocar al proveedor. Con el proveedor sano se cumple **al filo**: 114,9–121,8 ms. |
 
-##### Puntos de sensibilidad
+> **El incumplimiento de `EC-LAT-07` no debilita HD-01, la refuerza.** Si la dependencia cupiera en 120 ms cabría preguntar para qué hace falta la actualización oportunista. Lo que muestra la evidencia es lo contrario: con el proveedor degradado la dependencia **no cabe**, y por eso el desacople no es una optimización sino **la condición para cumplir el ASR de cotización**. El brazo C cumple justamente porque *abandona* al agotar el presupuesto, que es el mecanismo bajo prueba.
 
-| # | Punto de sensibilidad | ¿Qué probar? |
+**El hallazgo principal de HA-01: el mérito del interruptor y el del desacople son separables**
+
+Con fallos intermitentes del 30 %, **el circuit breaker no llega a abrir en ningún brazo** —no se alcanzan diez fallos consecutivos ni el 50 % de la ventana, `breaker_max = 0` en las ocho corridas— y aun así **B incumple (1,10–1,25 %) y C cumple (0,00 %)**. Como el interruptor no interviene en ninguno de los dos, la diferencia es atribuible **solo al desacople**. Es el argumento más fuerte del experimento porque elimina la explicación alternativa, y se verificó bajo los **dos modelos de fallo** posibles (fallo atado al cliente y fallo derivado de un contador por petición), con el resultado manteniéndose en ambos.
+
+**Decisiones que merecen ser corregidas o revisadas** *(se materializan en [Hoja de trabajo semana 7 · §3.1](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación))*
+
+| # | Decisión | Estado |
 |---|---|---|
-| 1 | **Grado de separación del modelo de lectura.** Es la decisión arquitectónica central: cuánta separación entre comando y consulta se requiere para satisfacer el ASR. | Variar la estrategia de lectura en tres niveles: **A** lectura directa sobre el modelo transaccional normalizado (sin separación), **B** proyección materializada persistente (separación lógica y física del esquema), **C** proyección + caché en memoria (separación con copia adicional en otro medio de almacenamiento). |
-| 2 | **Política del caché.** Determina el balance entre latencia y *staleness*, que es el trade-off que la historia HA-08 pone en tensión: el cliente quiere inmediatez, pero también quiere ver el estado *vigente*. | Variar el TTL del caché: 0 s (sin caché, equivale al brazo B), 30 s (valor propuesto) y 300 s. Medir simultáneamente el p95 y el lag observado por el cliente. |
-| 3 | **Tasa de llegada de consultas.** Identifica el margen de crecimiento de cada alternativa antes de incumplir el ASR. | Escalones de 10, 25, 50 y 80 solicitudes por segundo, registrando el p95 en cada escalón para localizar el punto de quiebre de cada brazo. |
-
----
-
-#### 3.1.3 Estilos de arquitectura asociados al experimento
-
-| Estilo de arquitectura asociado al experimento | Análisis (atributos de calidad que favorece y desfavorece) |
-|---|---|
-| **CQRS (segregación de responsabilidades de comando y consulta)** | **Favorece:**<br>• Latencia de lectura<br>• Escalabilidad independiente de lectura y escritura<br>• Modificabilidad del esquema de consulta<br>• Disponibilidad de la consulta ante presión sobre el modelo transaccional<br><br>**Desfavorece:**<br>• Consistencia (pasa de fuerte a eventual)<br>• Simplicidad operativa (componente adicional con modos de falla propios)<br>• Testabilidad extremo a extremo<br>• Eficiencia de almacenamiento (datos duplicados) |
-| **Arquitectura orientada a eventos (publicación/suscripción)** | **Favorece:**<br>• Desacople entre el proceso de evaluación y el modelo de lectura<br>• Escalabilidad del procesamiento asíncrono<br>• Integrabilidad con futuros consumidores (notificaciones, analítica)<br><br>**Desfavorece:**<br>• Consistencia inmediata<br>• Trazabilidad y depuración del flujo<br>• Complejidad de la infraestructura (broker, particiones, *consumer groups*) |
-| **Microservicios (contexto general de Solventa)** | **Favorece:**<br>• Disponibilidad<br>• Escalabilidad<br>• Mantenibilidad<br>• Flexibilidad tecnológica<br><br>**Desfavorece:**<br>• Latencia extremo a extremo (saltos de red adicionales)<br>• Orquestación/coreografía<br>• Consistencia distribuida |
-
-> La tensión que resuelve este experimento es visible en la tabla: el estilo de microservicios, ya adoptado en Solventa, **desfavorece la latencia**, y HA-08 es precisamente un ASR de latencia. CQRS se introduce como contramedida deliberada a esa contrapartida, no como preferencia estilística.
-
----
-
-#### 3.1.4 Tácticas de arquitectura asociadas al experimento
-
-| Táctica de arquitectura asociada al experimento | Descripción |
-|---|---|
-| **Reducir la demanda computacional** | Para el sistema Solventa, el estado de un siniestro se compone hoy a partir de cinco entidades normalizadas (siniestro, póliza, hitos, documentos y peritaje), lo que obliga a la consulta a resolver *joins* y agregaciones en tiempo de petición. La táctica consiste en trasladar ese cómputo fuera del camino crítico: el proyector construye el estado completo una sola vez, en el momento en que ocurre el evento, y lo almacena listo para entregar. La consulta pasa a ser un acceso por clave primaria sin *joins* ni agregaciones. |
-| **Mantener múltiples copias de los datos** | Se introducen dos copias derivadas del estado del siniestro: una proyección persistente en PostgreSQL, desnormalizada y con un registro por siniestro, y una copia volátil en Redis servida desde memoria. Cada copia acorta el camino de acceso a costa de introducir una ventana de desactualización que debe ser medida y acotada. |
-| **Introducir concurrencia** | La actualización del modelo de lectura se ejecuta en un componente independiente (el proyector), que consume los eventos de dominio de forma asíncrona y trabaja en paralelo a las consultas de los clientes. El cliente nunca espera a que la proyección se actualice. |
-| **Reducir el *overhead* de procesamiento** | El estado se almacena ya serializado (JSONB en la proyección, JSON en el caché) y se emplea un serializador de alto desempeño en la respuesta HTTP, de modo que la representación no se reconstruye en cada petición. |
-
----
-
-#### 3.1.5 Listado de componentes involucrados en el experimento
-
-| Componente | Propósito y comportamiento esperado | Tecnología asociada |
-|---|---|---|
-| **API de Consulta de Siniestros** | Expone el recurso de consulta de estado de siniestro. Debe implementar los tres brazos del experimento sobre el mismo binario, seleccionables por configuración, de modo que la estrategia de lectura sea la única variable que cambie entre corridas. Devuelve una representación idéntica en los tres brazos. | Python, FastAPI, Uvicorn (uvloop), `asyncpg`, `redis-py`, `orjson` |
-| **Proyector de Estado de Siniestro** | Consume los eventos de dominio del proceso de evaluación y actualiza la proyección materializada de forma idempotente. Debe descartar eventos con versión anterior a la almacenada e invalidar la entrada correspondiente del caché. Expone el *lag* de proyección como métrica. | Python, `aiokafka`, `asyncpg`, `redis-py`, `prometheus-client` |
-| **Simulador del Proceso de Evaluación** | Genera cambios de estado sobre siniestros del conjunto caliente a una tasa configurable, escribiendo en el modelo transaccional y publicando el evento correspondiente. Mantiene la proyección bajo actualización activa durante toda la medición, condición exigida por el escenario EC-LAT-11. | Python, `aiokafka`, `asyncpg` |
-| **Almacén Transaccional** | Contiene el modelo normalizado del proceso de evaluación. Es el origen de la verdad y la fuente de lectura del brazo A. Debe conservar sus índices para que la línea base sea una implementación razonablemente optimizada. | PostgreSQL 16, esquema `siniestros_w` |
-| **Almacén de Proyección** | Contiene la vista materializada, un registro autocontenido por siniestro con la respuesta preconstruida. Es la fuente de lectura del brazo B y el respaldo del brazo C. | PostgreSQL 16, esquema `siniestros_r` |
-| **Caché de Estado** | Almacena en memoria las entradas más consultadas bajo una política *cache-aside* con expiración e invalidación proactiva desde el proyector. | Redis 7 |
-
----
-
-#### 3.1.6 Listado de conectores involucrados en el experimento
-
-| Conector | Comportamiento deseado en el experimento | Tecnología asociada |
-|---|---|---|
-| **Conector HTTP de consulta** | El generador de carga emite solicitudes contra el recurso de estado de siniestro a una **tasa de llegada fija** (no un número fijo de usuarios), de modo que la degradación del servicio no reduzca automáticamente la carga y enmascare el p95. Registra la latencia extremo a extremo por solicitud. | Cliente: k6 con ejecutor de tasa de llegada escalonada. Servidor: Uvicorn sobre ASGI. |
-| **Conector de eventos asíncrono** | Cada cambio de estado del proceso de evaluación se publica como un evento particionado por identificador de siniestro, lo que garantiza el orden por agregado. Un consumidor perteneciente a un grupo dedicado procesa los eventos y actualiza la proyección. El evento transporta el estado completo (*event-carried state transfer*), de modo que el proyector nunca consulta de vuelta el modelo de escritura y el desacople exigido por HA-08 se preserva. | Publicador: `aiokafka` producer. Broker: Redpanda. Consumidor: `aiokafka` consumer con *consumer group*. |
-| **Conector de acceso transaccional (brazo A)** | Resuelve la consulta componiendo el estado a partir de las cinco entidades normalizadas mediante *joins* y agregaciones en tiempo de petición. Representa la línea base contra la cual se mide la mejora. | `asyncpg` sobre PostgreSQL, esquema `siniestros_w`. Pool de conexiones de tamaño fijo. |
-| **Conector de acceso a la proyección (brazos B y C)** | Resuelve la consulta mediante un acceso por clave primaria a un único registro, sin *joins* ni agregaciones. | `asyncpg` sobre PostgreSQL, esquema `siniestros_r`. |
-| **Conector de caché (brazo C)** | Implementa *cache-aside*: ante un acierto devuelve la entrada en memoria; ante un fallo consulta la proyección, entrega el resultado y escribe la entrada con expiración. El proyector invalida la entrada al aplicar un cambio de estado, de modo que el caché nunca sirve una versión anterior a la ya proyectada. | `redis-py` en modo asíncrono sobre Redis 7, política `allkeys-lru`. |
-| **Conector de telemetría** | La API y el proyector exponen métricas en formato de texto plano que Prometheus recolecta periódicamente; el generador de carga envía sus métricas por escritura remota al mismo Prometheus, de modo que latencia de cliente y de servidor queden en la misma línea de tiempo y sean comparables. | `prometheus-client` (exposición), Prometheus (*scrape* y *remote-write receiver*), Grafana (visualización). |
-
----
-
-#### 3.1.7 Tecnología asociada con el experimento
-
-| Tecnología asociada con el experimento | Selección | Justificación |
-|---|---|---|
-| **Lenguajes de programación** | Python 3.12 | Alineado con el stack del equipo y con el resto de componentes de Solventa. Su modelo asíncrono permite representar fielmente el comportamiento de un servicio de lectura con E/S intensiva. |
-| **Frameworks de desarrollo** | FastAPI + Uvicorn (uvloop, httptools) | Framework ASGI nativo asíncrono, necesario para que el camino de lectura no bloquee el *event loop*. Uvicorn con uvloop reduce el *overhead* del servidor, de modo que la latencia medida refleje la estrategia de lectura y no el transporte. |
-| **Plataforma de despliegue** | Docker + Docker Compose V2 | Permite fijar límites explícitos de CPU y memoria por componente, condición indispensable para que las corridas sean reproducibles y comparables entre brazos en una estación de desarrollo. |
-| **Bases de datos** | PostgreSQL 16 (esquemas `siniestros_w` y `siniestros_r`)<br>Redis 7 | PostgreSQL sostiene tanto el modelo normalizado como la proyección, lo que aísla la variable bajo estudio: la diferencia entre brazos A y B proviene del **modelo de datos**, no del motor. Redis aporta el almacenamiento en memoria del brazo C. |
-| **Mensajería** | Redpanda | API compatible con Kafka, con un consumo de recursos considerablemente menor en un nodo único, lo que es determinante en un montaje local donde el broker compite por CPU con el generador de carga. |
-| **Herramientas de análisis** | k6, Prometheus, Grafana | k6 ofrece un ejecutor de **tasa de llegada** (imprescindible para medir latencia correctamente) y umbrales declarativos que permiten codificar el criterio de aceptación del ASR en el propio script. Prometheus y Grafana correlacionan latencia de cliente, latencia interna, lag de proyección y consumo de recursos en una misma línea de tiempo. |
-| **Librerías** | `asyncpg`, `redis-py` (asyncio), `aiokafka`, `orjson`, `pydantic`, `prometheus-client` | Drivers asíncronos en toda la ruta de lectura, requisito no negociable: un driver síncrono dentro de una corrutina bloquea el *event loop* completo y produciría una refutación falsa de la hipótesis. `orjson` minimiza el costo de serialización, que de otro modo contaminaría la comparación entre brazos. |
-
----
-
-#### 3.1.8 Distribución de actividades por integrante
-
-| Integrante | Tareas a realizar | Esfuerzo estimado |
-|---|---|---|
-| **Alex Mauricio Rodriguez Sanchez** | **Desarrollar la API de Consulta de Siniestros:**<br>• Crear la aplicación FastAPI y el ciclo de vida de los *pools*.<br>• Implementar los tres brazos de lectura sobre el mismo binario.<br>• Instrumentar la latencia interna y el *hit-rate* del caché. | 10,5 horas |
-| **Martin Ricardo Romero Ortiz** | **Preparar el entorno de ejecución:**<br>• Crear y configurar el `docker-compose.yml` con límites de recursos por componente.<br>• Configurar la red de Docker, PostgreSQL (parámetros de memoria), Redis y Redpanda.<br>• Configurar Prometheus, Grafana y el *remote-write* desde k6.<br>• Apoyar en la integración y ejecución de las corridas. | 10,5 horas |
-| **John Edwin Guerrero Ayala** | **Desarrollar el Proyector y el Simulador:**<br>• Implementar el consumidor de eventos con *upsert* idempotente por versión.<br>• Implementar la invalidación del caché y la métrica de *lag*.<br>• Construir el simulador del proceso de evaluación sobre el conjunto caliente. | 10,5 horas |
-| **Juan Camilo Acevedo Ospina** | **Planificar y dirigir el experimento:**<br>• Definir el contrato del evento de dominio y el modelo de la proyección.<br>• Generar el dataset sintético y verificar que el volumen supere la memoria del motor.<br>• Construir el script de carga y el protocolo de corridas contrabalanceadas.<br>• Analizar los resultados y redactar el informe final. | 10,5 horas |
-
-**Total:** 42 horas — 1 semana
-
-> El esfuerzo debe recalibrarse una vez conocida la duración real de la generación del dataset, que es la actividad con mayor incertidumbre del cronograma.
-
----
-
-### 3.2 Experimento 2 — HA-01: Protección del presupuesto de latencia de la cotización embebida
-
-**Protección del presupuesto de latencia de la cotización embebida frente a una dependencia externa de Open Finance**
-
-| | |
-| --- | --- |
-| **Atributo priorizado** | **Latencia** (desempeño) |
-| **Modelos de referencia** | [§1.2 Vista funcional](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes) · [§1.3 Vista de despliegue](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-5#13-vista-de-despliegue--aws) |
-
-> Este experimento valida la respuesta que la wiki da a la **pregunta 3 del enunciado** (*¿cómo se protege el presupuesto de latencia de la cotización cuando depende de un proveedor externo de Open Finance más lento e impredecible?*). Esa respuesta —§1.2.4— afirma que `:CacheOF` ya tiene el perfil y que la llamada a `:AdaptadorOF` es una **actualización oportunista** y no una dependencia bloqueante. Hoy es un argumento de diseño sin evidencia.
-
----
-
-#### 3.2.1 Ficha del experimento
-
-| Campo | Detalle |
-| --- | --- |
-| **Título del experimento** | Caché con actualización oportunista y valor de respaldo para proteger el presupuesto de latencia de la cotización embebida ante un proveedor de Open Finance degradado |
-| **Propósito del experimento** | Evaluar si la distribución de componentes propuesta —`:MsCotización` → `:CacheOF` → `:AdaptadorOF` → proveedor externo, con la llamada al adaptador fuera del camino bloqueante— permite cumplir `EC-LAT-01` (p95 ≤ 250 ms) y `EC-LAT-02` (p99 ≤ 500 ms) **tanto con el proveedor sano como degradado** (`EC-LAT-09`), y determinar cuál es el nivel mínimo de desacople que lo satisface. El montaje no incluye el `:ApiGateway`, de modo que los umbrales se trasladan al servicio descontando el presupuesto de borde (Anexo G). |
-| **Resultados esperados** | Se espera que la llamada síncrona bloqueante al proveedor **no** alcance el umbral cuando este se degrada, que la caché con lectura bloqueante en fallo lo alcance solo si la tasa de acierto es muy alta, y que la caché con actualización oportunista lo alcance de forma estable e **independiente del estado del proveedor**. El experimento debe cuantificar el costo de esa independencia en dos dimensiones: la **frescura** del dato con que se tarifica y la **proporción de cotizaciones resueltas con valor de respaldo**. Se espera además confirmar el resultado contraintuitivo previsto por el equipo: el camino degradado resulta **más rápido** que el camino frío con proveedor sano. |
-| **Elementos de arquitectura involucrados** | **ASR asociados:** `EC-LAT-01` y `EC-LAT-02` — Latencia, prioridad (A,A); `EC-LAT-09` — Latencia con dependencia degradada, prioridad (A,A). Restricciones de presupuesto: `EC-LAT-07` (≤ 120 ms por dependencia externa) y `EC-LAT-08` (timeout duro de 700 ms).<br>**Historia de arquitectura:** HA-01 — *verificar el identificador en Jira antes de publicar*.<br>**Vistas y modelos:** Vista funcional (`:MsCotización`, `:MotorRaiting`, `:CacheOF`, `:AdaptadorOF`); Vista de despliegue (ElastiCache Redis y grupo de escalado de cotización); Vista de información (§1.4.4, valor de respaldo; §1.4.3, estrategia de replicación).<br>**Correspondencia con el diagrama de componentes:** el montaje no introduce componentes nuevos. Cada pieza corresponde a un `«component»` o `«datastore»` ya publicado en §1.2, salvo el inyector de fallas y el doble del proveedor, que son instrumentación y se declaran como tales.<br>**Puntos de sensibilidad que se desean probar:** grado de bloqueo de la dependencia externa, tasa de acierto de la caché, estado del proveedor, política del interruptor y tasa de llegada. |
-| **Esfuerzo estimado** | Tiempo: 1,5 semanas — 56 horas<br>Horas hombre: 14 horas/hombre (4 integrantes)<br>Menor que HA-08 porque se reutiliza el montaje de contenedores, el stack de observabilidad y el protocolo de corridas ya construidos. |
-
-##### Recursos requeridos
-
-- **Lenguaje y framework:** Python 3.12, FastAPI, Uvicorn (uvloop, httptools)
-- **Contenerización:** Docker y Docker Compose V2
-- **Almacenamiento:** Redis 7 (`:CacheOF`), PostgreSQL 16 (catálogo de producto y reglas de tarifa)
-- **Cliente HTTP asíncrono:** `httpx` con límites de conexión explícitos por proveedor
-- **Doble del proveedor de Open Finance:** servicio FastAPI que devuelve el contrato real de Open Finance con una **distribución** de latencia de aplicación configurable (no un valor fijo)
-- **Inyección de fallas de red:** Toxiproxy, interpuesto entre `:AdaptadorOF` y el doble, para degradación a nivel de conexión TCP
-- **Librerías:** `httpx`, `redis-py` (asyncio), `asyncpg`, `orjson`, `pydantic`, `prometheus-client`
-- **Generación de carga:** k6 con ejecutor de tasa de llegada
-- **Observabilidad:** Prometheus, Grafana
-- **Hardware:** estación de desarrollo con mínimo 16 GB de RAM, 4 núcleos y 10 GB de disco libre. El dataset es mucho menor que el de HA-08: no hay millón de registros, sino un conjunto de perfiles de Open Finance del tamaño del universo de clientes simulado.
-
----
-
-#### 3.2.2 Hipótesis de diseño
-
-##### Enunciado
-
-> **Si** `:MsCotización` resuelve el perfil de Open Finance leyendo `:CacheOF` y trata la invocación de `:AdaptadorOF` como una **actualización oportunista** —abandonando la espera al agotar el presupuesto por dependencia de 120 ms (`EC-LAT-07`) y resolviendo con el último valor conocido o con un valor por defecto—, mientras `:AdaptadorOF` conserva su timeout duro de 700 ms (`EC-LAT-08`) con circuit breaker y aislamiento de recursos por proveedor,
->
-> **entonces** la cotización embebida alcanzará un **p95 ≤ 225 ms y un p99 ≤ 475 ms medidos en el servicio** —equivalentes a 250 ms y 500 ms extremo a extremo una vez sumado el presupuesto de borde del Anexo G— **con el proveedor sano y también con el proveedor degradado o caído**,
->
-> **aceptando como contrapartida** que una fracción acotada de las cotizaciones se tarifique con señales menos frescas o con valores por defecto, que esa fracción quede trazada para actuaría, y que un conjunto reducido de peticiones se sacrifique durante la apertura del interruptor.
-
-| Campo | Detalle |
-| --- | --- |
-| **Historia de arquitectura asociada** | HA-01 — Protección del presupuesto de latencia de la cotización embebida |
-| **Escenarios de calidad** | `EC-LAT-01` y `EC-LAT-02` (operación normal y horario pico), `EC-LAT-09` (dependencia degradada). Restricciones: `EC-LAT-07`, `EC-LAT-08` |
-| **Nivel de incertidumbre** | **Alto.** La separación de los dos timeouts en componentes distintos es una **lectura del equipo**, no una prescripción del enunciado: el caso da ambos números sin decir a quién pertenecen. Se desconoce (a) cuántas peticiones se sacrifican antes de que el interruptor abra y si ese conjunto rompe el p99, (b) si el umbral por conteo abre a tiempo con tráfico bajo, (c) si las llamadas abandonadas por `:MsCotización` agotan el pool de `:AdaptadorOF` bajo carga, y (d) qué tasa de acierto de caché es necesaria para sostener el escenario. El costo de equivocarse es alto: si el diseño no se sostiene, la cotización embebida —el journey que define la propuesta de valor de Solventa— incumple su ASR frente a un proveedor que Solventa no controla. |
-
-##### Puntos de sensibilidad
-
-| # | Punto de sensibilidad | ¿Qué probar? |
-| --- | --- | --- |
-| 1 | **Grado de bloqueo de la dependencia externa.** Es la decisión arquitectónica central: cuánto puede el camino crítico depender de un tercero impredecible. | Variar la estrategia de resolución del perfil en tres niveles: **A** invocación síncrona bloqueante al adaptador en cada cotización, sin caché; **B** caché con lectura bloqueante en fallo (*cache-aside* clásico: el fallo espera al proveedor); **C** caché con actualización oportunista y valor de respaldo (el diseño propuesto: la respuesta nunca espera al proveedor). |
-| 2 | **Estado del proveedor externo.** `EC-LAT-09` exige cumplir el umbral **con la dependencia degradada**, no solo en condiciones ideales. | Cinco estados, más la transición de recuperación. Ver el modelo de fallas del Anexo A: **sano**, **lento**, **degradado**, **sin respuesta** (acepta la conexión y nunca contesta) y **caído** (conexión rechazada). El estado *sin respuesta* es el más hostil y el que realmente pone a prueba el pool del adaptador. |
-| 3 | **Tasa de acierto de la caché.** Es la variable que decide si el camino frío define o no el percentil. El diseño se sostiene solo por encima de cierto umbral, y ese umbral hoy no está cuantificado. | Preparar el conjunto de claves consultadas para producir tasas de acierto de 99 %, 96 %, 90 % y 50 %, midiendo el p95 y el p99 en cada nivel para localizar el punto de quiebre. |
-| 4 | **Política del circuit breaker.** Un umbral por conteo abre rápido con tráfico alto y tarde con tráfico bajo; en el segundo caso las peticiones sacrificadas pueden superar el 1 % de la ventana y romper el p99. | Comparar umbral **por conteo** (N fallos consecutivos) contra umbral **por tasa sobre ventana deslizante**, en dos niveles de tráfico: alto (200 sol/s) y bajo (10 sol/s). |
-| 5 | **Concurrencia sobre la misma clave (estampida).** Varias peticiones concurrentes con fallo sobre el mismo perfil dispararían N invocaciones idénticas al proveedor justo cuando más duele. | Brazo adicional **C'** = C más coalescencia de peticiones (*single-flight*), midiendo invocaciones al proveedor por fallo de caché y saturación del pool del adaptador. |
-
-##### Sub-hipótesis
-
-| ID | Enunciado | Punto de sensibilidad | Brazos |
-| --- | --- | --- | --- |
-| HD-01.1 | Con el proveedor **sano**, los tres brazos cumplen p95 ≤ 225 ms | 1, 2 | A, B, C |
-| HD-01.2 | Con el proveedor **degradado**, solo el brazo C cumple p95 ≤ 225 ms y p99 ≤ 475 ms | 1, 2 | A, B, C |
-| HD-01.3 | En el brazo C, el **camino degradado es más rápido** que el camino frío con proveedor sano | 1, 2 | C |
-| HD-01.4 | El brazo C sostiene el umbral con tasa de acierto ≥ 96 %; por debajo de ese valor el p99 se degrada | 3 | B, C |
-| HD-01.5 | Las peticiones sacrificadas hasta la apertura del interruptor son **< 1 %** de la ventana con tráfico alto | 4 | C |
-| HD-01.6 | Con tráfico **bajo**, el umbral por conteo **no** mantiene las sacrificadas bajo el 1 %, y el umbral por tasa sí | 4 | C |
-| HD-01.7 | Sin coalescencia, un fallo concurrente sobre la misma clave produce más de una invocación al proveedor y satura el pool del adaptador antes que con coalescencia | 5 | C, C' |
-| HD-01.8 | Al recuperarse el proveedor, el interruptor cierra y la proporción con respaldo vuelve por debajo del 5 % en ≤ 60 s, **sin** producir una estampida de invocaciones | 2, 5 | C, C' |
-
-> **HD-01.6 es deliberadamente refutable en su forma afirmativa.** Si el umbral por conteo resulta suficiente también con tráfico bajo, el equipo se ahorra una complejidad; si no, tiene evidencia para justificarla. En ambos casos el experimento decide algo.
-
----
-
-#### 3.2.3 Estilos de arquitectura asociados al experimento
-
-| Estilo | Análisis (atributos de calidad que favorece y desfavorece) |
-| --- | --- |
-| **Llamada-retorno sincrónico (N-niveles)** | **Favorece:**<br>• Baja latencia interna y consistencia inmediata en el journey de venta<br>• Simplicidad de razonamiento y de depuración<br>**Desfavorece:**<br>• Acoplamiento temporal con el colaborador<br>• Propagación de la latencia y de la falla del tercero al camino crítico |
-| **Capas + adaptadores (anticorrupción)** | **Favorece:**<br>• Modificabilidad e integrabilidad ante el cambio de proveedor<br>• Punto único donde alojar timeout, interruptor y aislamiento de recursos<br>**Desfavorece:**<br>• Una indirección más por llamada<br>• Riesgo de que el adaptador se vuelva cuello de botella si no se le acota el pool |
-| **Microservicios (contexto general de Solventa)** | **Favorece:**<br>• Escalamiento selectivo de `:MsCotización` según la curva de campaña de un socio<br>• Modificabilidad<br>**Desfavorece:**<br>• Latencia extremo a extremo por los saltos de borde<br>• Consistencia distribuida |
-
-> **Precisión sobre el origen del costo de latencia.** A diferencia de HA-08 —donde el costo provenía de componer el estado sobre cinco entidades normalizadas— aquí el costo es **externo y ajeno al control de Solventa**: proviene de la latencia y la variabilidad del proveedor de Open Finance. Ningún estilo interno lo elimina; lo único que la arquitectura puede hacer es **sacarlo del camino bloqueante**. Ese es el objeto exacto del experimento, y la razón por la que el brazo A no es un hombre de paja sino la implementación que cualquier equipo escribiría primero.
-
----
-
-#### 3.2.4 Tácticas de arquitectura asociadas al experimento
-
-| Táctica (nombre del catálogo) | Familia | Descripción en este experimento |
-| --- | --- | --- |
-| **Múltiples copias de datos** | II | `:CacheOF` conserva una copia local del perfil de Open Finance con su marca de tiempo. Es la táctica que la wiki ya declara en §1.2.1 para `EC-LAT-09`, y la que este experimento pone a prueba. La copia acorta el camino de acceso a costa de introducir una ventana de desactualización que debe medirse, no suponerse. |
-| **Incrementar la latencia de los recursos** | I | El presupuesto por dependencia de 120 ms es un límite explícito sobre cuánto puede esperar el camino crítico. Al agotarse, `:MsCotización` abandona la espera en lugar de propagar el retraso del tercero. |
-| **Limitar la respuesta a los eventos** | I | La actualización del perfil se ejecuta fuera de la respuesta al socio: la invocación al adaptador continúa en segundo plano y su resultado sirve para repoblar la caché, no para responder. |
-| **Detección de fallas: temporizador** | Disponibilidad | El timeout duro de 700 ms en `:AdaptadorOF` (`EC-LAT-08`) es el detector que alimenta al circuit breaker. |
-| **Recuperación: degradación elegante** | Disponibilidad | Ante la ausencia de perfil fresco, `:MsCotización` tarifica con el último valor conocido o con el valor por defecto del ramo, y marca la cotización como resuelta con respaldo para trazabilidad actuarial. |
-| **Aislamiento de recursos (*bulkhead*)** | Disponibilidad | Pool de conexiones y de trabajo dedicado **por proveedor y por consumidor** en `:AdaptadorOF`, de modo que las llamadas abandonadas no agoten los recursos del resto del servicio. Es la táctica que hace viable abandonar a los 120 ms sin efectos colaterales. Se dimensiona también sobre las **tareas de refresco en segundo plano**, no sólo sobre las conexiones, y `PoolTimeout` se excluye del cómputo de fallas del proveedor: la saturación propia no debe abrir el interruptor con el tercero sano. |
-
----
-
-#### 3.2.5 Listado de componentes involucrados en el experimento
-
-| Componente | Propósito y comportamiento esperado | Tecnología asociada |
-| --- | --- | --- |
-| **API de Cotización**<br>*(`:MsCotización` del modelo de componentes)* | Expone el recurso de cotización embebida. Implementa los cuatro brazos sobre el mismo binario, seleccionables por configuración, de modo que la estrategia de resolución del perfil sea la única variable que cambie entre corridas. Aplica el presupuesto por dependencia, decide entre perfil fresco, último valor conocido y valor por defecto, y marca la respuesta con el origen y la edad del dato usado. | Python, FastAPI, Uvicorn, `httpx`, `redis-py`, `orjson` |
-| **Motor de Tarifa**<br>*(`:MotorRaiting`)* | Calcula la prima a partir del perfil recibido y del conjunto de reglas vigente. Se implementa con un costo de cómputo fijo y calibrado (~60 ms) para que sea una constante entre brazos y no una fuente de variación. Debe aceptar perfiles incompletos y reflejar la incertidumbre en el resultado. | Python, reglas versionadas en memoria, `asyncpg` para cargar el conjunto de reglas al arranque |
-| **Caché de Perfil de Open Finance**<br>*(`:CacheOF`)* | Almacena el perfil por cliente con su marca de tiempo de obtención, bajo política de expiración por fuente. Sirve el último valor conocido incluso vencido cuando el proveedor no responde: la expiración marca *cuándo conviene refrescar*, no *cuándo dejar de servir*. Esta distinción es una decisión de diseño y una de las cosas que el experimento debe validar. | Redis 7, política `allkeys-lru` |
-| **Adaptador de Open Finance**<br>*(`:AdaptadorOF`)* | Traduce del esquema del proveedor al modelo canónico de señales. Aloja el timeout duro de 700 ms, el circuit breaker con sus tres estados y el pool dedicado por proveedor. Expone como métricas el estado del interruptor, las conexiones en vuelo y el tiempo hasta la apertura. | Python, `httpx` con límites de conexión, interruptor implementado en el propio adaptador para poder instrumentar sus transiciones |
-| **Doble del Proveedor de Open Finance**<br>*(instrumentación, no arquitectura)* | Sustituye al `«External» :OpenFinance` del modelo de componentes. Devuelve la **forma real del contrato** de Open Finance para que el costo de deserialización en el adaptador sea representativo, y aplica una **latencia de aplicación muestreada de una distribución log-normal** con cola larga, no un valor constante. Es sin estado y determinista bajo semilla fija, de modo que dos repeticiones sean comparables. Corre con límites de recursos propios y su saturación se verifica antes de cada corrida. | Python, FastAPI, `numpy` para el muestreo |
-| **Inyector de Fallas de Red**<br>*(instrumentación, no arquitectura)* | Se interpone entre el adaptador y el doble para degradar la **conexión**, no la aplicación: latencia de red, corte de conexión, rechazo y agujero negro. Se modifica en caliente por su API de administración, sin reiniciar el montaje, condición necesaria para recorrer los cinco estados dentro de una misma corrida. | Toxiproxy |
-
-> **Los dos últimos componentes no existen en el modelo de arquitectura y no deben aparecer en él.** Son el banco de pruebas. Se declaran aquí para que la trazabilidad entre el experimento y el diagrama de componentes sea explícita y no quede a interpretación del lector.
-
----
-
-#### 3.2.6 Listado de conectores involucrados en el experimento
-
-| Conector | Comportamiento deseado en el experimento | Tecnología asociada |
-| --- | --- | --- |
-| **Conector HTTP de cotización** | El generador de carga emite solicitudes contra el recurso de cotización a una **tasa de llegada fija**, de modo que la degradación del servicio no reduzca automáticamente la carga y enmascare el percentil. Registra la latencia extremo a extremo por solicitud y etiqueta cada una con el brazo, el estado del proveedor y el nivel de acierto configurado. | Cliente: k6 con ejecutor de tasa de llegada. Servidor: Uvicorn sobre ASGI. |
-| **Conector de acceso a la caché** | Lectura por clave del perfil, devolviendo valor y marca de tiempo. En el brazo C la escritura ocurre fuera del camino de respuesta, alimentada por el resultado de la actualización oportunista. | `redis-py` en modo asíncrono sobre Redis 7. |
-| **Conector de invocación al proveedor (brazo A)** | Invocación bloqueante en cada cotización, sin caché y sin presupuesto de abandono: el camino crítico espera lo que el proveedor tarde, hasta el timeout duro. Es la línea base y representa la implementación que se escribiría sin la táctica bajo estudio. | `httpx` asíncrono con timeout de 700 ms. |
-| **Conector de invocación bloqueante en fallo (brazo B)** | *Cache-aside* clásico: ante un acierto responde de inmediato; ante un fallo invoca al proveedor y **espera** el resultado antes de responder. Aísla el efecto de la caché del efecto del desacople, que es la distinción que el experimento debe demostrar. | `httpx` asíncrono, misma configuración de timeout. |
-| **Conector de actualización oportunista (brazos C y C')** | La invocación al proveedor se lanza con un presupuesto de 120 ms; al agotarse, la respuesta se resuelve con el último valor conocido o con el valor por defecto y la invocación **continúa en segundo plano** hasta su timeout duro, repoblando la caché si llega a completarse. El circuit breaker corta las invocaciones mientras esté abierto. En C' se añade coalescencia por clave. | `httpx` con pool dedicado, `asyncio.timeout` para el presupuesto, tarea en segundo plano para el refresco, coalescencia por clave con `asyncio.Future` compartido. |
-| **Conector de inyección de fallas** | Permite alterar la latencia y la disponibilidad del proveedor **sin reiniciar** el montaje, condición necesaria para que los cuatro estados del proveedor se recorran dentro de una misma corrida y sean comparables sin efecto de calentamiento. | Toxiproxy con API de administración. |
-| **Conector de telemetría** | La API y el adaptador exponen métricas que Prometheus recolecta periódicamente; el generador de carga las envía por escritura remota al mismo Prometheus, de modo que latencia de cliente, latencia interna, estado del interruptor y saturación del pool queden en la misma línea de tiempo. | `prometheus-client`, Prometheus, Grafana. |
-
----
-
-#### 3.2.7 Tecnología asociada con el experimento
-
-| Tecnología | Selección | Justificación |
-| --- | --- | --- |
-| **Lenguajes de programación** | Python 3.12 | Alineado con el stack del equipo, con el resto de Solventa y con el experimento HA-08, lo que permite reutilizar montaje y protocolo. Su modelo asíncrono es indispensable para representar la actualización oportunista: la tarea de refresco debe seguir viva después de que la respuesta ya salió. |
-| **Frameworks de desarrollo** | FastAPI + Uvicorn (uvloop, httptools) | Framework ASGI nativo asíncrono. Es requisito para el brazo C: un servidor síncrono no puede continuar una invocación en segundo plano después de responder sin bloquear un hilo del pool, lo que falsearía la comparación. |
-| **Cliente HTTP** | `httpx` en modo asíncrono, con `limits` explícitos por proveedor | Permite fijar el tamaño del pool por destino, que es la implementación concreta del *bulkhead*, y separar el presupuesto de la petición del timeout de la conexión. Un cliente sin límites por destino haría imposible medir HD-01.7. |
-
-> **Corrección tras HA-01 (18/09/2026): el *bulkhead* por proveedor no basta.** `:AdaptadorOF` tiene **dos consumidores** en el modelo publicado —`:MsCotización` (cotización embebida, `EC-LAT-01/02/09`) y `:MsPerfilamiento` (fan-out de originación, `EC-LAT-03/04`)— y [§1.2.4](#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo) los separa **precisamente porque sus curvas de carga no coinciden**. Con un pool único por proveedor, el pico de cierre de mes de perfilamiento puede agotar el pool del que depende la cotización.
->
-> HA-01 midió el pool saturándose: **101 invocaciones en vuelo sobre un pool de 40** en la celda de estampida. Y como `PoolTimeout` se excluye deliberadamente de las fallas del proveedor, el interruptor **no abriría**: el camino de cotización se degradaría con el proveedor perfectamente sano y sin señal que lo explicara. El experimento ejercitó un solo consumidor, así que este acoplamiento no está medido.
->
-> El propio análisis de [§2.3](#23-estilos-arquitectónicos) ya anticipaba el riesgo —*«que el adaptador se vuelva cuello de botella si no se le acota el pool»*—. La decisión es dimensionar el pool **por consumidor además de por proveedor**, o declarar el acoplamiento como limitación aceptada.
-| **circuit breaker** | Implementación propia dentro de `:AdaptadorOF` | Se descarta una librería genérica porque el punto 4 de sensibilidad exige **comparar dos políticas de apertura** (conteo contra tasa sobre ventana deslizante) e instrumentar las transiciones de estado. Una librería obligaría a adaptar la instrumentación a su modelo interno y añadiría una variable ajena al estudio. |
-| **Inyección de fallas** | Toxiproxy | Es el estándar de facto para inyectar latencia y cortes a nivel de conexión TCP de forma reproducible y modificable en caliente por API. Inyectar la latencia dentro del doble del proveedor sería más simple, pero simularía un servidor lento y no una **red degradada**, que es el modo de falla que `EC-LAT-09` describe. |
-| **Doble del proveedor** | Servicio FastAPI propio | Se prefiere sobre una herramienta de *mocking* general porque debe devolver la forma real del contrato de Open Finance para que el costo de deserialización en `:AdaptadorOF` sea representativo. |
-| **Plataforma de despliegue** | Docker + Docker Compose V2 | Permite fijar límites explícitos de CPU y memoria por componente, condición indispensable para que las corridas sean reproducibles y comparables entre brazos. Se reutiliza el archivo del experimento HA-08. |
-| **Almacenamiento** | Redis 7 (`:CacheOF`), PostgreSQL 16 (reglas de tarifa) | Redis corresponde a `ElastiCache Redis` de la vista de despliegue (§1.3). PostgreSQL solo sirve el conjunto de reglas al arranque y **no participa del camino crítico**, para que la variable bajo estudio sea únicamente la resolución del perfil. |
-| **Herramientas de análisis** | k6, Prometheus, Grafana | k6 ofrece el ejecutor de tasa de llegada, imprescindible para medir latencia correctamente, y umbrales declarativos que codifican el criterio de aceptación en el propio script. Grafana permite superponer el estado del interruptor sobre la curva de latencia, que es la visualización que hace evidente el hallazgo de HD-01.3. |
-| **Librerías** | `httpx`, `redis-py` (asyncio), `asyncpg`, `orjson`, `pydantic`, `prometheus-client` | Drivers asíncronos en toda la ruta: un driver síncrono dentro de una corrutina bloquea el *event loop* y produciría una refutación falsa. `orjson` minimiza el costo de serialización para que no contamine la comparación entre brazos. |
-
----
-
-#### 3.2.8 Distribución de actividades por integrante
-
-| Integrante | Tareas a realizar | Esfuerzo estimado |
-| --- | --- | --- |
-| **Alex Mauricio Rodriguez Sanchez** | **Desarrollar la API de Cotización:**<br>• Crear la aplicación FastAPI y el ciclo de vida de los clientes y pools.<br>• Implementar los cuatro brazos sobre el mismo binario.<br>• Implementar el presupuesto de abandono a 120 ms y la tarea de refresco en segundo plano.<br>• Instrumentar el origen y la edad del dato en cada respuesta. | 10 horas |
-| **Martin Ricardo Romero Ortiz** | **Preparar el entorno de ejecución:**<br>• Extender el `docker-compose.yml` de HA-08 con Toxiproxy y el doble del proveedor.<br>• Configurar los cuatro estados del proveedor y el script que los conmuta en caliente.<br>• Configurar los tableros de Grafana con el estado del interruptor superpuesto a la latencia.<br>• Apoyar la ejecución de las corridas. | 10 horas |
-| **John Edwin Guerrero Ayala** | **Desarrollar el Adaptador y el Motor de Tarifa:**<br>• Implementar `:AdaptadorOF` con timeout duro, pool dedicado y las dos políticas de interruptor.<br>• Instrumentar transiciones de estado, conexiones en vuelo y peticiones sacrificadas.<br>• Implementar el motor de tarifa con costo calibrado y tolerancia a perfiles incompletos.<br>• Implementar la coalescencia por clave del brazo C'. | 10 horas |
-| **Juan Camilo Acevedo Ospina** | **Planificar y dirigir el experimento:**<br>• Definir el contrato del perfil canónico y la política de expiración por fuente.<br>• Construir el conjunto de claves que produce cada tasa de acierto objetivo.<br>• Construir el script de carga y el protocolo de corridas contrabalanceadas.<br>• Consolidar el presupuesto del Anexo G y redactar el informe final. | 10 horas |
-
-**Total:** 40 horas — 1 semana
-
-> El esfuerzo asume que el montaje de contenedores y el stack de observabilidad de HA-08 están operativos y se reutilizan. Si el experimento se ejecuta de forma independiente, deben sumarse unas 12 horas de preparación de entorno.
-
----
-
-#### 3.3 Esfuerzo total de los experimentos 
-
-
-**Total:** 82 horas — 2 semanas trabajando con 4 arquitectos.
-
+| 1 | Atribuir la protección del presupuesto de latencia únicamente a la actualización oportunista ([§1.2.4 semana 5](Hoja-de-trabajo-semana-5#124-razonamiento-sobre-las-principales-decisiones-de-arquitectura-tomadas-en-este-modelo)) | 🔧 **Corregir** — separar qué hace el interruptor y qué hace el desacople |
+| 2 | Modelo de fallas de cinco estados del proveedor | 🔧 **Corregir** — añadir `intermitente`; `lento` es el que materializa `EC-LAT-09`; `degradado` es en la práctica una caída |
+| 3 | Política del interruptor sin definir | 🔧 **Decidir** — adoptar **por tasa sobre ventana deslizante**; la de conteo rompe el ASR con tráfico bajo |
+| 4 | `EC-LAT-09` medido solo por latencia | 🔧 **Revisar** — añadir la **proporción con respaldo** como segunda medida de respuesta |
+| 5 | `EC-LAT-07` como restricción de diseño (≤ 120 ms) |  **Revisar** — se incumple con el proveedor degradado; el diseño lo absorbe por abandono, pero la restricción debe redactarse con esa salvedad |
+| 6 | CQRS para el estado de siniestro |  **Confirmada su no adopción** — HA-08 demuestra que no hace falta para `EC-LAT-11` |
+| 7 | Umbral de respaldo aceptable para actuaría | ⏳ **Brecha abierta** — no se resuelve con más corridas; requiere decisión de negocio |
 
 ---
 
 ## 2. Historias de usuario detalladas del Sprint 1 del Proyecto 2
 
 > **Backlog / tablero Jira:** [SOLV — Backlog · Sprint 1](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
-
-Se complementa con el detalle de historias de usuario refinadas para el Sprint 1, tal como se documentó en la [Hoja de trabajo semana 7 · §4.2](Hoja-de-trabajo-semana-7#42-detalle-de-historias-de-usuario-refinadas-para-el-sprint-1):
 
 ### 4.2 Detalle de historias de usuario refinadas para el Sprint 1
 
@@ -1049,8 +777,6 @@ La evidencia viva, historia por historia, está en el tablero de Jira.
 ## 3. Presentación del prototipo web/móvil final
 
 ### 3.1 Se incluye el prototipo final
-
-> Contenido traído tal cual desde [Hoja de trabajo semana 7 · §1](Hoja-de-trabajo-semana-7#1-versión-final-del-prototipo), con los enlaces de la versión back-office, la versión móvil y la versión web.
 
 ## 1. Versión final del prototipo
 
@@ -1133,8 +859,6 @@ Herramienta de escritorio para **asesor y operador**. Vive en la página **Back-
 ---
 
 ### 3.2 Se incluye la documentación técnica
-
-> Contenido íntegro traído tal cual desde [Documentacion-Tecnica-UX-UI.md](Documentacion-Tecnica-UX-UI), sin resumir ni omitir información.
 
 # Documentación Técnica UX/UI — Solventa
 
@@ -1772,8 +1496,6 @@ El canal web consume `:BFFWeb` y el móvil `:BFFMovil`; ninguno llama al núcleo
 
 #### 3.3.1 Manual de usuario · Back-office
 
-> Contenido íntegro traído tal cual desde [Manual-Usuario-Backoffice.md](Manual-Usuario-Backoffice), sin resumir ni omitir información.
-
 # Manual de Usuario — Solventa Back-office
 
 **Herramienta de escritorio para asesor y operador**
@@ -2112,8 +1834,6 @@ Esta herramienta no incluye el portal del cliente ni el portal de socios. Tampoc
 ---
 
 #### 3.3.2 Manual de usuario · Cliente móvil
-
-> Contenido íntegro traído tal cual desde [Manual-Usuario-Cliente-Movil.md](Manual-Usuario-Cliente-Movil), sin resumir ni omitir información.
 
 # Manual de Usuario — Solventa App Móvil
 
@@ -2473,8 +2193,6 @@ Detalle: [Usabilidad del prototipo](Prototipo-web-movil#4-usabilidad--accesibili
 ---
 
 #### 3.3.3 Manual de usuario · Cliente web
-
-> Contenido íntegro traído tal cual desde [Manual-Usuario-Cliente-Web.md](Manual-Usuario-Cliente-Web), sin resumir ni omitir información.
 
 # Manual de Usuario — Solventa Portal Web
 
@@ -2860,8 +2578,6 @@ Detalle: [Usabilidad del prototipo](Prototipo-web-movil#4-usabilidad--accesibili
 ---
 
 ## 4. Documento de lecciones aprendidas Proyecto I
-
-> Contenido íntegro traído tal cual desde [Lecciones-aprendidas-PF1.md](Lecciones-aprendidas-PF1), sin resumir ni omitir información.
 
 # Lecciones aprendidas · Proyecto Final 1 — Solventa (MISW4501)
 
@@ -3679,8 +3395,6 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ## 5. Plan de trabajo y tablero cerrados
 
 ### 5.1 Plan de trabajo
-
-> Contenido íntegro traído tal cual desde [Hoja de trabajo semana 7 · §4.1](Hoja-de-trabajo-semana-7#41-plan-de-trabajo-para-los-sprints-1-2-y-3), sin resumir ni omitir información.
 
 ## 4. Versión inicial del plan de trabajo Proyecto Final 2
 
