@@ -330,9 +330,64 @@ Canvas 1440, solo desktop. Página `Back-office · Asesor / Operador`.
 
 ### 3.4 Iteración S7 · validación
 
-Ambos archivos tienen una página **`Screens · S7 validación`** con la versión revisada tras la inspección de accesibilidad y la prueba con usuario: 34 frames en web y su equivalente móvil. Incorpora los cinco ramos L1 renombrados y los ajustes de las heurísticas de Nielsen. El tablero de hallazgos vive en [`178:382`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=178-382).
+Ambos archivos tienen una página **`Screens · S7 validación`** con la versión revisada tras la inspección de accesibilidad y la prueba con usuario: **34 frames en web** y **39 en móvil**. Cada uno cierra con su propio tablero de hallazgos — web [`178:382`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=178-382), móvil [`216:811`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=216-811).
 
-> Al implementar, **`Screens · S7 validación` es la versión vigente** para el canal cliente. Las páginas `Screens` originales quedan como historial del prototipo de la semana 6.
+> **Esta es la versión vigente para implementar** el canal cliente. Las páginas `Screens` originales quedan como historial del prototipo de la semana 6.
+
+**Qué cambió respecto a `Screens`**
+
+| Cambio | Heurística | Dónde se ve |
+| --- | --- | --- |
+| Ramos renombrados: *Protección de dispositivo · Microseguro de vida · Clima y vuelos · Vida hipotecario* en lugar de SOAT y Hogar | H2 lenguaje del usuario | `nueva-cotizacion` |
+| Indicador «paso N de 4» en el flujo de compra | H1 visibilidad del estado | cotización → oferta → emisión → póliza |
+| Ayuda contextual y enlace al documento legal en cada consentimiento | H10 ayuda | `consentimiento-*` |
+| «Pago automático» en lugar de «paramétrico»; habeas data con Ley 1581 de 2012 | H2 lenguaje del usuario | `parametrico`, `consentimiento-datos` |
+| Columna Ramo en tablas y ramo + estado en cada fila | H6 reconocer antes que recordar | listas |
+| 5 variantes de cotización, una por ramo | H4 consistencia | `nueva-cotizacion-*` |
+
+Galería de los **seis recorridos críticos** (PDF §5.1) en ambos canales. El resto de frames se consulta en Figma.
+
+#### Recorrido 1 · Alta e identidad
+
+| Web · `login` | Web · `registro` | Web · `consentimiento-datos` |
+| --- | --- | --- |
+| [![login web](images/s7/s7-w-login.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-383) | [![registro](images/s7/s7-w-registro.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-443) | [![consentimiento](images/s7/s7-w-consentimiento-datos.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-468) |
+
+| Móvil · `onboarding` | Móvil · `login` |
+| --- | --- |
+| [![onboarding](images/s7/s7-m-onboarding.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-815) | [![login móvil](images/s7/s7-m-login.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-836) |
+
+#### Recorrido 1 · i18n y destino raíz
+
+| Web · `idioma-region` | Web · `inicio` | Móvil · `idioma-region` | Móvil · `inicio` |
+| --- | --- | --- | --- |
+| [![idioma web](images/s7/s7-w-idioma-region.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-404) | [![inicio web](images/s7/s7-w-inicio.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-485) | [![idioma móvil](images/s7/s7-m-idioma-region.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-1019) | [![inicio móvil](images/s7/s7-m-inicio.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-852) |
+
+#### Recorrido 1–2 · Cotización, oferta y emisión
+
+| Web · `nueva-cotizacion` | Web · `ver-oferta` | Web · `poliza-emitida` |
+| --- | --- | --- |
+| [![cotización web](images/s7/s7-w-nueva-cotizacion.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-620) | [![oferta web](images/s7/s7-w-ver-oferta.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-647) | [![póliza web](images/s7/s7-w-poliza-emitida.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-681) |
+
+| Móvil · `nueva-cotizacion` | Móvil · `ver-oferta` | Móvil · `poliza-emitida` |
+| --- | --- | --- |
+| [![cotización móvil](images/s7/s7-m-nueva-cotizacion.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-861) | [![oferta móvil](images/s7/s7-m-ver-oferta.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-868) | [![póliza móvil](images/s7/s7-m-poliza-emitida.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-880) |
+
+El indicador «paso N de 4» y el CTA de continuidad cierran el salto Aceptar → Ver mi póliza que detectó la validación.
+
+#### Recorrido 3 · Siniestro y evidencia
+
+| Web · `aviso-siniestro` | Móvil · `aviso-siniestro` | Móvil · `permiso-camara` | Móvil · `evidencia-siniestro` |
+| --- | --- | --- | --- |
+| [![aviso web](images/s7/s7-w-aviso-siniestro.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-753) | [![aviso móvil](images/s7/s7-m-aviso-siniestro.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-954) | [![permiso JIT](images/s7/s7-m-permiso-camara.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-1054) | [![evidencia](images/s7/s7-m-evidencia-siniestro.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-964) |
+
+La diferencia de canal se ve aquí: el móvil pide permiso **JIT** al usar la cámara; el web adjunta archivo y usa el prompt del navegador.
+
+#### Recorridos 4–6 · Paramétrico, hipotecario y ciclo de vida
+
+| Web · `parametrico` | Móvil · `parametrico` | Web · `oferta-hipotecario` | Móvil · `oferta-hipotecario` | Web · `detalle-poliza` |
+| --- | --- | --- | --- | --- |
+| [![paramétrico web](images/s7/s7-w-parametrico.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-795) | [![paramétrico móvil](images/s7/s7-m-parametrico.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-973) | [![hipotecario web](images/s7/s7-w-oferta-hipotecario.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-830) | [![hipotecario móvil](images/s7/s7-m-oferta-hipotecario.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-906) | [![detalle](images/s7/s7-w-detalle-poliza.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-705) |
 
 ---
 
