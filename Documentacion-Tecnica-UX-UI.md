@@ -403,85 +403,175 @@ La diferencia de canal se ve aquí: el móvil pide permiso **JIT** al usar la c�
 | **D / E** Emisión · resultado | Nav **oculta** | Nav **oculta** | Nav visible: el asesor puede atender otro caso |
 | **Overlay** | Bottom sheet, cierra con Close | Diálogo, cierra con Close | `DialogConfirm` sobre scrim |
 
-### 4.2 Móvil — alta y cotización
+### 4.2 Móvil — alta, identidad y cotización
 
-```
-splash-solventa
-  → idioma-region ─(México)→ idioma-region-mx
-      → onboarding ──────────→ consentimiento-datos → inicio
-      └ "Ya tengo cuenta" → login ─(credenciales inválidas)→ login-error
-                                 └(éxito)→ inicio
+```mermaid
+flowchart TB
+  Splash["splash-solventa"] --> Idioma["idioma-region"]
+  Idioma -->|"Mexico"| IdiomaMx["idioma-region-mx<br/>$1,234.56 MXN"]
+  Idioma --> Onboarding["onboarding<br/>datos + documento"]
+  IdiomaMx --> Onboarding
+  Idioma -->|"Ya tengo cuenta"| Login["login"]
+  Onboarding --> Consent["consentimiento-datos<br/>habeas data"]
+  Consent --> Inicio["inicio"]
+  Login -->|"credenciales invalidas"| LoginErr["login-error<br/>estado, no ruta"]
+  LoginErr --> Login
+  Login -->|"exito"| Inicio
 
-inicio → nueva-cotizacion → ver-oferta
-                              ├ Aceptar → emision-progreso {nav oculta}
-                              │     ├ aprobada → poliza-emitida → detalle-poliza | inicio
-                              │     └ rechazada → suscripcion-rechazada → inicio
-                              └ vencida → volver a cotizar
+  Inicio -->|"CTA Nueva cotizacion"| Cotizar["nueva-cotizacion<br/>paso 1 de 4"]
+  Cotizar --> Oferta["ver-oferta<br/>prima, moneda, venceEn"]
+  Oferta -->|"vencida"| Cotizar
+  Oferta -->|"Aceptar"| Emision["emision-progreso"]
+  Emision -->|"aprobada"| Emitida["poliza-emitida"]
+  Emision -->|"rechazada HU-13"| Rechazo["suscripcion-rechazada<br/>motivo persistido"]
+  Emitida -->|"Ver mi poliza"| Detalle["detalle-poliza"]
+  Emitida -->|"Ir al inicio"| Inicio
+  Rechazo --> Inicio
+
+  classDef navOff fill:#ffdad6,stroke:#ba1a1a,color:#410002
+  class Splash,Idioma,IdiomaMx,Onboarding,Consent,Login,LoginErr,Emision,Emitida,Rechazo navOff
 ```
+
+Los nodos en rojo tienen la **`NavigationBar` oculta**: shell A pre-login y shell D/E durante la emisión. El cliente no puede cambiar de tab a mitad del proceso.
 
 ### 4.3 Móvil — siniestro con permisos JIT
 
-```
-lista-siniestros ─(FAB Reportar)→ aviso-siniestro
-   └ adjuntar foto → permiso-camara {diálogo SO}
-        ├ Permitir  → evidencia-siniestro
-        │      └ geoetiquetar → permiso-ubicacion
-        │             ├ Permitir    → evidencia con GPS
-        │             └ No permitir → evidencia-geo-denegada {misma ruta}
-        └ Denegar   → permiso-fotos → galería
-                    └ evidencia-camara-denegada → enviar sin foto
-   → confirmacion-siniestro {siniestroId} → lista-siniestros | inicio
+```mermaid
+flowchart TB
+  Lista["lista-siniestros<br/>destino raiz"] -->|"FAB Reportar"| Aviso["aviso-siniestro<br/>formulario + foto"]
+  Aviso -->|"adjuntar foto"| PermCam{"permiso-camara<br/>dialogo del SO"}
+
+  PermCam -->|"Permitir"| Evidencia["evidencia-siniestro"]
+  PermCam -->|"Denegar"| PermFotos{"permiso-fotos<br/>galeria"}
+  PermFotos -->|"Permitir"| Evidencia
+  PermFotos -->|"Denegar"| SinCam["evidencia-camara-denegada<br/>misma ruta, otra UI"]
+
+  Evidencia -->|"geoetiquetar"| PermGps{"permiso-ubicacion"}
+  PermGps -->|"Permitir"| ConGps["evidencia con GPS"]
+  PermGps -->|"No permitir"| SinGps["evidencia-geo-denegada<br/>misma ruta, otra UI"]
+
+  ConGps --> Confirma["confirmacion-siniestro<br/>siniestroId"]
+  SinGps --> Confirma
+  SinCam --> Confirma
+  Confirma --> Lista
+  Confirma --> Inicio["inicio"]
+
+  classDef permiso fill:#cce8e7,stroke:#005050,color:#00201f
+  classDef degradado fill:#ffdad6,stroke:#ba1a1a,color:#410002
+  class PermCam,PermFotos,PermGps permiso
+  class SinCam,SinGps degradado
 ```
 
-El aviso se envía **siempre**: ningún permiso denegado bloquea el recorrido.
+Tres reglas que el diagrama hace explícitas:
+
+- El permiso se pide **al usar la función**, nunca en splash ni al instalar (PDF §5.2).
+- **Todos los caminos llegan a `confirmacion-siniestro`**: ningún permiso denegado bloquea el envío del aviso.
+- Denegar no crea una ruta nueva — es la misma pantalla con otra UI.
 
 ### 4.4 Móvil — vida hipotecario
 
-```
-inicio ─(card Vida Crediticia)→ consentimiento-hipotecario
-   ├ Otorgar   → oferta-hipotecario
-   │               └ si el perfilamiento se degradó (HU-56) → Banner/Error visible,
-   │                  la oferta sigue siendo aceptable
-   └ No otorgar → inicio  {no se invoca ningún adaptador}
+```mermaid
+flowchart LR
+  Inicio["inicio<br/>card Vida Crediticia"] --> Consent{"consentimiento-hipotecario<br/>perfilamiento"}
+  Consent -->|"No otorgar"| Inicio
+  Consent -->|"Otorgar"| Adaptador["HU-54 adaptadores<br/>Open Finance / Open Data"]
+  Adaptador -->|"responde a tiempo"| OfertaOk["oferta-hipotecario"]
+  Adaptador -->|"falla o excede el limite"| OfertaDeg["oferta-hipotecario<br/>banner de degradacion"]
+  OfertaOk -->|"Aceptar"| Emision["emision HU-20"]
+  OfertaDeg -->|"Aceptar"| Emision
+
+  classDef degradado fill:#ffdad6,stroke:#ba1a1a,color:#410002
+  class OfertaDeg degradado
 ```
 
-### 4.5 Web cliente — búsqueda, emisión y ciclo de vida
+Sin consentimiento **no se invoca ningún adaptador**. Si el perfilamiento se degrada (HU-56), la oferta se entrega igual con valor de respaldo y el banner lo advierte: la degradación nunca es silenciosa ni cancela la originación.
 
-```
-login → inicio
-   ├ Pólizas    → lista-polizas → detalle-poliza
-   │                   └ aviso-vencimiento | aviso-renovacion  {solo lectura}
-   ├ Siniestros → lista-siniestros → aviso-siniestro → evidencia-siniestro
-   │                   └ "Usar ubicación del navegador" → overlay-ubicacion-navegador
-   │                         └ Permitir → evidencia-siniestro-geo
-   ├ Perfil     → hub-perfil → overlays {idioma, consentimientos, cerrar sesión}
-   └ CTA Nueva cotización → nueva-cotizacion → ver-oferta
-                                → emision-progreso {sin nav} → poliza-emitida
+### 4.5 Web cliente — destinos, emisión y ciclo de vida
+
+```mermaid
+flowchart TB
+  Login["login"] --> Inicio["inicio"]
+
+  Inicio --> Polizas["lista-polizas"]
+  Inicio --> Siniestros["lista-siniestros"]
+  Inicio --> Perfil["hub-perfil"]
+  Inicio -->|"CTA Nueva cotizacion"| Cotizar["nueva-cotizacion"]
+
+  Polizas --> Detalle["detalle-poliza<br/>solo lectura"]
+  Detalle --> AvisoV["aviso-vencimiento"]
+  Detalle --> AvisoR["aviso-renovacion"]
+
+  Siniestros --> AvisoS["aviso-siniestro"]
+  AvisoS --> Evidencia["evidencia-siniestro<br/>archivo adjunto"]
+  Evidencia -->|"Usar ubicacion del navegador"| Prompt{"overlay-ubicacion-navegador"}
+  Prompt -->|"Permitir"| Geo["evidencia-siniestro-geo"]
+  Prompt -->|"Bloquear"| Evidencia
+
+  Perfil --> Overlays["overlays: idioma,<br/>consentimientos, cerrar sesion"]
+
+  Cotizar --> Oferta["ver-oferta"]
+  Oferta -->|"Aceptar"| Emision["emision-progreso"]
+  Emision --> Emitida["poliza-emitida"]
+  Emitida --> Detalle
+
+  classDef navOff fill:#ffdad6,stroke:#ba1a1a,color:#410002
+  classDef overlay fill:#ebeeee,stroke:#6e7979,color:#181c1c
+  class Emision,Emitida navOff
+  class Prompt,Overlays overlay
 ```
 
-En 390 el TopNav colapsa a hamburger → `nav-menu / 390`, con los mismos cuatro destinos.
+En 390 el TopNav colapsa a hamburger → `nav-menu / 390`, con los mismos cuatro destinos. Los overlays son **diálogos que cierran con Close**, no rutas: no empujan el historial.
+
+**Diferencia con Android:** aquí la evidencia es un archivo adjunto y la ubicación usa el prompt del navegador, no el permiso del sistema operativo.
 
 ### 4.6 Back-office — asesor y operador
 
-```
-bo-login → shell-asesor {Mi cartera: KPIs + cola de trabajo}
-   ├ Clientes     → lista-clientes-vacia | cliente-detalle
-   │                   └ cliente-form | cliente-form-editar | cliente-baja
-   ├ Cotizaciones → lista-cotizaciones → asesor-cotizacion {por ramo}
-   │                   ├ dato inválido → asesor-cotizacion-error {CTA bloqueado}
-   │                   └ Continuar     → asesor-emision
-   │                         ├ aprobada  → póliza emitida
-   │                         └ rechazada → asesor-emision-rechazo
-   ├ Pólizas      → lista-polizas
-   │                   ├ bo-renovar-poliza  → bo-renovar-no-vigente {bloqueo}
-   │                   └ bo-cancelar-poliza → bo-cancelar-ya-cancelada {bloqueo}
-   └ Avisos       → bo-cola-avisos | bo-cola-avisos-vacia
-                       ├ Rechazar → bo-aviso-decision {modal sobre la cola}
-                       │      └ sin motivo → bo-aviso-decision-sin-motivo
-                       └ Aprobar  → bo-pago-parametrico → bo-pago-reintento {idempotente}
+```mermaid
+flowchart TB
+  BoLogin["bo-login"] --> Shell["shell-asesor<br/>Mi cartera: KPIs + cola"]
 
-Rol sin permiso sobre la sección → shell-asesor-sin-permiso {conserva el shell}
+  Shell --> Clientes["Clientes"]
+  Shell --> Cotizaciones["Cotizaciones"]
+  Shell --> PolizasBO["Polizas"]
+  Shell --> Avisos["Avisos"]
+
+  Clientes --> ListaCli["lista-clientes-vacia<br/>cliente-detalle"]
+  ListaCli --> FormCli["cliente-form<br/>cliente-form-editar"]
+  ListaCli --> Baja["cliente-baja"]
+
+  Cotizaciones --> ListaCot["lista-cotizaciones"]
+  ListaCot --> Cotiza["asesor-cotizacion<br/>5 variantes por ramo"]
+  Cotiza -->|"dato invalido"| CotErr["asesor-cotizacion-error<br/>CTA bloqueado"]
+  CotErr --> Cotiza
+  Cotiza -->|"Continuar a emision"| EmisionBO["asesor-emision<br/>stepper"]
+  EmisionBO -->|"aprobada"| PolizaOk["poliza emitida"]
+  EmisionBO -->|"rechazada"| EmisionRech["asesor-emision-rechazo"]
+
+  PolizasBO --> ListaPol["lista-polizas"]
+  ListaPol --> Renovar["bo-renovar-poliza"]
+  ListaPol --> Cancelar["bo-cancelar-poliza"]
+  Renovar -->|"no vigente"| RenovarNo["bo-renovar-no-vigente<br/>bloqueo"]
+  Cancelar -->|"ya cancelada"| CancelarNo["bo-cancelar-ya-cancelada<br/>bloqueo"]
+
+  Avisos --> Cola["bo-cola-avisos<br/>bo-cola-avisos-vacia"]
+  Cola -->|"Rechazar"| Decision{"bo-aviso-decision<br/>modal sobre la cola"}
+  Decision -->|"sin motivo"| SinMotivo["bo-aviso-decision-sin-motivo<br/>CTA deshabilitado"]
+  SinMotivo --> Decision
+  Decision -->|"con motivo"| Cola
+  Cola -->|"Aprobar"| Pago["bo-pago-parametrico"]
+  Pago -->|"reintento misma clave"| Reintento["bo-pago-reintento<br/>mismo comprobante"]
+
+  Shell -.->|"rol sin permiso"| SinPermiso["shell-asesor-sin-permiso<br/>conserva el shell"]
+
+  classDef bloqueo fill:#ffdad6,stroke:#ba1a1a,color:#410002
+  classDef modal fill:#ebeeee,stroke:#6e7979,color:#181c1c
+  class CotErr,RenovarNo,CancelarNo,SinMotivo,SinPermiso bloqueo
+  class Decision modal
 ```
+
+Los nodos en rojo son **bloqueos de negocio**, no errores técnicos: el CTA queda deshabilitado y la pantalla explica por qué, con una salida alternativa. `shell-asesor-sin-permiso` conserva el `TopNavAdmin` y solo sustituye el contenido — es la consecuencia visible de la autorización del servidor (HU-75), no su implementación.
+
+A diferencia del cliente, el asesor **conserva la navegación durante la emisión**: puede atender otro caso sin perder el progreso.
 
 ---
 
