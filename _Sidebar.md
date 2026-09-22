@@ -215,6 +215,7 @@
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
 - [📋 Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil)
 - [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+- [🎨 Documentación Técnica UX/UI](Documentacion-Tecnica-UX-UI)
 - [📖 Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web)
 - [📖 Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
 - [📖 Manual de usuario · Back-office](Manual-Usuario-Backoffice)
