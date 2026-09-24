@@ -40,7 +40,7 @@ Otras guías: [Portal web](Manual-Usuario-Cliente-Web) · [Back-office](Manual-U
 
 ### 1.1. ¿Qué es la app móvil de Solventa?
 
-Es la aplicación Android para cotizar, aceptar una oferta, llevar tus pólizas y reportar un siniestro con foto. Hace el mismo trabajo de producto que el [portal web](Manual-Usuario-Cliente-Web), con la navegación y los permisos propios del teléfono.
+Es la aplicación Android para cotizar, aceptar una oferta, llevar tus pólizas y reportar un siniestro. Hace el mismo trabajo de producto que el [portal web](Manual-Usuario-Cliente-Web), y además usa el teléfono: prueba de vida, biometría, avisos del sistema, mapa de prestadores, lectura de la póliza sin conexión y escáner de soportes.
 
 ### 1.2. ¿Para quién es este manual?
 
@@ -49,12 +49,15 @@ Está dirigido a la persona asegurada que usa Solventa en un teléfono Android.
 ### 1.3. ¿Qué puedes hacer?
 
 - Pasar por la pantalla de carga, elegir región y crear la cuenta o entrar con una existente.
+- Confirmar la prueba de vida en el alta. Si ya tienes cuenta, entrar con huella o rostro, o con correo y contraseña si la biometría no está disponible.
 - Aceptar el tratamiento de datos antes de llegar a Inicio.
 - Moverte con la barra inferior: **Inicio**, **Pólizas**, **Siniestros** y **Perfil**.
 - Cotizar por ramo. Los datos del riesgo cambian con el producto.
 - Aceptar la oferta y ver la póliza emitida o el rechazo de suscripción.
-- Leer vencimiento y renovación desde el detalle de la póliza.
-- Reportar un siniestro con cámara o galería. El GPS se pide al geoetiquetar la foto.
+- Leer vencimiento y renovación desde el detalle de la póliza, también sin conexión.
+- Reportar un siniestro con foto, video o recibo, y adjuntar un soporte recortado.
+- Pedir asistencia en sitio desde el mapa de prestadores.
+- Recibir avisos del sistema (pago automático, vencimiento, renovación o estado del siniestro) y abrir la pantalla que ya existe.
 - Consultar un pago automático y el flujo de vida hipotecaria.
 - Cambiar idioma y revisar permisos en hojas que se cierran sobre Perfil.
 
@@ -67,7 +70,7 @@ Está dirigido a la persona asegurada que usa Solventa en un teléfono Android.
 | Requisito | Mínimo |
 | --- | --- |
 | **Plataforma** | Android. El prototipo está compuesto a 390 px. |
-| **Conectividad** | Conexión a internet para abrir el prototipo y, en el producto, para cotizar y emitir. |
+| **Conectividad** | Conexión a internet para abrir el prototipo y, en el producto, para cotizar y emitir. Sin red, Pólizas sigue mostrando la cobertura guardada en el teléfono. |
 | **Cuenta Figma** | No hace falta para recorrer el prototipo en el navegador. |
 
 Esta guía describe el prototipo navegable. La publicación en una tienda de aplicaciones corresponde al canal ya programado.
@@ -86,13 +89,14 @@ Esta guía describe el prototipo navegable. La publicación en una tienda de apl
 
 ### 2.3. Permisos
 
-La app **no** pide cámara, fotos ni ubicación en el splash ni al instalar. El diálogo aparece cuando usas esa función (justo a tiempo).
+La app **no** pide cámara, fotos, ubicación ni notificaciones en el splash ni al instalar. El diálogo aparece cuando usas esa función (justo a tiempo).
 
 | Permiso | Cuándo se pide | Si lo niegas |
 | --- | --- | --- |
-| **Cámara** | Al fotografiar la evidencia del siniestro. | Puedes usar la galería, si otorgas fotos. |
+| **Cámara** | Al fotografiar la evidencia, grabar el video o encuadrar un soporte. | Puedes usar la galería, si otorgas fotos. El soporte no se recorta hasta que haya cámara. |
 | **Fotos** | Al elegir una imagen de la galería, o si la cámara no está disponible. | El aviso no lleva esa imagen hasta que concedas el permiso o elijas otro origen. |
-| **Ubicación** | Al geoetiquetar la foto. No hay rastreo en segundo plano. | Sigues en la evidencia, con la pantalla de ubicación denegada. El aviso continúa sin GPS. |
+| **Ubicación** | Al geoetiquetar la evidencia y al abrir el mapa de prestadores. No hay rastreo en segundo plano. | En la evidencia sigues en la pantalla de ubicación denegada y el aviso continúa sin GPS. Sin permiso no se abre el mapa ni se registra la asistencia. |
+| **Notificaciones** | Cuando la app va a avisarte de un pago, un vencimiento, una renovación o el estado de un siniestro. | No llega el aviso del sistema. Las mismas pantallas siguen en la app: pago automático, vencimiento, renovación y detalle del siniestro. |
 
 Desde Perfil puedes abrir la explicación de cada permiso. Esas hojas se cierran y vuelven al hub. No disparan la cámara ni el GPS por sí solas. Para cambiar un permiso ya decidido, el camino es **Abrir ajustes**.
 
@@ -133,7 +137,7 @@ En **Emitiendo tu póliza** y en **Póliza emitida** la barra inferior se oculta
 
 ### 3.5. Hojas de Perfil
 
-Idioma, permisos y consentimientos se abren como hoja inferior. Perfil sigue detrás. **Cerrar**, **Listo**, **Guardar**, **Revocar** o **Entendido** vuelven al hub. No abren el registro ni una oferta.
+Idioma, permisos (incluida la hoja de notificaciones) y consentimientos se abren como hoja inferior. Perfil sigue detrás. **Cerrar**, **Listo**, **Guardar**, **Revocar** o **Entendido** vuelven al hub. No abren el registro ni una oferta.
 
 ---
 
@@ -142,7 +146,8 @@ Idioma, permisos y consentimientos se abren como hoja inferior. Perfil sigue det
 El alta es un paso a paso numerado. La barra inferior permanece oculta.
 
 ```
-Splash → Idioma y región → Onboarding | Login → Consentimiento de datos → Inicio
+Alta     Splash → Idioma y región → Onboarding → Prueba de vida → Consentimiento → Inicio
+Retorno  Splash → Login (huella o rostro, o correo y contraseña)
 ```
 
 ### 4.1. Idioma y región
@@ -169,9 +174,33 @@ El onboarding presenta para qué sirve la app, en lenguaje de seguros.
 | --- | --- | --- |
 | ![Onboarding](files/figma/hu-45-onboarding-android.png) | ![Login](files/figma/hu-90-login-android.png) | ![Login con error](files/figma/hu-90-login-error-android.png) |
 
-### 4.3. Consentimiento de datos
+### 4.3. Prueba de vida
 
-Paso 3, antes de Inicio. Lee el texto legal enlazado y otorga el tratamiento de datos personales (habeas data). Al confirmar entras a **Inicio** y aparece la barra inferior.
+Es el paso 3 de 4, solo en el alta y solo en Android. La barra inferior sigue oculta.
+
+1. Después del registro llegas a **Prueba de vida**.
+2. La pantalla pide una selfie. En el prototipo la verificación es simulada: si no pasa, sigues con el documento que ya cargaste.
+3. Toca **Continuar**. Sigues al consentimiento de datos.
+4. **Ya tengo cuenta** abre el login.
+
+![Prueba de vida](files/figma/s7-52/prueba-de-vida.png)
+
+### 4.4. Entrar con huella o rostro
+
+Si ya tienes cuenta, el login puede usar la biometría del teléfono. La huella y el rostro no salen de la app: Android los pide y, si coinciden, abre la sesión.
+
+1. En **Entra con huella o rostro**, toca **Usar biometría**.
+2. Si el teléfono no puede leerla, pasas a **La biometría no estuvo disponible**.
+3. Ahí entras con el correo y la contraseña y tocas **Ingresar**.
+4. **Crear cuenta** vuelve al alta.
+
+| Biometría | Si no está disponible |
+| --- | --- |
+| ![Entrar con huella o rostro](files/figma/s7-52/login-biometria.png) | ![Biometría no disponible](files/figma/s7-52/login-biometria-fallback.png) |
+
+### 4.5. Consentimiento de datos
+
+Después de la prueba de vida, y antes de Inicio. Lee el texto legal enlazado y otorga el tratamiento de datos personales (habeas data). Al confirmar entras a **Inicio** y aparece la barra inferior.
 
 ![Consentimiento de datos](files/figma/hu-46-consentimiento-datos-android.png)
 
@@ -255,6 +284,27 @@ Activar la renovación automática no está en esta versión. **Volver** regresa
 | --- | --- | --- | --- |
 | ![Pólizas](files/figma/s7-validacion/android-s7-lista-polizas.png) | ![Detalle de póliza](files/figma/hu-18-detalle-poliza-android.png) | ![Vencimiento](files/figma/hu-64-aviso-vencimiento-android.png) | ![Renovación](files/figma/hu-65-aviso-renovacion-android.png) |
 
+### 8.1. Sin conexión
+
+No hay otra pestaña de billetera. Sin red sigues en **Pólizas**: la lista y el detalle muestran el número, el ramo y la vigencia guardados en el teléfono. Cotizar y emitir siguen pidiendo conexión. Al volver la red, esas mismas pantallas se actualizan; si hay diferencia, prevalece lo que ya está en Solventa.
+
+| Lista sin red | Detalle sin red |
+| --- | --- |
+| ![Pólizas sin conexión](files/figma/s7-52/lista-polizas-offline.png) | ![Detalle sin conexión](files/figma/s7-52/detalle-poliza-offline.png) |
+
+### 8.2. Avisos del sistema
+
+No hay campana dentro de la app. El teléfono avisa de un pago automático, un vencimiento, una renovación o el estado de un siniestro, y al tocarlo abre la pantalla que ya existe.
+
+1. La primera vez, **Avisos de tu seguro** explica para qué es el permiso. La barra de ese frame todavía dice **Ubicación**.
+2. Toca **Permitir avisos**. Android pregunta si Solventa puede enviarte notificaciones.
+3. **Mientras usas la app** o **Solo esta vez** dejan pasar el aviso. **No permitir** lo deja fuera; las pantallas de la app no cambian.
+4. En Perfil, la hoja **Notificaciones** dice si el permiso quedó concedido. **Abrir ajustes** sale de la app. **Listo** cierra la hoja.
+
+| Permiso | Avisos que abre | Hoja de Perfil |
+| --- | --- | --- |
+| ![Avisos de tu seguro](files/figma/s7-52/permiso-notificaciones.png) | ![Avisos](files/figma/s7-52/bandeja-push.png) | ![Notificaciones](files/figma/s7-52/overlay-permiso-notificaciones.png) |
+
 ---
 
 ## 9. Cómo reportar un siniestro
@@ -288,6 +338,33 @@ Hace falta una póliza vigente. Los campos del aviso son los del ramo de esa pó
 | Cámara | Fotos | Ubicación | Sin GPS | Evidencia |
 | --- | --- | --- | --- | --- |
 | ![Permiso de cámara](files/figma/hu-101-permiso-camara-android.png) | ![Permiso de fotos](files/figma/hu-101-permiso-fotos-android.png) | ![Permiso de ubicación](files/figma/hu-24-permiso-ubicacion-android.png) | ![Ubicación denegada](files/figma/hu-24-evidencia-geo-denegada-android.png) | ![Evidencia](files/figma/hu-23-evidencia-siniestro-android.png) |
+
+### 9.3. Video, recibo y soporte
+
+En la evidencia de Protección de dispositivo puedes sumar foto, video y recibo del daño. La marca GPS es la misma de la foto.
+
+1. Revisa el texto **Foto, video y recibo del daño**.
+2. Toca **Enviar aviso** para mandarlo, o **Guardar en cola** si todavía no sale.
+3. Para un soporte (factura, denuncia u otro documento), encuádralo. El recorte se adjunta al aviso.
+4. Toca **Adjuntar al trámite**. **Guardar en cola** lo deja pendiente.
+
+| Foto, video y recibo | Soporte recortado |
+| --- | --- |
+| ![Evidencia con video y recibo](files/figma/s7-52/evidencia-video-recibo.png) | ![Escanear soporte](files/figma/s7-52/escaner-documentos.png) |
+
+### 9.4. Asistencia en sitio
+
+Desde **Siniestros** ves prestadores ordenados por distancia. No es un rastreo: la ubicación se usa para esa lista y para el pedido.
+
+1. Abre **Siniestros** y elige un taller (por ejemplo **Taller Norte**, a 1,2 km).
+2. En **Pedir asistencia en sitio** revisa la póliza vigente, la fecha, la descripción y el lugar.
+3. El pedido queda registrado con tu ubicación. Operaciones lo ve; no hay despacho real a un taller en esta versión.
+4. **Continuar a evidencia** sigue al aviso. **Cancelar** vuelve atrás.
+5. Si negaste la ubicación, no se abre el mapa ni se registra el pedido.
+
+| Prestadores | Pedido |
+| --- | --- |
+| ![Mapa de prestadores](files/figma/s7-52/mapa-prestadores.png) | ![Pedir asistencia en sitio](files/figma/s7-52/asistencia-sitio.png) |
 
 ---
 
@@ -325,6 +402,7 @@ En clima y vuelos el cliente no arma un aviso con foto. El evento, al superar el
 | --- | --- |
 | Idioma y región | **Guardar** o **Cerrar**. Actualiza el formato de prima y fecha. |
 | Ubicación, cámara o fotos | **Abrir ajustes**, **Listo** o **Cerrar**. No abre la cámara ni el mapa. |
+| Notificaciones | **Abrir ajustes** o **Listo**. No hay campana en la app. |
 | Consentimiento de datos | **Revocar** o **Cerrar**, con el texto legal a la vista. |
 | Vida crediticia | **Entendido**. No crea una cotización hipotecaria. |
 | Cerrar sesión | Confirmas y vuelves al acceso, sin barra inferior. |
@@ -348,7 +426,8 @@ Detalle: [Usabilidad del prototipo](Prototipo-web-movil#4-usabilidad--accesibili
 
 ### 13.2. Qué no incluye esta versión
 
-- No hay campana de notificaciones ni favoritos. Los avisos de la póliza están en **Pólizas**.
-- No hay mapa, billetera offline, escáner, biometría ni pago con pasarela dentro de la app.
+- No hay campana dentro de la app ni favoritos. El aviso del sistema abre el pago automático, el vencimiento, la renovación o el detalle del siniestro. Los avisos de la póliza también están en **Pólizas**.
+- No hay pago con pasarela dentro de la app.
 - No se pide la ubicación en segundo plano.
+- El portal de socios y los tableros no están en esta app.
 - El menú hamburguesa del sitio estrecho no existe aquí: en el teléfono la navegación es la barra inferior.

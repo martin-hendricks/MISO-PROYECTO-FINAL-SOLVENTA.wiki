@@ -116,7 +116,7 @@ App Android (Compose / M3) a 390. Bottom **NavigationBar** de cuatro tabs. Permi
 | Flujo | Abrir prototipo | Qué demuestra |
 | --- | --- | --- |
 | **S7 · Solventa app** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Splash → idioma → onboarding \| login → habeas data → Inicio. Tabs Inicio · Pólizas · Siniestros · Perfil. |
-| **S7 · i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Publicado: `idioma-region` como paso 1 de 3, Continuar → onboarding. En la IA el alta Android pasa a cuatro pasos cuando exista `prueba-de-vida` (idioma → registro → prueba de vida → consentimiento). Perfil sheet = Close. |
+| **S7 · i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Alta Android en cuatro pasos: idioma → registro → [`prueba-de-vida`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-904) → consentimiento. El Play que abre `idioma-region` sigue rotulado paso 1 de 3. Perfil sheet = Close. |
 | **S7 · Ubicación JIT** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Diálogo de sistema mock. Permitir → evidencia con GPS. No permitir → `evidencia-geo-denegada`. |
 
 Mapa de navegación: [Solventa — Mobile Navigation Map](https://www.figma.com/design/8nbXOjX41qyJsbxfmn5rsG/Solventa-%E2%80%94-Mobile-Navigation-Map--L1---gaps-?node-id=0-1).
@@ -155,8 +155,26 @@ Cuatro tabs. Sin campana y sin ruta «billetera offline». Fuente: [IA cliente �
 | Prompt biométrico y fallback | Estados de `login` | HU-49, HU-50 | [`login-biometria`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-925) · [`login-biometria-fallback`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-934) |
 | Permiso de notificaciones y bandeja | Overlay JIT; la bandeja no es ruta | SOLV-27–SOLV-29 | [`permiso-notificaciones`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-943) · [`bandeja-push`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-958) · [`overlay-permiso-notificaciones`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-1027) |
 | `mapa-prestadores` → `asistencia-sitio` | Siniestros | HU-39–HU-41 | [`mapa-prestadores`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-970) · [`asistencia-sitio`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-982) |
-| Estado sin red y banner de sincronización | Pólizas (`lista-polizas`, `detalle-poliza`) | HU-51, HU-52 | [`lista-polizas-offline`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-993) · [`detalle-poliza-offline`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-1002) |
+| Estado sin red de la misma billetera | Pólizas (`lista-polizas`, `detalle-poliza`) | HU-51, HU-52 | [`lista-polizas-offline`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-993) · [`detalle-poliza-offline`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-1002) |
 | `escaner-documentos` | Paso del aviso o del trámite | HU-42, HU-43 | [`escaner-documentos`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-1009) |
+
+Capturas de esa fila. Web no las tiene: evidencia sigue siendo un archivo y el aviso se lee in-app.
+
+| Prueba de vida | Huella o rostro | Si la biometría falla |
+| --- | --- | --- |
+| ![Prueba de vida](files/figma/s7-52/prueba-de-vida.png) | ![Entrar con huella o rostro](files/figma/s7-52/login-biometria.png) | ![Biometría no disponible](files/figma/s7-52/login-biometria-fallback.png) |
+
+| Avisos | Permiso | Hoja de Perfil |
+| --- | --- | --- |
+| ![Avisos](files/figma/s7-52/bandeja-push.png) | ![Avisos de tu seguro](files/figma/s7-52/permiso-notificaciones.png) | ![Notificaciones](files/figma/s7-52/overlay-permiso-notificaciones.png) |
+
+| Prestadores | Asistencia en sitio | Pólizas sin red | Detalle sin red |
+| --- | --- | --- | --- |
+| ![Mapa de prestadores](files/figma/s7-52/mapa-prestadores.png) | ![Pedir asistencia en sitio](files/figma/s7-52/asistencia-sitio.png) | ![Pólizas sin conexión](files/figma/s7-52/lista-polizas-offline.png) | ![Detalle sin conexión](files/figma/s7-52/detalle-poliza-offline.png) |
+
+| Foto, video y recibo | Soporte recortado |
+| --- | --- |
+| ![Evidencia con video y recibo](files/figma/s7-52/evidencia-video-recibo.png) | ![Escanear soporte](files/figma/s7-52/escaner-documentos.png) |
 
 Docs de tokens: [Style Tile](#android) y [Component Gallery](#android) (exportaciones en [Design system](#design-system)).
 
@@ -418,7 +436,7 @@ La rúbrica de la Semana 8, §3.c, pide la guía de usuario junto con la present
 - Campana in-app. El push de Android es permiso JIT y bandeja del sistema, no un destino.
 - Código Angular / Compose (este entregable es el prototipo navegable en Figma). Se construye en el Proyecto Final 2: ver [Plan de trabajo PF2](Plan-de-trabajo-PF2-Solventa).
 - Validación de accesibilidad en código (axe / TalkBack) sobre el canal implementado: el prototipo **especifica** las condiciones, no las valida en ejecución.
-- El Play publicado sigue el recorrido de validación (alta en tres pasos, sin las vistas nuevas). Las vistas §5.2 están en la página [Screens · S7 validación](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-904), debajo de las pantallas ya recorridas. Web no tiene esas pantallas.
+- El Play que empieza en Splash sigue el recorrido de validación y deja `idioma-region` como paso 1 de 3. Las vistas §5.2 están en la misma página, en la fila de [`prueba-de-vida`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-904), y sus capturas están en la [sección 3](#vistas-52-en-s7). Web no tiene esas pantallas.
 
 ---
 
