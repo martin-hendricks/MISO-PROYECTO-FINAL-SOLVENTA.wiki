@@ -124,6 +124,28 @@ code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding
 .fig figcaption{font-size:11px;color:var(--ink-3);font-family:var(--mono);display:flex;justify-content:space-between;gap:10px;align-items:center}
 .fig figcaption a{border:none}
 
+/* ficha de experimento */
+.ficha{display:grid;grid-template-columns:118px 1fr;gap:0;border:1px solid var(--outline-2);border-radius:12px;overflow:hidden;background:var(--surface-low);min-height:0}
+.ficha>dt{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);background:var(--surface-1);padding:10px 12px;border-bottom:1px solid var(--outline-2);margin:0;display:flex;align-items:flex-start}
+.ficha>dd{margin:0;padding:10px 14px;border-bottom:1px solid var(--outline-2);font-size:12.5px;line-height:1.5;color:var(--ink-2);min-width:0}
+.ficha>dt:last-of-type,.ficha>dd:last-of-type{border-bottom:none}
+.ficha>dd.scroll{overflow-y:auto;max-height:100%}
+.res{display:flex;flex-direction:column;gap:9px}
+.res>div{display:grid;grid-template-columns:20px 1fr;gap:9px;align-items:start}
+.res b.n{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--on-primary);background:var(--primary);width:19px;height:19px;border-radius:5px;display:grid;place-items:center;margin-top:1px}
+.res em{font-style:normal;font-weight:600;color:var(--ink)}
+.esf{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+
+.note{border-left:3px solid var(--primary);padding:10px 0 10px 14px;font-size:13px;color:var(--ink-2);max-width:74ch}
+.note.alert{border-left-color:var(--err)}
+.note b{color:var(--ink)}
+
+.fig{background:var(--surface-low);border:1px solid var(--outline-2);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:0}
+.fig .box{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fig img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fig figcaption{font-size:11px;color:var(--ink-3);font-family:var(--mono);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.fig figcaption a{border:none}
+
 /* barra comparativa de latencia */
 .bars{display:flex;flex-direction:column;gap:9px}
 .bar{display:grid;grid-template-columns:104px 1fr 76px;align-items:center;gap:10px;font-size:12.5px}
@@ -350,61 +372,57 @@ a:hover{border-bottom-color:var(--primary)}
   </div>
 </section>
 
-<!-- 8 · EXPERIMENTACION -->
+<!-- 8 · HA-08 -->
 <section class="slide">
-  <div class="eyebrow">1 · Arquitectura — experimentación que la sustenta</div>
-  <h2>Dos experimentos, 76 corridas</h2>
-  <div class="grid g4">
-    <div class="card kpi"><b>2/2</b><em>Cerrados al 100 %</em><small>En semana 6, HA-01 estaba al 60 %</small></div>
-    <div class="card kpi"><b>76</b><em>Corridas ejecutadas</em><small>20 en HA-08 · 56 en HA-01</small></div>
-    <div class="card kpi"><b>14</b><em>Hipótesis con veredicto</em><small>Explícito, no narrativo</small></div>
-    <div class="card kpi"><b>58%</b><em>Refutadas o parciales</em><small>7 de 12 sub-hipótesis</small></div>
-  </div>
-  <div class="tw grow">
-    <table>
-      <thead><tr><th style="width:96px">Experimento</th><th>Hipótesis de diseño</th><th style="width:132px">¿Se cumplió?</th><th>Lectura</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>HA-08</strong><br><small style="color:var(--ink-3)">CQRS para el estado de siniestro</small></td>
-          <td><strong>HD-08</strong> — la separación del modelo de lectura es <strong>necesaria</strong> para cumplir <code>EC-LAT-11</code> (p95 ≤ 150 ms)</td>
-          <td><span class="chip no">No se confirma</span></td>
-          <td>La línea base sin CQRS ya satisface el ASR con <strong>19× de margen</strong>. El experimento no fracasó: su aportación es demostrar que la complejidad propuesta <strong>no hace falta</strong> al volumen ensayado.</td>
-        </tr>
-        <tr>
-          <td><strong>HA-01</strong><br><small style="color:var(--ink-3)">Presupuesto de la cotización embebida</small></td>
-          <td><strong>HD-01</strong> — tratar Open Finance como <strong>actualización oportunista</strong> permite cumplir <code>EC-LAT-01</code>/<code>02</code> con el proveedor sano <strong>y degradado</strong> (<code>EC-LAT-09</code>)</td>
-          <td><span class="chip ok">Se confirma</span><br><small style="color:var(--ink-3)">con un matiz</small></td>
-          <td>El brazo C cumple en los <strong>seis</strong> estados del proveedor. El matiz que el diseño no anticipaba: el desacople hace falta frente al proveedor que <strong>falla a medias</strong> — lento o intermitente —, no frente a cualquier degradación.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="note"><b>Toda cifra es recalculable sin repetir corridas.</b> Los datos crudos están versionados en el repositorio: métricas por corrida, configuración efectiva, resumen de k6 y series segundo a segundo, más una instantánea de Prometheus de 20 MB en HA-01.</div>
-  <div class="links"><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-183" target="_blank" rel="noopener">HA-01 · SOLV-183</a><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-190" target="_blank" rel="noopener">HA-08 · SOLV-190</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Informe-experimento-HA-01" target="_blank" rel="noopener">Informe HA-01</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Informe-experimento-HA-08" target="_blank" rel="noopener">Informe HA-08</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#13-resultados-finales-de-experimentación" target="_blank" rel="noopener">Resultados finales</a></div>
+  <div class="eyebrow">1 · Arquitectura — experimento HA-08</div>
+  <h2>Modelo de lectura de baja latencia con CQRS</h2>
+  <dl class="ficha grow">
+    <dt>Título</dt>
+    <dd>Modelo de lectura de baja latencia para el estado de siniestro mediante <strong>CQRS con proyección materializada y caché</strong></dd>
+
+    <dt>Propósito</dt>
+    <dd>Evaluar si las tácticas de latencia propuestas para la consulta de estado de siniestro —desacoplar el modelo de lectura del de escritura, materializar una proyección desnormalizada y servirla desde un almacén en memoria— permiten cumplir el ASR <code>EC-LAT-11</code> (<strong>p95 ≤ 150 ms</strong>), y determinar <strong>cuál es el nivel mínimo de complejidad</strong> que lo satisface.</dd>
+
+    <dt>Resultados</dt>
+    <dd class="scroll">
+      <div class="res">
+        <div><b class="n">1</b><span><em>La línea base ya cumple el ASR.</em> La lectura directa sobre el modelo transaccional normalizado (brazo A, sin CQRS) alcanzó un <strong>p95 de 7,86 ms</strong> contra un umbral de 150 ms — <strong>19× de margen</strong>. Los tres brazos cumplen: A 7,86 ms, B (proyección) 6,19 ms, C (proyección + caché) 6,72 ms, con 0 % de error en las 9 corridas contrabalanceadas.</span></div>
+        <div><b class="n">2</b><span><em>El caché no aporta, cuesta.</em> El orden observado es <strong>A &gt; C &gt; B</strong>, reproducible en las 3 repeticiones de cada brazo: C es <strong>9 % más lento que B</strong>, no más rápido. Con el <i>hit-rate</i> real medido (7,6 % con TTL 30 s), la mayoría de las peticiones de C ejecutan el trabajo completo de B más la serialización y escritura a Redis. Subir el TTL a 300 s eleva el acierto a 32–33 % pero <strong>empeora</strong> el p95 (6,50 ms contra 6,27 ms sin caché).</span></div>
+        <div><b class="n">3</b><span><em>El dictamen resiste condiciones más adversas.</em> Se repitió el brazo A con <code>shared_buffers</code> reducido 4× (256→64 MB) y el conjunto caliente dispersado físicamente: el p95 solo sube a <strong>8,19 ms (+4,2 %)</strong>, manteniendo 18× de margen. El CPU de Postgres casi se triplicó, confirmando que <strong>sí se forzó E/S real</strong> y no un resultado artificial del montaje.</span></div>
+        <div><b class="n">4</b><span><em>No se encontró el punto de quiebre.</em> Ni siquiera con un pico de <strong>600 req/s</strong> (7,5× la carga del protocolo formal) ningún brazo se acercó al umbral: p95 de 2,87–3,46 ms, 0 % de error, 0 iteraciones descartadas.</span></div>
+      </div>
+    </dd>
+
+    <dt>Esfuerzo</dt>
+    <dd><span class="esf"><span><strong>1,5 semanas</strong> · 60 horas</span><span>15 h/hombre · 4 integrantes</span></span></dd>
+  </dl>
 </section>
 
-<!-- 9 · DECISIONES -->
+<!-- 9 · HA-01 -->
 <section class="slide">
-  <div class="eyebrow">1 · Arquitectura — consecuencias de la evidencia</div>
-  <h2>Siete decisiones que la evidencia movió</h2>
-  <div class="tw grow">
-    <table>
-      <thead><tr><th style="width:38px">#</th><th>Decisión</th><th style="width:132px">Estado</th><th>Qué cambia</th></tr></thead>
-      <tbody>
-        <tr><td class="num">1</td><td>Atribuir la protección solo a la actualización oportunista</td><td><span class="chip mid">Corregir</span></td><td>Separar el mérito del interruptor y el del desacople</td></tr>
-        <tr><td class="num">2</td><td>Modelo de fallas de cinco estados del proveedor</td><td><span class="chip mid">Corregir</span></td><td>Añadir <code>intermitente</code>; <code>lento</code> es el que materializa <code>EC-LAT-09</code></td></tr>
-        <tr><td class="num">3</td><td>Política del interruptor sin definir</td><td><span class="chip mid">Decidir</span></td><td>Por <strong>tasa</strong>: la de conteo rompe el ASR con tráfico bajo</td></tr>
-        <tr><td class="num">4</td><td><code>EC-LAT-09</code> medido solo por latencia</td><td><span class="chip mid">Revisar</span></td><td>Añadir la proporción con respaldo como segunda medida</td></tr>
-        <tr><td class="num">5</td><td><code>EC-LAT-07</code> como restricción dura (≤ 120 ms)</td><td><span class="chip mid">Revisar</span></td><td>Redactar con la salvedad del proveedor degradado</td></tr>
-        <tr><td class="num">6</td><td>CQRS para el estado de siniestro</td><td><span class="chip ok">Confirmada</span></td><td>Su <strong>no adopción</strong>: no hace falta para <code>EC-LAT-11</code></td></tr>
-        <tr><td class="num">7</td><td>Umbral de respaldo aceptable para actuaría</td><td><span class="chip neu">Brecha</span></td><td>No se cierra con más corridas: es decisión de negocio</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="split">
-    <div class="note"><b>Ninguna vista de arquitectura cambió.</b> Los ajustes se concentraron en diseño detallado, razonamiento y escenarios — que es exactamente donde la experimentación debe impactar.</div>
-    <div class="note alert"><b>El hallazgo que separa los méritos.</b> Con fallos intermitentes del 30 % el interruptor <b>no abre en ningún brazo</b> y aun así B incumple (1,10–1,25 %) y C cumple (0,00 %). Como el interruptor no interviene, la diferencia es atribuible <b>solo al desacople</b>.</div>
-  </div>
+  <div class="eyebrow">1 · Arquitectura — experimento HA-01</div>
+  <h2>Caché oportunista ante un proveedor degradado</h2>
+  <dl class="ficha grow">
+    <dt>Título</dt>
+    <dd>Caché con <strong>actualización oportunista y valor de respaldo</strong> para proteger el presupuesto de latencia de la cotización embebida ante un proveedor de Open Finance degradado</dd>
+
+    <dt>Propósito</dt>
+    <dd>Evaluar si la distribución propuesta —<code>:MsCotización → :CacheOF → :AdaptadorOF →</code> proveedor externo, con la llamada al adaptador <strong>fuera del camino bloqueante</strong>— permite cumplir <code>EC-LAT-01</code> (p95 ≤ 250 ms) y <code>EC-LAT-02</code> (p99 ≤ 500 ms) con el proveedor sano <strong>y degradado</strong> (<code>EC-LAT-09</code>), y determinar el nivel mínimo de desacople que lo satisface. El montaje no incluye el <code>:ApiGateway</code>, de modo que los umbrales se trasladan al servicio como <strong>p95 ≤ 225 ms y p99 ≤ 475 ms</strong>.</dd>
+
+    <dt>Resultados</dt>
+    <dd class="scroll">
+      <div class="res">
+        <div><b class="n">1</b><span><em>El desacople oportunista cumple el ASR en los seis estados del proveedor.</em> El brazo C mantiene <strong>0,00 %</strong> de cotizaciones por encima de 475 ms con el proveedor sano, lento, degradado, sin respuesta, caído e intermitente, con un p99 acotado por presupuesto + tarifa (178–190 ms) <strong>independientemente de la tasa de acierto</strong>. A y B no lo consiguen: A llega al <strong>34,10 %</strong> de exceso con el proveedor lento y B al <strong>1,28 %</strong>, ambos sobre el 1 % que permite el ASR.</span></div>
+        <div><b class="n">2</b><span><em>El circuit breaker y el desacople resuelven problemas distintos.</em> Es el hallazgo de mayor valor arquitectónico y <strong>no estaba previsto en el diseño</strong>. Con el proveedor <strong>caído</strong>, el interruptor abre en segundos y rescata también a la caché simple (B cumple con 0,00 %). Con el proveedor <strong>lento</strong>, el interruptor nunca abre —responde dentro del timeout de 700 ms— y solo el desacople cumple. Con el proveedor <strong>intermitente</strong> (30 % de fallos) el interruptor no abre en ningún brazo y aun así B incumple (1,22–1,25 %) y C cumple (0,00 %): la diferencia es atribuible <strong>solo al desacople</strong>, sin explicación alternativa. Verificado bajo dos modelos de fallo —determinista por cliente y aleatorio por petición— con el mismo resultado.</span></div>
+        <div><b class="n">3</b><span><em><code>EC-LAT-07</code> no se cumple con el proveedor degradado, y eso refuerza la hipótesis.</em> Medido por fase, el p95 del adaptador con el proveedor lento es de <strong>495,6 ms</strong> y el <strong>99,78 %</strong> de sus llamadas supera los 120 ms de la restricción; con el proveedor sano queda al filo (121,8 ms). La dependencia <strong>no cabe</strong> en su presupuesto cuando se degrada — y por eso el desacople no es una optimización, sino la <strong>condición</strong> para cumplir el ASR de cotización.</span></div>
+        <div><b class="n">4</b><span><em>La latencia no es el único eje del veredicto.</em> Con el proveedor caído, el brazo A también cumple el umbral de latencia, pero lo hace tarifando el <strong>98,9 %</strong> de las cotizaciones con el perfil por defecto, <strong>sin ninguna señal de Open Finance</strong>. B y C, en esa misma condición, resuelven el ~96 % desde caché con datos reales. La proporción resuelta con valor de respaldo es la <strong>segunda medida de respuesta</strong> de <code>EC-LAT-09</code>.</span></div>
+        <div><b class="n">5</b><span><em>Dos sub-hipótesis quedan refutadas en su forma publicada.</em> <strong>HD-01.3</strong> (el camino degradado es más rápido que el frío) solo se cumple con el interruptor abierto: con el proveedor lento el degradado cuesta <strong>189 ms</strong> contra 159 ms del frío. <strong>HD-01.4</strong> se invierte: en C la tasa de acierto no decide el percentil, decide la proporción con respaldo; quien depende del acierto es <strong>B</strong>, con su mínimo alrededor del 97 %.</span></div>
+      </div>
+    </dd>
+
+    <dt>Esfuerzo</dt>
+    <dd><span class="esf"><span><strong>1 semana</strong> · 40 horas</span><span>10 h/hombre · 4 integrantes</span></span><br><span style="font-size:11.5px;color:var(--ink-3)">Menor que HA-08 porque reutiliza el montaje de contenedores, el stack de observabilidad y el protocolo de corridas ya construidos.</span></dd>
+  </dl>
 </section>
 
 <!-- 10 · SPRINT 1 criterio -->
