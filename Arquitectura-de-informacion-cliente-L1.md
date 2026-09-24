@@ -32,9 +32,14 @@ flowchart LR
 | **`Ramo`** | Clasifica `Cotizacion` y `Poliza`. Portafolio PDF §2.2: viaje, dispositivos, microseguros de vida, clima/vuelos (seguro paramétrico en el caso) y protección de pagos ligada a crédito. | No es un quinto destino. L1 no muestra un catálogo de seis productos (HU-1 / HU-92). |
 | **`Cotizacion`** | Flujo anidado de **Inicio**. Envelope común (HU-3 / HU-6): ramo + `DatosRiesgo` → oferta (`prima`, `moneda`, `venceEn`). CTA descubrible desde Inicio **y** desde `lista-polizas` vacía (primera cotización). | No es destino raíz ni tab. No hay lista «Mis cotizaciones». El formulario no es único para todos los ramos. |
 | **`DatosRiesgo`** | Cuerpo de `nueva-cotizacion` (o del flujo hipotecario). Esquema **por ramo**. | No es «valor del dispositivo» genérico. Vida, viaje o crédito no reutilizan campos de dispositivo. |
-| **`Poliza`** | Destino **Pólizas** (`lista-polizas` → `detalle-poliza`). Tras emitir, `poliza-emitida` entrega a ese destino. Conserva el ramo y el riesgo cotizado. En **cada vista** (éxito, Inicio, lista, detalle) se lee **ramo + estado** y un **resumen del tipo**. Lista/detalle muestran **recomendaciones de siniestro** de ese ramo. | No se origina vacía: nace de una cotización aceptada. |
+| **`Poliza`** | Destino **Pólizas** (`lista-polizas` → `detalle-poliza`). Tras emitir, `poliza-emitida` entrega a ese destino. Conserva el ramo y el riesgo cotizado. En **cada vista** (éxito, Inicio, lista, detalle) se lee **ramo + estado** y un **resumen del tipo**. Lista/detalle muestran **recomendaciones de siniestro** de ese ramo. Sin red, las mismas vistas leen cobertura y credencial en caché (HU-51) y muestran el banner de sincronización al volver (HU-52). | No se origina vacía: nace de una cotización aceptada. No es otra ruta «billetera offline». |
 | **Siniestro** | Destino **Siniestros**. Requiere póliza vigente. El aviso usa campos y recomendaciones **del ramo de esa póliza** (mismo destino, otro `DatosRiesgo`). El **pago automático** (clima/vuelos) lee el umbral (HU-33); no vuelve a cotizar ni se llama «paramétrico» en canal. | El cliente no decide el caso (eso es operador, fuera de L1). |
 | **Perfil / consentimiento** | Destino **Perfil** (sheets Android / diálogos web). Alta de habeas data es pre-login. Consentimiento de perfilamiento (HU-53) es insumo de protección de pagos / vida hipotecario, no de dispositivo. Cada grant lleva **enlace o vista al texto legal** (ley colombiana en canal). | No origina cotización de dispositivo ni hipotecario desde el hub. |
+| **Evidencia** | Paso de `aviso-siniestro` en `evidencia-siniestro`. Android: foto, video y recibo/daño (HU-38), con geo JIT. Web: archivo adjunto; la geolocalización del navegador es opcional. | No es un destino. No pide cámara ni GPS en el splash. |
+| **Verificación biométrica** | Solo Android. Prueba de vida (selfie, HU-48) es un paso del alta, después del registro y antes del consentimiento. El regreso usa el prompt del sistema (huella o rostro, HU-49) sobre `login`; si falla, el fallback es correo y contraseña (HU-50). | No sustituye el alta con datos ni el login con contraseña. Web no pide biometría. |
+| **Aviso push** | Solo Android. Permiso JIT (no en splash, no hay campana). La bandeja del sistema avisa pago automático, vencimiento, renovación y estado del siniestro. El toque abre la vista que ya existe: `parametrico`, `aviso-vencimiento`, `aviso-renovacion` o `detalle-siniestro`. | No es un destino «Notificaciones». En web el mismo hecho se lee en la pantalla in-app. |
+| **Prestador** | Anidado de **Siniestros**: `mapa-prestadores` (catálogo stub en mapa, ordenado por distancia, HU-39 / HU-40) y `asistencia-sitio` (pedido con la ubicación del cliente, HU-41). | No es un quinto destino ni un rastreo en segundo plano. Web no tiene mapa. |
+| **Soporte digitalizado** | Paso del trámite en Android: `escaner-documentos` captura con recorte (HU-42) y se adjunta al aviso o a la póliza (HU-43). | No es un destino ni un escáner de escritorio. Web sigue con el archivo adjunto. |
 
 Regla de producto: la cotización in-app llama el mismo núcleo que el socio/asesor (HU-3 → HU-6 → HU-7). El cliente acepta (HU-20 / HU-114); el núcleo emite o rechaza. Si emite, el objeto que el cliente consulta después es la **póliza**, no la cotización.
 
@@ -60,7 +65,9 @@ Insumos **comunes** a cualquier `Cotizacion` (HU-3, HU-6): producto/ramo, `Datos
 
 L1 cotiza en **un solo lugar** (`nueva-cotizacion`, HU-1 / HU-92): no hay un tab por ramo. El selector de tipo cambia el formulario, la descripción y los factores de la prima. Extender el catálogo (más campos o ramos) es HA-25, no un quinto destino.
 
-El **aviso de siniestro** es el mismo destino para todos los ramos; los campos (y las recomendaciones) siguen el ramo de la póliza vigente. Esas recomendaciones también se leen en **lista/detalle de póliza**, no solo al reportar. En L1 dispositivo: foto + geo JIT (PDF §5.2). Vehículo o vida, cuando existan en catálogo, no reutilizan el formulario de pantalla rota.
+El **aviso de siniestro** es el mismo destino para todos los ramos; los campos (y las recomendaciones) siguen el ramo de la póliza vigente. Esas recomendaciones también se leen en **lista/detalle de póliza**, no solo al reportar. En dispositivo, Android pide foto, video y recibo/daño con geo JIT (PDF §5.2); web adjunta archivo. Vehículo o vida, cuando existan en catálogo, no reutilizan el formulario de pantalla rota.
+
+**Capacidades del dispositivo (PDF §5.2).** Son del canal móvil y viven anidadas en los cuatro destinos. No abren un quinto tab. Web no las copia: la gestión completa sigue en escritorio, y el aviso equivalente es la pantalla in-app.
 
 ---
 
@@ -68,11 +75,11 @@ El **aviso de siniestro** es el mismo destino para todos los ramos; los campos (
 
 Splash es solo Android. Web arranca en `login` / `idioma-region`. `login-error` y los estados denegados de evidencia son **variantes de pantalla**, no rutas.
 
-**Shell A:** stepper visible y **numerado en orden real** (idioma → registro → consentimiento). El onboarding presenta **funcionalidad y beneficios** de la app, en tono de seguro, no de marketing genérico. Splash no pide permisos (PDF §5.2: cámara/geo son JIT). Login y alta reiteran beneficios; no sustituyen el stepper.
+**Shell A:** stepper visible y **numerado en orden real**. En Android: idioma → registro → prueba de vida → consentimiento. En web el alta no tiene prueba de vida: idioma → registro → consentimiento. El onboarding presenta **funcionalidad y beneficios** de la app, en tono de seguro, no de marketing genérico. Splash no pide permisos (PDF §5.2: cámara, geo y notificaciones son JIT). Login reitera beneficios y, en Android, ofrece huella o rostro con fallback a contraseña; no sustituye el stepper.
 
-**Inicio (Shell B):** resumen agrupado por objeto — oferta vigente · póliza · siniestro en curso · hipotecario si hay originación — no una lista plana de CTAs. Cada bloque lleva contexto (ramo + estado + siguiente paso). **Nueva cotización** sigue siendo CTA (no tab): **descubrible** en Inicio y en **Pólizas vacías** (primera vez). `nueva-cotizacion` es un solo nodo: el formulario es el `DatosRiesgo` **del ramo elegido**, con descripción del tipo. Vida hipotecario sigue con consentimiento como **paso** de ese flujo, no una card paralela.
+**Inicio (Shell B):** resumen agrupado por objeto — oferta vigente · póliza · siniestro en curso · hipotecario si hay originación — no una lista plana de CTAs. Cada bloque lleva contexto (ramo + estado + siguiente paso). **Nueva cotización** sigue siendo CTA (no tab): **descubrible** en Inicio y en **Pólizas vacías** (primera vez). `nueva-cotizacion` es un solo nodo: el formulario es el `DatosRiesgo` **del ramo elegido**, con descripción del tipo. Vida hipotecario sigue con consentimiento como **paso** de ese flujo, no una card paralela. Sin red, Pólizas sigue siendo el mismo destino: la lista y el detalle leen la caché y avisan cuando sincronizan.
 
-**Un flujo vs un tab:** alta, cotización→emisión→pago, hipotecario y aviso de siniestro avanzan por **pasos** bajo el destino padre. Cambiar de tab es atajo explícito, no otra card del mismo peso. El hilo cotizar → aceptar → emitir → **pagar** → renovación (lectura HU-64/HU-65; configurar automática es post-mvp) debe verse en las vistas de emisión y de póliza.
+**Un flujo vs un tab:** alta, cotización→emisión→pago, hipotecario, aviso de siniestro, mapa de prestadores y escaneo avanzan por **pasos** bajo el destino padre. Cambiar de tab es atajo explícito, no otra card del mismo peso. El hilo cotizar → aceptar → emitir → **pagar** → renovación (lectura HU-64/HU-65; configurar automática es post-mvp) debe verse en las vistas de emisión y de póliza. El push no es un paso: el permiso es un overlay JIT y la bandeja abre una vista que ya está en el sitemap.
 
 ```mermaid
 flowchart TB
@@ -80,14 +87,16 @@ flowchart TB
     Splash["splash-solventa<br/>solo Android"]
     Idioma["idioma-region<br/>paso 1"]
     Alta["onboarding / registro<br/>paso 2"]
-    Login["login"]
-    ConsentAlta["consentimiento-datos<br/>paso 3 · habeas data"]
+    Vida["prueba-de-vida<br/>paso 3 · solo Android"]
+    Login["login<br/>biometria o contrasena"]
+    ConsentAlta["consentimiento-datos<br/>habeas data"]
     Splash --> Idioma
     Idioma --> Alta
     Idioma --> Login
     Alta -->|"Ya tengo cuenta"| Login
     Login -->|"Crear cuenta"| Alta
-    Alta --> ConsentAlta
+    Alta -->|"Android"| Vida --> ConsentAlta
+    Alta -->|"web"| ConsentAlta
     Login --> Inicio
     ConsentAlta --> Inicio
   end
@@ -113,8 +122,8 @@ flowchart TB
   end
 
   subgraph PolNest["Anidadas de Polizas · Shell C"]
-    ListaPol["lista-polizas<br/>ramo + resumen + recs"]
-    DetallePol["detalle-poliza"]
+    ListaPol["lista-polizas<br/>online u offline"]
+    DetallePol["detalle-poliza<br/>cobertura y credencial"]
     Venc["aviso-vencimiento"]
     Renov["aviso-renovacion"]
   end
@@ -122,14 +131,17 @@ flowchart TB
   subgraph SinNest["Anidadas de Siniestros · Shell C"]
     ListaSin["lista-siniestros"]
     AvisoSin["aviso-siniestro<br/>campos del ramo"]
-    Evidencia["evidencia-siniestro"]
+    Evidencia["evidencia-siniestro<br/>foto, video, recibo"]
+    Scan["escaner-documentos"]
     Confirm["confirmacion-siniestro"]
     DetalleSin["detalle-siniestro"]
     Param["Pago automatico"]
+    Mapa["mapa-prestadores"]
+    Asist["asistencia-sitio"]
   end
 
   subgraph PerfNest["Overlays de Perfil · Close, no push"]
-    Sheets["idioma · consentimientos · permisos JIT · cerrar sesion"]
+    Sheets["idioma · consentimientos<br/>permisos JIT incl. push · cerrar sesion"]
   end
 
   Inicio -->|"CTA Nueva cotizacion"| NuevaCot
@@ -153,8 +165,10 @@ flowchart TB
   Siniestros --- ListaSin
   ListaSin -->|"FAB Reportar"| AvisoSin
   AvisoSin --> Evidencia --> Confirm --> ListaSin
+  AvisoSin --> Scan --> Confirm
   ListaSin -->|"Ver avance"| DetalleSin
   ListaSin --> Param
+  ListaSin --> Mapa --> Asist
 
   Perfil --- Sheets
 
@@ -172,29 +186,36 @@ flowchart TB
 
 ## 3. Destinos, chrome y padre
 
-Cuatro destinos en `NavigationBar` (Android) o TopNav / hamburger 390 (web). El CTA **Nueva cotización** no se subraya como destino; sí debe verse en Inicio y en Pólizas si la lista está vacía. PDF §5.2: web y móvil no son la misma interfaz en dos tamaños; el **contenido L1** (ramo dispositivo, objetos, estados) sí es el mismo. Copy de canal: ley colombiana; ayuda in-situ, no otro destino.
+Cuatro destinos en `NavigationBar` (Android) o TopNav / hamburger 390 (web). El CTA **Nueva cotización** no se subraya como destino; sí debe verse en Inicio y en Pólizas si la lista está vacía. PDF §5.2: web y móvil no son la misma interfaz en dos tamaños. El contenido de negocio (ramo, objetos, estados) sí es el mismo. Cámara, biometría, push, mapa, billetera offline y escáner son del dispositivo: no se duplican en web. Copy de canal: ley colombiana; ayuda in-situ, no otro destino.
 
 | Shell | Qué cubre | Nav |
 | --- | --- | --- |
-| **A** | Splash, idioma, onboarding/registro, login, consentimiento de alta. **Stepper** numerado idioma → registro → consentimiento (la numeración del prototipo estaba mal). Onboarding = beneficios/funcionalidad; consentimiento con **texto legal** enlazado. Sin permisos en splash. | Oculta |
-| **B** | Inicio (resumen por objeto), lista-pólizas, lista-siniestros, hub-perfil | Visible, este destino |
-| **C** | Cotización, oferta, detalle, avisos, reportar, evidencia, pago automático, hipotecario, rechazo | Visible, **tab/destino padre** |
+| **A** | Splash, idioma, onboarding/registro, prueba de vida (solo Android), login (biometría o contraseña en Android; correo y contraseña en web), consentimiento de alta. **Stepper** en orden real. Onboarding = beneficios/funcionalidad; consentimiento con **texto legal** enlazado. Sin permisos en splash. | Oculta |
+| **B** | Inicio (resumen por objeto), lista-pólizas (online u offline), lista-siniestros, hub-perfil | Visible, este destino |
+| **C** | Cotización, oferta, detalle, avisos, reportar, evidencia, escáner, mapa de prestadores, asistencia, pago automático, hipotecario, rechazo | Visible, **tab/destino padre** |
 | **D / E** | `emision-progreso`, `poliza-emitida` | Oculta; no se cambia de tab a mitad de emisión |
 
 | Anidada | Padre |
 | --- | --- |
 | `nueva-cotizacion`, `ver-oferta`, hipotecario (consentimiento = paso + documento legal), `suscripcion-rechazada` | Inicio (el CTA también puede abrirse desde Pólizas vacías; el padre del flujo sigue siendo Inicio) |
-| `detalle-poliza` (resumen de ramo + recs de siniestro), `aviso-vencimiento`, `aviso-renovacion` (lectura; el paso de renovación debe verse) | Pólizas |
-| `aviso-siniestro` (campos según ramo de la póliza), evidencia, `confirmacion-siniestro`, `detalle-siniestro`, pago automático (`parametrico`), permisos JIT | Siniestros |
+| `detalle-poliza` (resumen de ramo + recs de siniestro; sin red, cobertura y credencial), `aviso-vencimiento`, `aviso-renovacion` (lectura; el paso de renovación debe verse). El banner de sincronización es un estado de estas vistas, no una ruta | Pólizas |
+| `aviso-siniestro` (campos según ramo de la póliza), evidencia (foto, video, recibo), `escaner-documentos`, `confirmacion-siniestro`, `detalle-siniestro`, `mapa-prestadores`, `asistencia-sitio`, pago automático (`parametrico`), permisos JIT (cámara, ubicación, notificaciones) | Siniestros |
+| `prueba-de-vida` | Shell A, entre registro y consentimiento. Solo Android |
+| Prompt biométrico y fallback a contraseña | Estados de `login`, no rutas nuevas |
+| Bandeja del sistema | No es ruta. Abre `parametrico`, `aviso-vencimiento`, `aviso-renovacion` o `detalle-siniestro` |
 | Sheets / diálogos de idioma, consentimientos y permisos | Perfil (Close; no empujan onboarding ni hipotecario) |
 
 ---
 
 ## 4. Fuera de esta IA
 
-No hay quinto destino ni campana. Gaps Figma **G-05 / G-07–G-10** (notificaciones, mapa, billetera offline, escáner, biometría) y el portal asesor/operador quedan fuera de L1 cliente. Un «asistente» o abogado en sitio no abre un destino nuevo; la **ayuda in-situ** (glosario de la vista) sí. Configurar renovación automática (HU-66 / HU-67) es post-mvp; L1 muestra el **paso** en lectura (HU-64 / HU-65).
+No hay quinto destino ni campana in-app. El permiso de notificaciones es un overlay JIT y la bandeja del sistema abre una vista que ya existe; no hay un centro de notificaciones (G-05).
 
-SOAT / Hogar en el prototipo web no son ramos L1 (PDF §2.2).
+Mapa de prestadores, billetera offline, escáner y biometría (G-07–G-10) **sí** entran en esta IA, anidados en los destinos de la sección 3. No son pantallas del canal web.
+
+Siguen fuera: el portal de socios (HU-80), los tableros y SLAs (HU-69) y el portal asesor/operador. Son otro producto. Un glosario de la vista es ayuda in-situ, no un destino. Configurar renovación automática (HU-66 / HU-67) es post-mvp; esta IA muestra el **paso** en lectura (HU-64 / HU-65).
+
+SOAT / Hogar en el prototipo web no son ramos de esta IA (PDF §2.2).
 
 ---
 
