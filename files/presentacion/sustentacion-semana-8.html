@@ -14,11 +14,11 @@
   --surface:#F7FAF9; --surface-1:#F1F4F4; --surface-2:#EBEEEE; --surface-low:#ffffff;
   --ink:#181C1C; --ink-2:#3E4948; --ink-3:#5C6969;
   --outline:#BEC9C8; --outline-2:#D9E0DF;
-  --err:#BA1A1A; --err-c:#FFDAD6; --on-err-c:#410002;
+  --err:#BA1A1A; --err-c:#FFDAD6;
   --ok:#0F6B4F; --ok-c:#CFEDE1;
   --warn:#8A5A00; --warn-c:#FBE9C8;
   --shadow:0 1px 3px rgba(0,40,40,.07),0 8px 24px -12px rgba(0,40,40,.18);
-  --slide-pad:clamp(28px,4.2vw,72px);
+  --slide-pad:clamp(26px,3.8vw,64px);
   --display:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
@@ -29,7 +29,7 @@
     --surface:#101414; --surface-1:#191C1C; --surface-2:#1D2020; --surface-low:#0C0F0F;
     --ink:#E0E3E3; --ink-2:#BEC9C8; --ink-3:#9AA5A4;
     --outline:#3E4948; --outline-2:#2A3332;
-    --err:#FFB4AB; --err-c:#5C1512; --on-err-c:#FFDAD6;
+    --err:#FFB4AB; --err-c:#5C1512;
     --ok:#7FD8B4; --ok-c:#123E2F;
     --warn:#F2C572; --warn-c:#3D2D0A;
     --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
@@ -41,214 +41,160 @@
   --surface:#101414; --surface-1:#191C1C; --surface-2:#1D2020; --surface-low:#0C0F0F;
   --ink:#E0E3E3; --ink-2:#BEC9C8; --ink-3:#9AA5A4;
   --outline:#3E4948; --outline-2:#2A3332;
-  --err:#FFB4AB; --err-c:#5C1512; --on-err-c:#FFDAD6;
+  --err:#FFB4AB; --err-c:#5C1512;
   --ok:#7FD8B4; --ok-c:#123E2F;
   --warn:#F2C572; --warn-c:#3D2D0A;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%}
-body{
-  background:var(--surface); color:var(--ink);
-  font-family:var(--display); font-size:16px; line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
+body{background:var(--surface);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 
-/* ---------- riel ---------- */
-.rail{
-  position:fixed; inset:0 0 auto 0; height:4px; z-index:60;
-  background:var(--outline-2);
-}
+.rail{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;background:var(--outline-2)}
 .rail i{display:block;height:100%;width:0;background:var(--primary);transition:width .35s cubic-bezier(.4,0,.2,1)}
-
-.hud{
-  position:fixed; z-index:60; right:clamp(14px,2vw,28px); bottom:clamp(14px,2vw,28px);
-  display:flex; align-items:center; gap:10px;
-  background:var(--surface-low); border:1px solid var(--outline-2);
-  border-radius:999px; padding:7px 9px 7px 16px; box-shadow:var(--shadow);
-}
+.hud{position:fixed;z-index:60;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);display:flex;align-items:center;gap:10px;background:var(--surface-low);border:1px solid var(--outline-2);border-radius:999px;padding:7px 9px 7px 16px;box-shadow:var(--shadow)}
 .hud .pos{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.hud button{
-  width:34px;height:34px;border-radius:50%;border:1px solid var(--outline);
-  background:transparent;color:var(--ink);cursor:pointer;font-size:15px;line-height:1;
-  display:grid;place-items:center;transition:background .15s,border-color .15s;
-}
+.hud button{width:34px;height:34px;border-radius:50%;border:1px solid var(--outline);background:transparent;color:var(--ink);cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;transition:background .15s,border-color .15s}
 .hud button:hover:not(:disabled){background:var(--sec-c);border-color:var(--primary)}
 .hud button:disabled{opacity:.3;cursor:default}
 .hud button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
-/* ---------- deck ---------- */
-.deck{
-  display:flex; height:100%; overflow-x:auto; overflow-y:hidden;
-  scroll-snap-type:x mandatory; scroll-behavior:smooth;
-  scrollbar-width:none;
-}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.slide{
-  flex:0 0 100vw; width:100vw; height:100%;
-  scroll-snap-align:start; scroll-snap-stop:always;
-  padding:var(--slide-pad); padding-top:calc(var(--slide-pad) * .8);
-  overflow-y:auto; display:flex; flex-direction:column; gap:clamp(14px,1.6vh,22px);
-}
+.slide{flex:0 0 100vw;width:100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:var(--slide-pad);padding-top:calc(var(--slide-pad)*.75);overflow-y:auto;display:flex;flex-direction:column;gap:clamp(12px,1.4vh,20px)}
 
-/* ---------- tipografía ---------- */
-.eyebrow{
-  font-family:var(--mono); font-size:11px; font-weight:500;
-  letter-spacing:.14em; text-transform:uppercase; color:var(--primary);
-  display:flex; align-items:center; gap:10px;
-}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:10px}
 .eyebrow::after{content:"";flex:1;height:1px;background:var(--outline-2)}
 h1{font-size:clamp(34px,5.2vw,62px);line-height:1.03;letter-spacing:-.025em;margin:0;font-weight:700;text-wrap:balance}
-h2{font-size:clamp(25px,3.1vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:600;text-wrap:balance}
-h3{font-size:clamp(15px,1.25vw,18px);margin:0;font-weight:600;letter-spacing:-.005em}
+h2{font-size:clamp(23px,2.9vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:600;text-wrap:balance}
+h3{font-size:clamp(14px,1.2vw,17px);margin:0;font-weight:600;letter-spacing:-.005em}
 p{margin:0;color:var(--ink-2);max-width:68ch}
-.lede{font-size:clamp(16px,1.35vw,20px);color:var(--ink-2);max-width:60ch}
+.lede{font-size:clamp(15px,1.3vw,19px);color:var(--ink-2);max-width:62ch}
 strong{color:var(--ink);font-weight:600}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-/* ---------- portada ---------- */
-.cover{justify-content:center;align-items:flex-start;gap:clamp(18px,2.4vh,30px);
-  background:
-    radial-gradient(900px 560px at 88% -10%,var(--sec-c) 0%,transparent 62%),
-    var(--surface);
-}
+.cover{justify-content:center;align-items:flex-start;gap:clamp(18px,2.4vh,30px);background:radial-gradient(900px 560px at 88% -10%,var(--sec-c) 0%,transparent 62%),var(--surface)}
 .cover h1{max-width:19ch}
 .brand{display:flex;align-items:center;gap:13px;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--primary)}
 .brand span{width:11px;height:11px;border-radius:3px;background:var(--primary);display:block}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
-.meta i{
-  font-style:normal;font-family:var(--mono);font-size:11.5px;
-  background:var(--surface-low);border:1px solid var(--outline-2);
-  padding:6px 12px;border-radius:999px;color:var(--ink-2);
-}
+.meta i{font-style:normal;font-family:var(--mono);font-size:11.5px;background:var(--surface-low);border:1px solid var(--outline-2);padding:6px 12px;border-radius:999px;color:var(--ink-2)}
 
-/* ---------- grillas ---------- */
-.grid{display:grid;gap:clamp(11px,1.15vw,16px)}
+.grid{display:grid;gap:clamp(10px,1.05vw,15px)}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
-.g5{grid-template-columns:repeat(5,1fr)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px);align-items:start}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,30px);align-items:start;min-height:0}
+.split.wide-l{grid-template-columns:1.35fr 1fr}
+.split.wide-r{grid-template-columns:1fr 1.35fr}
 .grow{flex:1;min-height:0}
 
-.card{
-  background:var(--surface-low);border:1px solid var(--outline-2);
-  border-radius:12px;padding:clamp(13px,1.2vw,19px);
-  display:flex;flex-direction:column;gap:7px;
-}
+.card{background:var(--surface-low);border:1px solid var(--outline-2);border-radius:12px;padding:clamp(12px,1.1vw,18px);display:flex;flex-direction:column;gap:7px}
 .card.flat{background:var(--surface-1);border-color:transparent}
-.card p{font-size:13.5px;line-height:1.48}
+.card p{font-size:13px;line-height:1.46}
 
-/* KPI */
-.kpi{text-align:left}
-.kpi b{font-family:var(--mono);font-size:clamp(28px,3.4vw,44px);font-weight:700;line-height:1;color:var(--primary);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.kpi small{font-size:11.5px;color:var(--ink-3);line-height:1.4;display:block}
-.kpi em{font-style:normal;font-size:13px;color:var(--ink);font-weight:600}
+.kpi b{font-family:var(--mono);font-size:clamp(25px,3vw,40px);font-weight:700;line-height:1;color:var(--primary);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi small{font-size:11px;color:var(--ink-3);line-height:1.4;display:block}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--ink);font-weight:600}
 
-/* chips */
-.chip{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:11px;font-weight:500;
-  padding:3.5px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.01em;
-}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:500;padding:3.5px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
 .chip.ok{background:var(--ok-c);color:var(--ok)}
 .chip.no{background:var(--err-c);color:var(--err)}
 .chip.mid{background:var(--warn-c);color:var(--warn)}
 .chip.neu{background:var(--surface-2);color:var(--ink-2)}
 
-/* tablas */
 .tw{overflow:auto;border:1px solid var(--outline-2);border-radius:12px;background:var(--surface-low)}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--outline-2);vertical-align:top}
-th{
-  font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;
-  color:var(--ink-3);font-weight:500;background:var(--surface-1);position:sticky;top:0;
-}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--outline-2);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);font-weight:500;background:var(--surface-1);position:sticky;top:0}
 tbody tr:last-child td{border-bottom:none}
 td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:1.5px 5px;border-radius:4px;color:var(--ink)}
 
-/* nota lateral */
-.note{
-  border-left:3px solid var(--primary);padding:11px 0 11px 15px;
-  font-size:13.5px;color:var(--ink-2);max-width:74ch;
-}
+.note{border-left:3px solid var(--primary);padding:10px 0 10px 14px;font-size:13px;color:var(--ink-2);max-width:74ch}
 .note.alert{border-left-color:var(--err)}
 .note b{color:var(--ink)}
 
-/* figura */
-.fig{
-  background:var(--surface-low);border:1px solid var(--outline-2);border-radius:12px;
-  padding:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0;
-}
+.fig{background:var(--surface-low);border:1px solid var(--outline-2);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:0}
+.fig .box{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .fig img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fig figcaption{font-size:11px;color:var(--ink-3);font-family:var(--mono);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.fig figcaption a{border:none}
 
-figcaption{font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+/* barra comparativa de latencia */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:104px 1fr 76px;align-items:center;gap:10px;font-size:12.5px}
+.bar .lbl{color:var(--ink-2)}
+.bar .track{height:22px;background:var(--surface-2);border-radius:5px;overflow:hidden;position:relative}
+.bar .fill{height:100%;background:var(--primary);border-radius:5px}
+.bar .fill.warn{background:var(--warn)}
+.bar .fill.bad{background:var(--err)}
+.bar .val{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);font-weight:500}
+.thr{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--err);opacity:.75}
 
-/* lista con marca */
-ul.marks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-ul.marks li{display:flex;gap:10px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+ul.marks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.marks li{display:flex;gap:10px;font-size:13px;color:var(--ink-2);line-height:1.48}
 ul.marks li::before{content:"";flex:0 0 5px;height:5px;border-radius:50%;background:var(--primary);margin-top:8px}
 
-.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--outline-2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--outline-2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .foot small{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
 a{color:var(--primary);text-decoration:none;border-bottom:1px solid var(--outline)}
 a:hover{border-bottom-color:var(--primary)}
 
-@media (max-width:900px){
-  .g4,.g5{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){
+  .g4{grid-template-columns:repeat(2,1fr)}
   .g3{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr}
+  .split,.split.wide-l,.split.wide-r{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){
-  .deck{scroll-behavior:auto}
-  .rail i{transition:none}
-}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.rail i{transition:none}}
 </style>
 </head>
 <body>
 
 <div class="rail"><i id="bar"></i></div>
-
 <main class="deck" id="deck" tabindex="0" aria-label="Diapositivas">
 
-<!-- 1 PORTADA -->
+<!-- 1 · PORTADA -->
 <section class="slide cover">
   <div class="brand"><span></span>Solventa</div>
   <div class="eyebrow">MISW4501 · Proyecto Final 1 · Semana 8</div>
   <h1>Cierre de arquitectura, evidencia y plan</h1>
-  <p class="lede">Aseguradora digital para LatAm. Seis entregables: arquitectura final, historias del Sprint 1, prototipo de tres canales, lecciones aprendidas, plan del PF2 y evidencias.</p>
-  <div class="meta">
-    <i>Juan Acevedo</i><i>John Guerrero</i><i>Mauricio Rodríguez</i><i>Martin Romero</i><i>v1.0</i>
-  </div>
-  <div class="foot">
-    <small>→ Avanza con las flechas, espacio o rueda del mouse</small>
-    <small>12 diapositivas</small>
-  </div>
+  <p class="lede">Aseguradora digital para LatAm. Cuatro vistas de arquitectura, dos experimentos ejecutados y tres canales prototipados.</p>
+  <div class="meta"><i>Juan Acevedo</i><i>John Guerrero</i><i>Mauricio Rodríguez</i><i>Martin Romero</i><i>v1.0</i></div>
+  <div class="foot"><small>→ Flechas, espacio o rueda para avanzar</small><small>16 diapositivas</small></div>
 </section>
 
-<!-- 2 AGENDA -->
+<!-- 2 · AGENDA -->
 <section class="slide">
   <div class="eyebrow">Agenda</div>
-  <h2>Qué se cierra esta semana</h2>
+  <h2>Tres bloques</h2>
   <div class="grid g3 grow" style="align-content:start">
-    <div class="card"><h3>1 · Arquitectura final</h3><p>Seis vistas, estilos, tácticas y patrones con su razonamiento. Trade-offs declarados.</p></div>
-    <div class="card"><h3>2 · Experimentación</h3><p>HA-01 y HA-08 ejecutados al 100 %. 76 corridas, 14 hipótesis con veredicto.</p></div>
-    <div class="card"><h3>3 · Sprint 1 refinado</h3><p>69 historias con las 7 piezas del criterio de refinamiento en Jira.</p></div>
-    <div class="card"><h3>4 · Prototipo final</h3><p>Web, móvil y back-office navegables, con documentación técnica y manuales.</p></div>
-    <div class="card"><h3>5 · Lecciones aprendidas</h3><p>19 lecciones con evidencia versionada y plan de acción para el PF2.</p></div>
-    <div class="card"><h3>6 · Plan y tablero</h3><p>130 SP sobre 137 de capacidad. Alcance fuera declarado, no oculto.</p></div>
+    <div class="card">
+      <span class="chip neu" style="align-self:flex-start">Bloque 1 · 4 diapositivas</span>
+      <h3>Arquitectura</h3>
+      <p>Las cuatro vistas: contexto, funcional, despliegue e información. Qué decide cada una y qué atributo de calidad protege.</p>
+    </div>
+    <div class="card">
+      <span class="chip neu" style="align-self:flex-start">Bloque 2 · 5 diapositivas</span>
+      <h3>Resultados de experimentación</h3>
+      <p>HA-08 y HA-01 con sus cifras por brazo y por estado del proveedor. Qué se confirmó, qué se refutó y qué decisiones cambió.</p>
+    </div>
+    <div class="card">
+      <span class="chip neu" style="align-self:flex-start">Bloque 3 · 5 diapositivas</span>
+      <h3>Prototipos</h3>
+      <p>Web, móvil y back-office: qué resuelve cada canal, por qué no son la misma interfaz y qué cambió tras validar con usuario.</p>
+    </div>
   </div>
-  <div class="note">El hilo conductor: <b>cada afirmación de este cierre tiene un artefacto que la respalda</b> — una corrida versionada, un frame de Figma o una historia en Jira.</div>
+  <div class="note">El hilo conductor: <b>cada afirmación tiene un artefacto que la respalda</b> — un diagrama versionado, una corrida con datos crudos o un frame de Figma.</div>
 </section>
 
-<!-- 3 CONTEXTO -->
+<!-- 3 · VISTA 1 CONTEXTO -->
 <section class="slide">
-  <div class="eyebrow">1 · Arquitectura — modelo de contexto</div>
-  <h2>Tres canales, un núcleo</h2>
-  <div class="split grow" style="min-height:0">
-    <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
-      <p>Los canales no son la misma interfaz en dos tamaños: cada uno tiene un propósito distinto y eso condiciona el diseño del borde.</p>
+  <div class="eyebrow">Bloque 1 · Vista 1 de 4 — VC-001</div>
+  <h2>Contexto: tres canales, un núcleo</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Delimita qué es Solventa y qué es un tercero. Es la vista que justifica el resto.</p>
       <div class="tw">
         <table>
           <thead><tr><th>Canal</th><th>Actores</th><th>Uso principal</th></tr></thead>
@@ -259,115 +205,231 @@ a:hover{border-bottom-color:var(--primary)}
           </tbody>
         </table>
       </div>
-      <div class="note">Servir tres consumidores con ciclos de vida independientes es lo que fuerza la decisión de <b>BFF por canal</b> en vez de una API única.</div>
+      <ul class="marks">
+        <li><strong>Sistemas externos:</strong> Open Finance, Open Data, KYC, pagos, firma, IoT, reaseguro</li>
+        <li>Un nodo por <strong>rol × canal</strong>, para evitar cruces que oculten quién usa qué</li>
+      </ul>
+      <div class="note">Tres consumidores con ciclos de vida independientes es lo que fuerza la decisión de <b>BFF por canal</b> en vez de una API única para todos.</div>
     </div>
-    <figure class="fig grow" style="margin:0;flex-direction:column;gap:9px">
-      <img src="../../images/modelo-contexto.png" alt="Modelo de contexto de Solventa: sistema, canales, sistemas externos y actores">
-      <figcaption>Modelo de contexto · VC-001</figcaption>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../../images/modelo-contexto.png" alt="Modelo de contexto: Solventa, sus tres canales, sistemas externos y actores por rol"></div>
+      <figcaption><span>Modelo de contexto</span><span>VC-001</span></figcaption>
     </figure>
   </div>
 </section>
 
-<!-- 4 ESTILOS -->
+<!-- 4 · VISTA 2 FUNCIONAL -->
 <section class="slide">
-  <div class="eyebrow">1 · Arquitectura — estilos</div>
-  <h2>La frontera síncrono / asíncrono</h2>
-  <p class="lede">Es la decisión que más pesa sobre latencia y escalabilidad a la vez.</p>
-  <div class="tw grow">
-    <table>
-      <thead><tr><th>Estilo</th><th>Dónde vive</th><th>Favorece</th><th>Sacrifica</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Microservicios</strong></td><td>Dominio Venta · Dominio Operación</td><td>Escalabilidad selectiva, modificabilidad</td><td>Latencia de red interna</td></tr>
-        <tr><td><strong>Llamada-retorno</strong></td><td><code>APISocios → :MsCotización → :MotorRaiting</code></td><td>Baja latencia, consistencia inmediata</td><td>Acoplamiento temporal</td></tr>
-        <tr><td><strong>Publicador-suscriptor</strong></td><td><code>:BusEventos</code> · <code>:ColaPagos</code> · <code>:TopicoTelemetria</code></td><td>Absorbe picos con contrapresión</td><td>Consistencia eventual</td></tr>
-        <tr><td><strong>Capas + adaptadores</strong></td><td><code>:AdaptadorOF</code> · <code>:AdaptadorKYC</code></td><td>Modificabilidad e integrabilidad</td><td>Una indirección por llamada</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="note"><b>Regla de reparto.</b> Es síncrono lo que el usuario espera mirando la pantalla: cotizar, perfilar, suscribir, emitir. Es asíncrono lo que puede converger después: notificar, analizar, conciliar, telemetría paramétrica.</div>
-</section>
-
-<!-- 5 TRADE-OFFS -->
-<section class="slide">
-  <div class="eyebrow">1 · Arquitectura — trade-offs</div>
-  <h2>Lo que se sacrificó, y por qué</h2>
-  <p class="lede">Ninguna decisión mejora todos los atributos. No son defectos ni deuda: son decisiones conscientes con su mitigación.</p>
-  <div class="tw grow">
-    <table>
-      <thead><tr><th>Decisión</th><th>Se gana</th><th>Se sacrifica</th><th>Mitigación</th></tr></thead>
-      <tbody>
-        <tr><td>Microservicios sobre monolito</td><td>Escalamiento selectivo</td><td>Latencia de red, complejidad operativa</td><td>Presupuesto por salto; fronteras por capacidad de negocio</td></tr>
-        <tr><td><code>:BusEventos</code> en paramétrico</td><td>Absorción de picos</td><td>Consistencia eventual</td><td>Idempotencia por clave de evento</td></tr>
-        <tr><td>Caché OF/OD en camino crítico</td><td>Presupuesto protegido</td><td>Datos menos frescos</td><td>TTL por fuente + linaje de la cotización</td></tr>
-        <tr><td><code>:ApiGateway</code> como punto único</td><td>Enmascara fallas, reduce superficie</td><td>Salto extra, punto de congestión</td><td>Replicado multi-zona, sin lógica de negocio</td></tr>
-        <tr><td>Escalamiento horizontal por defecto</td><td>Elasticidad, tolerancia zonal</td><td>Tiempo de aprovisionamiento en rampa</td><td>Vertical en motores para los primeros segundos</td></tr>
-      </tbody>
-    </table>
+  <div class="eyebrow">Bloque 1 · Vista 2 de 4 — VC-002</div>
+  <h2>Funcional: dónde vive cada capacidad</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Componentes e interfaces nombradas. Aquí se declaran las tácticas de latencia sobre el conector.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Táctica</th><th>Componente</th><th>Meta</th></tr></thead>
+          <tbody>
+            <tr><td>Múltiples copias de datos</td><td><code>:CacheOF</code> · <code>:CacheOD</code></td><td class="num">p95 ≤ 250 ms</td></tr>
+            <tr><td>Limitar respuesta a eventos</td><td><code>:BusEventos</code> · <code>:ColaPagos</code></td><td class="num">p95 ≤ 1,5 s</td></tr>
+            <tr><td>Introducción de concurrencia</td><td>fan-out de <code>:MsPerfilamiento</code></td><td class="num">p95 ≤ 400 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="marks">
+        <li><code>:Consentimiento</code> es <strong>precondición</strong> de la salida a Open Finance, no un paso opcional</li>
+        <li>Dominio <strong>Transversal</strong> (Documentos, Analítica, Notificaciones) separado de Venta y Operación</li>
+        <li>Los almacenes replicados hacen visible la política de redundancia sobre el modelo C&amp;C</li>
+      </ul>
+      <div class="note">La <b>decisión</b> de invocar los dos adaptadores en paralelo se declara aquí, sobre el conector; su <b>asignación</b> a nodos se documenta en la vista de despliegue.</div>
+    </div>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../componentes_semana5.svg" alt="Modelo de componentes: dominios Venta, Operación y Transversal con sus interfaces y almacenes"></div>
+      <figcaption><span>Modelo de componentes</span><span>VC-002</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- 6 EXPERIMENTOS -->
+<!-- 5 · VISTA 3 DESPLIEGUE -->
 <section class="slide">
-  <div class="eyebrow">2 · Experimentación</div>
+  <div class="eyebrow">Bloque 1 · Vista 3 de 4 — VC-003</div>
+  <h2>Despliegue: AWS multi-AZ</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Asigna componentes a nodos de ejecución. Es donde la elasticidad deja de ser intención y se vuelve configuración.</p>
+      <div class="grid g2">
+        <div class="card flat"><h3>Subred pública</h3><p>ALB · WAF · CloudFront</p></div>
+        <div class="card flat"><h3>Subredes privadas</h3><p>EKS con grupos de escalado independientes</p></div>
+        <div class="card flat"><h3>Datos</h3><p>RDS PostgreSQL Multi-AZ · ElastiCache Redis</p></div>
+        <div class="card flat"><h3>Eventos y secretos</h3><p>MSK/Kafka · KMS · Secrets Manager</p></div>
+      </div>
+      <ul class="marks">
+        <li><strong>Grupos de escalado independientes</strong>: cotización escala sin arrastrar a siniestros</li>
+        <li><strong>Escalamiento horizontal por defecto</strong>, vertical en los motores de cálculo para cubrir los primeros segundos del pico</li>
+      </ul>
+      <div class="note">El trade-off aceptado: mayor tiempo de aprovisionamiento en la rampa inicial a cambio de elasticidad y tolerancia a la falla de una zona.</div>
+    </div>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../DiagramaDespliegueSolventa.svg" alt="Modelo de despliegue en AWS: VPC con subred pública y subredes privadas multi-AZ"></div>
+      <figcaption><span>Modelo de despliegue · AWS</span><span>VC-003</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6 · VISTA 4 INFORMACION -->
+<section class="slide">
+  <div class="eyebrow">Bloque 1 · Vista 4 de 4 — VC-004</div>
+  <h2>Información: un almacén por servicio</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Modelo entidad-relación por microservicio. La vista donde se razona la estrategia de replicación.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Dato</th><th>Redundancia</th><th>Qué hace la réplica</th></tr></thead>
+          <tbody>
+            <tr><td><code>:DBPolizas</code></td><td><span class="chip ok">Activa</span></td><td>Atiende lecturas en producción todo el tiempo</td></tr>
+            <tr><td><code>:DBSiniestros</code></td><td><span class="chip mid">Pasiva</span></td><td>No sirve tráfico; el <code>:Sincronizador</code> la mantiene al día</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>No es la misma decisión repetida dos veces.</b> En pólizas el problema es volumen de lectura, así que la réplica trabaja y se acepta el desfase. En siniestros el problema es continuidad: dejar que la réplica sirva lecturas introduciría <i>staleness</i> sobre un dato que el cliente lee como el estado vigente de su reclamación.</div>
+      <ul class="marks">
+        <li>El <code>:Sincronizador</code> es el componente que hace visible esa diferencia; un diagrama de despliegue la perdería</li>
+        <li><code>EC-DISP-06</code> / <code>EC-DISP-07</code> — RTO ≤ 10 min ante falla zonal</li>
+      </ul>
+    </div>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../ModeloDatosSolventa.svg" alt="Modelo de datos: entidades y relaciones por microservicio"></div>
+      <figcaption><span>Modelo de datos</span><span>VC-004</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 7 · EXPERIMENTOS RESUMEN -->
+<section class="slide">
+  <div class="eyebrow">Bloque 2 · Experimentación</div>
   <h2>Dos experimentos, 76 corridas</h2>
   <div class="grid g4">
-    <div class="card kpi"><b>2/2</b><em>Experimentos cerrados</em><small>HA-01 y HA-08 al 100 %</small></div>
+    <div class="card kpi"><b>2/2</b><em>Cerrados al 100 %</em><small>En semana 6, HA-01 estaba al 60 %</small></div>
     <div class="card kpi"><b>76</b><em>Corridas ejecutadas</em><small>20 en HA-08 · 56 en HA-01</small></div>
     <div class="card kpi"><b>14</b><em>Hipótesis con veredicto</em><small>Explícito, no narrativo</small></div>
     <div class="card kpi"><b>58%</b><em>Refutadas o parciales</em><small>7 de 12 sub-hipótesis</small></div>
   </div>
-  <div class="split grow" style="min-height:0">
-    <div class="card" style="gap:11px">
-      <div style="display:flex;align-items:center;gap:9px"><h3>HA-08 · CQRS para siniestros</h3><span class="chip no">No se confirma</span></div>
-      <p>La hipótesis decía que separar el modelo de lectura era <strong>necesario</strong> para cumplir <code>EC-LAT-11</code> (p95 ≤ 150 ms).</p>
-      <p>La línea base sin CQRS ya cumple con <strong>19× de margen</strong>: p95 de 7,86 ms. El caché resultó 9 % <em>peor</em> que la proyección sola.</p>
-      <div class="note" style="padding:9px 0 0 13px;font-size:13px">El experimento no fracasó: demostró que la complejidad propuesta <b>no hace falta</b> al volumen ensayado. Se ahorra construirla.</div>
+  <div class="split grow">
+    <div class="card" style="gap:10px">
+      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><h3>HA-08 · CQRS para siniestros</h3><span class="chip no">No se confirma</span></div>
+      <p><strong>Montaje:</strong> tres brazos sobre 1.000.000 de siniestros. Docker Compose con PostgreSQL, Redis, Redpanda, Prometheus y Grafana.</p>
+      <p><strong>Carga:</strong> 20 corridas — 9 contrabalanceadas en cuadrado latino (rampa 10→80 req/s), 8 de sensibilidad al TTL y 3 de alta carga a 600 req/s.</p>
+      <p><strong>Valida:</strong> <code>EC-LAT-11</code> — p95 ≤ 150 ms</p>
     </div>
-    <div class="card" style="gap:11px">
-      <div style="display:flex;align-items:center;gap:9px"><h3>HA-01 · Cotización embebida</h3><span class="chip ok">Se confirma</span></div>
-      <p>Tratar Open Finance como <strong>actualización oportunista</strong> cumple <code>EC-LAT-01</code> y <code>EC-LAT-09</code> en los <strong>seis</strong> estados del proveedor.</p>
-      <p>Con el matiz que el diseño no anticipaba: el desacople hace falta frente al proveedor que <strong>falla a medias</strong> — lento o intermitente —, no frente a cualquier degradación.</p>
-      <div class="note" style="padding:9px 0 0 13px;font-size:13px">Con el proveedor <b>caído</b>, el circuit breaker basta por sí solo.</div>
+    <div class="card" style="gap:10px">
+      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><h3>HA-01 · Cotización embebida</h3><span class="chip ok">Se confirma</span></div>
+      <p><strong>Montaje:</strong> cuatro brazos con circuit breaker, doble del proveedor con latencia log-normal y Toxiproxy para inyectar fallas.</p>
+      <p><strong>Carga:</strong> 56 corridas sobre tres fases (120 s sana + 120 s degradada + 60 s recuperación): seis estados del proveedor, cinco tasas de acierto, dos políticas de interruptor.</p>
+      <p><strong>Valida:</strong> <code>EC-LAT-01</code> · <code>EC-LAT-02</code> · <code>EC-LAT-09</code></p>
     </div>
   </div>
 </section>
 
-<!-- 7 HALLAZGO -->
+<!-- 8 · HA-08 RESULTADOS -->
 <section class="slide">
-  <div class="eyebrow">2 · Experimentación — hallazgo principal</div>
-  <h2>El interruptor y el desacople son separables</h2>
-  <div class="split grow" style="min-height:0">
+  <div class="eyebrow">Bloque 2 · HA-08 — resultados</div>
+  <h2>La línea base ya cumplía, con 19× de margen</h2>
+  <div class="split wide-l grow">
     <div style="display:flex;flex-direction:column;gap:14px">
-      <p class="lede">Con fallos intermitentes del 30 %, el circuit breaker <strong>no llega a abrir en ningún brazo</strong> — <code>breaker_max = 0</code> en las ocho corridas.</p>
+      <p class="lede">p95 por brazo contra el umbral de <strong>150 ms</strong> de <code>EC-LAT-11</code>. La línea roja marca el umbral a escala.</p>
+      <div class="bars">
+        <div class="bar">
+          <span class="lbl">A · directa</span>
+          <span class="track"><span class="fill" style="width:5.2%"></span><span class="thr" style="left:100%"></span></span>
+          <span class="val">7,86 ms</span>
+        </div>
+        <div class="bar">
+          <span class="lbl">B · proyección</span>
+          <span class="track"><span class="fill" style="width:4.1%"></span><span class="thr" style="left:100%"></span></span>
+          <span class="val">6,19 ms</span>
+        </div>
+        <div class="bar">
+          <span class="lbl">C · + caché</span>
+          <span class="track"><span class="fill warn" style="width:4.5%"></span><span class="thr" style="left:100%"></span></span>
+          <span class="val">6,72 ms</span>
+        </div>
+        <div class="bar">
+          <span class="lbl" style="color:var(--err)">Umbral ASR</span>
+          <span class="track"><span class="fill bad" style="width:100%;opacity:.14"></span><span class="thr" style="left:100%"></span></span>
+          <span class="val" style="color:var(--err)">150 ms</span>
+        </div>
+      </div>
+      <div class="note alert"><b>El experimento no fracasó: su aportación es demostrar que la complejidad propuesta no hace falta</b> al volumen ensayado. Se ahorra construir y operar un CQRS que no aporta margen.</div>
+    </div>
+    <div class="tw" style="align-self:start">
+      <table>
+        <thead><tr><th>Sub-hipótesis</th><th>Veredicto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HD-08.1</strong> — la lectura directa no alcanza el p95</td><td><span class="chip no">Refutada</span></td></tr>
+          <tr><td><strong>HD-08.2</strong> — la proyección reduce ≥ 60 %</td><td><span class="chip no">Refutada en magnitud</span><br><small style="color:var(--ink-3)">reduce 21 %, no 60 %</small></td></tr>
+          <tr><td><strong>HD-08.3</strong> — el caché aporta mejora adicional</td><td><span class="chip no">Refutada al revés</span><br><small style="color:var(--ink-3)">9 % peor que B</small></td></tr>
+          <tr><td><strong>HD-08.4</strong> — el lag se mantiene ≤ 2 s</td><td><span class="chip ok">Aceptada</span><br><small style="color:var(--ink-3)">lag p95 ≤ 50 ms</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note">Por qué el caché empeora: con el <i>hit-rate</i> real (7,6 % a TTL 30 s) la mayoría de peticiones paga la serialización y escritura a Redis sin beneficiarse. Subir el TTL a 300 s eleva el acierto a 32 % y <b>aun así empeora</b> el p95.</div>
+</section>
+
+<!-- 9 · HA-01 RESULTADOS -->
+<section class="slide">
+  <div class="eyebrow">Bloque 2 · HA-01 — resultados</div>
+  <h2>El brazo C cumple en los seis estados</h2>
+  <p class="lede">Métrica decisoria: <strong>fracción de cotizaciones por encima de 475 ms</strong>, por conteo directo de buckets. El ASR permite hasta 1 %.</p>
+  <div class="tw grow">
+    <table>
+      <thead><tr><th>Estado del proveedor</th><th>B · cache-aside</th><th>C · oportunista</th><th>¿Abre el interruptor?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sano</strong></td><td><span class="chip ok">cumple</span> <span class="mono">64,9 ms</span></td><td><span class="chip ok">cumple</span> <span class="mono">64,9 ms</span></td><td>No hace falta</td></tr>
+        <tr><td><strong>Lento</strong></td><td><span class="chip no">1,28 %</span></td><td><span class="chip ok">cumple</span></td><td><strong>Nunca abre</strong> — responde dentro del timeout</td></tr>
+        <tr><td><strong>Intermitente</strong> (30 % fallos)</td><td><span class="chip no">1,10–1,25 %</span></td><td><span class="chip ok">0,00 %</span></td><td><strong>No abre en ningún brazo</strong></td></tr>
+        <tr><td><strong>Degradado</strong></td><td><span class="chip ok">cumple</span></td><td><span class="chip ok">cumple</span></td><td>Sí</td></tr>
+        <tr><td><strong>Sin respuesta</strong></td><td><span class="chip ok">cumple</span></td><td><span class="chip ok">cumple</span></td><td>Sí</td></tr>
+        <tr><td><strong>Caído</strong></td><td><span class="chip ok">cumple</span></td><td><span class="chip ok">cumple</span></td><td>Sí — el breaker basta solo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="split">
+    <div class="note"><b>La hipótesis se confirma con un matiz que el diseño no anticipaba.</b> El desacople no hace falta frente a <i>cualquier</i> degradación, sino frente al proveedor que <b>falla a medias</b>. Con el proveedor caído, el interruptor resuelve por sí solo.</div>
+    <div class="note alert"><b><code>EC-LAT-07</code> (≤ 120 ms por dependencia) se incumple.</b> Con el proveedor lento el p95 del adaptador es <b>495,6 ms</b> y el <b>99,78 %</b> de sus llamadas excede el presupuesto. Con proveedor sano queda al filo: 121,8 ms.</div>
+  </div>
+</section>
+
+<!-- 10 · HALLAZGO -->
+<section class="slide">
+  <div class="eyebrow">Bloque 2 · Hallazgo principal</div>
+  <h2>El interruptor y el desacople son separables</h2>
+  <div class="split wide-l grow">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p class="lede">Con fallos intermitentes del 30 %, el circuit breaker <strong>no llega a abrir en ningún brazo</strong>: no se alcanzan diez fallos consecutivos ni el 50 % de la ventana. <code>breaker_max = 0</code> en las ocho corridas.</p>
       <div class="grid g2">
         <div class="card flat kpi"><b>1,10%</b><em>Brazo B incumple</em><small>cache-aside bloqueante</small></div>
         <div class="card flat kpi"><b>0,00%</b><em>Brazo C cumple</em><small>actualización oportunista</small></div>
       </div>
-      <div class="note"><b>Como el interruptor no interviene en ninguno de los dos, la diferencia es atribuible solo al desacople.</b> Es el argumento más fuerte del experimento porque elimina la explicación alternativa. Se verificó bajo los dos modelos de fallo posibles.</div>
+      <div class="note"><b>Como el interruptor no interviene en ninguno de los dos, la diferencia es atribuible solo al desacople.</b> Es el argumento más fuerte del experimento porque elimina la explicación alternativa, y se verificó bajo los dos modelos de fallo posibles.</div>
+      <div class="note alert"><b>El incumplimiento de <code>EC-LAT-07</code> refuerza la hipótesis, no la debilita.</b> Si la dependencia cupiera en 120 ms cabría preguntar para qué hace falta el desacople. La evidencia muestra lo contrario: con el proveedor degradado <b>no cabe</b>, y el brazo C cumple justamente porque <b>abandona</b> al agotar el presupuesto.</div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
-      <h3>Restricciones de presupuesto</h3>
-      <div class="tw">
-        <table>
-          <thead><tr><th>Restricción</th><th>Veredicto</th></tr></thead>
-          <tbody>
-            <tr><td><code>EC-LAT-08</code> timeout 700 ms</td><td><span class="chip ok">Se cumple</span></td></tr>
-            <tr><td><code>EC-LAT-07</code> ≤ 120 ms / dependencia</td><td><span class="chip no">Se incumple</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note alert"><b>El incumplimiento de <code>EC-LAT-07</code> refuerza la hipótesis, no la debilita.</b> Con el proveedor degradado el p95 del adaptador llega a 495,6 ms: la dependencia <b>no cabe</b> en su presupuesto. Por eso el desacople no es una optimización sino la condición para cumplir el ASR — el brazo C cumple justamente porque <b>abandona</b> al agotar el presupuesto.</div>
+    <div style="display:flex;flex-direction:column;gap:11px;min-height:0">
+      <h3>Otros hallazgos con consecuencia</h3>
+      <div class="card flat"><h3 style="color:var(--primary);font-family:var(--mono);font-size:11.5px">POLÍTICA DEL INTERRUPTOR</h3><p>Por <strong>conteo</strong> con tráfico bajo: 1,19 % sobre umbral y p99 de 716 ms — <strong>rompe el ASR</strong>. Por <strong>tasa</strong>: 0,24 % y 0,77 %, nunca incumple.</p></div>
+      <div class="card flat"><h3 style="color:var(--primary);font-family:var(--mono);font-size:11.5px">COALESCENCIA</h3><p>Sin ella, 20 claves concurrentes llegan a <strong>101 invocaciones en vuelo sobre un pool de 40</strong>. Con C′ coalesce 577 y queda en 20, con la misma latencia.</p></div>
+      <div class="card flat"><h3 style="color:var(--primary);font-family:var(--mono);font-size:11.5px">RECUPERACIÓN</h3><p>El interruptor cierra entre <strong>5 y 14 s</strong>; el respaldo baja del 5 % entre 0 y 26 s. El pico de invocaciones no supera la línea base.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 8 DECISIONES -->
+<!-- 11 · DECISIONES -->
 <section class="slide">
-  <div class="eyebrow">2 · Experimentación — consecuencias</div>
+  <div class="eyebrow">Bloque 2 · Consecuencias</div>
   <h2>Siete decisiones que la evidencia movió</h2>
   <div class="tw grow">
     <table>
-      <thead><tr><th style="width:44px">#</th><th>Decisión</th><th style="width:150px">Estado</th><th>Qué cambia</th></tr></thead>
+      <thead><tr><th style="width:40px">#</th><th>Decisión</th><th style="width:140px">Estado</th><th>Qué cambia</th></tr></thead>
       <tbody>
         <tr><td class="num">1</td><td>Atribuir la protección solo a la actualización oportunista</td><td><span class="chip mid">Corregir</span></td><td>Separar mérito del interruptor y del desacople</td></tr>
         <tr><td class="num">2</td><td>Modelo de fallas de cinco estados</td><td><span class="chip mid">Corregir</span></td><td>Añadir <code>intermitente</code>; <code>lento</code> materializa <code>EC-LAT-09</code></td></tr>
@@ -379,128 +441,162 @@ a:hover{border-bottom-color:var(--primary)}
       </tbody>
     </table>
   </div>
-  <div class="note">Cinco correcciones, una confirmación y una brecha abierta. <b>Ninguna vista de arquitectura cambió</b>: los ajustes se concentraron en diseño detallado, razonamiento y escenarios.</div>
+  <div class="note">Cinco correcciones, una confirmación y una brecha abierta. <b>Ninguna vista de arquitectura cambió</b>: los ajustes se concentraron en diseño detallado, razonamiento y escenarios. Toda cifra es recalculable sin repetir corridas — los datos crudos están versionados, incluida una instantánea de Prometheus de 20 MB.</div>
 </section>
 
-<!-- 9 PROTOTIPO -->
+<!-- 12 · PROTOTIPOS OVERVIEW -->
 <section class="slide">
-  <div class="eyebrow">3 · Prototipo final</div>
-  <h2>Tres canales navegables</h2>
-  <p class="lede">Versión final del cliente: <code>Screens · S7 validación</code>, con el contexto de ramo y estado que salió de la prueba con usuario. El archivo web suma el back-office de asesor y operador.</p>
+  <div class="eyebrow">Bloque 3 · Prototipos</div>
+  <h2>Tres canales, no una interfaz redimensionada</h2>
   <div class="grid g3">
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente web</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">36 frames</span></div><p>1440 · 768 · 390. TopNav de cuatro destinos, hamburger en móvil.</p></div>
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente móvil</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">39 frames</span></div><p>390 nativo. BottomNav, sheets y permisos JIT de cámara y GPS.</p></div>
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Back-office</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">29 frames</span></div><p>Solo 1440: herramienta de escritorio. Cierra las 8 HU que figuraban como «Falta UI».</p></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente web</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">36 frames</span></div><p>Experiencia completa de gestión. 1440 · 768 · 390.</p></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente móvil</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">39 frames</span></div><p>Momentos en la calle: evidencia, permisos, avisos. 390 nativo.</p></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Back-office</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">29 frames</span></div><p>Herramienta de escritorio para asesor y operador. Solo 1440.</p></div>
   </div>
-  <div class="split grow" style="min-height:0">
-    <figure class="fig" style="margin:0;flex-direction:column;gap:9px;min-height:0">
-      <img src="../../images/s7/s7-m-nueva-cotizacion.png" alt="Pantalla móvil de nueva cotización con indicador de paso 1 de 4">
-      <figcaption>Móvil · nueva-cotizacion (S7)</figcaption>
-    </figure>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <h3>Qué cambió tras la validación</h3>
-      <ul class="marks">
-        <li><strong>Ramos renombrados</strong> — «Protección de dispositivo» en vez de SOAT y Hogar, que no se entendían fuera de contexto colombiano <span class="chip neu">H2</span></li>
-        <li><strong>Indicador «paso N de 4»</strong> en el flujo de compra, para cerrar el salto Aceptar → Ver mi póliza <span class="chip neu">H1</span></li>
-        <li><strong>Ayuda contextual</strong> y enlace al documento legal en cada consentimiento <span class="chip neu">H10</span></li>
-        <li><strong>«Pago automático»</strong> en vez de «paramétrico»; habeas data con Ley 1581 de 2012 <span class="chip neu">H2</span></li>
-      </ul>
-      <div class="note" style="font-size:13px">Contraste verificado: <code>on-surface/surface</code> 16,4:1 · <code>on-primary/primary</code> 9,3:1. Deuda declarada: el helper de campos da 4,28:1 y AA exige 4,5:1.</div>
-    </div>
+  <div class="tw grow">
+    <table>
+      <thead><tr><th>Aspecto</th><th>Móvil</th><th>Web cliente</th><th>Back-office</th></tr></thead>
+      <tbody>
+        <tr><td>Navegación</td><td>BottomNav, 4 tabs</td><td>TopNav; hamburger en 390</td><td><code>TopNavAdmin</code> + selector de rol</td></tr>
+        <tr><td>Evidencia</td><td>Cámara y galería del SO, GPS</td><td>Archivo adjunto, geo del navegador</td><td>Solo lectura</td></tr>
+        <tr><td>Permisos</td><td>Diálogo nativo <strong>JIT</strong></td><td>Prompt del navegador</td><td>No aplica</td></tr>
+        <tr><td>Emisión</td><td>Nav oculta</td><td>Nav oculta</td><td>Nav visible: atiende otro caso</td></tr>
+        <tr><td>Anchos</td><td>390 nativo</td><td>390 · 768 · 1024 · 1440</td><td>Solo 1440</td></tr>
+      </tbody>
+    </table>
   </div>
+  <div class="note">Un design system compartido — <b>mismos tokens, misma tipografía, modos Light y Dark</b> — con reglas de navegación distintas por canal. El back-office hereda el sistema del cliente; no lo duplica.</div>
 </section>
 
-<!-- 10 SPRINT 1 -->
+<!-- 13 · PROTOTIPO WEB -->
 <section class="slide">
-  <div class="eyebrow">4 · Historias del Sprint 1</div>
-  <h2>69 historias refinadas, sin excepción</h2>
-  <div class="split grow" style="min-height:0">
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <p>Una HU está refinada cuando su descripción en Jira trae las <strong>7 piezas</strong> del modelo de referencia (SOLV-215 · HU-90 Login).</p>
-      <div class="grid g2">
-        <div class="card flat"><h3 class="mono" style="font-size:12px;color:var(--primary)">1 · 2 · 3</h3><p>Como / quiero / para · Figma · imagen del frame</p></div>
-        <div class="card flat"><h3 class="mono" style="font-size:12px;color:var(--primary)">4 · 5</h3><p>Navegación · criterios de aceptación verificables</p></div>
-        <div class="card flat"><h3 class="mono" style="font-size:12px;color:var(--primary)">6</h3><p>Gherkin: mínimo camino feliz + alterno o error</p></div>
-        <div class="card flat"><h3 class="mono" style="font-size:12px;color:var(--primary)">7</h3><p>Paridad con el otro canal y bloque <em>Fuera</em></p></div>
-      </div>
-      <div class="note">Las historias de un recorrido medido citan además su escenario con la meta: HU-6 y HU-7 el presupuesto de cotización, HU-13 el de emisión, HU-33 el pico paramétrico.</div>
-    </div>
+  <div class="eyebrow">Bloque 3 · Canal 1 — cliente web</div>
+  <h2>Web: la experiencia completa de gestión</h2>
+  <div class="split grow">
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../../images/s7/s7-w-nueva-cotizacion.png" alt="Portal web: formulario de nueva cotización con panel de oferta en firme"></div>
+      <figcaption><span>nueva-cotizacion · 1440</span><span>Screens · S7</span></figcaption>
+    </figure>
     <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <ul class="marks">
+        <li><strong>Cuatro destinos</strong> — Inicio, Pólizas, Siniestros, Perfil. El CTA de cotización no es un quinto destino</li>
+        <li><strong>Cuatro breakpoints</strong> diseñados como frames independientes, no como un layout fluido</li>
+        <li><strong>Overlays, no rutas</strong>: Perfil abre diálogos que cierran con Close y no empujan el historial</li>
+        <li><strong>Evidencia por archivo</strong> y geolocalización opcional del navegador; si se niega, el aviso se envía sin geoetiqueta</li>
+      </ul>
       <div class="tw">
         <table>
-          <thead><tr><th>Grupo</th><th class="num">HU</th><th>Criterios</th><th>Figma</th></tr></thead>
+          <thead><tr><th>Condición</th><th>Cómo se resuelve</th></tr></thead>
           <tbody>
-            <tr><td>Con pantalla</td><td class="num">24</td><td><span class="chip ok">✓</span></td><td><span class="chip ok">✓</span></td></tr>
-            <tr><td>Núcleo, API e infra</td><td class="num">29</td><td><span class="chip ok">✓</span></td><td><span class="chip neu">n/a</span></td></tr>
-            <tr><td>Técnicas de pruebas</td><td class="num">3</td><td><span class="chip ok">✓</span></td><td><span class="chip neu">n/a</span></td></tr>
-            <tr><td>Slices de BFF</td><td class="num">13</td><td><span class="chip ok">✓</span></td><td><span class="chip neu">n/a</span></td></tr>
-            <tr><td><strong>Total</strong></td><td class="num"><strong>69</strong></td><td colspan="2"></td></tr>
+            <tr><td>Accesibilidad</td><td>Pares Light/Dark con contraste verificado; estado con borde + check + texto</td></tr>
+            <tr><td>i18n</td><td>4 locales; el núcleo entrega prima y moneda, el canal formatea</td></tr>
+            <tr><td>Responsividad</td><td>390 · 768 · 1024 · 1440 con cambio de gutters y TopNav ↔ hamburger</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="card flat"><h3>El BFF entra como slices, no como paraguas</h3><p>13 slices de 1 SP, uno por recorrido y canal. Cada uno vive en <code>:BFFWeb</code> o <code>:BFFMovil</code> y se compromete solo si una historia de canal lo consume. De 21 del catálogo entran 13 por esa regla.</p></div>
+      <div class="note">Contraste medido: <code>on-surface/surface</code> <b>16,4:1</b> · <code>on-primary/primary</code> <b>9,3:1</b>. Deuda declarada: el helper de campos da 4,28:1 y AA exige 4,5:1.</div>
     </div>
   </div>
 </section>
 
-<!-- 11 LECCIONES -->
+<!-- 14 · PROTOTIPO MOVIL -->
 <section class="slide">
-  <div class="eyebrow">5 · Lecciones aprendidas</div>
-  <h2>19 lecciones con evidencia</h2>
-  <p class="lede">Una lección sin artefacto que la respalde no entra al registro.</p>
-  <div class="grid g3 grow" style="align-content:start">
-    <div class="card"><span class="chip ok" style="align-self:flex-start">LA-01 · Experimentación</span><p>Un experimento que <strong>refuta</strong> su hipótesis entrega el mismo valor que uno que la confirma.</p></div>
-    <div class="card"><span class="chip ok" style="align-self:flex-start">LA-02 · Experimentación</span><p>La atribución causal <strong>se diseña antes de medir</strong>, no se argumenta después.</p></div>
-    <div class="card"><span class="chip mid" style="align-self:flex-start">LA-08 · Arquitectura</span><p>El modelo de fallas se deriva del estímulo del escenario, e incluye <strong>el fallo a medias</strong>.</p></div>
-    <div class="card"><span class="chip mid" style="align-self:flex-start">LA-09 · Arquitectura</span><p>Una medida de respuesta única puede satisfacerse <strong>degradando</strong> lo que el escenario protege.</p></div>
-    <div class="card"><span class="chip ok" style="align-self:flex-start">LA-05 · Alcance</span><p>La capacidad es un <strong>dato de entrada</strong>, no una variable de ajuste.</p></div>
-    <div class="card"><span class="chip no" style="align-self:flex-start">LA-16 · Equipo</span><p>La concentración de conocimiento es un <strong>riesgo de cronograma</strong>: bus factor 1 en el canal móvil.</p></div>
+  <div class="eyebrow">Bloque 3 · Canal 2 — cliente móvil</div>
+  <h2>Móvil: lo que solo el dispositivo puede hacer</h2>
+  <div class="split grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">El canal explota cámara, GPS y permisos del sistema. Ninguna de estas capacidades tiene equivalente pleno en web.</p>
+      <ul class="marks">
+        <li><strong>Permiso JIT</strong> — el diálogo del SO aparece al usar la función, nunca en splash ni al instalar</li>
+        <li><strong>Denegar no bloquea</strong> — sin cámara se usa galería; sin ninguna, el aviso se envía sin foto; sin GPS, sin geoetiqueta</li>
+        <li><strong>Misma ruta, otra UI</strong> — <code>evidencia-geo-denegada</code> no es una pantalla de error nueva</li>
+        <li><strong>Sin rastreo en segundo plano</strong> — el GPS se consulta solo al geoetiquetar</li>
+      </ul>
+      <div class="note"><b>Todos los caminos convergen en <code>confirmacion-siniestro</code>.</b> Esa es la regla de negocio que el diseño hace visible: el aviso se envía siempre.</div>
+      <div class="card flat"><h3>Declarado fuera del prototipo</h3><p>Biometría, notificaciones push, billetera offline y escáner de documentos. Están previstas en la arquitectura del cliente Android —<code>BiometricPrompt</code>, FCM, Room con WorkManager— pero no se prototiparon.</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;min-height:0">
+      <figure class="fig grow" style="margin:0">
+        <div class="box"><img src="../../images/s7/s7-m-permiso-camara.png" alt="App móvil: diálogo de permiso de cámara solicitado en el momento de adjuntar la foto"></div>
+        <figcaption><span>permiso-camara · JIT</span><span>Screens · S7</span></figcaption>
+      </figure>
+      <figure class="fig grow" style="margin:0">
+        <div class="box"><img src="../../images/android-arquitectura-runtime.svg" alt="Arquitectura del cliente Android por capas: Presentation, Domain, Data e Identidad"></div>
+        <figcaption><span>Capas del cliente Android</span><span>Clean + MVVM</span></figcaption>
+      </figure>
+    </div>
   </div>
-  <div class="note"><b>Estado:</b> las lecciones son una propuesta derivada de los artefactos versionados, no un acta de retrospectiva. Requieren validación del equipo antes de pasar a versión 1.0.</div>
 </section>
 
-<!-- 12 PLAN -->
+<!-- 15 · BACK-OFFICE -->
 <section class="slide">
-  <div class="eyebrow">6 · Plan del Proyecto Final 2</div>
-  <h2>130 SP sobre 137 de capacidad</h2>
+  <div class="eyebrow">Bloque 3 · Canal 3 — back-office</div>
+  <h2>Back-office: carteras de terceros</h2>
+  <div class="split grow">
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../../images/design-system/bo-cola-avisos.png" alt="Back-office: cola de avisos del operador con filtros y panel de detalle del caso"></div>
+      <figcaption><span>bo-cola-avisos · 1440</span><span>Back-office</span></figcaption>
+    </figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">El cliente administra <strong>sus</strong> pólizas; el asesor opera carteras de <strong>terceros</strong>. La arquitectura de información cambia, así que el shell es propio.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Componente</th><th>Variantes</th><th>Para qué</th></tr></thead>
+          <tbody>
+            <tr><td><code>TopNavAdmin</code></td><td class="num">4</td><td>Clientes · Cotizaciones · Pólizas · Avisos</td></tr>
+            <tr><td><code>BadgeBO</code></td><td class="num">7</td><td>Estados que los badges de cliente no cubren</td></tr>
+            <tr><td><code>DialogConfirm</code></td><td class="num">2</td><td>Acción destructiva con motivo obligatorio</td></tr>
+            <tr><td><code>EmptyState</code></td><td class="num">3</td><td>Cola vacía · sin permiso · sin clientes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="marks">
+        <li><strong>Cierra las 8 HU</strong> que en Lucid figuraban como «Falta UI» y bloqueaban S2 y S3</li>
+        <li><strong>Cada pantalla tiene su estado alterno</strong>: rol sin permiso, cola vacía, rechazo sin motivo, póliza ya cancelada, reintento idempotente</li>
+        <li><strong>Sin permiso conserva el shell</strong> — es la consecuencia visible de la autorización del servidor, no su implementación</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · CIERRE -->
+<section class="slide">
+  <div class="eyebrow">Cierre</div>
+  <h2>Lo que queda listo para el PF2</h2>
   <div class="grid g4">
     <div class="card kpi"><b>137</b><em>Capacidad calculada</em><small>2,4 h/SP · derivada, no validada</small></div>
     <div class="card kpi"><b>130</b><em>Comprometido</em><small>69 HU · 95 % de la capacidad</small></div>
-    <div class="card kpi"><b>7</b><em>Holgura</em><small>6 SP en S1 para el arranque</small></div>
+    <div class="card kpi"><b>69</b><em>HU refinadas</em><small>Las 7 piezas del criterio</small></div>
     <div class="card kpi"><b>117</b><em>SP fuera, declarados</em><small>No es deuda oculta</small></div>
   </div>
-  <div class="split grow" style="min-height:0">
+  <div class="split grow">
     <div class="tw" style="align-self:start">
       <table>
-        <thead><tr><th>Sprint</th><th class="num">Sem</th><th class="num">Vel.</th><th class="num">Comp.</th><th>Recorridos que cierra</th></tr></thead>
+        <thead><tr><th>Sprint</th><th class="num">Vel.</th><th class="num">Comp.</th><th>Recorridos que cierra</th></tr></thead>
         <tbody>
-          <tr><td><strong>S1</strong></td><td class="num">2</td><td class="num">39</td><td class="num">33</td><td>Fundación + motor de cotización</td></tr>
-          <tr><td><strong>S2</strong></td><td class="num">2</td><td class="num">39</td><td class="num">38</td><td>#1 cotización embebida</td></tr>
-          <tr><td><strong>S3</strong></td><td class="num">3</td><td class="num">59</td><td class="num">59</td><td>#2 · #3 · #4 · #5 · #6</td></tr>
+          <tr><td><strong>S1</strong></td><td class="num">39</td><td class="num">33</td><td>Fundación + motor de cotización</td></tr>
+          <tr><td><strong>S2</strong></td><td class="num">39</td><td class="num">38</td><td>#1 cotización embebida</td></tr>
+          <tr><td><strong>S3</strong></td><td class="num">59</td><td class="num">59</td><td>#2 · #3 · #4 · #5 · #6</td></tr>
         </tbody>
       </table>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <h3>El riesgo que el plan ataca desde S1</h3>
-      <p>El canal móvil tiene <strong>bus factor 1</strong>: John es el único con Kotlin. Dejarlo para el final es el patrón que hace que los equipos no cierren el PF2.</p>
+    <div style="display:flex;flex-direction:column;gap:11px">
+      <h3>El riesgo que el plan ataca desde el Sprint 1</h3>
+      <p>El canal móvil tiene <strong>bus factor 1</strong>. Dejarlo para el final es el patrón que hace que los equipos no cierren el PF2.</p>
       <ul class="marks">
-        <li><strong>41 de 130 SP</strong> tocan el canal móvil, pero solo <strong>34 son Kotlin</strong>: los 7 slices de BFF los toma cualquiera</li>
-        <li><strong>Trabajo en pareja obligatorio desde S2</strong>: John revisa, un segundo integrante es autor en las de menor riesgo</li>
-        <li>El <strong>harness JUnit de S1</strong> existe para que ese segundo integrante toque el módulo con red de seguridad</li>
+        <li><strong>41 de 130 SP</strong> tocan el móvil, pero solo <strong>34 son Kotlin</strong>: los 7 slices de BFF los toma cualquiera</li>
+        <li><strong>Trabajo en pareja obligatorio desde S2</strong>, con el harness JUnit de S1 como red de seguridad</li>
         <li>El <strong>E2E móvil se sacrifica</strong> conscientemente antes que el producto móvil</li>
       </ul>
     </div>
   </div>
-  <div class="foot">
-    <small>Hoja de trabajo semana 8 · Solventa · MISW4501</small>
-    <small>Fin de la presentación</small>
-  </div>
+  <div class="foot"><small>Hoja de trabajo semana 8 · Solventa · MISW4501</small><small>Fin</small></div>
 </section>
 
 </main>
 
 <div class="hud">
-  <span class="pos"><b id="cur">1</b> / <span id="tot">12</span></span>
+  <span class="pos"><b id="cur">1</b> / <span id="tot">16</span></span>
   <button id="prev" aria-label="Diapositiva anterior">←</button>
   <button id="next" aria-label="Diapositiva siguiente">→</button>
 </div>
@@ -509,18 +605,14 @@ a:hover{border-bottom-color:var(--primary)}
 (function(){
   var deck=document.getElementById('deck');
   var slides=Array.prototype.slice.call(deck.querySelectorAll('.slide'));
-  var bar=document.getElementById('bar');
-  var cur=document.getElementById('cur');
-  var prev=document.getElementById('prev');
-  var next=document.getElementById('next');
+  var bar=document.getElementById('bar'),cur=document.getElementById('cur');
+  var prev=document.getElementById('prev'),next=document.getElementById('next');
   var i=0;
   document.getElementById('tot').textContent=slides.length;
-
   function render(){
     cur.textContent=i+1;
     bar.style.width=((i+1)/slides.length*100)+'%';
-    prev.disabled=(i===0);
-    next.disabled=(i===slides.length-1);
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
   }
   function go(n){
     i=Math.max(0,Math.min(slides.length-1,n));
@@ -529,8 +621,6 @@ a:hover{border-bottom-color:var(--primary)}
   }
   prev.addEventListener('click',function(){go(i-1)});
   next.addEventListener('click',function(){go(i+1)});
-
-  // sincroniza el indicador cuando se navega con rueda o gesto
   var t;
   deck.addEventListener('scroll',function(){
     clearTimeout(t);
@@ -539,27 +629,22 @@ a:hover{border-bottom-color:var(--primary)}
       if(n!==i){i=Math.max(0,Math.min(slides.length-1,n));render();}
     },90);
   },{passive:true});
-
   document.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1);}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
     else if(e.key==='Home'){e.preventDefault();go(0);}
     else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
   });
-
-  // rueda vertical -> avance horizontal
   deck.addEventListener('wheel',function(e){
     var s=slides[i];
-    if(s && s.scrollHeight>s.clientHeight+4) return; // deja hacer scroll dentro de la diapositiva
+    if(s&&s.scrollHeight>s.clientHeight+4)return;
     if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
       e.preventDefault();
-      if(e.deltaY>18) go(i+1); else if(e.deltaY<-18) go(i-1);
+      if(e.deltaY>18)go(i+1); else if(e.deltaY<-18)go(i-1);
     }
   },{passive:false});
-
   window.addEventListener('resize',function(){go(i)});
-  render();
-  deck.focus();
+  render(); deck.focus();
 })();
 </script>
 </body>
