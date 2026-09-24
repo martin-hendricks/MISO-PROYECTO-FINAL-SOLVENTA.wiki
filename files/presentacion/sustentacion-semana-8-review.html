@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cierre Proyecto Final 1 · Solventa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --primary:#005050; --primary-c:#006A6A; --on-primary:#ffffff;
+  --sec-c:#CCE8E7; --on-sec-c:#3C5252;
+  --surface:#F7FAF9; --surface-1:#F1F4F4; --surface-2:#EBEEEE; --surface-low:#ffffff;
+  --ink:#181C1C; --ink-2:#3E4948; --ink-3:#5C6969;
+  --outline:#BEC9C8; --outline-2:#D9E0DF;
+  --err:#BA1A1A; --err-c:#FFDAD6;
+  --ok:#0F6B4F; --ok-c:#CFEDE1;
+  --warn:#8A5A00; --warn-c:#FBE9C8;
+  --shadow:0 1px 3px rgba(0,40,40,.07),0 8px 24px -12px rgba(0,40,40,.18);
+  --slide-pad:clamp(26px,3.8vw,64px);
+  --display:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --primary:#84D4D3; --primary-c:#004F4F; --on-primary:#003737;
+    --sec-c:#324B4B; --on-sec-c:#CCE8E7;
+    --surface:#101414; --surface-1:#191C1C; --surface-2:#1D2020; --surface-low:#0C0F0F;
+    --ink:#E0E3E3; --ink-2:#BEC9C8; --ink-3:#9AA5A4;
+    --outline:#3E4948; --outline-2:#2A3332;
+    --err:#FFB4AB; --err-c:#5C1512;
+    --ok:#7FD8B4; --ok-c:#123E2F;
+    --warn:#F2C572; --warn-c:#3D2D0A;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --primary:#84D4D3; --primary-c:#004F4F; --on-primary:#003737;
+  --sec-c:#324B4B; --on-sec-c:#CCE8E7;
+  --surface:#101414; --surface-1:#191C1C; --surface-2:#1D2020; --surface-low:#0C0F0F;
+  --ink:#E0E3E3; --ink-2:#BEC9C8; --ink-3:#9AA5A4;
+  --outline:#3E4948; --outline-2:#2A3332;
+  --err:#FFB4AB; --err-c:#5C1512;
+  --ok:#7FD8B4; --ok-c:#123E2F;
+  --warn:#F2C572; --warn-c:#3D2D0A;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--surface);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.rail{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;background:var(--outline-2)}
+.rail i{display:block;height:100%;width:0;background:var(--primary);transition:width .35s cubic-bezier(.4,0,.2,1)}
+.hud{position:fixed;z-index:60;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);display:flex;align-items:center;gap:10px;background:var(--surface-low);border:1px solid var(--outline-2);border-radius:999px;padding:7px 9px 7px 16px;box-shadow:var(--shadow)}
+.hud .pos{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.hud button{width:34px;height:34px;border-radius:50%;border:1px solid var(--outline);background:transparent;color:var(--ink);cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.hud button:hover:not(:disabled){background:var(--sec-c);border-color:var(--primary)}
+.hud button:disabled{opacity:.3;cursor:default}
+.hud button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100vw;width:100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:var(--slide-pad);padding-top:calc(var(--slide-pad)*.75);overflow-y:auto;display:flex;flex-direction:column;gap:clamp(12px,1.4vh,20px)}
+
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--outline-2)}
+h1{font-size:clamp(34px,5.2vw,62px);line-height:1.03;letter-spacing:-.025em;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(23px,2.9vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:600;text-wrap:balance}
+h3{font-size:clamp(14px,1.2vw,17px);margin:0;font-weight:600;letter-spacing:-.005em}
+p{margin:0;color:var(--ink-2);max-width:68ch}
+.lede{font-size:clamp(15px,1.3vw,19px);color:var(--ink-2);max-width:62ch}
+strong{color:var(--ink);font-weight:600}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.cover{justify-content:center;align-items:flex-start;gap:clamp(18px,2.4vh,30px);background:radial-gradient(900px 560px at 88% -10%,var(--sec-c) 0%,transparent 62%),var(--surface)}
+.cover h1{max-width:19ch}
+.brand{display:flex;align-items:center;gap:13px;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--primary)}
+.brand span{width:11px;height:11px;border-radius:3px;background:var(--primary);display:block}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta i{font-style:normal;font-family:var(--mono);font-size:11.5px;background:var(--surface-low);border:1px solid var(--outline-2);padding:6px 12px;border-radius:999px;color:var(--ink-2)}
+
+.grid{display:grid;gap:clamp(10px,1.05vw,15px)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,30px);align-items:start;min-height:0}
+.split.wide-l{grid-template-columns:1.35fr 1fr}
+.split.wide-r{grid-template-columns:1fr 1.35fr}
+.grow{flex:1;min-height:0}
+
+.card{background:var(--surface-low);border:1px solid var(--outline-2);border-radius:12px;padding:clamp(12px,1.1vw,18px);display:flex;flex-direction:column;gap:7px}
+.card.flat{background:var(--surface-1);border-color:transparent}
+.card p{font-size:13px;line-height:1.46}
+
+.kpi b{font-family:var(--mono);font-size:clamp(25px,3vw,40px);font-weight:700;line-height:1;color:var(--primary);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi small{font-size:11px;color:var(--ink-3);line-height:1.4;display:block}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--ink);font-weight:600}
+
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:500;padding:3.5px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+.chip.ok{background:var(--ok-c);color:var(--ok)}
+.chip.no{background:var(--err-c);color:var(--err)}
+.chip.mid{background:var(--warn-c);color:var(--warn)}
+.chip.neu{background:var(--surface-2);color:var(--ink-2)}
+
+.tw{overflow:auto;border:1px solid var(--outline-2);border-radius:12px;background:var(--surface-low)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--outline-2);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);font-weight:500;background:var(--surface-1);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:1.5px 5px;border-radius:4px;color:var(--ink)}
+
+.note{border-left:3px solid var(--primary);padding:10px 0 10px 14px;font-size:13px;color:var(--ink-2);max-width:74ch}
+.note.alert{border-left-color:var(--err)}
+.note b{color:var(--ink)}
+
+.fig{background:var(--surface-low);border:1px solid var(--outline-2);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:0}
+.fig .box{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fig img{width:100%;height:100%;object-fit:contain;display:block}
+.split.grow{grid-template-rows:minmax(0,1fr)}
+.split.grow>figure,.split.grow>div{min-height:0}
+.split.grow>figure,.split.grow>div:has(>figure){align-self:stretch;height:100%}
+.fig figcaption{font-size:11px;color:var(--ink-3);font-family:var(--mono);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.fig figcaption a{border:none}
+
+/* barra comparativa de latencia */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:104px 1fr 76px;align-items:center;gap:10px;font-size:12.5px}
+.bar .lbl{color:var(--ink-2)}
+.bar .track{height:22px;background:var(--surface-2);border-radius:5px;overflow:hidden;position:relative}
+.bar .fill{height:100%;background:var(--primary);border-radius:5px}
+.bar .fill.warn{background:var(--warn)}
+.bar .fill.bad{background:var(--err)}
+.bar .val{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);font-weight:500}
+.thr{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--err);opacity:.75}
+
+ul.marks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.marks li{position:relative;padding-left:15px;font-size:13px;color:var(--ink-2);line-height:1.48}
+ul.marks li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--primary)}
+
+.foot{margin-top:auto;padding-top:13px;border-top:1px solid var(--outline-2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot small{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+a{color:var(--primary);text-decoration:none;border-bottom:1px solid var(--outline)}
+a:hover{border-bottom-color:var(--primary)}
+
+@media (max-width:980px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr}
+  .split,.split.wide-l,.split.wide-r{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.rail i{transition:none}}
+
+/* enlaces a artefactos */
+.links{display:flex;flex-wrap:wrap;gap:7px}
+.links a{font-family:var(--mono);font-size:11px;font-weight:500;padding:5px 11px;border:1px solid var(--outline);border-radius:999px;background:var(--surface-low);color:var(--primary);white-space:nowrap}
+.links a::after{content:" \2197";opacity:.7}
+.links a:hover{border-color:var(--primary);background:var(--sec-c)}
+.links.lead a:first-child{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+</style>
+</head>
+<body>
+
+<div class="rail"><i id="bar"></i></div>
+<main class="deck" id="deck" tabindex="0" aria-label="Diapositivas">
+
+<!-- 1 · PORTADA -->
+<section class="slide cover">
+  <div class="brand"><span></span>Solventa</div>
+  <div class="eyebrow">MISW4501 · Proyecto Final 1 · Semana 8</div>
+  <h1>Cierre de arquitectura, evidencia y plan</h1>
+  <p class="lede">Aseguradora digital para LatAm. Cuatro vistas de arquitectura, dos experimentos ejecutados y tres canales prototipados.</p>
+  <div class="meta"><i>Juan Acevedo</i><i>John Guerrero</i><i>Mauricio Rodríguez</i><i>Martin Romero</i><i>v1.0</i></div>
+  <div class="foot"><small>→ Flechas, espacio o rueda para avanzar</small><small>20 diapositivas</small></div>
+</section>
+
+<!-- 2 · AGENDA -->
+<section class="slide">
+  <div class="eyebrow">Agenda · los seis entregables del cierre</div>
+  <h2>Qué se entrega y dónde está</h2>
+  <div class="tw grow">
+    <table>
+      <thead><tr><th style="width:38px">#</th><th>Entregable</th><th>En esta presentación</th><th style="width:96px">Slides</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>Documento final de arquitectura Proyecto I</strong></td><td>Cuatro vistas, estilos y patrones, y la experimentación que los sustenta</td><td class="num">3–9</td></tr>
+        <tr><td class="num">2</td><td><strong>Historias de usuario detalladas del Sprint 1 del Proyecto 2</strong></td><td>Criterio de refinamiento, backlog del Sprint 1 en Jira y orden de ejecución</td><td class="num">10–11</td></tr>
+        <tr><td class="num">3</td><td><strong>Presentación del prototipo web/móvil final</strong></td><td>Prototipo final de los tres canales, documentación técnica y guías de usuario</td><td class="num">12–17</td></tr>
+        <tr><td class="num">4</td><td><strong>Documento de lecciones aprendidas Proyecto I</strong></td><td>19 lecciones con evidencia y plan de acción para el PF2</td><td class="num">18</td></tr>
+        <tr><td class="num">5</td><td><strong>Plan de trabajo y tablero cerrados</strong></td><td>130 SP sobre 137 de capacidad · tablero de entregables cerrado</td><td class="num">19</td></tr>
+        <tr><td class="num">6</td><td><strong>Video con evidencias</strong></td><td>Esta presentación, recorrida en video</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">El hilo conductor: <b>cada afirmación tiene un artefacto que la respalda</b> — un diagrama versionado, una corrida con datos crudos o una historia en Jira. Los enlaces de cada slide llevan a ese artefacto.</div>
+  <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8" target="_blank" rel="noopener">Wiki · Hoja de trabajo semana 8</a><a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible" target="_blank" rel="noopener">Jira · SOLV backlog</a><a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=Sprint%20%3D%204&amp;groupBy=none" target="_blank" rel="noopener">Jira · SA tablero Sprint 4</a></div>
+</section>
+
+<!-- 3 · VISTA 1 CONTEXTO -->
+<section class="slide">
+  <div class="eyebrow">1 · Arquitectura — vista 1 de 4 · VC-001</div>
+  <h2>Contexto: tres canales, un núcleo</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Delimita qué es Solventa y qué es un tercero. Es la vista que justifica el resto.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Canal</th><th>Actores</th><th>Uso principal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Web</strong></td><td>Asesor, operador, socio, perito, cliente</td><td>Gestión completa y back-office</td></tr>
+            <tr><td><strong>Móvil</strong></td><td>Cliente asegurado</td><td>Siniestro con evidencia, push, biometría, geo</td></tr>
+            <tr><td><strong>API embebida</strong></td><td>Socio de distribución</td><td>Cotización y emisión en canal del tercero</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="marks">
+        <li><strong>Sistemas externos:</strong> Open Finance, Open Data, KYC, pagos, firma, IoT, reaseguro</li>
+        <li>Un nodo por <strong>rol × canal</strong>, para evitar cruces que oculten quién usa qué</li>
+      </ul>
+      <div class="note">Tres consumidores con ciclos de vida independientes es lo que fuerza la decisión de <b>BFF por canal</b> en vez de una API única para todos.</div>
+      <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#1-documento-final-de-arquitectura-proyecto-i" target="_blank" rel="noopener">Documento final de arquitectura</a></div>
+    </div>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../../images/modelo-contexto.png" alt="Modelo de contexto: Solventa, sus tres canales, sistemas externos y actores por rol"></div>
+      <figcaption><span>Modelo de contexto</span><span>VC-001</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · VISTA 2 FUNCIONAL -->
+<section class="slide">
+  <div class="eyebrow">1 · Arquitectura — vista 2 de 4 · VC-002</div>
+  <h2>Funcional: dónde vive cada capacidad</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Componentes e interfaces nombradas. Aquí se declaran las tácticas de latencia sobre el conector.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Táctica</th><th>Componente</th><th>Meta</th></tr></thead>
+          <tbody>
+            <tr><td>Múltiples copias de datos</td><td><code>:CacheOF</code> · <code>:CacheOD</code></td><td class="num">p95 ≤ 250 ms</td></tr>
+            <tr><td>Limitar respuesta a eventos</td><td><code>:BusEventos</code> · <code>:ColaPagos</code></td><td class="num">p95 ≤ 1,5 s</td></tr>
+            <tr><td>Introducción de concurrencia</td><td>fan-out de <code>:MsPerfilamiento</code></td><td class="num">p95 ≤ 400 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="marks">
+        <li><code>:Consentimiento</code> es <strong>precondición</strong> de la salida a Open Finance, no un paso opcional</li>
+        <li>Dominio <strong>Transversal</strong> (Documentos, Analítica, Notificaciones) separado de Venta y Operación</li>
+        <li>Los almacenes replicados hacen visible la política de redundancia sobre el modelo C&amp;C</li>
+      </ul>
+      <div class="note">La <b>decisión</b> de invocar los dos adaptadores en paralelo se declara aquí, sobre el conector; su <b>asignación</b> a nodos se documenta en la vista de despliegue.</div>
+    </div>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../componentes_semana5.svg" alt="Modelo de componentes: dominios Venta, Operación y Transversal con sus interfaces y almacenes"></div>
+      <figcaption><span>Modelo de componentes</span><span>VC-002</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 5 · VISTA 3 DESPLIEGUE -->
+<section class="slide">
+  <div class="eyebrow">1 · Arquitectura — vista 3 de 4 · VC-003</div>
+  <h2>Despliegue: AWS multi-AZ</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Asigna componentes a nodos de ejecución. Es donde la elasticidad deja de ser intención y se vuelve configuración.</p>
+      <div class="grid g2">
+        <div class="card flat"><h3>Subred pública</h3><p>ALB · WAF · CloudFront</p></div>
+        <div class="card flat"><h3>Subredes privadas</h3><p>EKS con grupos de escalado independientes</p></div>
+        <div class="card flat"><h3>Datos</h3><p>RDS PostgreSQL Multi-AZ · ElastiCache Redis</p></div>
+        <div class="card flat"><h3>Eventos y secretos</h3><p>MSK/Kafka · KMS · Secrets Manager</p></div>
+      </div>
+      <ul class="marks">
+        <li><strong>Grupos de escalado independientes</strong>: cotización escala sin arrastrar a siniestros</li>
+        <li><strong>Escalamiento horizontal por defecto</strong>, vertical en los motores de cálculo para cubrir los primeros segundos del pico</li>
+      </ul>
+      <div class="note">El trade-off aceptado: mayor tiempo de aprovisionamiento en la rampa inicial a cambio de elasticidad y tolerancia a la falla de una zona.</div>
+    </div>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../DiagramaDespliegueSolventa.svg" alt="Modelo de despliegue en AWS: VPC con subred pública y subredes privadas multi-AZ"></div>
+      <figcaption><span>Modelo de despliegue · AWS</span><span>VC-003</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6 · VISTA 4 INFORMACION -->
+<section class="slide">
+  <div class="eyebrow">1 · Arquitectura — vista 4 de 4 · VC-004</div>
+  <h2>Información: un almacén por servicio</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">Modelo entidad-relación por microservicio. La vista donde se razona la estrategia de replicación.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Dato</th><th>Redundancia</th><th>Qué hace la réplica</th></tr></thead>
+          <tbody>
+            <tr><td><code>:DBPolizas</code></td><td><span class="chip ok">Activa</span></td><td>Atiende lecturas en producción todo el tiempo</td></tr>
+            <tr><td><code>:DBSiniestros</code></td><td><span class="chip mid">Pasiva</span></td><td>No sirve tráfico; el <code>:Sincronizador</code> la mantiene al día</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>No es la misma decisión repetida dos veces.</b> En pólizas el problema es volumen de lectura, así que la réplica trabaja y se acepta el desfase. En siniestros el problema es continuidad: dejar que la réplica sirva lecturas introduciría <i>staleness</i> sobre un dato que el cliente lee como el estado vigente de su reclamación.</div>
+      <ul class="marks">
+        <li>El <code>:Sincronizador</code> es el componente que hace visible esa diferencia; un diagrama de despliegue la perdería</li>
+        <li><code>EC-DISP-06</code> / <code>EC-DISP-07</code> — RTO ≤ 10 min ante falla zonal</li>
+      </ul>
+    </div>
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../ModeloDatosSolventa.svg" alt="Modelo de datos: entidades y relaciones por microservicio"></div>
+      <figcaption><span>Modelo de datos</span><span>VC-004</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 7 · ESTILOS Y PATRONES -->
+<section class="slide">
+  <div class="eyebrow">1 · Arquitectura — diseño detallado</div>
+  <h2>Estilos que fijan la topología, patrones que aterrizan las tácticas</h2>
+  <div class="split wide-r grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <div class="tw">
+        <table>
+          <thead><tr><th>Estilo</th><th>Favorece</th><th>Sacrifica</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Microservicios</strong></td><td>Escalabilidad selectiva, modificabilidad</td><td>Latencia de red interna, consistencia distribuida</td></tr>
+            <tr><td><strong>Llamada-retorno sincrónico</strong></td><td>Baja latencia en el journey de venta</td><td>Acoplamiento temporal</td></tr>
+            <tr><td><strong>Publicador-suscriptor</strong></td><td>Absorbe picos con contrapresión</td><td>Consistencia eventual, idempotencia</td></tr>
+            <tr><td><strong>Capas + adaptadores</strong></td><td>Modificabilidad e integrabilidad</td><td>Una indirección más por llamada</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Estilo → táctica → patrón: el estilo decide la topología, la táctica asegura la medida de respuesta del escenario y el patrón la conecta con el código. <b>Cada patrón cita la historia de arquitectura que lo exige.</b></div>
+      <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#123-estilos-arquitectónicos" target="_blank" rel="noopener">Estilos arquitectónicos</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#127-patrones-de-diseño-que-aterrizan-las-tácticas" target="_blank" rel="noopener">Patrones de diseño</a></div>
+    </div>
+    <div class="tw" style="align-self:start">
+      <table>
+        <thead><tr><th>Patrón</th><th>Táctica que aterriza</th><th>Dónde</th><th>ASR en Jira</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Fachada (GoF)</strong></td><td>Utilización de un API Gateway</td><td><code>:ApiGateway</code></td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-213" target="_blank" rel="noopener">HA-31</a></td></tr>
+            <tr><td><strong>BFF</strong></td><td>API Gateway especializado por canal</td><td><code>:BFFWeb</code> · <code>:BFFMovil</code></td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-213" target="_blank" rel="noopener">HA-31</a> · <a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-187" target="_blank" rel="noopener">HA-05</a></td></tr>
+            <tr><td><strong>Adaptador / anticorrupción</strong></td><td>Reducción del acoplamiento</td><td><code>:Adaptador*</code></td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-210" target="_blank" rel="noopener">HA-28</a> · <a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-212" target="_blank" rel="noopener">HA-30</a></td></tr>
+            <tr><td><strong>Mediador (GoF)</strong></td><td>Limitar respuesta a eventos · contrapresión</td><td><code>:BusEventos</code></td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-193" target="_blank" rel="noopener">HA-11</a></td></tr>
+            <tr><td><strong>Singleton (GoF)</strong></td><td>Concurrencia + múltiples copias de cómputo</td><td>Pool de conexiones de los motores</td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-185" target="_blank" rel="noopener">HA-03</a> · <a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-191" target="_blank" rel="noopener">HA-09</a></td></tr>
+            <tr><td><strong>Experto · Alta cohesión (GRASP)</strong></td><td>Mantener alta cohesión</td><td><code>:MotorRiesgo</code> · <code>:MotorRaiting</code></td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-185" target="_blank" rel="noopener">HA-03</a> · <a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-208" target="_blank" rel="noopener">HA-26</a></td></tr>
+            <tr><td><strong>Bajo acoplamiento · DIP</strong></td><td>Reducción del acoplamiento</td><td>Contratos dominio ↔ adaptadores</td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-210" target="_blank" rel="noopener">HA-28</a> · <a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-212" target="_blank" rel="noopener">HA-30</a></td></tr>
+            <tr><td><strong>Creador · SRP / OCP</strong></td><td>Cohesión y bajo acoplamiento</td><td>Pares orquestador / motor</td><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-207" target="_blank" rel="noopener">HA-25</a> · <a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-209" target="_blank" rel="noopener">HA-27</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · EXPERIMENTACION -->
+<section class="slide">
+  <div class="eyebrow">1 · Arquitectura — experimentación que la sustenta</div>
+  <h2>Dos experimentos, 76 corridas</h2>
+  <div class="grid g4">
+    <div class="card kpi"><b>2/2</b><em>Cerrados al 100 %</em><small>En semana 6, HA-01 estaba al 60 %</small></div>
+    <div class="card kpi"><b>76</b><em>Corridas ejecutadas</em><small>20 en HA-08 · 56 en HA-01</small></div>
+    <div class="card kpi"><b>14</b><em>Hipótesis con veredicto</em><small>Explícito, no narrativo</small></div>
+    <div class="card kpi"><b>58%</b><em>Refutadas o parciales</em><small>7 de 12 sub-hipótesis</small></div>
+  </div>
+  <div class="tw grow">
+    <table>
+      <thead><tr><th style="width:96px">Experimento</th><th>Hipótesis de diseño</th><th style="width:132px">¿Se cumplió?</th><th>Lectura</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>HA-08</strong><br><small style="color:var(--ink-3)">CQRS para el estado de siniestro</small></td>
+          <td><strong>HD-08</strong> — la separación del modelo de lectura es <strong>necesaria</strong> para cumplir <code>EC-LAT-11</code> (p95 ≤ 150 ms)</td>
+          <td><span class="chip no">No se confirma</span></td>
+          <td>La línea base sin CQRS ya satisface el ASR con <strong>19× de margen</strong>. El experimento no fracasó: su aportación es demostrar que la complejidad propuesta <strong>no hace falta</strong> al volumen ensayado.</td>
+        </tr>
+        <tr>
+          <td><strong>HA-01</strong><br><small style="color:var(--ink-3)">Presupuesto de la cotización embebida</small></td>
+          <td><strong>HD-01</strong> — tratar Open Finance como <strong>actualización oportunista</strong> permite cumplir <code>EC-LAT-01</code>/<code>02</code> con el proveedor sano <strong>y degradado</strong> (<code>EC-LAT-09</code>)</td>
+          <td><span class="chip ok">Se confirma</span><br><small style="color:var(--ink-3)">con un matiz</small></td>
+          <td>El brazo C cumple en los <strong>seis</strong> estados del proveedor. El matiz que el diseño no anticipaba: el desacople hace falta frente al proveedor que <strong>falla a medias</strong> — lento o intermitente —, no frente a cualquier degradación.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>Toda cifra es recalculable sin repetir corridas.</b> Los datos crudos están versionados en el repositorio: métricas por corrida, configuración efectiva, resumen de k6 y series segundo a segundo, más una instantánea de Prometheus de 20 MB en HA-01.</div>
+  <div class="links"><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-183" target="_blank" rel="noopener">HA-01 · SOLV-183</a><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-190" target="_blank" rel="noopener">HA-08 · SOLV-190</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Informe-experimento-HA-01" target="_blank" rel="noopener">Informe HA-01</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Informe-experimento-HA-08" target="_blank" rel="noopener">Informe HA-08</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#13-resultados-finales-de-experimentación" target="_blank" rel="noopener">Resultados finales</a></div>
+</section>
+
+<!-- 9 · DECISIONES -->
+<section class="slide">
+  <div class="eyebrow">1 · Arquitectura — consecuencias de la evidencia</div>
+  <h2>Siete decisiones que la evidencia movió</h2>
+  <div class="tw grow">
+    <table>
+      <thead><tr><th style="width:38px">#</th><th>Decisión</th><th style="width:132px">Estado</th><th>Qué cambia</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Atribuir la protección solo a la actualización oportunista</td><td><span class="chip mid">Corregir</span></td><td>Separar el mérito del interruptor y el del desacople</td></tr>
+        <tr><td class="num">2</td><td>Modelo de fallas de cinco estados del proveedor</td><td><span class="chip mid">Corregir</span></td><td>Añadir <code>intermitente</code>; <code>lento</code> es el que materializa <code>EC-LAT-09</code></td></tr>
+        <tr><td class="num">3</td><td>Política del interruptor sin definir</td><td><span class="chip mid">Decidir</span></td><td>Por <strong>tasa</strong>: la de conteo rompe el ASR con tráfico bajo</td></tr>
+        <tr><td class="num">4</td><td><code>EC-LAT-09</code> medido solo por latencia</td><td><span class="chip mid">Revisar</span></td><td>Añadir la proporción con respaldo como segunda medida</td></tr>
+        <tr><td class="num">5</td><td><code>EC-LAT-07</code> como restricción dura (≤ 120 ms)</td><td><span class="chip mid">Revisar</span></td><td>Redactar con la salvedad del proveedor degradado</td></tr>
+        <tr><td class="num">6</td><td>CQRS para el estado de siniestro</td><td><span class="chip ok">Confirmada</span></td><td>Su <strong>no adopción</strong>: no hace falta para <code>EC-LAT-11</code></td></tr>
+        <tr><td class="num">7</td><td>Umbral de respaldo aceptable para actuaría</td><td><span class="chip neu">Brecha</span></td><td>No se cierra con más corridas: es decisión de negocio</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="split">
+    <div class="note"><b>Ninguna vista de arquitectura cambió.</b> Los ajustes se concentraron en diseño detallado, razonamiento y escenarios — que es exactamente donde la experimentación debe impactar.</div>
+    <div class="note alert"><b>El hallazgo que separa los méritos.</b> Con fallos intermitentes del 30 % el interruptor <b>no abre en ningún brazo</b> y aun así B incumple (1,10–1,25 %) y C cumple (0,00 %). Como el interruptor no interviene, la diferencia es atribuible <b>solo al desacople</b>.</div>
+  </div>
+</section>
+
+<!-- 10 · SPRINT 1 criterio -->
+<section class="slide">
+  <div class="eyebrow">2 · Historias del Sprint 1 — criterio</div>
+  <h2>Qué significa «historia refinada»</h2>
+  <p class="lede">Una HU está refinada cuando su descripción en Jira trae las <strong>7 piezas</strong> del modelo de referencia, <a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-215" target="_blank" rel="noopener">SOLV-215 · HU-90 Login</a>.</p>
+  <div class="split wide-l grow">
+    <div class="tw" style="align-self:start">
+      <table>
+        <thead><tr><th style="width:34px">#</th><th>Pieza</th><th>Qué contiene</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Como / quiero / para</td><td>Rol, capacidad y beneficio</td></tr>
+          <tr><td class="num">2</td><td>Figma</td><td><code>Ejecutar en Figma</code> (prototipo) y <code>Pantalla en Figma</code> (frame)</td></tr>
+          <tr><td class="num">3</td><td>Imagen</td><td>Captura del frame embebida en la historia</td></tr>
+          <tr><td class="num">4</td><td>Navegación</td><td>De dónde llega, a dónde sale, qué barra se ve</td></tr>
+          <tr><td class="num">5</td><td>Criterios de aceptación</td><td>Lista de viñetas verificables</td></tr>
+          <tr><td class="num">6</td><td>Gherkin</td><td>Mínimo 2 escenarios: camino feliz + alterno o error</td></tr>
+          <tr><td class="num">7</td><td>Paridad y Fuera</td><td>Gemelo del otro canal y qué no incluye</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <div class="tw">
+        <table>
+          <thead><tr><th>Grupo</th><th class="num">HU</th><th>Criterios</th><th>Figma</th></tr></thead>
+          <tbody>
+            <tr><td>Con pantalla</td><td class="num">24</td><td><span class="chip ok">✓</span></td><td><span class="chip ok">✓</span></td></tr>
+            <tr><td>Núcleo, API e infraestructura</td><td class="num">29</td><td><span class="chip ok">✓</span></td><td><span class="chip neu">n/a</span></td></tr>
+            <tr><td>Técnicas de pruebas</td><td class="num">3</td><td><span class="chip ok">✓</span></td><td><span class="chip neu">n/a</span></td></tr>
+            <tr><td>Slices de BFF</td><td class="num">13</td><td><span class="chip ok">✓</span></td><td><span class="chip neu">n/a</span></td></tr>
+            <tr><td><strong>Total comprometido</strong></td><td class="num"><strong>69</strong></td><td colspan="2"><span class="chip ok">sin excepción</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Las historias de un recorrido medido <b>citan su escenario de calidad con la meta</b>: HU-6 y HU-7 el presupuesto de cotización, HU-13 el de suscripción y emisión, HU-18 y HU-31 el de consulta, HU-33 el pico paramétrico, HU-53 la revocación del consentimiento y HU-55 el perfilamiento en línea.</div>
+      <div class="card flat"><h3>El BFF entra como slices, no como paraguas</h3><p>13 slices de 1 SP, uno por recorrido y canal. Cada uno vive en <code>:BFFWeb</code> o <code>:BFFMovil</code> y se compromete <strong>solo si</strong> una historia de canal lo consume. De 21 del catálogo entran 13 por esa regla.</p></div>
+      <div class="links"><a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible" target="_blank" rel="noopener">Jira · Backlog Sprint 1</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#2-historias-de-usuario-detalladas-del-sprint-1-del-proyecto-2" target="_blank" rel="noopener">Detalle de HU refinadas</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Backlog-BFF-web-movil" target="_blank" rel="noopener">Historias BFF</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · SPRINT 1 backlog -->
+<section class="slide">
+  <div class="eyebrow">2 · Historias del Sprint 1 — arranque</div>
+  <h2>14 historias, 33 SP, orden de ejecución</h2>
+  <div class="split wide-l grow">
+    <div class="tw" style="align-self:start">
+      <table>
+        <thead><tr><th style="width:118px">HU</th><th>Criterio de aceptación</th><th>Esquema de pruebas</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-163" target="_blank" rel="noopener"><strong>HU-70</strong></a> Repositorios</td><td>Tres repos con protección de rama, plantilla de PR y CODEOWNERS</td><td>PR de humo por repo</td></tr>
+          <tr><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-164" target="_blank" rel="noopener"><strong>HU-71</strong></a> Imagen Docker</td><td>Arranca igual en local y en CI; <code>docker build</code> reproducible</td><td>Job que construye y verifica versiones</td></tr>
+          <tr><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-171" target="_blank" rel="noopener"><strong>HU-78</strong></a> Red y clúster</td><td>IaC que levanta y destruye; <code>terraform destroy</code> deja la cuenta limpia</td><td><code>plan</code> en CI + apply/destroy documentado</td></tr>
+          <tr><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-178" target="_blank" rel="noopener"><strong>HU-85</strong></a> Harness PyTest</td><td>Corre en CI y <strong>falla el pipeline</strong> ante un test rojo</td><td>Test semilla del cálculo de prima</td></tr>
+          <tr><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-97" target="_blank" rel="noopener"><strong>HU-4</strong></a> Calcular prima</td><td>Determinista: mismos insumos → misma prima. Reglas como dato, no código</td><td>Casos de tabla por combinación</td></tr>
+          <tr><td><a href="https://uniandes-team-proyecto.atlassian.net/browse/SOLV-99" target="_blank" rel="noopener"><strong>HU-6</strong></a> Oferta en firme</td><td>La oferta trae <code>prima</code>, <code>moneda</code> y <code>venceEn</code>; recuperable dentro de la vigencia</td><td>Unitaria + contrato</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <h3>Orden de ejecución dentro del S1</h3>
+      <div class="card flat" style="font-family:var(--mono);font-size:11px;line-height:1.75;color:var(--ink-2);overflow-x:auto;white-space:nowrap">
+HU-70 ──▶ HU-71 ──┬──▶ HU-78 ──▶ HU-89<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──▶ HU-85 ──▶ HU-1 ──▶ HU-2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──▶ HU-3 ──▶ HU-4 ──▶ HU-5 ──▶ HU-6 ──▶ HU-7<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──▶ HU-86 &nbsp;(paralelo, canal web)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──▶ HU-87 &nbsp;(paralelo, canal móvil)
+      </div>
+      <ul class="marks">
+        <li>El S1 <strong>no cierra ningún recorrido §5.1</strong>: entrega el núcleo del #1 sin canal</li>
+        <li>Los tres harness (<strong>PyTest, Karma, JUnit</strong>) están en S1 para que el resto del plan tenga red de seguridad</li>
+        <li><strong>33 de 39 SP</strong> — el colchón de 6 absorbe el arranque del equipo y no se redistribuye</li>
+      </ul>
+      <div class="note">Los criterios definitivos <b>viven en Jira</b>, no en el documento: cada historia tiene aceptación en viñetas, Gherkin con camino feliz y alterno, dependencias y bloque <i>Fuera</i>.</div>
+      <div class="links"><a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible" target="_blank" rel="noopener">Jira · SOLV Sprint 1</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#51-plan-de-trabajo" target="_blank" rel="noopener">Arranque del Sprint 1</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · PROTOTIPOS OVERVIEW -->
+<section class="slide">
+  <div class="eyebrow">3 · Prototipo final — los tres canales</div>
+  <h2>Tres canales, no una interfaz redimensionada</h2>
+  <div class="grid g3">
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente web</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">34 frames · S7</span></div><p>Experiencia completa de gestión. 390 · 768 · 1024 · 1440.</p><div class="links lead"><a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&amp;node-id=174-383&amp;starting-point-node-id=174-383&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Abrir prototipo web</a></div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente móvil</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">39 frames · S7</span></div><p>Momentos en la calle: evidencia, permisos, avisos. 390 nativo.</p><div class="links lead"><a href="https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&amp;node-id=209-812&amp;starting-point-node-id=209-812&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Abrir prototipo móvil</a></div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Back-office</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">29 frames</span></div><p>Herramienta de escritorio para asesor y operador. Solo 1440.</p><div class="links lead"><a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&amp;node-id=221-1128&amp;starting-point-node-id=221-1128&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Abrir back-office</a></div></div>
+  </div>
+  <div class="tw grow">
+    <table>
+      <thead><tr><th>Aspecto</th><th>Móvil</th><th>Web cliente</th><th>Back-office</th></tr></thead>
+      <tbody>
+        <tr><td>Navegación</td><td>BottomNav, 4 tabs</td><td>TopNav; hamburger en 390</td><td><code>TopNavAdmin</code> + selector de rol</td></tr>
+        <tr><td>Evidencia</td><td>Cámara y galería del SO, GPS</td><td>Archivo adjunto, geo del navegador</td><td>Solo lectura</td></tr>
+        <tr><td>Permisos</td><td>Diálogo nativo <strong>JIT</strong></td><td>Prompt del navegador</td><td>No aplica</td></tr>
+        <tr><td>Emisión</td><td>Nav oculta</td><td>Nav oculta</td><td>Nav visible: atiende otro caso</td></tr>
+        <tr><td>Anchos</td><td>390 nativo</td><td>390 · 768 · 1024 · 1440</td><td>Solo 1440</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">Un design system compartido — <b>mismos tokens, misma tipografía, modos Light y Dark</b> — con reglas de navegación distintas por canal. El back-office hereda el sistema del cliente; no lo duplica. Los tres prototipos se recorren de punta a punta <b>sin cuenta de Figma</b>.</div>
+  <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Prototipo-web-movil" target="_blank" rel="noopener">Wiki · Prototipo web/móvil</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Resultado-de-validacion-usabilidad-de-usuario" target="_blank" rel="noopener">Validación con usuario</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Cumplimiento-axe-nielsen-prototipo-cliente" target="_blank" rel="noopener">Axe y Nielsen · cliente</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Cumplimiento-axe-nielsen-prototipo-back-office" target="_blank" rel="noopener">Axe y Nielsen · back-office</a></div>
+</section>
+
+<!-- 13 · PROTOTIPO WEB -->
+<section class="slide">
+  <div class="eyebrow">3 · Prototipo final — cliente web</div>
+  <h2>Web: la experiencia completa de gestión</h2>
+  <div class="split grow">
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../../images/s7/s7-w-nueva-cotizacion.png" alt="Portal web: formulario de nueva cotización con panel de oferta en firme"></div>
+      <figcaption><span>nueva-cotizacion · 1440</span><span>Screens · S7</span></figcaption>
+    </figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <ul class="marks">
+        <li><strong>Cuatro destinos</strong> — Inicio, Pólizas, Siniestros, Perfil. El CTA de cotización no es un quinto destino</li>
+        <li><strong>Cuatro breakpoints</strong> diseñados como frames independientes, no como un layout fluido</li>
+        <li><strong>Overlays, no rutas</strong>: Perfil abre diálogos que cierran con Close y no empujan el historial</li>
+        <li><strong>Evidencia por archivo</strong> y geolocalización opcional del navegador; si se niega, el aviso se envía sin geoetiqueta</li>
+      </ul>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Condición</th><th>Cómo se resuelve</th></tr></thead>
+          <tbody>
+            <tr><td>Accesibilidad</td><td>Pares Light/Dark con contraste verificado; estado con borde + check + texto</td></tr>
+            <tr><td>i18n</td><td>4 locales; el núcleo entrega prima y moneda, el canal formatea</td></tr>
+            <tr><td>Responsividad</td><td>390 · 768 · 1024 · 1440 con cambio de gutters y TopNav ↔ hamburger</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Contraste medido: <code>on-surface/surface</code> <b>16,4:1</b> · <code>on-primary/primary</code> <b>9,3:1</b>. Deuda declarada: el helper de campos da 4,28:1 y AA exige 4,5:1.</div>
+      <div class="links lead"><a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&amp;node-id=174-383&amp;starting-point-node-id=174-383&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Prototipo web · S7</a><a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&amp;node-id=174-779&amp;starting-point-node-id=174-779&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Evidencia con geo</a><a href="https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382" target="_blank" rel="noopener">Diseño web · S7</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · PROTOTIPO MOVIL -->
+<section class="slide">
+  <div class="eyebrow">3 · Prototipo final — cliente móvil</div>
+  <h2>Móvil: lo que solo el dispositivo puede hacer</h2>
+  <div class="split grow">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">El canal explota cámara, GPS y permisos del sistema. Ninguna de estas capacidades tiene equivalente pleno en web.</p>
+      <ul class="marks">
+        <li><strong>Permiso JIT</strong> — el diálogo del SO aparece al usar la función, nunca en splash ni al instalar</li>
+        <li><strong>Denegar no bloquea</strong> — sin cámara se usa galería; sin ninguna, el aviso se envía sin foto; sin GPS, sin geoetiqueta</li>
+        <li><strong>Misma ruta, otra UI</strong> — <code>evidencia-geo-denegada</code> no es una pantalla de error nueva</li>
+        <li><strong>Sin rastreo en segundo plano</strong> — el GPS se consulta solo al geoetiquetar</li>
+      </ul>
+      <div class="note"><b>Todos los caminos convergen en <code>confirmacion-siniestro</code>.</b> Esa es la regla de negocio que el diseño hace visible: el aviso se envía siempre.</div>
+      <div class="card flat"><h3>Declarado fuera del prototipo</h3><p>Biometría, notificaciones push, billetera offline y escáner de documentos. Están previstas en la arquitectura del cliente Android —<code>BiometricPrompt</code>, FCM, Room con WorkManager— pero no se prototiparon.</p></div>
+      <div class="links lead"><a href="https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&amp;node-id=209-812&amp;starting-point-node-id=209-812&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Prototipo móvil · S7</a><a href="https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&amp;node-id=209-1029&amp;starting-point-node-id=209-1029&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Ubicación JIT</a><a href="https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810" target="_blank" rel="noopener">Diseño Android · S7</a></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;min-height:0">
+      <figure class="fig grow" style="margin:0">
+        <div class="box"><img src="../../images/s7/s7-m-permiso-camara.png" alt="App móvil: diálogo de permiso de cámara solicitado en el momento de adjuntar la foto"></div>
+        <figcaption><span>permiso-camara · JIT</span><span>Screens · S7</span></figcaption>
+      </figure>
+      <figure class="fig grow" style="margin:0">
+        <div class="box"><img src="../../images/android-arquitectura-runtime.svg" alt="Arquitectura del cliente Android por capas: Presentation, Domain, Data e Identidad"></div>
+        <figcaption><span>Capas del cliente Android</span><span>Clean + MVVM</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · BACK-OFFICE -->
+<section class="slide">
+  <div class="eyebrow">3 · Prototipo final — back-office</div>
+  <h2>Back-office: carteras de terceros</h2>
+  <div class="split grow">
+    <figure class="fig grow" style="margin:0">
+      <div class="box"><img src="../../images/design-system/bo-cola-avisos.png" alt="Back-office: cola de avisos del operador con filtros y panel de detalle del caso"></div>
+      <figcaption><span>bo-cola-avisos · 1440</span><span>Back-office</span></figcaption>
+    </figure>
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <p class="lede">El cliente administra <strong>sus</strong> pólizas; el asesor opera carteras de <strong>terceros</strong>. La arquitectura de información cambia, así que el shell es propio.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Componente</th><th>Variantes</th><th>Para qué</th></tr></thead>
+          <tbody>
+            <tr><td><code>TopNavAdmin</code></td><td class="num">4</td><td>Clientes · Cotizaciones · Pólizas · Avisos</td></tr>
+            <tr><td><code>BadgeBO</code></td><td class="num">7</td><td>Estados que los badges de cliente no cubren</td></tr>
+            <tr><td><code>DialogConfirm</code></td><td class="num">2</td><td>Acción destructiva con motivo obligatorio</td></tr>
+            <tr><td><code>EmptyState</code></td><td class="num">3</td><td>Cola vacía · sin permiso · sin clientes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="marks">
+        <li><strong>Cierra las 8 HU</strong> que en Lucid figuraban como «Falta UI» y bloqueaban S2 y S3</li>
+        <li><strong>Cada pantalla tiene su estado alterno</strong>: rol sin permiso, cola vacía, rechazo sin motivo, póliza ya cancelada, reintento idempotente</li>
+        <li><strong>Sin permiso conserva el shell</strong> — es la consecuencia visible de la autorización del servidor, no su implementación</li>
+      </ul>
+      <div class="links lead"><a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&amp;node-id=221-1128&amp;starting-point-node-id=221-1128&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Prototipo back-office</a><a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&amp;node-id=135-129&amp;starting-point-node-id=135-129&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Operador · avisos</a><a href="https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=127-2" target="_blank" rel="noopener">Diseño back-office</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · DOC TECNICA -->
+<section class="slide">
+  <div class="eyebrow">3 · Prototipo — documentación técnica</div>
+  <h2>De Figma al código, sin ambigüedad</h2>
+  <p class="lede">Referencia única para construir: tokens, componentes, las 82 pantallas con su <code>node-id</code> y los flujos por shell.</p>
+  <div class="grid g4">
+    <div class="card kpi"><b>82</b><em>Pantallas inventariadas</em><small>con node-id verificado</small></div>
+    <div class="card kpi"><b>23</b><em>Componentes</em><small>15 Android · 4 web · 4 back-office</small></div>
+    <div class="card kpi"><b>4</b><em>Colecciones de tokens</em><small>Color, Spacing, Radius, Primitives</small></div>
+    <div class="card kpi"><b>5</b><em>Flujos en Mermaid</em><small>Alta y cotización · siniestro JIT · hipotecario · web · back-office</small></div>
+  </div>
+  <div class="split grow">
+    <div class="tw" style="align-self:start">
+      <table>
+        <thead><tr><th>Sección</th><th>Contenido</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Guía de estilos</strong></td><td>Paleta con modos Light/Dark, tipografía, Base-4, radios, breakpoints, iconografía</td></tr>
+          <tr><td><strong>2 · Componentes</strong></td><td>Cada uno con sus variantes y propiedades reales</td></tr>
+          <tr><td><strong>3 · Inventario</strong></td><td>82 pantallas por plataforma, con HU asociada</td></tr>
+          <tr><td><strong>4 · Flujos</strong></td><td>Diagramas de navegación por shell</td></tr>
+          <tr><td><strong>5 · Consideraciones</strong></td><td>Mapa Figma → Compose / AngularJS y reglas a preservar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h3>Reglas que la implementación debe preservar</h3>
+      <ul class="marks">
+        <li><strong>El canal formatea, el núcleo no</strong> — el núcleo entrega prima y código de moneda</li>
+        <li><strong>El canal no inventa estado</strong> — si el núcleo rechazó, nunca se muestra «emitida»</li>
+        <li><strong>Idempotencia visible</strong> — reintentar devuelve el mismo comprobante y la UI lo comunica</li>
+        <li><strong>Autorización en el servidor</strong> — ocultar un botón no es un control</li>
+      </ul>
+      <div class="note">El mapa <b>componente → implementación</b> traduce cada pieza de Figma a su equivalente en Compose y en AngularJS, para que el diseño no se reinterprete en cada canal.</div>
+      <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Documentacion-Tecnica-UX-UI" target="_blank" rel="noopener">Documentación Técnica UX/UI</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Arquitectura-de-informacion-cliente-L1" target="_blank" rel="noopener">Arquitectura de información</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · GUIAS DE USUARIO -->
+<section class="slide">
+  <div class="eyebrow">3 · Prototipo — guía de usuario</div>
+  <h2>Un manual por canal</h2>
+  <p class="lede">Escritos para quien usa el producto, no para quien lo construye: cada uno arranca en «qué puedes hacer» y sigue el recorrido real de la pantalla.</p>
+  <div class="grid g3 grow" style="align-content:start">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Back-office</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">12 secciones</span></div>
+      <p>Para <strong>asesor y operador</strong>. Gestionar clientes, cotizar y emitir por cliente, renovar o cancelar, trabajar la cola de avisos y decidir un aviso con su pago.</p>
+      <p style="color:var(--ink-3);font-size:12px">Incluye mensajes, bloqueos y permisos por rol.</p>
+      <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Manual-Usuario-Backoffice" target="_blank" rel="noopener">Manual back-office</a></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente móvil</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">14 secciones</span></div>
+      <p>Para el <strong>asegurado en Android</strong>. Idioma y región, registro, cotizar, emitir, consultar pólizas, reportar un siniestro con foto y permisos.</p>
+      <p style="color:var(--ink-3);font-size:12px">Declara qué no incluye esta versión: sin mapa, billetera offline, escáner ni biometría.</p>
+      <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Manual-Usuario-Cliente-Movil" target="_blank" rel="noopener">Manual cliente móvil</a></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Cliente web</h3><span class="mono" style="font-size:12px;color:var(--ink-3)">21 secciones</span></div>
+      <p>Para el <strong>asegurado en escritorio</strong>. El mismo recorrido con las diferencias del canal: archivo adjunto en vez de cámara y ubicación del navegador.</p>
+      <p style="color:var(--ink-3);font-size:12px">Cubre los cuatro anchos, incluido el comportamiento en 390.</p>
+      <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Manual-Usuario-Cliente-Web" target="_blank" rel="noopener">Manual cliente web</a></div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="note">Los tres cierran con una sección de <b>accesibilidad, idioma y ubicación</b>, y con <b>qué no incluye el canal</b> — la limitación se declara, no se omite.</div>
+    <div class="note">Cada paso remite al <b>frame del prototipo navegable</b>, de modo que el manual se puede seguir con el prototipo abierto al lado.</div>
+  </div>
+</section>
+
+<!-- 18 · LECCIONES -->
+<section class="slide">
+  <div class="eyebrow">4 · Lecciones aprendidas</div>
+  <h2>19 lecciones, cada una con evidencia</h2>
+  <p class="lede">Una lección sin artefacto que la respalde <strong>no entra al registro</strong>.</p>
+  <div class="links"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Lecciones-aprendidas-PF1" target="_blank" rel="noopener">Lecciones aprendidas PF1</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Lecciones-aprendidas-PF1#5-registro-de-lecciones-aprendidas" target="_blank" rel="noopener">Registro LA-01–LA-19</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Lecciones-aprendidas-PF1#7-plan-de-acción-para-el-proyecto-final-2" target="_blank" rel="noopener">Plan de acción PF2</a></div>
+  <div class="grid g3 grow" style="align-content:start">
+    <div class="card"><span class="chip ok" style="align-self:flex-start">LA-01 · Experimentación</span><p>Un experimento que <strong>refuta</strong> su hipótesis entrega el mismo valor que uno que la confirma. HA-08 ahorró construir un CQRS innecesario.</p></div>
+    <div class="card"><span class="chip ok" style="align-self:flex-start">LA-02 · Experimentación</span><p>La atribución causal <strong>se diseña antes de medir</strong>, no se argumenta después. Es lo que permitió separar interruptor de desacople.</p></div>
+    <div class="card"><span class="chip mid" style="align-self:flex-start">LA-08 · Arquitectura</span><p>El modelo de fallas se deriva del estímulo del escenario e incluye <strong>el fallo a medias</strong>, no solo la caída.</p></div>
+    <div class="card"><span class="chip mid" style="align-self:flex-start">LA-09 · Arquitectura</span><p>Una medida de respuesta única puede satisfacerse <strong>degradando</strong> justo lo que el escenario protege.</p></div>
+    <div class="card"><span class="chip ok" style="align-self:flex-start">LA-05 · Alcance</span><p>La capacidad es un <strong>dato de entrada</strong>, no una variable de ajuste. 117 SP quedaron fuera, declarados.</p></div>
+    <div class="card"><span class="chip no" style="align-self:flex-start">LA-16 · Equipo</span><p>La concentración de conocimiento es un <strong>riesgo de cronograma</strong>: bus factor 1 en el canal móvil.</p></div>
+  </div>
+  <div class="split">
+    <div class="note">Distribución: <b>4 de experimentación · 7 de arquitectura · 2 de alcance y estimación · 2 de prototipo · 4 de equipo, proceso y documentación</b>.</div>
+    <div class="note">Cierran con una <b>retrospectiva continuar / empezar / dejar de hacer</b>, un plan de acción para el PF2 y los riesgos que se trasladan, empezando por el bus factor del canal móvil.</div>
+  </div>
+</section>
+
+<!-- 19 · PLAN Y TABLERO CERRADOS -->
+<section class="slide">
+  <div class="eyebrow">5 · Plan y tablero cerrados</div>
+  <h2>Lo que queda listo para el PF2</h2>
+  <div class="grid g4">
+    <div class="card kpi"><b>137</b><em>Capacidad calculada</em><small>2,4 h/SP · derivada, no validada</small></div>
+    <div class="card kpi"><b>130</b><em>Comprometido</em><small>69 HU · 95 % de la capacidad</small></div>
+    <div class="card kpi"><b>69</b><em>HU refinadas</em><small>Las 7 piezas del criterio</small></div>
+    <div class="card kpi"><b>117</b><em>SP fuera, declarados</em><small>No es deuda oculta</small></div>
+  </div>
+  <div class="split grow">
+    <div class="tw" style="align-self:start">
+      <table>
+        <thead><tr><th>Sprint</th><th class="num">Vel.</th><th class="num">Comp.</th><th>Recorridos que cierra</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S1</strong></td><td class="num">39</td><td class="num">33</td><td>Fundación + motor de cotización</td></tr>
+          <tr><td><strong>S2</strong></td><td class="num">39</td><td class="num">38</td><td>#1 cotización embebida</td></tr>
+          <tr><td><strong>S3</strong></td><td class="num">59</td><td class="num">59</td><td>#2 · #3 · #4 · #5 · #6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px">
+      <h3>El riesgo que el plan ataca desde el Sprint 1</h3>
+      <p>El canal móvil tiene <strong>bus factor 1</strong>. Dejarlo para el final es el patrón que hace que los equipos no cierren el PF2.</p>
+      <ul class="marks">
+        <li><strong>41 de 130 SP</strong> tocan el móvil, pero solo <strong>34 son Kotlin</strong>: los 7 slices de BFF los toma cualquiera</li>
+        <li><strong>Trabajo en pareja obligatorio desde S2</strong>, con el harness JUnit de S1 como red de seguridad</li>
+        <li>El <strong>E2E móvil se sacrifica</strong> conscientemente antes que el producto móvil</li>
+      </ul>
+      <div class="links lead"><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#51-plan-de-trabajo" target="_blank" rel="noopener">Plan de trabajo · sprints 1, 2 y 3</a><a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible" target="_blank" rel="noopener">Jira · SOLV backlog por sprint</a><a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=Sprint%20%3D%204&amp;groupBy=none" target="_blank" rel="noopener">Jira · SA tablero cerrado Sprint 4</a><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Velocidad-Equipo" target="_blank" rel="noopener">Velocidad del equipo</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 · MAPA DE ENTREGABLES -->
+<section class="slide">
+  <div class="eyebrow">Cierre · cobertura del entregable</div>
+  <h2>Dónde está cada cosa</h2>
+  <p class="lede">Los seis entregables del cierre, con el artefacto que los sustenta.</p>
+  <div class="tw grow">
+    <table>
+      <thead><tr><th style="width:36px">#</th><th>Entregable</th><th>Evidencia</th><th>Enlace</th><th style="width:70px">Slides</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>Documento final de arquitectura</strong></td><td>Cuatro vistas (VC-001 a VC-004), estilos, tácticas, patrones y trade-offs · experimentación que los sustenta</td><td><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#1-documento-final-de-arquitectura-proyecto-i" target="_blank" rel="noopener">Hoja semana 8 §1</a></td><td class="num">3–9</td></tr>
+        <tr><td class="num">2</td><td><strong>Historias detalladas del Sprint 1</strong></td><td>69 HU con las 7 piezas en Jira; 14 comprometidas en S1 con criterio y esquema de pruebas</td><td><a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible" target="_blank" rel="noopener">Jira · SOLV</a></td><td class="num">10–11</td></tr>
+        <tr><td class="num">3a</td><td>Prototipo final</td><td>Web, móvil y back-office navegables en Figma · <code>Screens · S7</code></td><td><a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&amp;node-id=174-383&amp;starting-point-node-id=174-383&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Web</a> · <a href="https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&amp;node-id=209-812&amp;starting-point-node-id=209-812&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Móvil</a> · <a href="https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=127-2&amp;node-id=221-1128&amp;starting-point-node-id=221-1128&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;hotspot-hints=1" target="_blank" rel="noopener">Back-office</a></td><td class="num">12–15</td></tr>
+        <tr><td class="num">3b</td><td>Documentación técnica</td><td>Tokens, 23 componentes, 82 pantallas y flujos de navegación</td><td><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Documentacion-Tecnica-UX-UI" target="_blank" rel="noopener">Doc. técnica UX/UI</a></td><td class="num">16</td></tr>
+        <tr><td class="num">3c</td><td>Guía de usuario</td><td>Tres manuales: back-office, cliente móvil y cliente web</td><td><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Manual-Usuario-Backoffice" target="_blank" rel="noopener">BO</a> · <a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Manual-Usuario-Cliente-Movil" target="_blank" rel="noopener">Móvil</a> · <a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Manual-Usuario-Cliente-Web" target="_blank" rel="noopener">Web</a></td><td class="num">17</td></tr>
+        <tr><td class="num">4</td><td><strong>Lecciones aprendidas</strong></td><td>19 lecciones con evidencia versionada y plan de acción para el PF2</td><td><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Lecciones-aprendidas-PF1" target="_blank" rel="noopener">Lecciones PF1</a></td><td class="num">18</td></tr>
+        <tr><td class="num">5</td><td><strong>Plan y tablero cerrados</strong></td><td>130 SP · 69 HU sobre 137 de capacidad en SOLV; tablero de entregables SA cerrado en el Sprint 4</td><td><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#51-plan-de-trabajo" target="_blank" rel="noopener">Plan</a> · <a href="https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=Sprint%20%3D%204&amp;groupBy=none" target="_blank" rel="noopener">SA Sprint 4</a></td><td class="num">19</td></tr>
+        <tr><td class="num">6</td><td><strong>Video con evidencias</strong></td><td>Esta presentación, recorrida en video</td><td><a href="https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Hoja-de-trabajo-semana-8#6-video-con-evidencias" target="_blank" rel="noopener">Hoja semana 8 §6</a></td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">Todo lo anterior vive en la <b>wiki del proyecto</b> y en <b>Jira</b>; esta presentación es el índice, no la fuente.</div>
+  <div class="foot"><small>Hoja de trabajo semana 8 · Solventa · MISW4501</small><small>Fin</small></div>
+</section>
+
+</main>
+
+<div class="hud">
+  <span class="pos"><b id="cur">1</b> / <span id="tot">20</span></span>
+  <button id="prev" aria-label="Diapositiva anterior">←</button>
+  <button id="next" aria-label="Diapositiva siguiente">→</button>
+</div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar'),cur=document.getElementById('cur');
+  var prev=document.getElementById('prev'),next=document.getElementById('next');
+  var i=0;
+  document.getElementById('tot').textContent=slides.length;
+  function render(){
+    cur.textContent=i+1;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+  }
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});
+    render();
+  }
+  prev.addEventListener('click',function(){go(i-1)});
+  next.addEventListener('click',function(){go(i+1)});
+  var t;
+  deck.addEventListener('scroll',function(){
+    clearTimeout(t);
+    t=setTimeout(function(){
+      var n=Math.round(deck.scrollLeft/window.innerWidth);
+      if(n!==i){i=Math.max(0,Math.min(slides.length-1,n));render();}
+    },90);
+  },{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+  });
+  deck.addEventListener('wheel',function(e){
+    var s=slides[i];
+    if(s&&s.scrollHeight>s.clientHeight+4)return;
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+      e.preventDefault();
+      if(e.deltaY>18)go(i+1); else if(e.deltaY<-18)go(i-1);
+    }
+  },{passive:false});
+  window.addEventListener('resize',function(){go(i)});
+  render(); deck.focus();
+})();
+</script>
+</body>
+</html>
