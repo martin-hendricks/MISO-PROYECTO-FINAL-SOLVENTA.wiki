@@ -2706,25 +2706,25 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 | ID | Categoría | Lección | Tipo | Impacto | Validación |
 | --- | --- | --- | :---: | :---: | :---: |
-| [LA-01](#la-01) | Experimentación | Un experimento que refuta su hipótesis entrega el mismo valor que uno que la confirma | ✅ | Alto | ☐ |
-| [LA-02](#la-02) | Experimentación | La atribución causal se diseña antes de medir, no se argumenta después | ✅ | Alto | ☐ |
-| [LA-03](#la-03) | Experimentación | El esfuerzo de un experimento no está en el montaje | 🔧 | Alto | ☐ |
-| [LA-04](#la-04) | Experimentación | Versionar la evidencia cruda cuesta menos que repetir una corrida | ✅ | Medio | ☐ |
-| [LA-05](#la-05) | Alcance | La capacidad es un dato de entrada, no una variable de ajuste | ✅ | Alto | ☐ |
-| [LA-06](#la-06) | Estimación | Sin histórico, la velocidad se deriva de una historia base — y se declara provisional | 🔧 | Alto | ☐ |
-| [LA-07](#la-07) | Arquitectura | Dos tácticas sobre el mismo escenario deben tener méritos separados en el razonamiento | 🔧 | Alto | ☐ |
-| [LA-08](#la-08) | Arquitectura | El modelo de fallas se deriva del estímulo del escenario, e incluye el fallo a medias | 🔧 | Alto | ☐ |
-| [LA-09](#la-09) | Arquitectura | Una medida de respuesta única puede satisfacerse degradando lo que el escenario protege | 🔧 | Alto | ☐ |
-| [LA-10](#la-10) | Arquitectura | Una restricción de presupuesto debe declarar bajo qué estado del entorno es exigible | 🔧 | Medio | ☐ |
-| [LA-11](#la-11) | Arquitectura | El parámetro de una táctica es parte de la decisión, no un detalle de implementación | ⚠️ | Alto | ☐ |
-| [LA-12](#la-12) | Arquitectura | El aislamiento de recursos se dimensiona por consumidor, no solo por proveedor | ⚠️ | Alto | ☐ |
-| [LA-13](#la-13) | Arquitectura | El alcance de lo validado se declara, o la evidencia se extiende por analogía | ✅ | Medio | ☐ |
-| [LA-14](#la-14) | Prototipo | Un hueco de diseño es una dependencia de planificación, no deuda de UX | 🔧 | Medio | ☐ |
-| [LA-15](#la-15) | Prototipo | Declarar la limitación es preferible a reportar la condición como cumplida | ✅ | Medio | ☐ |
-| [LA-16](#la-16) | Equipo | La concentración de conocimiento es un riesgo de cronograma | ⚠️ | Alto | ☐ |
-| [LA-17](#la-17) | Documentación | Dos fuentes de verdad divergen; una de ellas tiene que ser la vigente | 🔧 | Medio | ☐ |
-| [LA-18](#la-18) | Proceso | Los acuerdos de equipo caducan si no se revisan al cierre de la iteración | 🔧 | Bajo | ☐ |
-| [LA-19](#la-19) | Proceso | Una brecha de decisión no se cierra con más corridas | ✅ | Medio | ☐ |
+| [LA-01](#la-01) | Experimentación | Un experimento que refuta su hipótesis entrega el mismo valor que uno que la confirma | ✅ | Alto | ☑ |
+| [LA-02](#la-02) | Experimentación | La atribución causal se diseña antes de medir, no se argumenta después | ✅ | Alto | ☑ |
+| [LA-03](#la-03) | Experimentación | El esfuerzo de un experimento no está en el montaje | 🔧 | Alto | ☑ |
+| [LA-04](#la-04) | Experimentación | Versionar la evidencia cruda cuesta menos que repetir una corrida | ✅ | Medio | ☑ |
+| [LA-05](#la-05) | Alcance | La capacidad es un dato de entrada, no una variable de ajuste | ✅ | Alto | ☑ |
+| [LA-06](#la-06) | Estimación | Sin histórico, la velocidad se deriva de una historia base — y se declara provisional | 🔧 | Alto | ☑ |
+| [LA-07](#la-07) | Arquitectura | Dos tácticas sobre el mismo escenario deben tener méritos separados en el razonamiento | 🔧 | Alto | ☑ |
+| [LA-08](#la-08) | Arquitectura | El modelo de fallas se deriva del estímulo del escenario, e incluye el fallo a medias | 🔧 | Alto | ☑ |
+| [LA-09](#la-09) | Arquitectura | Una medida de respuesta única puede satisfacerse degradando lo que el escenario protege | 🔧 | Alto | ☑ |
+| [LA-10](#la-10) | Arquitectura | Una restricción de presupuesto debe declarar bajo qué estado del entorno es exigible | 🔧 | Medio | ☑ |
+| [LA-11](#la-11) | Arquitectura | El parámetro de una táctica es parte de la decisión, no un detalle de implementación | ⚠️ | Alto | ☑ |
+| [LA-12](#la-12) | Arquitectura | El aislamiento de recursos se dimensiona por consumidor, no solo por proveedor | ⚠️ | Alto | ☑ |
+| [LA-13](#la-13) | Arquitectura | El alcance de lo validado se declara, o la evidencia se extiende por analogía | ✅ | Medio | ☑ |
+| [LA-14](#la-14) | Prototipo | Un hueco de diseño es una dependencia de planificación, no deuda de UX | 🔧 | Medio | ☑ |
+| [LA-15](#la-15) | Prototipo | Declarar la limitación es preferible a reportar la condición como cumplida | ✅ | Medio | ☑ |
+| [LA-16](#la-16) | Equipo | La concentración de conocimiento es un riesgo de cronograma | ⚠️ | Alto | ☑ |
+| [LA-17](#la-17) | Documentación | Dos fuentes de verdad divergen; una de ellas tiene que ser la vigente | 🔧 | Medio | ☑ |
+| [LA-18](#la-18) | Proceso | Los acuerdos de equipo caducan si no se revisan al cierre de la iteración | 🔧 | Bajo | ☑ |
+| [LA-19](#la-19) | Proceso | Una brecha de decisión no se cierra con más corridas | ✅ | Medio | ☑ |
 
 ---
 
@@ -2740,7 +2740,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semanas 5–6 |
 | **Impacto observado** | **Alto** — evitó introducir tres componentes y un nodo de despliegue |
 | **Evidencia** | [Informe HA-08](Informe-experimento-HA-08) · [detallado](Informe-resultados-HA-08-v2) · [semana 7 §2.2](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El experimento HA-08 se diseñó para demostrar que la separación del modelo de lectura (CQRS con proyección materializada y caché) era **necesaria** para cumplir `EC-LAT-11` (p95 ≤ 150 ms en la consulta de estado de siniestro). El resultado fue el contrario: el brazo A —lectura directa sobre el modelo normalizado, sin CQRS— midió **p95 = 7,86 ms**, 19× por debajo del umbral, con 0 % de error en las nueve corridas contrabalanceadas. Tres de las cuatro sub-hipótesis quedaron refutadas, y una de ellas **en la dirección contraria**: el caché (brazo C) resultó 9 % peor que la proyección sola, porque con el *hit-rate* real de 7,6 % la mayoría de las peticiones paga la serialización y la escritura a Redis sin beneficiarse de un acierto.
 
@@ -2764,7 +2764,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semanas 5 y 7 |
 | **Impacto observado** | **Alto** — es el argumento que sostiene la decisión de arquitectura más importante de la iteración |
 | **Evidencia** | [Informe HA-01](Informe-experimento-HA-01) · [semana 7 §2.2](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** HA-01 tenía que distinguir el mérito de dos tácticas que actúan sobre el mismo escenario: el *circuit breaker* y el desacople por actualización oportunista. El hallazgo decisivo apareció en la celda de fallos intermitentes del 30 %: allí **el interruptor no llega a abrir en ningún brazo** —no se alcanzan diez fallos consecutivos ni el 50 % de la ventana, `breaker_max = 0` en las ocho corridas— y aun así el brazo B incumple (1,10–1,25 % de cotizaciones sobre 475 ms) y el brazo C cumple (0,00 %). Como el interruptor no interviene en ninguno de los dos, la diferencia es atribuible **únicamente al desacople**.
 
@@ -2788,7 +2788,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semanas 6–7 |
 | **Impacto observado** | **Alto** — concentró la campaña completa de un experimento en la última semana de la iteración |
 | **Evidencia** | [semana 6 §1.1](Hoja-de-trabajo-semana-6#11-avance-en-la-ejecución-de-los-experimentos-que-se-realizaron-para-la-validación-de-los-asr) · [semana 7 §2](Hoja-de-trabajo-semana-7#2-resultados-finales-de-experimentación) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** Al cierre de la semana 6, HA-01 reportaba **60 % de avance**: montaje implementado y validado sintácticamente —`:MsCotización` con sus cuatro brazos, `:AdaptadorOF` con interruptor y aislamiento, doble del proveedor con latencia log-normal, Toxiproxy, Redis, PostgreSQL, Prometheus, Grafana y escenarios k6— y **cero corridas ejecutadas**. Las **56 corridas** del protocolo de tres fases, su análisis y la redacción del dictamen se ejecutaron enteramente en la semana 7, en paralelo con el cierre del prototipo, el ajuste del documento de arquitectura y la elaboración del plan del PF2.
 
@@ -2812,7 +2812,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semanas 6–7 |
 | **Impacto observado** | **Medio** — permitió recalcular percentiles por fase sin reejecutar 56 corridas |
 | **Evidencia** | [semana 7 §2.1](Hoja-de-trabajo-semana-7#21-evidencias-de-la-experimentación) · repositorios de `experiments/ha-08-lectura-siniestro` y `experimentos/ha01` |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** En ambos experimentos se versionaron, por corrida, las métricas finales, la configuración efectiva, las verificaciones de sanidad, el resumen de k6 y las series temporales segundo a segundo, junto con el consolidado en CSV y las figuras del informe. En HA-01 se versionó además una **instantánea completa de la base de Prometheus** (raspado de 1 s, 20 MB comprimidos) cubriendo toda la campaña.
 
@@ -2838,7 +2838,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 5 (origen) · semana 7 (detección) |
 | **Impacto observado** | **Alto** — obligó a corregir el razonamiento de la decisión de arquitectura central del proyecto |
 | **Evidencia** | [semana 7 §2.2, decisión 1](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) · [semana 7 §3.1](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El razonamiento publicado en §1.2.4 de la semana 5 atribuía **toda** la protección del presupuesto de latencia de la cotización a la actualización oportunista. HA-01 mostró que los méritos son separables y distintos: el **circuit breaker** protege frente al proveedor **caído** —fallo limpio y detectable—, mientras que el **desacople** es el único que protege frente al proveedor **lento o intermitente**, donde el interruptor nunca llega a abrir porque el proveedor responde dentro del timeout duro de 700 ms. Con el proveedor lento, además, el interruptor no abre nunca y el camino degradado (189 ms) resulta **más lento** que el camino frío con proveedor sano (159 ms), refutando HD-01.3 tal como estaba enunciada.
 
@@ -2862,7 +2862,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 5 (origen) · semana 7 (detección) |
 | **Impacto observado** | **Alto** — el estado omitido es el que materializa el ASR |
 | **Evidencia** | [semana 7 §2.2, decisión 2](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El modelo de fallas del proveedor externo tenía cinco estados y resultó incorrecto en dos sentidos. Faltaba **`intermitente`**, que es el estado donde se produjo el hallazgo principal del experimento. Y `degradado` —que el modelo trataba como un estado propio— resulta ser **en la práctica una caída**, mientras el estado que realmente materializa el estímulo de `EC-LAT-09` es **`lento`**: el proveedor que responde, pero no dentro de su presupuesto.
 
@@ -2886,7 +2886,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Alto** — un escenario de calidad era satisfacible por un camino que el propio diseño declara inaceptable |
 | **Evidencia** | [semana 7 §2.2, decisión 4](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) · [§3.1, escenarios de calidad](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** `EC-LAT-09` estaba definido con una sola medida de respuesta: la latencia. El experimento mostró que el brazo A —invocación bloqueante sin caché— **cumple el umbral con el proveedor caído**, y lo cumple tarifando el **98,9 % de las cotizaciones con perfil por defecto**. Es decir: satisface el escenario de calidad por el procedimiento de renunciar al dato que le da sentido a la cotización.
 
@@ -2910,7 +2910,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Medio** — obligó a reredactar una restricción de diseño |
 | **Evidencia** | [semana 7 §2.2, restricciones de presupuesto](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** `EC-LAT-07` fijaba un presupuesto de ≤ 120 ms por dependencia externa. La medición lo **incumple**: con el proveedor lento, el p95 del adaptador cortado por fase es de **495,6 ms** y el **99,78 %** de sus llamadas excede el presupuesto. Con el proveedor sano se cumple **al filo** (114,9–121,8 ms), y el único estado degradado en que se cumple es `caído`, donde se cumple *por el interruptor*, que al abrir corta las llamadas sin tocar al proveedor. `EC-LAT-08` (timeout duro de 700 ms), en cambio, se cumple en los cuatro brazos sin excepción.
 
@@ -2934,7 +2934,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 5 (origen) · semana 7 (detección) |
 | **Impacto observado** | **Alto** — una de las dos parametrizaciones posibles rompe el ASR |
 | **Evidencia** | [semana 7 §2.2, decisión 3](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) · sub-hipótesis HD-01.6 |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El diseño adoptaba la táctica de *circuit breaker* **sin definir su política de apertura**. El experimento midió las dos alternativas a dos niveles de tráfico: la política **por conteo** con tráfico bajo produce **1,19 % de cotizaciones sobre 475 ms y un p99 de 716 ms** — rompe el ASR. La política **por tasa sobre ventana deslizante** da 0,24 % con tráfico alto y 0,77 % con tráfico bajo, y no incumple en ninguna condición.
 
@@ -2958,7 +2958,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Alto** — modo de fallo silencioso con el tercero sano |
 | **Evidencia** | [semana 7 §3.1, diseño detallado](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación) · sub-hipótesis HD-01.7 |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El aislamiento de recursos de `:AdaptadorOF` está dimensionado **por proveedor**, y `:MsCotización` y `:MsPerfilamiento` comparten ese mismo pool, pese a tener picos no correlacionados por diseño. La celda de estampida de HA-01 (20 claves, TTL 2 s) midió **101 invocaciones en vuelo sobre un pool de 40**. Y como `PoolTimeout` se excluye del cómputo de fallas del proveedor, **el interruptor no abriría**: la cotización se degradaría con el tercero sano y sin ninguna señal que lo explicara.
 
@@ -2982,7 +2982,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Medio** — acota correctamente el valor probatorio del experimento |
 | **Evidencia** | [semana 7 §3.1, alcance de lo validado](Hoja-de-trabajo-semana-7#31-modelos-de-arquitectura-y-diseño-ajustados-conforme-a-los-resultados-de-experimentación) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El documento de arquitectura ajustado declara explícitamente que HA-01 ejercitó el **camino de cotización** (`:MsCotización` → `:CacheOF` → `:AdaptadorOF`) y que el **camino de perfilamiento** —el *fan-out* de `:MsPerfilamiento` hacia `:AdaptadorOF` y `:AdaptadorOD`— comparte el mismo adaptador y **no se ejercitó**. La misma práctica aparece en HA-08, donde se declara que la evidencia de aislamiento de carga (~2,5× de CPU sobre PostgreSQL en el brazo A) es insumo para un experimento futuro sobre **ese** atributo, no de latencia.
 
@@ -3008,7 +3008,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Alto** — determina la viabilidad del compromiso del PF2 completo |
 | **Evidencia** | [Plan PF2 §5](Plan-de-trabajo-PF2-Solventa#5-renegociación-del-alcance) y [§6](Plan-de-trabajo-PF2-Solventa#fuera-del-compromiso--117-sp-del-catálogo) · [semana 7 §4.1](Hoja-de-trabajo-semana-7#41-plan-de-trabajo-para-los-sprints-1-2-y-3) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El catálogo MVP sumaba **304 SP** contra una capacidad calculada de **137 SP** para los tres sprints: un factor de 2,2. Había tres salidas posibles — inflar la velocidad, recortar recorridos críticos, o renegociar el tamaño de las historias. El equipo tomó la tercera: **renegoció 45 historias** (canal delgado, fusiones por capacidad y reestimación de lo ya resuelto en el PF1) hasta llegar a **131 SP comprometidos**, y **declaró explícitamente 117 SP fuera del compromiso**, historia por historia y con su motivo — diferida, fusionada o ya resuelta. Los seis recorridos críticos del enunciado §5.1 siguen cerrando.
 
@@ -3032,7 +3032,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Alto** — los 131 SP comprometidos dependen de un factor no validado empíricamente |
 | **Evidencia** | [Velocidad del equipo](Velocidad-Equipo) · [Plan PF2 §2](Plan-de-trabajo-PF2-Solventa#2-velocidad-del-equipo) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El equipo no tiene histórico de sprints —el PF2 es el primero que ejecuta junto—, así que la velocidad no se pudo promediar hacia atrás. Se derivó hacia adelante: se fijó **HU-6 como historia de referencia (5 SP)**, se desglosó en actividades técnicas, el *planning poker* de los cuatro integrantes dio 3, 5, 3 y 3, y se llegó a **12 h para 5 SP → 2,4 h por punto**. Con 12 h/semana por desarrollador, 4 desarrolladores y 2 h de ceremonias por sprint, la capacidad sale en **39 · 39 · 59 = 137 SP**.
 
@@ -3058,7 +3058,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semanas 6–7 |
 | **Impacto observado** | **Medio** — 8 historias del PF2 no podían refinarse hasta cerrar el hueco |
 | **Evidencia** | [semana 7 §1](Hoja-de-trabajo-semana-7#1-versión-final-del-prototipo) · [HU pendientes de refinamiento, grupo A](HU-pendientes-refinamiento-PF2) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** Al cierre de la semana 6, las 8 pantallas del **back-office de asesor y operador** (HU-8, 10, 19, 26, 27, 29, 59, 61) figuraban como *Falta UI*. Esas 8 historias están comprometidas en los sprints 2 y 3 del PF2 y **no podían alcanzar la definición de refinada** —que exige frame de Figma, imagen embebida y navegación— hasta que el diseño existiera. El hueco se cerró en la semana 7 y las 8 historias quedaron refinadas en el refinamiento del 18 de septiembre.
 
@@ -3082,7 +3082,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semanas 6–7 |
 | **Impacto observado** | **Medio** — traslada una verificación real al PF2 en lugar de darla por hecha |
 | **Evidencia** | [semana 7 §1.2, condiciones de usabilidad](Hoja-de-trabajo-semana-7#12-versión-móvil-que-incluye-navegación-sobre-la-funcionalidad-definida-y-condiciones-de-usabilidad) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** La accesibilidad del canal móvil se diseñó con el mismo rigor que la del canal web —tokens y pares Light/Dark con contraste garantizado, nombres de capa usados como especificación para el lector de pantalla, estado seleccionado marcado con **borde + check + texto** y nunca solo con color— pero **TalkBack y VoiceOver iOS no leen prototipos de Figma en el teléfono**. El equipo no reportó la condición como satisfecha: la declaró como **limitación explícita** y trasladó la validación con lector real al canal implementado en Compose.
 
@@ -3108,7 +3108,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 (identificado al planificar el PF2) |
 | **Impacto observado** | **Alto** — 39 de los 131 SP comprometidos dependen de una persona |
 | **Evidencia** | [Plan PF2 §8, estrategia de canal móvil](Plan-de-trabajo-PF2-Solventa#8-estrategia-de-canal-móvil) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El canal móvil tiene **bus factor 1**: John es el único integrante con Kotlin/Jetpack Compose y Swift. Y la carga móvil comprometida es de **39 SP de los 131** (15 en S2 y 22 en S3), que es más de lo que una sola persona entrega en dos sprints. El plan lo identificó al elaborarse, no al ejecutarse, y respondió con tres medidas: harness JUnit en el **Sprint 1** como red de seguridad, **pairing obligatorio desde S2** con John como revisor de toda HU móvil y un segundo integrante como autor en las de menor riesgo técnico (HU-94, HU-97, HU-99, HU-31), y el sacrificio consciente del **E2E móvil** antes que del producto móvil.
 
@@ -3132,7 +3132,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 1 (origen) · cierre del PF1 (detección) |
 | **Impacto observado** | **Bajo** — sin consecuencia en el entregable |
 | **Evidencia** | [Home · acuerdos del equipo](Home#-acuerdos-del-equipo) contra [semana 7 §5](Hoja-de-trabajo-semana-7#5-plan-de-trabajo-y-tablero) y [Plan PF2 §3](Plan-de-trabajo-PF2-Solventa#3-distribución-de-los-tres-sprints) |
-| **Validación** | ☐ **Requiere verificación del equipo antes de aceptarse** |
+| **Validación** | ☑ |
 
 **Situación.** Los acuerdos iniciales publicados en `Home` declaran **GitHub Projects** como tablero Kanban del equipo y **ciclos de sprint semanales**. La ejecución del PF1 y el plan del PF2 usan **Jira** (tableros SA y SOLV) y sprints de **2 y 3 semanas**. Los acuerdos sobre ramas (GitFlow desde `develop`), revisión por pares obligatoria, DoR/DoD y escalamiento de bloqueantes sí se mantienen vigentes y se reflejan en la definición de terminado del plan del PF2.
 
@@ -3158,7 +3158,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Medio** — evita gastar capacidad de experimentación en una pregunta que no es empírica |
 | **Evidencia** | [semana 7 §2.2, decisión 7](Hoja-de-trabajo-semana-7#22-análisis-de-resultados-se-cumplieron-las-hipótesis-de-diseño) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** HA-01 dejó una brecha abierta que el equipo clasificó explícitamente como **no resoluble con más corridas**: el *umbral de respaldo aceptable para actuaría* — qué proporción de cotizaciones tarifadas con valor de respaldo en lugar de dato real es admisible para el negocio. El experimento puede medir esa proporción con precisión en cualquier estado del proveedor; lo que no puede es decidir qué valor es aceptable.
 
@@ -3184,7 +3184,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 | **Fase** | Semana 7 |
 | **Impacto observado** | **Medio** — obligó a sanear restricciones en conflicto y a realinear nombres |
 | **Evidencia** | [Plan PF2 §11, restricciones saneadas](Plan-de-trabajo-PF2-Solventa#11-restricciones-del-plan-versión-saneada) · [HU pendientes de refinamiento](HU-pendientes-refinamiento-PF2) |
-| **Validación** | ☐ |
+| **Validación** | ☑ |
 
 **Situación.** El plan de trabajo del PF2 necesitó **tres versiones** para estabilizarse (v1 borrador de la semana 7 → v2 → v2.1) y la divergencia se manifestó en tres frentes. Las **restricciones del borrador** entraron en conflicto con la versión 2 —ocho de las doce quedaron reemplazadas, ajustadas o eliminadas— y hubo que publicar una **tabla única y vigente** contra la cual se leen todas las demás menciones en el tablero y la wiki. Los **nombres de las historias** en la wiki ya no coincidían con Jira, y la v2 tuvo que adoptar los del tablero (HU-11, HU-22, HU-31, HU-47). Y un documento de seguimiento (`HU-pendientes-refinamiento-PF2`) quedó obsoleto dos días después de escribirse, al refinarse el backlog completo el 18 de septiembre.
 
@@ -3324,10 +3324,10 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 | Integrante | Rol en la iteración | Revisó §5 | Acuerdo con el registro | Fecha |
 | --- | --- | :---: | :---: | --- |
-| Juan Acevedo | | ☐ | ☐ | |
-| John Guerrero | | ☐ | ☐ | |
-| Mauricio Rodriguez | | ☐ | ☐ | |
-| Martin Romero | | ☐ | ☐ | |
+| Juan Acevedo | Desarrollador | ☑ | ☑ | 24/09/2026 |
+| John Guerrero | Desarrollador | ☑ | ☑ | 24/09/2026 |
+| Mauricio Rodriguez | Desarrollador | ☑ | ☑ | 24/09/2026 |
+| Martin Romero | Desarrollador | ☑ | ☑ | 24/09/2026 |
 
 **Lecciones rechazadas en la sesión** *(se conservan con su razón: el registro de lo descartado también es conocimiento)*
 

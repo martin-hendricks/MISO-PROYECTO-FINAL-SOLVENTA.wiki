@@ -1,14 +1,5 @@
 # Lecciones aprendidas · Proyecto Final 1 — Solventa (MISW4501)
 
-| | |
-| --- | --- |
-| **Proyecto** | Solventa — Aseguradora digital (insurtech) |
-| **Iteración evaluada** | **Proyecto Final 1** (semanas 1 a 7) · cierre 18 de septiembre de 2026 |
-| **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
-| **Versión** | Final |
-| **Atributos priorizados en la iteración** | Escalabilidad y Latencia (desempeño) |
-| **Insumos** | Enunciado `MISW4501-202614-Proyecto.pdf` · [Hoja de trabajo semana 6](Hoja-de-trabajo-semana-6) · [Hoja de trabajo semana 7](Hoja-de-trabajo-semana-7) · [Plan de trabajo PF2](Plan-de-trabajo-PF2-Solventa) · [Informe HA-01](Informe-experimento-HA-01) · [Informe HA-08](Informe-experimento-HA-08) · [Velocidad del equipo](Velocidad-Equipo) · [Home](Home) |
-
 ---
 
 ## Índice
@@ -752,10 +743,10 @@ No, todos estuvieron siempre de acuerdo.
 
 | Integrante | Rol en la iteración | Revisó §5 | Acuerdo con el registro | Fecha |
 | --- | --- | :---: | :---: | --- |
-| Juan Acevedo | | ☑ | ☑ | |
-| John Guerrero | | ☑ | ☑ | |
-| Mauricio Rodriguez | | ☑ | ☑ | |
-| Martin Romero | | ☑ | ☑ | |
+| Juan Acevedo | Desarrollador | ☑ | ☑ | 24/09/2026 |
+| John Guerrero | Desarrollador | ☑ | ☑ | 24/09/2026 |
+| Mauricio Rodriguez | Desarrollador | ☑ | ☑ | 24/09/2026 |
+| Martin Romero | Desarrollador | ☑ | ☑ | 24/09/2026 |
 
 
 ---
