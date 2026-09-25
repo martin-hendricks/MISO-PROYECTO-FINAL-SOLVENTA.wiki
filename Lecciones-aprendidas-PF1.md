@@ -802,9 +802,4 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-## 12. Control de versiones
 
-| Versión | Fecha | Autor | Cambios |
-| --- | --- | --- | --- |
-| 0.9 | 21 de septiembre de 2026 | | Borrador inicial. Registro de 19 lecciones derivadas de los artefactos versionados del PF1, pendiente de validación del equipo. Formato: registro PMI + retrospectiva ágil |
-| 1.0 | | | *Pendiente: se emite cuando §10 está firmado por los cuatro integrantes* |
