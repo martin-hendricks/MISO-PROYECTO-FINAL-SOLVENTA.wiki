@@ -742,7 +742,7 @@ Con fallos intermitentes del 30 %, **el circuit breaker no llega a abrir en ning
 
 > **Backlog / tablero Jira:** [SOLV — Backlog · Sprint 1](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
 
-### 4.2 Detalle de historias de usuario refinadas para el Sprint 1
+### 2.1 Detalle de historias de usuario refinadas para el Sprint 1
 
 > **Backlog del Sprint 1 en Jira:** [SOLV — Sprint 1](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
 
@@ -778,7 +778,6 @@ La evidencia viva, historia por historia, está en el tablero de Jira.
 
 ### 3.1 Se incluye el prototipo final
 
-## 1. Versión final del prototipo
 
 El prototipo navegable en Figma se cierra en esta semana. La versión final del **cliente** es **Screens · S7 validación** (web y Android). `Screens` de S6 no se toca. Frente al avance de la [semana 6](Hoja-de-trabajo-semana-6#2-avances-del-prototipo-versión-webmóvil), S7 incorpora el contexto de ramo y estado de la validación del 18 sep, y el archivo web suma el **back-office de asesor y operador**.
 
@@ -795,7 +794,7 @@ El prototipo navegable en Figma se cierra en esta semana. La versión final del 
 | Internacionalización y localización (4 locales) | ✅ | ✅ | ✅ |
 | Ubicación geográfica | ✅ (opcional del navegador) | ✅ (permiso nativo JIT) | ➖ |
 
-### 1.1 Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad
+#### 3.1.1 Versión web que incluye navegación a la funcionalidad definida y condiciones de usabilidad
 
 **Navegación a la funcionalidad definida**
 
@@ -814,7 +813,7 @@ El prototipo navegable en Figma se cierra en esta semana. La versión final del 
 | **Ubicación geográfica** | Dirección escrita siempre disponible; geolocalización del navegador **opcional** al adjuntar archivo. Si el usuario la niega, el aviso se envía sin geoetiqueta. | [Play S7 · evidencia](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-779&starting-point-node-id=174-779&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1) · [§4 · Ubicación](Prototipo-web-movil#ubicación-localización-geográfica) |
 | **Responsividad** | Cuatro *breakpoints* diseñados como frames independientes: **390** (teléfono), **768** (tablet), **1024** y **1440** (escritorio), con cambio de gutters, columnas y TopNav ↔ hamburguesa. | [Design system · Web](Prototipo-web-movil#web) |
 
-### 1.2 Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad
+#### 3.1.2 Versión móvil que incluye navegación sobre la funcionalidad definida y condiciones de usabilidad
 
 **Navegación sobre la funcionalidad definida**
 
@@ -831,7 +830,7 @@ El prototipo navegable en Figma se cierra en esta semana. La versión final del 
 | **Localización** | Misma prima con distinto formato de monto y fecha según el locale elegido. | [§4](Prototipo-web-movil#internacionalización-y-localización) |
 | **Ubicación geográfica** | Permiso nativo **JIT** (*just-in-time*): el sistema pregunta **en el momento** de geoetiquetar la foto del siniestro (HU-24, enunciado §5.2), no en el *splash* ni en la instalación. **No hay rastreo en segundo plano.** Si el usuario niega, la ruta `evidencia-geo-denegada` continúa el recorrido con UI distinta. | [Play S7 · ubicación JIT](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) · [§4 · Ubicación](Prototipo-web-movil#ubicación-localización-geográfica) |
 
-### 1.3 Versión back-office que incluye navegación a la funcionalidad definida y condiciones de usabilidad
+#### 3.1.3 Versión back-office que incluye navegación a la funcionalidad definida y condiciones de usabilidad
 
 Herramienta de escritorio para **asesor y operador**. Vive en la página **Back-office · Asesor / Operador** del archivo web (`127:2`); no se clona a Screens · S7. Cierra las 8 HU del grupo A que en Lucid figuraban como *Falta UI*.
 
@@ -860,7 +859,7 @@ Herramienta de escritorio para **asesor y operador**. Vive en la página **Back-
 
 ### 3.2 Se incluye la documentación técnica
 
-# Documentación Técnica UX/UI — Solventa
+**Documentación Técnica UX/UI — Solventa**
 
 Referencia de diseño para construir los canales de Solventa: **tokens, componentes, pantallas y flujos**, con el identificador exacto de cada frame en Figma.
 
@@ -877,23 +876,23 @@ Referencia de diseño para construir los canales de Solventa: **tokens, componen
 
 ---
 
-## Índice
+**Índice**
 
-1. [Guía de estilos (design tokens)](#1-guía-de-estilos-design-tokens)
-2. [Catálogo de componentes UI](#2-catálogo-de-componentes-ui)
-3. [Inventario de pantallas por plataforma](#3-inventario-de-pantallas-por-plataforma)
-4. [Flujos de navegación](#4-flujos-de-navegación)
-5. [Consideraciones técnicas](#5-consideraciones-técnicas)
+1. [Guía de estilos (design tokens)](#321-guía-de-estilos-design-tokens)
+2. [Catálogo de componentes UI](#322-catálogo-de-componentes-ui)
+3. [Inventario de pantallas por plataforma](#323-inventario-de-pantallas-por-plataforma)
+4. [Flujos de navegación](#324-flujos-de-navegación)
+5. [Consideraciones técnicas](#325-consideraciones-técnicas)
 
 ---
 
-## 1. Guía de estilos (design tokens)
+#### 3.2.1 Guía de estilos (design tokens)
 
 Ambos archivos comparten paleta, tipografía y escala. La diferencia está en **cómo se declaran**: el archivo móvil usa cuatro colecciones de variables con *primitives* aliasados por rol semántico; el web usa una sola colección de color con modos Light/Dark.
 
 ![Style Tile — Web](images/design-system/ds-web-style-tile.png)
 
-### 1.1 Paleta de colores
+##### 3.2.1.1 Paleta de colores
 
 Material 3 con `primary #005050`. Cada token existe en **Light y Dark**; en Android los roles apuntan a un primitivo mediante alias.
 
@@ -922,7 +921,7 @@ Material 3 con `primary #005050`. Cada token existe en **Light y Dark**; en Andr
 
 ![Color modes — Light / Dark · Web](images/design-system/ds-web-color-modes.png)
 
-### 1.2 Tipografía
+##### 3.2.1.2 Tipografía
 
 **Hanken Grotesk** para UI, **JetBrains Mono** para montos e identificadores. No se usa Inter.
 
@@ -939,7 +938,7 @@ Material 3 con `primary #005050`. Cada token existe en **Light y Dark**; en Andr
 
 **Por qué mono en cifras.** Los dígitos tabulares alinean verticalmente en tablas y listas, y distinguen `POL-90102` de texto corrido. Todo monto pasa por el formateador de locale: el núcleo entrega prima y código de moneda, el canal formatea (PL-01).
 
-### 1.3 Espaciado (rejilla Base-4)
+##### 3.2.1.3 Espaciado (rejilla Base-4)
 
 | Token | Valor | Uso |
 | --- | ---: | --- |
@@ -955,7 +954,7 @@ Material 3 con `primary #005050`. Cada token existe en **Light y Dark**; en Andr
 
 El archivo móvil declara además `padding/xs…xl` con los mismos valores, para distinguir separación de relleno al bindear.
 
-### 1.4 Bordes, radios y elevación
+##### 3.2.1.4 Bordes, radios y elevación
 
 | Token | Valor | Uso |
 | --- | ---: | --- |
@@ -969,7 +968,7 @@ El archivo móvil declara además `padding/xs…xl` con los mismos valores, para
 | Nivel 2 | `y:4 r:12 a:0.12` | Diálogos web |
 | Nivel 3 | — | Bottom sheets Android |
 
-### 1.5 Breakpoints
+##### 3.2.1.5 Breakpoints
 
 **Breakpoint** = ancho de canvas en el que cambia el layout **web**. No aplica a la app Android, que es nativa a 390.
 
@@ -982,7 +981,7 @@ El archivo móvil declara además `padding/xs…xl` con los mismos valores, para
 
 El **back-office solo existe a 1440**: es herramienta de escritorio.
 
-### 1.6 Iconografía
+##### 3.2.1.6 Iconografía
 
 **Material Symbols** (Rounded). El archivo móvil publica 15 iconos como componentes individuales bajo `Icon/*`:
 
@@ -992,9 +991,9 @@ Un icono nunca comunica estado por sí solo: siempre lleva texto asociado.
 
 ---
 
-## 2. Catálogo de componentes UI
+#### 3.2.2 Catálogo de componentes UI
 
-### 2.1 Componentes Android
+##### 3.2.2.1 Componentes Android
 
 Cada uno vive en su propia página del archivo de design system, con variantes formales y slots de texto expuestos como propiedades.
 
@@ -1020,7 +1019,7 @@ Cada uno vive en su propia página del archivo de design system, con variantes f
 
 **`Select` con seis ramos.** Las opciones son los ramos L1 renombrados tras la validación con usuario: *Protección de dispositivo, Microseguro de vida, Clima y vuelos, Vida hipotecario, Pagos, Viaje*. Reemplazan a «SOAT» y «Hogar», que no se entendían fuera de contexto colombiano.
 
-### 2.2 Componentes web · cliente
+##### 3.2.2.2 Componentes web · cliente
 
 Definidos en la página **Chrome** del archivo web.
 
@@ -1035,7 +1034,7 @@ Definidos en la página **Chrome** del archivo web.
 
 Estados de campo documentados en la galería: `DEFAULT`, `FOCUS`, `ERROR` (con mensaje) y `DISABLED` (40 % de opacidad). Badges de cliente: Vigente · En curso · Oferta · Rechazada · Pendiente. El **stepper de emisión** marca Cotizar → Oferta → Emisión → Póliza → Aviso.
 
-### 2.3 Componentes web · back-office
+##### 3.2.2.3 Componentes web · back-office
 
 Cuatro sets propios en la página **Back-office · Asesor / Operador**. Nacen porque el cliente administra *sus* pólizas mientras el asesor opera carteras de terceros: la arquitectura de información es distinta, no una variante de la de cliente.
 
@@ -1048,7 +1047,7 @@ Cuatro sets propios en la página **Back-office · Asesor / Operador**. Nacen po
 
 Todos reutilizan `Button` y `Footer` del cliente como instancias, y bindean la misma colección `Color`: el back-office hereda el design system, no lo duplica.
 
-### 2.4 Patrones compartidos
+##### 3.2.2.4 Patrones compartidos
 
 | Patrón | Regla |
 | --- | --- |
@@ -1061,11 +1060,11 @@ Todos reutilizan `Button` y `Footer` del cliente como instancias, y bindean la m
 
 ---
 
-## 3. Inventario de pantallas por plataforma
+#### 3.2.3 Inventario de pantallas por plataforma
 
 **82 frames** en total. El identificador abre el frame directamente en Figma.
 
-### 3.1 Aplicación móvil — Android (38 frames)
+##### 3.2.3.1 Aplicación móvil — Android (38 frames)
 
 Canvas 390 × 844. Página `Screens` del archivo de design system.
 
@@ -1109,7 +1108,7 @@ Canvas 390 × 844. Página `Screens` del archivo de design system.
 
 **Overlays** (bottom sheets; cierran con Close y no empujan el NavHost): `overlay-idioma-region` [`102:738`] · `overlay-permiso-ubicacion` [`102:782`] · `overlay-permiso-camara` [`102:811`] · `overlay-permiso-fotos` [`102:840`] · `overlay-consentimiento-datos` [`111:773`] · `overlay-consentimiento-vida-crediticia` [`111:784`] · `overlay-cerrar-sesion` [`54:768`]
 
-### 3.2 Portal web — Cliente (28 frames + 8 responsive)
+##### 3.2.3.2 Portal web — Cliente (28 frames + 8 responsive)
 
 Canvas 1440. Página `Screens`.
 
@@ -1148,7 +1147,7 @@ Canvas 1440. Página `Screens`.
 | 390 | `login` [`28:49`] · `inicio` [`28:68`] · `nav-menu` [`30:9`] · `lista-polizas` [`30:23`] · `lista-siniestros` [`30:38`] · `hub-perfil` [`30:51`] |
 | 768 | `login` [`30:117`] · `inicio` [`30:72`] |
 
-### 3.3 Portal web — Back-office asesor / operador (29 frames)
+##### 3.2.3.3 Portal web — Back-office asesor / operador (29 frames)
 
 Canvas 1440, solo desktop. Página `Back-office · Asesor / Operador`.
 
@@ -1190,7 +1189,7 @@ Canvas 1440, solo desktop. Página `Back-office · Asesor / Operador`.
 | --- | --- |
 | ![Shell asesor](images/design-system/bo-shell-asesor.png) | ![Cola de avisos](images/design-system/bo-cola-avisos.png) |
 
-### 3.4 Iteración S7 · validación
+##### 3.2.3.4 Iteración S7 · validación
 
 Ambos archivos tienen una página **`Screens · S7 validación`** con la versión revisada tras la inspección de accesibilidad y la prueba con usuario: **34 frames en web** y **39 en móvil**. Cada uno cierra con su propio tablero de hallazgos — web [`178:382`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=178-382), móvil [`216:811`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=216-811).
 
@@ -1209,7 +1208,7 @@ Ambos archivos tienen una página **`Screens · S7 validación`** con la versió
 
 Galería de los **seis recorridos críticos** (PDF §5.1) en ambos canales. El resto de frames se consulta en Figma.
 
-#### Recorrido 1 · Alta e identidad
+###### Recorrido 1 · Alta e identidad
 
 | Web · `login` | Web · `registro` | Web · `consentimiento-datos` |
 | --- | --- | --- |
@@ -1219,13 +1218,13 @@ Galería de los **seis recorridos críticos** (PDF §5.1) en ambos canales. El r
 | --- | --- |
 | [![onboarding](images/s7/s7-m-onboarding.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-815) | [![login móvil](images/s7/s7-m-login.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-836) |
 
-#### Recorrido 1 · i18n y destino raíz
+###### Recorrido 1 · i18n y destino raíz
 
 | Web · `idioma-region` | Web · `inicio` | Móvil · `idioma-region` | Móvil · `inicio` |
 | --- | --- | --- | --- |
 | [![idioma web](images/s7/s7-w-idioma-region.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-404) | [![inicio web](images/s7/s7-w-inicio.png)](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-485) | [![idioma móvil](images/s7/s7-m-idioma-region.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-1019) | [![inicio móvil](images/s7/s7-m-inicio.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-852) |
 
-#### Recorrido 1–2 · Cotización, oferta y emisión
+###### Recorrido 1–2 · Cotización, oferta y emisión
 
 | Web · `nueva-cotizacion` | Web · `ver-oferta` | Web · `poliza-emitida` |
 | --- | --- | --- |
@@ -1237,7 +1236,7 @@ Galería de los **seis recorridos críticos** (PDF §5.1) en ambos canales. El r
 
 El indicador «paso N de 4» y el CTA de continuidad cierran el salto Aceptar → Ver mi póliza que detectó la validación.
 
-#### Recorrido 3 · Siniestro y evidencia
+###### Recorrido 3 · Siniestro y evidencia
 
 | Web · `aviso-siniestro` | Móvil · `aviso-siniestro` | Móvil · `permiso-camara` | Móvil · `evidencia-siniestro` |
 | --- | --- | --- | --- |
@@ -1245,7 +1244,7 @@ El indicador «paso N de 4» y el CTA de continuidad cierran el salto Aceptar �
 
 La diferencia de canal se ve aquí: el móvil pide permiso **JIT** al usar la cámara; el web adjunta archivo y usa el prompt del navegador.
 
-#### Recorridos 4–6 · Paramétrico, hipotecario y ciclo de vida
+###### Recorridos 4–6 · Paramétrico, hipotecario y ciclo de vida
 
 | Web · `parametrico` | Móvil · `parametrico` | Web · `oferta-hipotecario` | Móvil · `oferta-hipotecario` | Web · `detalle-poliza` |
 | --- | --- | --- | --- | --- |
@@ -1253,9 +1252,9 @@ La diferencia de canal se ve aquí: el móvil pide permiso **JIT** al usar la c�
 
 ---
 
-## 4. Flujos de navegación
+#### 3.2.4 Flujos de navegación
 
-### 4.1 Shells de navegación
+##### 3.2.4.1 Shells de navegación
 
 | Shell | Android | Web cliente | Back-office |
 | --- | --- | --- | --- |
@@ -1265,7 +1264,7 @@ La diferencia de canal se ve aquí: el móvil pide permiso **JIT** al usar la c�
 | **D / E** Emisión · resultado | Nav **oculta** | Nav **oculta** | Nav visible: el asesor puede atender otro caso |
 | **Overlay** | Bottom sheet, cierra con Close | Diálogo, cierra con Close | `DialogConfirm` sobre scrim |
 
-### 4.2 Móvil — alta, identidad y cotización
+##### 3.2.4.2 Móvil — alta, identidad y cotización
 
 ```mermaid
 flowchart TB
@@ -1296,7 +1295,7 @@ flowchart TB
 
 Los nodos en rojo tienen la **`NavigationBar` oculta**: shell A pre-login y shell D/E durante la emisión. El cliente no puede cambiar de tab a mitad del proceso.
 
-### 4.3 Móvil — siniestro con permisos JIT
+##### 3.2.4.3 Móvil — siniestro con permisos JIT
 
 ```mermaid
 flowchart TB
@@ -1330,7 +1329,7 @@ Tres reglas que el diagrama hace explícitas:
 - **Todos los caminos llegan a `confirmacion-siniestro`**: ningún permiso denegado bloquea el envío del aviso.
 - Denegar no crea una ruta nueva — es la misma pantalla con otra UI.
 
-### 4.4 Móvil — vida hipotecario
+##### 3.2.4.4 Móvil — vida hipotecario
 
 ```mermaid
 flowchart LR
@@ -1348,7 +1347,7 @@ flowchart LR
 
 Sin consentimiento **no se invoca ningún adaptador**. Si el perfilamiento se degrada (HU-56), la oferta se entrega igual con valor de respaldo y el banner lo advierte: la degradación nunca es silenciosa ni cancela la originación.
 
-### 4.5 Web cliente — destinos, emisión y ciclo de vida
+##### 3.2.4.5 Web cliente — destinos, emisión y ciclo de vida
 
 ```mermaid
 flowchart TB
@@ -1386,7 +1385,7 @@ En 390 el TopNav colapsa a hamburger → `nav-menu / 390`, con los mismos cuatro
 
 **Diferencia con Android:** aquí la evidencia es un archivo adjunto y la ubicación usa el prompt del navegador, no el permiso del sistema operativo.
 
-### 4.6 Back-office — asesor y operador
+##### 3.2.4.6 Back-office — asesor y operador
 
 ```mermaid
 flowchart TB
@@ -1437,9 +1436,9 @@ A diferencia del cliente, el asesor **conserva la navegación durante la emisió
 
 ---
 
-## 5. Consideraciones técnicas
+#### 3.2.5 Consideraciones técnicas
 
-### 5.1 Diferencias entre plataformas
+##### 3.2.5.1 Diferencias entre plataformas
 
 Los canales **no son la misma interfaz redimensionada**. Estas diferencias son deliberadas y se validan con pruebas de regresión visual.
 
@@ -1455,7 +1454,7 @@ Los canales **no son la misma interfaz redimensionada**. Estas diferencias son d
 
 Ni el cliente web ni el móvil tienen campana de notificaciones ni destinos Open Finance / Risk Analysis.
 
-### 5.2 Mapa componente → implementación
+##### 3.2.5.2 Mapa componente → implementación
 
 | Figma | Android (Compose) | Web (AngularJS) |
 | --- | --- | --- |
@@ -1470,7 +1469,7 @@ Ni el cliente web ni el móvil tienen campana de notificaciones ni destinos Open
 
 **Tokens como código.** La colección `Color` tiene modos Light/Dark: en Android se exporta a `Theme.kt` / `colors.xml` (`values-night`), y en web a custom properties bajo `prefers-color-scheme`. El valor nunca se escribe a mano en un componente.
 
-### 5.3 Reglas que la implementación debe preservar
+##### 3.2.5.3 Reglas que la implementación debe preservar
 
 1. **El canal formatea, el núcleo no.** El núcleo entrega prima y código de moneda; `NumberFormat` / `Intl` aplican el locale. Cambiar de locale no cambia la prima.
 2. **El canal no inventa estado.** Emisión, suscripción y siniestro muestran el estado real del núcleo. Si el núcleo rechazó, nunca se muestra «emitida».
@@ -1479,11 +1478,11 @@ Ni el cliente web ni el móvil tienen campana de notificaciones ni destinos Open
 5. **Estado nunca solo por color**, y contraste AA en los pares del design system.
 6. **Permisos JIT**, nunca en splash, y denegar jamás bloquea el recorrido.
 
-### 5.4 Relación con la arquitectura
+##### 3.2.5.4 Relación con la arquitectura
 
 El canal web consume `:BFFWeb` y el móvil `:BFFMovil`; ninguno llama al núcleo directamente. Cada BFF valida el JWT que emite `ms-identidad` y expone payloads pensados para su pantalla — el móvil los lleva acotados por operar en redes variables. Ver [Vista funcional](Hoja-de-trabajo-semana-5#12-vista-funcional--modelo-de-componentes) y [Backlog BFF](Backlog-BFF-web-movil).
 
-### 5.5 Fuera de alcance
+##### 3.2.5.5 Fuera de alcance
 
 - Portal de **socio** (aliados): no diseñado.
 - Back-office en **768 / 390**: es herramienta de escritorio.
@@ -1496,7 +1495,7 @@ El canal web consume `:BFFWeb` y el móvil `:BFFMovil`; ninguno llama al núcleo
 
 #### 3.3.1 Manual de usuario · Back-office
 
-# Manual de Usuario — Solventa Back-office
+**Manual de Usuario — Solventa Back-office**
 
 **Herramienta de escritorio para asesor y operador**
 
@@ -1516,34 +1515,34 @@ Otras guías: [Portal web del cliente](Manual-Usuario-Cliente-Web) · [App móvi
 
 ---
 
-## Tabla de contenidos
+**Tabla de contenidos**
 
-1. [Introducción](#1-introducción)
-2. [Requisitos y acceso](#2-requisitos-y-acceso)
-3. [Cómo navegar](#3-cómo-navegar)
-4. [Cómo iniciar sesión](#4-cómo-iniciar-sesión)
-5. [Cómo gestionar clientes](#5-cómo-gestionar-clientes)
-6. [Cómo cotizar y emitir para un cliente](#6-cómo-cotizar-y-emitir-para-un-cliente)
-7. [Cómo renovar o cancelar una póliza](#7-cómo-renovar-o-cancelar-una-póliza)
-8. [Cómo trabajar la cola de avisos](#8-cómo-trabajar-la-cola-de-avisos)
-9. [Cómo decidir un aviso y registrar el pago](#9-cómo-decidir-un-aviso-y-registrar-el-pago)
-10. [Mensajes, bloqueos y permisos](#10-mensajes-bloqueos-y-permisos)
-11. [Accesibilidad y formato regional](#11-accesibilidad-y-formato-regional)
+1. [Introducción](#3311-introducción)
+2. [Requisitos y acceso](#3312-requisitos-y-acceso)
+3. [Cómo navegar](#3313-cómo-navegar)
+4. [Cómo iniciar sesión](#3314-cómo-iniciar-sesión)
+5. [Cómo gestionar clientes](#3315-cómo-gestionar-clientes)
+6. [Cómo cotizar y emitir para un cliente](#3316-cómo-cotizar-y-emitir-para-un-cliente)
+7. [Cómo renovar o cancelar una póliza](#3317-cómo-renovar-o-cancelar-una-póliza)
+8. [Cómo trabajar la cola de avisos](#3318-cómo-trabajar-la-cola-de-avisos)
+9. [Cómo decidir un aviso y registrar el pago](#3319-cómo-decidir-un-aviso-y-registrar-el-pago)
+10. [Mensajes, bloqueos y permisos](#33110-mensajes-bloqueos-y-permisos)
+11. [Accesibilidad y formato regional](#33111-accesibilidad-y-formato-regional)
 
 ---
 
-## 1. Introducción
+##### 3.3.1.1 Introducción
 
-### 1.1. ¿Qué es el back-office?
+###### 3.3.1.1.1 ¿Qué es el back-office?
 
 Es la herramienta con la que Solventa atiende carteras y colas de **otras personas**. El cliente, en el [portal](Manual-Usuario-Cliente-Web) o en la [app](Manual-Usuario-Cliente-Movil), solo ve sus propias pólizas. Aquí el asesor crea clientes y cotiza por ellos; el operador resuelve avisos, pagos de bajo monto y el ciclo de vida de la póliza.
 
-### 1.2. ¿Para quién es este manual?
+###### 3.3.1.1.2 ¿Para quién es este manual?
 
 - **Asesor.** Administra clientes, cotizaciones y pólizas. No decide avisos.
 - **Operador.** Trabaja la cola de avisos, el pago paramétrico y la renovación o cancelación. El rol lo asigna Solventa: no hay alta de cuenta en la pantalla de login.
 
-### 1.3. ¿Qué puedes hacer?
+###### 3.3.1.1.3 ¿Qué puedes hacer?
 
 - Entrar con correo corporativo y ver el rol activo.
 - Consultar, crear, editar y dar de baja clientes del canal web o Android.
@@ -1555,7 +1554,7 @@ Es la herramienta con la que Solventa atiende carteras y colas de **otras person
 
 ---
 
-## 2. Requisitos y acceso
+##### 3.3.1.2 Requisitos y acceso
 
 | Requisito | Mínimo |
 | --- | --- |
@@ -1578,7 +1577,7 @@ Es la herramienta con la que Solventa atiende carteras y colas de **otras person
 
 ---
 
-## 3. Cómo navegar
+##### 3.3.1.3 Cómo navegar
 
 La barra de administración no es la del cliente. Identifica la herramienta con la etiqueta **Back-office**, el selector de rol y **Cerrar sesión**.
 
@@ -1608,7 +1607,7 @@ Cada estado lleva texto. El color no es la única señal.
 
 ---
 
-## 4. Cómo iniciar sesión
+##### 3.3.1.4 Cómo iniciar sesión
 
 1. En **Iniciar sesión** escribe el correo corporativo y la contraseña.
 2. Pulsa **Entrar**.
@@ -1620,11 +1619,11 @@ No hay **Crear cuenta**. Si el rol visible no es el que necesitas, usa el select
 
 ---
 
-## 5. Cómo gestionar clientes
+##### 3.3.1.5 Cómo gestionar clientes
 
 La lista muestra documento, canal (web o Android), estado y consentimiento.
 
-### 5.1. Consultar
+###### 3.3.1.5.1 Consultar
 
 1. Abre **Clientes**.
 2. Pulsa una fila para abrir la ficha.
@@ -1632,7 +1631,7 @@ La lista muestra documento, canal (web o Android), estado y consentimiento.
 
 ![Ficha del cliente](images/design-system/bo-cliente-detalle.png)
 
-### 5.2. Crear
+###### 3.3.1.5.2 Crear
 
 1. Pulsa **Nuevo cliente**.
 2. Completa el formulario de alta.
@@ -1640,7 +1639,7 @@ La lista muestra documento, canal (web o Android), estado y consentimiento.
 
 ![Nuevo cliente](images/design-system/bo-cliente-form.png)
 
-### 5.3. Dar de baja
+###### 3.3.1.5.3 Dar de baja
 
 1. En la ficha, pulsa **Dar de baja**.
 2. El diálogo pide el motivo. Sin motivo, la confirmación no sigue.
@@ -1648,7 +1647,7 @@ La lista muestra documento, canal (web o Android), estado y consentimiento.
 
 ![Dar de baja](images/design-system/bo-cliente-baja.png)
 
-### 5.4. Cartera vacía
+###### 3.3.1.5.4 Cartera vacía
 
 Si no hay terceros, la lista se sustituye por el estado vacío **Sin clientes**. El camino de salida es **Nuevo cliente**.
 
@@ -1656,9 +1655,9 @@ Si no hay terceros, la lista se sustituye por el estado vacío **Sin clientes**.
 
 ---
 
-## 6. Cómo cotizar y emitir para un cliente
+##### 3.3.1.6 Cómo cotizar y emitir para un cliente
 
-### 6.1. Cola de cotizaciones
+###### 3.3.1.6.1 Cola de cotizaciones
 
 1. Abre **Cotizaciones**.
 2. La cola lista referencias `COT-*` con el ramo (dispositivo, vida, clima y vuelos, hipotecario, y el resto del portafolio L1).
@@ -1666,7 +1665,7 @@ Si no hay terceros, la lista se sustituye por el estado vacío **Sin clientes**.
 
 ![Cola de cotizaciones](images/design-system/bo-lista-cotizaciones.png)
 
-### 6.2. Formulario
+###### 3.3.1.6.2 Formulario
 
 1. Elige el ramo: **Dispositivo**, **Viaje**, **Vida**, **Clima y vuelos**, **Pagos** o **Hipotecario**.
 2. Los datos del riesgo cambian con el ramo. Los datos del cliente se mantienen.
@@ -1675,7 +1674,7 @@ Si no hay terceros, la lista se sustituye por el estado vacío **Sin clientes**.
 
 ![Cotización del asesor](images/design-system/bo-asesor-cotizacion.png)
 
-### 6.3. Entrada inválida
+###### 3.3.1.6.3 Entrada inválida
 
 Si el valor asegurado queda fuera de rango (ejemplo de dispositivo):
 
@@ -1687,7 +1686,7 @@ Corrige el dato. La oferta vuelve cuando el valor entra en el rango.
 
 ![Cotización con error](images/design-system/bo-asesor-cotizacion-error.png)
 
-### 6.4. Emisión
+###### 3.3.1.6.4 Emisión
 
 El avance es **Cotizar → Oferta → Emisión → Póliza**.
 
@@ -1702,7 +1701,7 @@ El avance es **Cotizar → Oferta → Emisión → Póliza**.
 
 ---
 
-## 7. Cómo renovar o cancelar una póliza
+##### 3.3.1.7 Cómo renovar o cancelar una póliza
 
 1. Abre **Pólizas**.
 2. Localiza la referencia `POL-*`.
@@ -1710,7 +1709,7 @@ El avance es **Cotizar → Oferta → Emisión → Póliza**.
 
 ![Cola de pólizas](images/design-system/bo-lista-polizas.png)
 
-### 7.1. Renovar
+###### 3.3.1.7.1 Renovar
 
 | Situación | Qué ocurre |
 | --- | --- |
@@ -1721,7 +1720,7 @@ El avance es **Cotizar → Oferta → Emisión → Póliza**.
 | --- | --- |
 | ![Renovar póliza](images/design-system/bo-renovar-poliza.png) | ![Póliza no vigente](images/design-system/bo-renovar-no-vigente.png) |
 
-### 7.2. Cancelar
+###### 3.3.1.7.2 Cancelar
 
 La cancelación es destructiva.
 
@@ -1741,7 +1740,7 @@ La cancelación es destructiva.
 
 ---
 
-## 8. Cómo trabajar la cola de avisos
+##### 3.3.1.8 Cómo trabajar la cola de avisos
 
 Esta sección es del **operador**.
 
@@ -1752,13 +1751,13 @@ Esta sección es del **operador**.
 
 ![Cola de avisos](images/design-system/bo-cola-avisos.png)
 
-### 8.1. Cola vacía
+###### 3.3.1.8.1 Cola vacía
 
 Si no hay pendientes, el contenido se sustituye por el estado **Cola sin pendientes**. No hay un caso que abrir.
 
 ![Cola vacía](images/design-system/bo-cola-avisos-vacia.png)
 
-### 8.2. Asesor sin permiso
+###### 3.3.1.8.2 Asesor sin permiso
 
 Si entras como asesor a **Avisos**, la ruta es la misma y el contenido se sustituye por el estado **Sin permiso**. No ves la cola ni puedes aprobar o rechazar. Vuelve a **Clientes**, **Cotizaciones** o **Pólizas**.
 
@@ -1766,11 +1765,11 @@ Si entras como asesor a **Avisos**, la ruta es la misma y el contenido se sustit
 
 ---
 
-## 9. Cómo decidir un aviso y registrar el pago
+##### 3.3.1.9 Cómo decidir un aviso y registrar el pago
 
 El diálogo se abre sobre la cola, así el caso sigue visible.
 
-### 9.1. Aprobar
+###### 3.3.1.9.1 Aprobar
 
 1. Revisa evidencia, ramo y monto.
 2. Pulsa la acción de aprobar.
@@ -1778,7 +1777,7 @@ El diálogo se abre sobre la cola, así el caso sigue visible.
 
 ![Pago de bajo monto](images/design-system/bo-pago-parametrico.png)
 
-### 9.2. Rechazar
+###### 3.3.1.9.2 Rechazar
 
 1. Pulsa rechazar.
 2. Escribe el motivo.
@@ -1790,7 +1789,7 @@ Sin motivo, el botón de rechazo permanece bloqueado y el diálogo lo indica. El
 | --- | --- |
 | ![Decisión del aviso](images/design-system/bo-aviso-decision.png) | ![Rechazo sin motivo](images/design-system/bo-aviso-decision-sin-motivo.png) |
 
-### 9.3. Reintentar un pago
+###### 3.3.1.9.3 Reintentar un pago
 
 Si el primer intento no confirma:
 
@@ -1802,7 +1801,7 @@ Si el primer intento no confirma:
 
 ---
 
-## 10. Mensajes, bloqueos y permisos
+##### 3.3.1.10 Mensajes, bloqueos y permisos
 
 | Situación | Dónde | Qué hacer |
 | --- | --- | --- |
@@ -1818,7 +1817,7 @@ Si el primer intento no confirma:
 
 ---
 
-## 11. Accesibilidad y formato regional
+##### 3.3.1.11 Accesibilidad y formato regional
 
 - Los pares de color claro y oscuro siguen el design system del cliente.
 - Los controles se nombran como los lee un lector de pantalla.
@@ -1835,7 +1834,7 @@ Esta herramienta no incluye el portal del cliente ni el portal de socios. Tampoc
 
 #### 3.3.2 Manual de usuario · Cliente móvil
 
-# Manual de Usuario — Solventa App Móvil
+**Manual de Usuario — Solventa App Móvil**
 
 **Seguros digitales para el cliente asegurado — Android**
 
@@ -1855,35 +1854,35 @@ Otras guías: [Portal web](Manual-Usuario-Cliente-Web) · [Back-office](Manual-U
 
 ---
 
-## Tabla de contenidos
+**Tabla de contenidos**
 
-1. [Introducción](#1-introducción)
-2. [Requisitos, permisos y acceso](#2-requisitos-permisos-y-acceso)
-3. [Cómo navegar por la app](#3-cómo-navegar-por-la-app)
-4. [Cómo empezar: splash, idioma, registro y login](#4-cómo-empezar-splash-idioma-registro-y-login)
-5. [Cómo usar Inicio](#5-cómo-usar-inicio)
-6. [Cómo cotizar un seguro](#6-cómo-cotizar-un-seguro)
-7. [Cómo revisar la oferta y emitir la póliza](#7-cómo-revisar-la-oferta-y-emitir-la-póliza)
-8. [Cómo consultar tus pólizas y avisos](#8-cómo-consultar-tus-pólizas-y-avisos)
-9. [Cómo reportar un siniestro](#9-cómo-reportar-un-siniestro)
-10. [Cómo consultar un pago automático](#10-cómo-consultar-un-pago-automático)
-11. [Cómo pedir protección ligada a un crédito](#11-cómo-pedir-protección-ligada-a-un-crédito)
-12. [Cómo usar Perfil](#12-cómo-usar-perfil)
-13. [Accesibilidad, idioma y ubicación](#13-accesibilidad-idioma-y-ubicación)
+1. [Introducción](#3321-introducción)
+2. [Requisitos, permisos y acceso](#3322-requisitos-permisos-y-acceso)
+3. [Cómo navegar por la app](#3323-cómo-navegar-por-la-app)
+4. [Cómo empezar: splash, idioma, registro y login](#3324-cómo-empezar-splash-idioma-registro-y-login)
+5. [Cómo usar Inicio](#3325-cómo-usar-inicio)
+6. [Cómo cotizar un seguro](#3326-cómo-cotizar-un-seguro)
+7. [Cómo revisar la oferta y emitir la póliza](#3327-cómo-revisar-la-oferta-y-emitir-la-póliza)
+8. [Cómo consultar tus pólizas y avisos](#3328-cómo-consultar-tus-pólizas-y-avisos)
+9. [Cómo reportar un siniestro](#3329-cómo-reportar-un-siniestro)
+10. [Cómo consultar un pago automático](#33210-cómo-consultar-un-pago-automático)
+11. [Cómo pedir protección ligada a un crédito](#33211-cómo-pedir-protección-ligada-a-un-crédito)
+12. [Cómo usar Perfil](#33212-cómo-usar-perfil)
+13. [Accesibilidad, idioma y ubicación](#33213-accesibilidad-idioma-y-ubicación)
 
 ---
 
-## 1. Introducción
+##### 3.3.2.1 Introducción
 
-### 1.1. ¿Qué es la app móvil de Solventa?
+###### 3.3.2.1.1 ¿Qué es la app móvil de Solventa?
 
 Es la aplicación Android para cotizar, aceptar una oferta, llevar tus pólizas y reportar un siniestro con foto. Hace el mismo trabajo de producto que el [portal web](Manual-Usuario-Cliente-Web), con la navegación y los permisos propios del teléfono.
 
-### 1.2. ¿Para quién es este manual?
+###### 3.3.2.1.2 ¿Para quién es este manual?
 
 Está dirigido a la persona asegurada que usa Solventa en un teléfono Android.
 
-### 1.3. ¿Qué puedes hacer?
+###### 3.3.2.1.3 ¿Qué puedes hacer?
 
 - Pasar por la pantalla de carga, elegir región y crear la cuenta o entrar con una existente.
 - Aceptar el tratamiento de datos antes de llegar a Inicio.
@@ -1897,9 +1896,9 @@ Está dirigido a la persona asegurada que usa Solventa en un teléfono Android.
 
 ---
 
-## 2. Requisitos, permisos y acceso
+##### 3.3.2.2 Requisitos, permisos y acceso
 
-### 2.1. Requisitos del dispositivo
+###### 3.3.2.2.1 Requisitos del dispositivo
 
 | Requisito | Mínimo |
 | --- | --- |
@@ -1909,7 +1908,7 @@ Está dirigido a la persona asegurada que usa Solventa en un teléfono Android.
 
 Esta guía describe el prototipo navegable. La publicación en una tienda de aplicaciones corresponde al canal ya programado.
 
-### 2.2. Abrir el prototipo
+###### 3.3.2.2.2 Abrir el prototipo
 
 1. Abre [Recorrer la app](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1).
 2. El recorrido empieza en el **Splash**.
@@ -1921,7 +1920,7 @@ Esta guía describe el prototipo navegable. La publicación en una tienda de apl
 | [Idioma y región](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Primer arranque. **Continuar** sigue al onboarding. |
 | [Ubicación al geoetiquetar](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Diálogo del sistema. Permitir o no permitir. |
 
-### 2.3. Permisos
+###### 3.3.2.2.3 Permisos
 
 La app **no** pide cámara, fotos ni ubicación en el splash ni al instalar. El diálogo aparece cuando usas esa función (justo a tiempo).
 
@@ -1935,15 +1934,15 @@ Desde Perfil puedes abrir la explicación de cada permiso. Esas hojas se cierran
 
 ---
 
-## 3. Cómo navegar por la app
+##### 3.3.2.3 Cómo navegar por la app
 
-### 3.1. Pantalla de carga
+###### 3.3.2.3.1 Pantalla de carga
 
 Al abrir la app ves el splash de Solventa con el indicador de avance. No pide permisos ni muestra la barra inferior.
 
 ![Splash](files/figma/hu-95-splash-android.png)
 
-### 3.2. Barra de navegación inferior
+###### 3.3.2.3.2 Barra de navegación inferior
 
 Después de entrar, cuatro destinos permanecen en la parte baja. El activo usa el contenedor secundario y el ícono relleno. Los demás quedan al mismo nivel visual.
 
@@ -1956,11 +1955,11 @@ Después de entrar, cuatro destinos permanecen en la parte baja. El activo usa e
 
 ![Inicio · barra inferior](files/figma/s7-validacion/android-s7-inicio.png)
 
-### 3.3. Pantallas internas
+###### 3.3.2.3.3 Pantallas internas
 
 Cotización, oferta, detalle, aviso, evidencia e hipotecario mantienen visible la barra, con el destino **padre** seleccionado. Arriba aparece la flecha **Volver**.
 
-### 3.4. Emisión
+###### 3.3.2.3.4 Emisión
 
 En **Emitiendo tu póliza** y en **Póliza emitida** la barra inferior se oculta. No cambias de destino a mitad de la emisión. Sales con **Ver mi póliza** o **Ir al inicio**.
 
@@ -1968,13 +1967,13 @@ En **Emitiendo tu póliza** y en **Póliza emitida** la barra inferior se oculta
 | --- | --- |
 | ![Emisión en progreso](files/figma/hu-20-emision-progreso-android.png) | ![Póliza emitida](files/figma/s7-validacion/android-s7-poliza-emitida.png) |
 
-### 3.5. Hojas de Perfil
+###### 3.3.2.3.5 Hojas de Perfil
 
 Idioma, permisos y consentimientos se abren como hoja inferior. Perfil sigue detrás. **Cerrar**, **Listo**, **Guardar**, **Revocar** o **Entendido** vuelven al hub. No abren el registro ni una oferta.
 
 ---
 
-## 4. Cómo empezar: splash, idioma, registro y login
+##### 3.3.2.4 Cómo empezar: splash, idioma, registro y login
 
 El alta es un paso a paso numerado. La barra inferior permanece oculta.
 
@@ -1982,7 +1981,7 @@ El alta es un paso a paso numerado. La barra inferior permanece oculta.
 Splash → Idioma y región → Onboarding | Login → Consentimiento de datos → Inicio
 ```
 
-### 4.1. Idioma y región
+###### 3.3.2.4.1 Idioma y región
 
 Es el paso 1 y solo se muestra completo en el primer arranque. Elige Colombia, México, Chile o Perú. La selección lleva borde, check y el nombre de la región.
 
@@ -1994,7 +1993,7 @@ Es el paso 1 y solo se muestra completo en el primer arranque. Elige Colombia, M
 | --- | --- |
 | ![Idioma y región · es-CO](images/design-system/i18n-android-es-CO.png) | ![Idioma y región · es-MX](images/design-system/i18n-android-es-MX.png) |
 
-### 4.2. Onboarding y cuenta
+###### 3.3.2.4.2 Onboarding y cuenta
 
 El onboarding presenta para qué sirve la app, en lenguaje de seguros.
 
@@ -2006,7 +2005,7 @@ El onboarding presenta para qué sirve la app, en lenguaje de seguros.
 | --- | --- | --- |
 | ![Onboarding](files/figma/hu-45-onboarding-android.png) | ![Login](files/figma/hu-90-login-android.png) | ![Login con error](files/figma/hu-90-login-error-android.png) |
 
-### 4.3. Consentimiento de datos
+###### 3.3.2.4.3 Consentimiento de datos
 
 Paso 3, antes de Inicio. Lee el texto legal enlazado y otorga el tratamiento de datos personales (habeas data). Al confirmar entras a **Inicio** y aparece la barra inferior.
 
@@ -2014,7 +2013,7 @@ Paso 3, antes de Inicio. Lee el texto legal enlazado y otorga el tratamiento de 
 
 ---
 
-## 5. Cómo usar Inicio
+##### 3.3.2.5 Cómo usar Inicio
 
 Inicio saluda y agrupa tarjetas por objeto. Cada una muestra ramo, estado y el siguiente paso:
 
@@ -2029,7 +2028,7 @@ Inicio saluda y agrupa tarjetas por objeto. Cada una muestra ramo, estado y el s
 
 ---
 
-## 6. Cómo cotizar un seguro
+##### 3.3.2.6 Cómo cotizar un seguro
 
 1. En Inicio, toca **Nueva cotización** (o **Ver oferta** si ya hay una cotización vigente).
 2. Elige el ramo. La descripción y los campos cambian; no se reutiliza el formulario de dispositivo para vida, viaje o crédito.
@@ -2052,9 +2051,9 @@ La pestaña seleccionada sigue siendo **Inicio**. **Volver** regresa al resumen.
 
 ---
 
-## 7. Cómo revisar la oferta y emitir la póliza
+##### 3.3.2.7 Cómo revisar la oferta y emitir la póliza
 
-### 7.1. Aceptar
+###### 3.3.2.7.1 Aceptar
 
 1. En el detalle de la oferta revisa ramo, estado, prima y vigencia.
 2. Toca **Aceptar**.
@@ -2062,7 +2061,7 @@ La pestaña seleccionada sigue siendo **Inicio**. **Volver** regresa al resumen.
 
 ![Ver oferta](files/figma/s7-validacion/android-s7-ver-oferta.png)
 
-### 7.2. Resultado
+###### 3.3.2.7.2 Resultado
 
 | Resultado | Qué ves | Cómo sales |
 | --- | --- | --- |
@@ -2073,7 +2072,7 @@ La pestaña seleccionada sigue siendo **Inicio**. **Volver** regresa al resumen.
 
 ---
 
-## 8. Cómo consultar tus pólizas y avisos
+##### 3.3.2.8 Cómo consultar tus pólizas y avisos
 
 1. Toca **Pólizas**.
 2. Cada tarjeta muestra ramo, estado y un resumen del tipo, más recomendaciones de siniestro de ese ramo.
@@ -2094,11 +2093,11 @@ Activar la renovación automática no está en esta versión. **Volver** regresa
 
 ---
 
-## 9. Cómo reportar un siniestro
+##### 3.3.2.9 Cómo reportar un siniestro
 
 Hace falta una póliza vigente. Los campos del aviso son los del ramo de esa póliza.
 
-### 9.1. Abrir el aviso
+###### 3.3.2.9.1 Abrir el aviso
 
 1. Toca **Siniestros**.
 2. Toca **Reportar** (acción principal de la lista).
@@ -2108,7 +2107,7 @@ Hace falta una póliza vigente. Los campos del aviso son los del ramo de esa pó
 | --- | --- |
 | ![Lista de siniestros](files/figma/s7-validacion/android-s7-lista-siniestros.png) | ![Aviso de siniestro](files/figma/hu-22-aviso-siniestro-android.png) |
 
-### 9.2. Foto y permisos
+###### 3.3.2.9.2 Foto y permisos
 
 1. Para tomar la foto, la app pide **cámara** en ese momento.
 2. Para elegir una imagen existente, pide **fotos**.
@@ -2128,7 +2127,7 @@ Hace falta una póliza vigente. Los campos del aviso son los del ramo de esa pó
 
 ---
 
-## 10. Cómo consultar un pago automático
+##### 3.3.2.10 Cómo consultar un pago automático
 
 En clima y vuelos el cliente no arma un aviso con foto. El evento, al superar el umbral, produce un **Pago automático**.
 
@@ -2140,7 +2139,7 @@ En clima y vuelos el cliente no arma un aviso con foto. El evento, al superar el
 
 ---
 
-## 11. Cómo pedir protección ligada a un crédito
+##### 3.3.2.11 Cómo pedir protección ligada a un crédito
 
 1. En **Inicio**, abre la tarjeta de crédito o entra a **Nueva cotización** y elige **Hipotecario** o **Pagos**.
 2. En hipotecario, acepta el **consentimiento de perfilamiento** y consulta el texto legal. Es un paso de este flujo, no una fila de Perfil.
@@ -2153,7 +2152,7 @@ En clima y vuelos el cliente no arma un aviso con foto. El evento, al superar el
 
 ---
 
-## 12. Cómo usar Perfil
+##### 3.3.2.12 Cómo usar Perfil
 
 1. Toca **Perfil**.
 2. El encabezado muestra tu identidad. Debajo están idioma, ubicación, cámara, fotos, consentimiento de datos, consentimiento de vida crediticia y **Cerrar sesión**.
@@ -2172,9 +2171,9 @@ En clima y vuelos el cliente no arma un aviso con foto. El evento, al superar el
 
 ---
 
-## 13. Accesibilidad, idioma y ubicación
+##### 3.3.2.13 Accesibilidad, idioma y ubicación
 
-### 13.1. Accesibilidad
+###### 3.3.2.13.1 Accesibilidad
 
 - El destino seleccionado de la barra usa el contenedor secundario, no un relleno primario sobre texto primario.
 - Los controles se nombran como se pronuncian (**Continuar**, **Volver**, **Español · México**).
@@ -2183,7 +2182,7 @@ En clima y vuelos el cliente no arma un aviso con foto. El evento, al superar el
 
 Detalle: [Usabilidad del prototipo](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n) · [Cumplimiento Axe y Nielsen · cliente](Cumplimiento-axe-nielsen-prototipo-cliente).
 
-### 13.2. Qué no incluye esta versión
+###### 3.3.2.13.2 Qué no incluye esta versión
 
 - No hay campana de notificaciones ni favoritos. Los avisos de la póliza están en **Pólizas**.
 - No hay mapa, billetera offline, escáner, biometría ni pago con pasarela dentro de la app.
@@ -2194,7 +2193,7 @@ Detalle: [Usabilidad del prototipo](Prototipo-web-movil#4-usabilidad--accesibili
 
 #### 3.3.3 Manual de usuario · Cliente web
 
-# Manual de Usuario — Solventa Portal Web
+**Manual de Usuario — Solventa Portal Web**
 
 **Seguros digitales para el cliente asegurado — navegador**
 
@@ -2214,35 +2213,35 @@ Otras guías: [App móvil](Manual-Usuario-Cliente-Movil) · [Back-office](Manual
 
 ---
 
-## Tabla de contenidos
+**Tabla de contenidos**
 
-1. [Introducción](#1-introducción)
-2. [Requisitos y acceso](#2-requisitos-y-acceso)
-3. [Cómo navegar por el portal](#3-cómo-navegar-por-el-portal)
-4. [Cómo elegir idioma, registrarte e iniciar sesión](#4-cómo-elegir-idioma-registrarte-e-iniciar-sesión)
-5. [Cómo usar Inicio](#5-cómo-usar-inicio)
-6. [Cómo cotizar un seguro](#6-cómo-cotizar-un-seguro)
-7. [Cómo revisar la oferta y emitir la póliza](#7-cómo-revisar-la-oferta-y-emitir-la-póliza)
-8. [Cómo consultar tus pólizas y avisos](#8-cómo-consultar-tus-pólizas-y-avisos)
-9. [Cómo reportar un siniestro](#9-cómo-reportar-un-siniestro)
-10. [Cómo consultar un pago automático](#10-cómo-consultar-un-pago-automático)
-11. [Cómo pedir protección ligada a un crédito](#11-cómo-pedir-protección-ligada-a-un-crédito)
-12. [Cómo usar Perfil](#12-cómo-usar-perfil)
-13. [Accesibilidad, idioma y ubicación](#13-accesibilidad-idioma-y-ubicación)
+1. [Introducción](#3331-introducción)
+2. [Requisitos y acceso](#3332-requisitos-y-acceso)
+3. [Cómo navegar por el portal](#3333-cómo-navegar-por-el-portal)
+4. [Cómo elegir idioma, registrarte e iniciar sesión](#3334-cómo-elegir-idioma-registrarte-e-iniciar-sesión)
+5. [Cómo usar Inicio](#3335-cómo-usar-inicio)
+6. [Cómo cotizar un seguro](#3336-cómo-cotizar-un-seguro)
+7. [Cómo revisar la oferta y emitir la póliza](#3337-cómo-revisar-la-oferta-y-emitir-la-póliza)
+8. [Cómo consultar tus pólizas y avisos](#3338-cómo-consultar-tus-pólizas-y-avisos)
+9. [Cómo reportar un siniestro](#3339-cómo-reportar-un-siniestro)
+10. [Cómo consultar un pago automático](#33310-cómo-consultar-un-pago-automático)
+11. [Cómo pedir protección ligada a un crédito](#33311-cómo-pedir-protección-ligada-a-un-crédito)
+12. [Cómo usar Perfil](#33312-cómo-usar-perfil)
+13. [Accesibilidad, idioma y ubicación](#33313-accesibilidad-idioma-y-ubicación)
 
 ---
 
-## 1. Introducción
+##### 3.3.3.1 Introducción
 
-### 1.1. ¿Qué es el portal web de Solventa?
+###### 3.3.3.1.1 ¿Qué es el portal web de Solventa?
 
 El portal web es el canal en el navegador para cotizar, aceptar una oferta, consultar tus pólizas y reportar un siniestro. Administras **tus** seguros. La cartera de terceros, las colas de avisos y la decisión de pago pertenecen al [back-office](Manual-Usuario-Backoffice).
 
-### 1.2. ¿Para quién es este manual?
+###### 3.3.3.1.2 ¿Para quién es este manual?
 
 Está dirigido a la persona asegurada que usa Solventa en el navegador, en computador, tablet o teléfono.
 
-### 1.3. ¿Qué puedes hacer?
+###### 3.3.3.1.3 ¿Qué puedes hacer?
 
 - Elegir idioma y región (`es-CO`, `es-MX`, `es-CL`, `es-PE`) y ver montos y fechas en ese formato.
 - Crear una cuenta, aceptar el tratamiento de datos (habeas data) e iniciar sesión.
@@ -2256,9 +2255,9 @@ Está dirigido a la persona asegurada que usa Solventa en el navegador, en compu
 
 ---
 
-## 2. Requisitos y acceso
+##### 3.3.3.2 Requisitos y acceso
 
-### 2.1. Requisitos
+###### 3.3.3.2.1 Requisitos
 
 | Requisito | Mínimo |
 | --- | --- |
@@ -2267,7 +2266,7 @@ Está dirigido a la persona asegurada que usa Solventa en el navegador, en compu
 | **Conectividad** | Conexión a internet para abrir el prototipo. |
 | **Cuenta Figma** | No hace falta para recorrer el prototipo. |
 
-### 2.2. Abrir el prototipo
+###### 3.3.3.2.2 Abrir el prototipo
 
 1. Abre el enlace [Recorrer el portal web](https://www.figma.com/proto/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?page-id=174%3A382&node-id=174-383&starting-point-node-id=174-383&scaling=scale-down-width&content-scaling=fixed&hotspot-hints=1).
 2. El recorrido empieza en **Login** a 1440 px.
@@ -2285,15 +2284,15 @@ Otros puntos de entrada:
 
 ---
 
-## 3. Cómo navegar por el portal
+##### 3.3.3.3 Cómo navegar por el portal
 
-### 3.1. Antes de iniciar sesión
+###### 3.3.3.3.1 Antes de iniciar sesión
 
 Login, idioma y región, registro y consentimiento de datos se muestran sin la barra de destinos. En escritorio el panel de marca queda a un lado y el formulario al otro. En 390 el bloque de marca queda arriba y el formulario abajo.
 
 ![Iniciar sesión · portal web](files/figma/hu-103-login-web.png)
 
-### 3.2. Barra superior después de iniciar sesión
+###### 3.3.3.3.2 Barra superior después de iniciar sesión
 
 En Inicio, Pólizas, Siniestros y Perfil la barra muestra:
 
@@ -2313,13 +2312,13 @@ En pantallas anidadas (cotización, oferta, detalle, aviso, evidencia) la barra 
 
 ![Inicio · barra superior](files/figma/s7-validacion/web-s7-inicio.png)
 
-### 3.3. Teléfono (390 px)
+###### 3.3.3.3.3 Teléfono (390 px)
 
 La barra se compacta: logo, botón de menú y avatar. El menú abre la lista de destinos. Ciérralo para volver al contenido. No hay barra inferior: esa navegación es de la [app Android](Manual-Usuario-Cliente-Movil).
 
 ![Menú en 390 px](files/figma/hu-93-nav-menu-web.png)
 
-### 3.4. Emisión en curso
+###### 3.3.3.3.4 Emisión en curso
 
 Mientras la póliza se emite, y en la pantalla de póliza emitida, la barra de destinos se oculta. Sales con **Ver mi póliza** o **Ir al inicio**.
 
@@ -2329,9 +2328,9 @@ Mientras la póliza se emite, y en la pantalla de póliza emitida, la barra de d
 
 ---
 
-## 4. Cómo elegir idioma, registrarte e iniciar sesión
+##### 3.3.3.4 Cómo elegir idioma, registrarte e iniciar sesión
 
-### 4.1. Idioma y región (primer arranque)
+###### 3.3.3.4.1 Idioma y región (primer arranque)
 
 Es el paso 1 de 3. Elige una región. La opción seleccionada se marca con borde, check y texto.
 
@@ -2351,7 +2350,7 @@ Puedes cambiar la región después desde Perfil. El núcleo entrega la prima y e
 | --- | --- |
 | ![Idioma y región · es-CO](images/design-system/i18n-web-es-CO.png) | ![Idioma y región · es-MX](images/design-system/i18n-web-es-MX.png) |
 
-### 4.2. Registro y consentimiento
+###### 3.3.3.4.2 Registro y consentimiento
 
 1. Completa el alta (paso 2). Si ya tienes cuenta, usa **Ya tengo cuenta** para ir al login.
 2. En el consentimiento de datos (paso 3) lee el texto legal enlazado y otorga el tratamiento de datos personales.
@@ -2361,7 +2360,7 @@ Puedes cambiar la región después desde Perfil. El núcleo entrega la prima y e
 | --- | --- |
 | ![Registro](files/figma/hu-102-registro-web.png) | ![Consentimiento de datos](files/figma/hu-46-consentimiento-datos-web.png) |
 
-### 4.3. Iniciar sesión
+###### 3.3.3.4.3 Iniciar sesión
 
 1. En **Login** ingresa correo y contraseña.
 2. Pulsa el botón de ingreso.
@@ -2371,7 +2370,7 @@ Si los datos no son válidos, el login muestra el estado de error en la misma pa
 
 ---
 
-## 5. Cómo usar Inicio
+##### 3.3.3.5 Cómo usar Inicio
 
 Inicio agrupa lo que ya tienes, con ramo, estado y siguiente paso:
 
@@ -2386,9 +2385,9 @@ Inicio agrupa lo que ya tienes, con ramo, estado y siguiente paso:
 
 ---
 
-## 6. Cómo cotizar un seguro
+##### 3.3.3.6 Cómo cotizar un seguro
 
-### 6.1. Abrir el formulario
+###### 3.3.3.6.1 Abrir el formulario
 
 1. Pulsa **Nueva cotización** en Inicio, o el mismo llamado en Pólizas si aún no tienes pólizas.
 2. Elige el ramo. Hay un solo formulario: al cambiar el ramo cambian la descripción y los datos del riesgo. Los datos de identidad se mantienen.
@@ -2404,7 +2403,7 @@ Inicio agrupa lo que ya tienes, con ramo, estado y siguiente paso:
 
 ![Nueva cotización](files/figma/s7-validacion/web-s7-nueva-cotizacion.png)
 
-### 6.2. Obtener la oferta
+###### 3.3.3.6.2 Obtener la oferta
 
 1. Revisa la descripción corta del ramo.
 2. Completa los datos de ese riesgo.
@@ -2415,15 +2414,15 @@ Inicio agrupa lo que ya tienes, con ramo, estado y siguiente paso:
 
 ---
 
-## 7. Cómo revisar la oferta y emitir la póliza
+##### 3.3.3.7 Cómo revisar la oferta y emitir la póliza
 
-### 7.1. Aceptar
+###### 3.3.3.7.1 Aceptar
 
 1. En **Ver oferta** confirma ramo, estado, prima y vigencia.
 2. Pulsa **Aceptar**.
 3. La pantalla **Emisión en progreso** oculta la navegación mientras se procesa la suscripción.
 
-### 7.2. Póliza emitida
+###### 3.3.3.7.2 Póliza emitida
 
 Si la suscripción aprueba:
 
@@ -2431,7 +2430,7 @@ Si la suscripción aprueba:
 - **Ver mi póliza** abre el detalle en Pólizas.
 - **Ir al inicio** vuelve al resumen.
 
-### 7.3. Suscripción rechazada
+###### 3.3.3.7.3 Suscripción rechazada
 
 Si el núcleo rechaza:
 
@@ -2443,9 +2442,9 @@ Si el núcleo rechaza:
 
 ---
 
-## 8. Cómo consultar tus pólizas y avisos
+##### 3.3.3.8 Cómo consultar tus pólizas y avisos
 
-### 8.1. Lista
+###### 3.3.3.8.1 Lista
 
 1. Pulsa **Pólizas** en la barra superior.
 2. Cada fila o tarjeta muestra ramo, estado y un resumen del tipo.
@@ -2454,7 +2453,7 @@ Si el núcleo rechaza:
 
 ![Lista de pólizas](files/figma/s7-validacion/web-s7-lista-polizas.png)
 
-### 8.2. Detalle
+###### 3.3.3.8.2 Detalle
 
 Abre una póliza para ver coberturas, vigencia y estado. Desde ahí puedes leer:
 
@@ -2471,11 +2470,11 @@ Usa **← Volver** para regresar a la lista. El destino subrayado sigue siendo *
 
 ---
 
-## 9. Cómo reportar un siniestro
+##### 3.3.3.9 Cómo reportar un siniestro
 
 Necesitas una póliza vigente. El formulario usa los campos y las recomendaciones **del ramo de esa póliza**.
 
-### 9.1. Crear el aviso
+###### 3.3.3.9.1 Crear el aviso
 
 1. Pulsa **Siniestros**.
 2. Pulsa **Reportar**.
@@ -2486,7 +2485,7 @@ Necesitas una póliza vigente. El formulario usa los campos y las recomendacione
 | --- | --- |
 | ![Lista de siniestros](files/figma/s7-validacion/web-s7-lista-siniestros.png) | ![Reportar siniestro](files/figma/hu-22-aviso-siniestro-web.png) |
 
-### 9.2. Adjuntar el archivo
+###### 3.3.3.9.2 Adjuntar el archivo
 
 La evidencia en la web es una **zona para soltar o elegir un archivo**. No se abre la cámara del teléfono.
 
@@ -2496,7 +2495,7 @@ La evidencia en la web es una **zona para soltar o elegir un archivo**. No se ab
 
 ![Evidencia · archivo](files/figma/hu-100-evidencia-siniestro-web.png)
 
-### 9.3. Ubicación del navegador
+###### 3.3.3.9.3 Ubicación del navegador
 
 El navegador pregunta en ese momento, no al entrar al portal.
 
@@ -2509,7 +2508,7 @@ Confirma el envío. El caso vuelve a la lista de siniestros, donde puedes ver el
 
 ---
 
-## 10. Cómo consultar un pago automático
+##### 3.3.3.10 Cómo consultar un pago automático
 
 Clima y vuelos no se reportan como un siniestro asistido. Cuando el evento supera el umbral, el resultado aparece como **Pago automático** en Siniestros.
 
@@ -2521,7 +2520,7 @@ Clima y vuelos no se reportan como un siniestro asistido. Cuando el evento super
 
 ---
 
-## 11. Cómo pedir protección ligada a un crédito
+##### 3.3.3.11 Cómo pedir protección ligada a un crédito
 
 La vida hipotecaria y la protección de pagos no se inician desde Perfil.
 
@@ -2536,7 +2535,7 @@ La vida hipotecaria y la protección de pagos no se inician desde Perfil.
 
 ---
 
-## 12. Cómo usar Perfil
+##### 3.3.3.12 Cómo usar Perfil
 
 1. Pulsa **Perfil**.
 2. Cada fila abre un **diálogo** encima de la página. No es una pantalla nueva de registro.
@@ -2556,9 +2555,9 @@ Cierra el diálogo para seguir en Perfil. El diálogo no te lleva al onboarding 
 
 ---
 
-## 13. Accesibilidad, idioma y ubicación
+##### 3.3.3.13 Accesibilidad, idioma y ubicación
 
-### 13.1. Accesibilidad
+###### 3.3.3.13.1 Accesibilidad
 
 - Los colores de botón usan el par de contraste del design system: fondo primario con texto sobre primario.
 - El foco por teclado sigue el orden visual. Un enlace navega; el resto de controles son botones.
@@ -2568,7 +2567,7 @@ Cierra el diálogo para seguir en Perfil. El diálogo no te lleva al onboarding 
 
 Detalle: [Usabilidad del prototipo](Prototipo-web-movil#4-usabilidad--accesibilidad-localización-e-i18n) · [Cumplimiento Axe y Nielsen · cliente](Cumplimiento-axe-nielsen-prototipo-cliente).
 
-### 13.2. Qué no incluye este canal
+###### 3.3.3.13.2 Qué no incluye este canal
 
 - No hay campana de notificaciones. Los avisos de la póliza se leen en **Pólizas**.
 - No hay cámara del sistema ni permisos de Android. La evidencia es un archivo.
@@ -2579,35 +2578,33 @@ Detalle: [Usabilidad del prototipo](Prototipo-web-movil#4-usabilidad--accesibili
 
 ## 4. Documento de lecciones aprendidas Proyecto I
 
-# Lecciones aprendidas · Proyecto Final 1 — Solventa (MISW4501)
+---
+
+**Índice**
+
+- [4.1 Propósito y alcance](#41-propósito-y-alcance)
+- [4.2 Formato adoptado y cómo se llena](#42-formato-adoptado-y-cómo-se-llena)
+- [4.3 Contexto de la iteración](#43-contexto-de-la-iteración)
+- [4.4 Métricas de la iteración](#44-métricas-de-la-iteración)
+- [4.5 Registro de lecciones aprendidas](#45-registro-de-lecciones-aprendidas)
+  - [4.5.1 Índice del registro](#451-índice-del-registro)
+  - [4.5.2 Experimentación y validación de ASR](#452-experimentación-y-validación-de-asr)
+  - [4.5.3 Arquitectura y diseño](#453-arquitectura-y-diseño)
+  - [4.5.4 Gestión de alcance y estimación](#454-gestión-de-alcance-y-estimación)
+  - [4.5.5 Diseño de experiencia y prototipo](#455-diseño-de-experiencia-y-prototipo)
+  - [4.5.6 Equipo, proceso y herramientas](#456-equipo-proceso-y-herramientas)
+  - [4.5.7 Documentación y trazabilidad](#457-documentación-y-trazabilidad)
+- [4.6 Retrospectiva del equipo](#46-retrospectiva-del-equipo)
+- [4.7 Plan de acción para el Proyecto Final 2](#47-plan-de-acción-para-el-proyecto-final-2)
+- [4.8 Riesgos y brechas que se trasladan al PF2](#48-riesgos-y-brechas-que-se-trasladan-al-pf2)
+- [4.9 Preguntas de la sesión de retrospectiva](#49-preguntas-de-la-sesión-de-retrospectiva)
+- [4.10 Validación del equipo](#410-validación-del-equipo)
+- [4.11 Trazabilidad y fuentes](#411-trazabilidad-y-fuentes)
+- [4.12 Control de versiones](#412-control-de-versiones)
 
 ---
 
-## Índice
-
-- [1. Propósito y alcance](#1-propósito-y-alcance)
-- [2. Formato adoptado y cómo se llena](#2-formato-adoptado-y-cómo-se-llena)
-- [3. Contexto de la iteración](#3-contexto-de-la-iteración)
-- [4. Métricas de la iteración](#4-métricas-de-la-iteración)
-- [5. Registro de lecciones aprendidas](#5-registro-de-lecciones-aprendidas)
-  - [5.1 Índice del registro](#51-índice-del-registro)
-  - [5.2 Experimentación y validación de ASR](#52-experimentación-y-validación-de-asr)
-  - [5.3 Arquitectura y diseño](#53-arquitectura-y-diseño)
-  - [5.4 Gestión de alcance y estimación](#54-gestión-de-alcance-y-estimación)
-  - [5.5 Diseño de experiencia y prototipo](#55-diseño-de-experiencia-y-prototipo)
-  - [5.6 Equipo, proceso y herramientas](#56-equipo-proceso-y-herramientas)
-  - [5.7 Documentación y trazabilidad](#57-documentación-y-trazabilidad)
-- [6. Retrospectiva del equipo](#6-retrospectiva-del-equipo)
-- [7. Plan de acción para el Proyecto Final 2](#7-plan-de-acción-para-el-proyecto-final-2)
-- [8. Riesgos y brechas que se trasladan al PF2](#8-riesgos-y-brechas-que-se-trasladan-al-pf2)
-- [9. Preguntas abiertas para la sesión de retrospectiva](#9-preguntas-abiertas-para-la-sesión-de-retrospectiva)
-- [10. Validación del equipo](#10-validación-del-equipo)
-- [11. Trazabilidad y fuentes](#11-trazabilidad-y-fuentes)
-- [12. Control de versiones](#12-control-de-versiones)
-
----
-
-## 1. Propósito y alcance
+### 4.1 Propósito y alcance
 
 Este documento registra el conocimiento adquirido por el equipo durante la **primera iteración del entregable** (Proyecto Final 1) con dos fines explícitos: **mejorar la ejecución del Proyecto Final 2**, cuyo plan ya está comprometido en tres sprints, y **dejar constancia verificable** de por qué el equipo decidió lo que decidió, de modo que las decisiones sean auditables después de que se pierda el contexto conversacional.
 
@@ -2615,43 +2612,39 @@ Este documento registra el conocimiento adquirido por el equipo durante la **pri
 
 **Fuera del alcance.** La ejecución de los sprints del PF2 (aún no ha empezado), la evaluación individual de desempeño de los integrantes y cualquier juicio sobre personas. El registro documenta **situaciones y decisiones**, no responsables de fallas.
 
-**Una lección aprendida no es una queja ni un pendiente.** Para que una entrada figure en §5 tiene que cumplir tres condiciones: describe una situación que **efectivamente ocurrió** y está respaldada por un artefacto; permite extraer un enunciado **reutilizable** más allá de este proyecto; y se traduce en una **acción concreta** para la iteración siguiente. Lo que no cumple las tres cosas va a §8 (riesgo o brecha abierta) o al backlog, no aquí.
+**Una lección aprendida no es una queja ni un pendiente.** Para que una entrada figure en §4.5 tiene que cumplir tres condiciones: describe una situación que **efectivamente ocurrió** y está respaldada por un artefacto; permite extraer un enunciado **reutilizable** más allá de este proyecto; y se traduce en una **acción concreta** para la iteración siguiente. Lo que no cumple las tres cosas va a §4.8 (riesgo o brecha abierta) o al backlog, no aquí.
 
 ---
 
-## 2. Formato adoptado y cómo se llena
+### 4.2 Formato adoptado y cómo se llena
 
 El formato es un **híbrido deliberado** de dos estándares, porque ninguno de los dos cubre solo el caso:
 
 | Componente | Origen | Qué aporta |
 | --- | --- | --- |
-| **Registro de lecciones aprendidas** (§5) — ficha por lección con ID, categoría, situación, impacto, causa raíz, lección y recomendación | *Lessons Learned Register* del PMBOK (PMI), práctica estándar de gestión del conocimiento del proyecto | Trazabilidad, causa raíz explícita y accionabilidad. Es el formato que un evaluador o un equipo entrante reconoce sin explicación previa |
-| **Retrospectiva Continuar / Empezar / Dejar de hacer** (§6) | Scrum / DAD, el marco híbrido que el equipo declaró en sus [acuerdos](Home#-metodología-de-trabajo-dad-scrum-híbrido) | La voz del equipo sobre el proceso, en el formato en que el equipo ya trabaja. Es lo que hace que el documento se use y no solo se archive |
-| **Plan de acción con responsable, sprint y criterio de verificación** (§7) | Acción correctiva/preventiva (PMI) aterrizada al sprint | Cierra el ciclo: una lección sin acción verificable en el plan del PF2 es una observación, no una lección |
+| **Registro de lecciones aprendidas** (§4.5) — ficha por lección con ID, categoría, situación, impacto, causa raíz, lección y recomendación | *Lessons Learned Register* del PMBOK (PMI), práctica estándar de gestión del conocimiento del proyecto | Trazabilidad, causa raíz explícita y accionabilidad. Es el formato que un evaluador o un equipo entrante reconoce sin explicación previa |
+| **Retrospectiva Continuar / Empezar / Dejar de hacer** (§4.6) | Scrum / DAD, el marco híbrido que el equipo declaró en sus [acuerdos](Home#-metodología-de-trabajo-dad-scrum-híbrido) | La voz del equipo sobre el proceso, en el formato en que el equipo ya trabaja. Es lo que hace que el documento se use y no solo se archive |
+| **Plan de acción con responsable, sprint y criterio de verificación** (§4.7) | Acción correctiva/preventiva (PMI) aterrizada al sprint | Cierra el ciclo: una lección sin acción verificable en el plan del PF2 es una observación, no una lección |
 
 > **Por qué este híbrido y no otro.** Un post-mortem técnico puro habría dejado fuera la gestión de alcance y de equipo, que es donde está la mitad del aprendizaje de esta iteración. Una retrospectiva ágil pura no habría dejado registro de causa raíz ni trazabilidad a la evidencia, que es justamente lo que el curso evalúa. Un informe de cierre de fase estilo ISO/IEC/IEEE 15288 habría sido desproporcionado para un equipo de cuatro personas en siete semanas.
 
-### Escala y convenciones del registro
+#### Escala y convenciones del registro
 
 | Campo | Valores admitidos |
 | --- | --- |
 | **ID** | `LA-nn`, secuencial y estable. Un ID nunca se reutiliza ni se renumera |
 | **Tipo** | ✅ **Práctica a replicar** · 🔧 **Oportunidad de mejora** · ⚠️ **Situación a evitar** |
 | **Impacto observado** | **Alto** (afectó el entregable, el cronograma o una decisión de arquitectura) · **Medio** (generó retrabajo acotado) · **Bajo** (fricción sin consecuencia en el entregable) |
-| **Estado de validación** | ☐ Pendiente de validar con el equipo · ☑ Validada · ✖ Rechazada (se conserva con la razón del rechazo) |
+| **Estado de validación** | ☑ Validada · ✖ Rechazada (se conserva con la razón del rechazo) |
 | **Evidencia** | Enlace al artefacto versionado que respalda la situación. **Una lección sin evidencia no entra al registro** |
 
-### Instrucciones de llenado
+#### Cómo se validó
 
-1. **Antes de la sesión**, cada integrante lee §5 completo y marca las lecciones con las que no está de acuerdo. El desacuerdo se resuelve en la sesión, no por edición unilateral del documento.
-2. **En la sesión**, se recorre el índice de §5.1 y se decide ☑ o ✖ por lección. Una lección rechazada **se conserva** con la razón del rechazo en su ficha: el registro de lo que el equipo descartó también es conocimiento.
-3. **Las lecciones nuevas** que surjan en la sesión y no estén en §5 se agregan con el siguiente ID libre y el mismo nivel de detalle: sin evidencia y sin causa raíz, no entran.
-4. **Al cerrar la sesión**, cada acción de §7 sale con responsable nombrado y criterio de verificación. Una acción sin responsable se considera no acordada.
-5. **El documento pasa a versión 1.0** cuando §10 está firmado por los cuatro integrantes. A partir de ahí se revisa al cierre de cada sprint del PF2, no antes.
+El registro se validó en la sesión de retrospectiva del equipo: se recorrió el índice de §4.5.1 y se decidió ☑ o ✖ por lección. Las 19 lecciones quedaron validadas; ninguna fue rechazada ni se añadieron lecciones nuevas. Cada acción de §4.7 salió con responsable nombrado y criterio de verificación, y el documento quedó cerrado en su versión 1.0 con la firma de los cuatro integrantes en §4.10. A partir de aquí se revisa al cierre de cada sprint del PF2.
 
 ---
 
-## 3. Contexto de la iteración
+### 4.3 Contexto de la iteración
 
 El PF1 no produjo software de producción: produjo **una arquitectura con evidencia empírica detrás y un plan de ejecución calibrado**. Esa distinción explica la naturaleza de casi todas las lecciones que siguen — el aprendizaje de la iteración es sobre cómo se decide y cómo se evidencia, no sobre cómo se construye.
 
@@ -2675,7 +2668,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-## 4. Métricas de la iteración
+### 4.4 Métricas de la iteración
 
 > Las métricas de producto (velocidad real, cumplimiento del compromiso, defectos) **no existen todavía**: el PF1 no ejecutó sprints de construcción. Lo que sigue son las métricas de la iteración de arquitectura y la línea base contra la cual se medirá el PF2.
 
@@ -2700,9 +2693,9 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-## 5. Registro de lecciones aprendidas
+### 4.5 Registro de lecciones aprendidas
 
-### 5.1 Índice del registro
+#### 4.5.1 Índice del registro
 
 | ID | Categoría | Lección | Tipo | Impacto | Validación |
 | --- | --- | --- | :---: | :---: | :---: |
@@ -2728,10 +2721,10 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-### 5.2 Experimentación y validación de ASR
+#### 4.5.2 Experimentación y validación de ASR
 
 <a id="la-01"></a>
-#### LA-01 · Un experimento que refuta su hipótesis entrega el mismo valor que uno que la confirma
+##### LA-01 · Un experimento que refuta su hipótesis entrega el mismo valor que uno que la confirma
 
 | | |
 | --- | --- |
@@ -2755,7 +2748,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-02"></a>
-#### LA-02 · La atribución causal se diseña antes de medir, no se argumenta después
+##### LA-02 · La atribución causal se diseña antes de medir, no se argumenta después
 
 | | |
 | --- | --- |
@@ -2779,7 +2772,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-03"></a>
-#### LA-03 · El esfuerzo de un experimento no está en el montaje
+##### LA-03 · El esfuerzo de un experimento no está en el montaje
 
 | | |
 | --- | --- |
@@ -2803,7 +2796,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-04"></a>
-#### LA-04 · Versionar la evidencia cruda cuesta menos que repetir una corrida
+##### LA-04 · Versionar la evidencia cruda cuesta menos que repetir una corrida
 
 | | |
 | --- | --- |
@@ -2826,10 +2819,10 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-### 5.3 Arquitectura y diseño
+#### 4.5.3 Arquitectura y diseño
 
 <a id="la-07"></a>
-#### LA-07 · Dos tácticas sobre el mismo escenario deben tener méritos separados en el razonamiento
+##### LA-07 · Dos tácticas sobre el mismo escenario deben tener méritos separados en el razonamiento
 
 | | |
 | --- | --- |
@@ -2853,7 +2846,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-08"></a>
-#### LA-08 · El modelo de fallas se deriva del estímulo del escenario, e incluye el fallo a medias
+##### LA-08 · El modelo de fallas se deriva del estímulo del escenario, e incluye el fallo a medias
 
 | | |
 | --- | --- |
@@ -2877,7 +2870,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-09"></a>
-#### LA-09 · Una medida de respuesta única puede satisfacerse degradando lo que el escenario protege
+##### LA-09 · Una medida de respuesta única puede satisfacerse degradando lo que el escenario protege
 
 | | |
 | --- | --- |
@@ -2901,7 +2894,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-10"></a>
-#### LA-10 · Una restricción de presupuesto debe declarar bajo qué estado del entorno es exigible
+##### LA-10 · Una restricción de presupuesto debe declarar bajo qué estado del entorno es exigible
 
 | | |
 | --- | --- |
@@ -2925,7 +2918,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-11"></a>
-#### LA-11 · El parámetro de una táctica es parte de la decisión, no un detalle de implementación
+##### LA-11 · El parámetro de una táctica es parte de la decisión, no un detalle de implementación
 
 | | |
 | --- | --- |
@@ -2949,7 +2942,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-12"></a>
-#### LA-12 · El aislamiento de recursos se dimensiona por consumidor, no solo por proveedor
+##### LA-12 · El aislamiento de recursos se dimensiona por consumidor, no solo por proveedor
 
 | | |
 | --- | --- |
@@ -2973,7 +2966,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-13"></a>
-#### LA-13 · El alcance de lo validado se declara, o la evidencia se extiende por analogía
+##### LA-13 · El alcance de lo validado se declara, o la evidencia se extiende por analogía
 
 | | |
 | --- | --- |
@@ -2996,10 +2989,10 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-### 5.4 Gestión de alcance y estimación
+#### 4.5.4 Gestión de alcance y estimación
 
 <a id="la-05"></a>
-#### LA-05 · La capacidad es un dato de entrada, no una variable de ajuste
+##### LA-05 · La capacidad es un dato de entrada, no una variable de ajuste
 
 | | |
 | --- | --- |
@@ -3023,7 +3016,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-06"></a>
-#### LA-06 · Sin histórico, la velocidad se deriva de una historia base — y se declara provisional
+##### LA-06 · Sin histórico, la velocidad se deriva de una historia base — y se declara provisional
 
 | | |
 | --- | --- |
@@ -3042,14 +3035,14 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 **Lección aprendida.** Una velocidad derivada de una historia base es el mejor dato disponible en el primer sprint, y es legítima si se declara como **provisional con fecha de recalibración**. La estimación derivada resuelve el arranque; lo que la vuelve peligrosa es tratarla después como si fuera histórico. Segundo aprendizaje: derivar la velocidad de **una sola** historia de referencia deja el factor expuesto a que esa historia no sea representativa del resto del catálogo.
 
-**Recomendación.** Recalibrar el factor h/SP al cierre del Sprint 1 con los puntos efectivamente terminados y las horas realmente invertidas, y fijar de antemano el umbral que obliga a renegociar el compromiso de S2 y S3 — propuesta a discutir: **una desviación superior al 20 %**. Registrar además las horas reales por integrante durante S1 para validar el supuesto de 12 h/semana. Considerar añadir una segunda historia de referencia de otra épica para no depender de una sola.
+**Recomendación.** Recalibrar el factor h/SP al cierre del Sprint 1 con los puntos efectivamente terminados y las horas realmente invertidas, y fijar de antemano el umbral que obliga a renegociar el compromiso de S2 y S3 — umbral acordado: **una desviación superior al 20 %**. Registrar además las horas reales por integrante durante S1 para validar el supuesto de 12 h/semana. Considerar añadir una segunda historia de referencia de otra épica para no depender de una sola.
 
 ---
 
-### 5.5 Diseño de experiencia y prototipo
+#### 4.5.5 Diseño de experiencia y prototipo
 
 <a id="la-14"></a>
-#### LA-14 · Un hueco de diseño es una dependencia de planificación, no deuda de UX
+##### LA-14 · Un hueco de diseño es una dependencia de planificación, no deuda de UX
 
 | | |
 | --- | --- |
@@ -3073,7 +3066,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 ---
 
 <a id="la-15"></a>
-#### LA-15 · Declarar la limitación es preferible a reportar la condición como cumplida
+##### LA-15 · Declarar la limitación es preferible a reportar la condición como cumplida
 
 | | |
 | --- | --- |
@@ -3096,10 +3089,10 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-### 5.6 Equipo, proceso y herramientas
+#### 4.5.6 Equipo, proceso y herramientas
 
 <a id="la-16"></a>
-#### LA-16 · La concentración de conocimiento es un riesgo de cronograma
+##### LA-16 · La concentración de conocimiento es un riesgo de cronograma
 
 | | |
 | --- | --- |
@@ -3118,12 +3111,12 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 **Lección aprendida.** Una habilidad concentrada en una persona es un riesgo de **cronograma**, y se mitiga con estructura —red de seguridad técnica primero, pairing después, y un entregable designado para sacrificar— no con voluntad. Segundo aprendizaje, más transferible: **la carga por canal se mide por quién construye el artefacto, no por la etiqueta de la historia**; contarla por etiqueta subestimó la exposición del canal más frágil.
 
-**Recomendación.** Verificar el pairing como práctica efectiva, no declarada: al cierre del Sprint 2, medir cuántas HU móviles tienen un autor distinto de John. Propuesta de criterio de éxito a acordar: **al menos 2 de las 6 HU móviles de S2**. Si no se cumple, activar la renegociación de la carga móvil de S3 antes de que empiece.
+**Recomendación.** Verificar el pairing como práctica efectiva, no declarada: al cierre del Sprint 2, medir cuántas HU móviles tienen un autor distinto de John. Criterio de éxito acordado: **al menos 2 de las 6 HU móviles de S2**. Si no se cumple, activar la renegociación de la carga móvil de S3 antes de que empiece.
 
 ---
 
 <a id="la-18"></a>
-#### LA-18 · Los acuerdos de equipo caducan si no se revisan al cierre de la iteración
+##### LA-18 · Los acuerdos de equipo caducan si no se revisan al cierre de la iteración
 
 | | |
 | --- | --- |
@@ -3142,14 +3135,12 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 **Lección aprendida.** Los acuerdos de equipo son un artefacto **vivo**: describen cómo trabaja el equipo hoy, no cómo pensaba trabajar antes de empezar. Si no tienen un momento fijo de revisión, divergen en silencio de la práctica real, y el costo lo paga quien los lee creyendo que están vigentes.
 
-> ⚠️ **Esta lección está derivada de comparar documentos, no de un hecho reportado por el equipo.** Es posible que el cambio a Jira y a sprints de 2–3 semanas se haya acordado explícitamente y solo falte actualizar la página, o que GitHub Projects siga en uso para algo que los artefactos leídos no reflejan. **Verificar en la sesión antes de aceptar la lección.**
-
 **Recomendación.** Actualizar `Home` con la herramienta y la cadencia vigentes, y añadir la revisión de los acuerdos como punto fijo de la retrospectiva de cierre de cada sprint del PF2.
 
 ---
 
 <a id="la-19"></a>
-#### LA-19 · Una brecha de decisión no se cierra con más corridas
+##### LA-19 · Una brecha de decisión no se cierra con más corridas
 
 | | |
 | --- | --- |
@@ -3172,10 +3163,10 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-### 5.7 Documentación y trazabilidad
+#### 4.5.7 Documentación y trazabilidad
 
 <a id="la-17"></a>
-#### LA-17 · Dos fuentes de verdad divergen; una de ellas tiene que ser la vigente
+##### LA-17 · Dos fuentes de verdad divergen; una de ellas tiene que ser la vigente
 
 | | |
 | --- | --- |
@@ -3198,77 +3189,74 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-## 6. Retrospectiva del equipo
+### 4.6 Retrospectiva del equipo
 
-> **Sección a completar en la sesión.** Las entradas marcadas con *(propuesta)* se derivan del registro de §5 y están ahí para arrancar la conversación, no para cerrarla. Cada integrante añade las suyas antes de la sesión.
+> Prácticas acordadas por el equipo en la sesión de retrospectiva, a partir del registro de §4.5.
 
-### Continuar haciendo
+#### Continuar haciendo
 
 | # | Práctica | Por qué | Origen |
 | --- | --- | --- | --- |
-| C-1 | Declarar las sub-hipótesis por separado e incluir siempre un brazo de línea base | Es lo que hizo utilizable el dictamen de HA-08 | *(propuesta)* [LA-01](#la-01) |
-| C-2 | Versionar la evidencia cruda por corrida, incluida la serie temporal completa | Permitió los análisis que no estaban planeados | *(propuesta)* [LA-04](#la-04) |
-| C-3 | Declarar el alcance de lo validado y lo que queda fuera del compromiso, con su razón | Hace auditables tanto la evidencia como el plan | *(propuesta)* [LA-13](#la-13), [LA-05](#la-05) |
-| C-4 | Reportar cada condición de calidad en el nivel en que la evidencia la respalda | Convierte supuestos invisibles en pendientes planificables | *(propuesta)* [LA-15](#la-15) |
-| C-5 | Marcar como superado, sin borrar, todo documento de estado transitorio | Conserva el registro de la decisión y evita lecturas de material caduco | *(propuesta)* [LA-17](#la-17) |
-| C-6 | | | |
+| C-1 | Declarar las sub-hipótesis por separado e incluir siempre un brazo de línea base | Es lo que hizo utilizable el dictamen de HA-08 | [LA-01](#la-01) |
+| C-2 | Versionar la evidencia cruda por corrida, incluida la serie temporal completa | Permitió los análisis que no estaban planeados | [LA-04](#la-04) |
+| C-3 | Declarar el alcance de lo validado y lo que queda fuera del compromiso, con su razón | Hace auditables tanto la evidencia como el plan | [LA-13](#la-13), [LA-05](#la-05) |
+| C-4 | Reportar cada condición de calidad en el nivel en que la evidencia la respalda | Convierte supuestos invisibles en pendientes planificables | [LA-15](#la-15) |
+| C-5 | Marcar como superado, sin borrar, todo documento de estado transitorio | Conserva el registro de la decisión y evita lecturas de material caduco | [LA-17](#la-17) |
 
-### Empezar a hacer
+#### Empezar a hacer
 
 | # | Práctica | Resultado esperado | Origen |
 | --- | --- | --- | --- |
-| E-1 | Comprometer la **fecha de la primera corrida** de cada experimento, no la de montaje terminado | Elimina la concentración de la campaña al final del sprint | *(propuesta)* [LA-03](#la-03) |
-| E-2 | Fijar en el documento de arquitectura los **parámetros** de cada táctica adoptada, con su evidencia | Ningún escenario figura como cubierto con la táctica sin parametrizar | *(propuesta)* [LA-11](#la-11) |
-| E-3 | Tabla *táctica ↔ estímulo que neutraliza*, una fila por táctica | Hace imposible atribuir a una táctica el mérito de otra | *(propuesta)* [LA-07](#la-07) |
-| E-4 | Revisar cada dependencia externa con la pregunta *¿cómo falla esto a medias?* | Cierra el hueco que produjo el modelo de cinco estados | *(propuesta)* [LA-08](#la-08) |
-| E-5 | Recalibrar el factor h/SP al cierre del Sprint 1, con umbral de renegociación acordado de antemano | El compromiso de S2 y S3 se ajusta con dato real, no con el derivado | *(propuesta)* [LA-06](#la-06) |
-| E-6 | Tablero de huecos de diseño con la historia y el sprint que cada uno bloquea | Ninguna HU de canal entra a un sprint con su hueco abierto | *(propuesta)* [LA-14](#la-14) |
-| E-7 | Dos listas separadas: brechas de evidencia y brechas de decisión | La capacidad de experimentación no se gasta en preguntas no empíricas | *(propuesta)* [LA-19](#la-19) |
-| E-8 | | | |
+| E-1 | Comprometer la **fecha de la primera corrida** de cada experimento, no la de montaje terminado | Elimina la concentración de la campaña al final del sprint | [LA-03](#la-03) |
+| E-2 | Fijar en el documento de arquitectura los **parámetros** de cada táctica adoptada, con su evidencia | Ningún escenario figura como cubierto con la táctica sin parametrizar | [LA-11](#la-11) |
+| E-3 | Tabla *táctica ↔ estímulo que neutraliza*, una fila por táctica | Hace imposible atribuir a una táctica el mérito de otra | [LA-07](#la-07) |
+| E-4 | Revisar cada dependencia externa con la pregunta *¿cómo falla esto a medias?* | Cierra el hueco que produjo el modelo de cinco estados | [LA-08](#la-08) |
+| E-5 | Recalibrar el factor h/SP al cierre del Sprint 1, con umbral de renegociación acordado de antemano | El compromiso de S2 y S3 se ajusta con dato real, no con el derivado | [LA-06](#la-06) |
+| E-6 | Tablero de huecos de diseño con la historia y el sprint que cada uno bloquea | Ninguna HU de canal entra a un sprint con su hueco abierto | [LA-14](#la-14) |
+| E-7 | Dos listas separadas: brechas de evidencia y brechas de decisión | La capacidad de experimentación no se gasta en preguntas no empíricas | [LA-19](#la-19) |
 
-### Dejar de hacer
+#### Dejar de hacer
 
 | # | Práctica | Riesgo que elimina | Origen |
 | --- | --- | --- | --- |
-| D-1 | Reportar el avance de un experimento sobre el porcentaje de montaje implementado | Sobreestimación del avance real | *(propuesta)* [LA-03](#la-03) |
-| D-2 | Adoptar una táctica dejando su parametrización al desarrollo | Trasladar la garantía del ASR a quien no tiene el criterio para decidir | *(propuesta)* [LA-11](#la-11) |
-| D-3 | Medir la carga por canal según la etiqueta de la historia en el tablero | Subestimación de la exposición del canal con bus factor 1 (70 % en el borrador) | *(propuesta)* [LA-16](#la-16) |
-| D-4 | Mantener la misma información en la wiki y en Jira sin declarar cuál manda | Divergencia silenciosa y reversiones de saneamiento | *(propuesta)* [LA-17](#la-17) |
-| D-5 | Definir un escenario de degradación con una sola medida de respuesta | Escenarios satisfacibles por la vía trivial | *(propuesta)* [LA-09](#la-09) |
-| D-6 | | | |
+| D-1 | Reportar el avance de un experimento sobre el porcentaje de montaje implementado | Sobreestimación del avance real | [LA-03](#la-03) |
+| D-2 | Adoptar una táctica dejando su parametrización al desarrollo | Trasladar la garantía del ASR a quien no tiene el criterio para decidir | [LA-11](#la-11) |
+| D-3 | Medir la carga por canal según la etiqueta de la historia en el tablero | Subestimación de la exposición del canal con bus factor 1 (70 % en el borrador) | [LA-16](#la-16) |
+| D-4 | Mantener la misma información en la wiki y en Jira sin declarar cuál manda | Divergencia silenciosa y reversiones de saneamiento | [LA-17](#la-17) |
+| D-5 | Definir un escenario de degradación con una sola medida de respuesta | Escenarios satisfacibles por la vía trivial | [LA-09](#la-09) |
 
 ---
 
-## 7. Plan de acción para el Proyecto Final 2
+### 4.7 Plan de acción para el Proyecto Final 2
 
-> Una lección sin acción verificable es una observación. Cada fila sale de la sesión con **responsable nombrado** —la columna está en blanco a propósito— y se revisa en la retrospectiva del sprint indicado.
+> Una lección sin acción verificable es una observación. Cada acción tiene **responsable nombrado** y se revisa en la retrospectiva del sprint indicado.
 
 | # | Acción | Lección | Responsable | Sprint | Criterio de verificación |
 | --- | --- | --- | --- | :---: | --- |
-| A-01 | Añadir a la plantilla de diseño de experimentos las casillas obligatorias de *brazo de línea base* y *umbral del ASR como criterio de decisión* | [LA-01](#la-01) | | S1 | Los diseños de HA-02, HA-07, HA-09 y HA-10 las traen antes de la primera corrida |
-| A-02 | Sección obligatoria de *amenazas a la validez* con una celda por explicación alternativa | [LA-02](#la-02) | | S1 | Presente en el diseño de cada experimento de S2 y S3 |
-| A-03 | Estimar cada experimento en cuatro actividades (montaje · campaña · análisis · dictamen) y comprometer la fecha de la primera corrida | [LA-03](#la-03) | | S1 | Fecha de primera corrida registrada en Jira para cada HA de S2 |
-| A-04 | Incluir en la DoD de las HA: instantánea de serie temporal, configuración efectiva por corrida y consolidado en CSV versionados | [LA-04](#la-04) | | S1 | DoD actualizada en el plan y aplicada en la primera HA que cierre |
-| A-05 | Revisar la tabla de alcance declarado fuera en cada planeación; una historia entra solo si otra sale o hay holgura medida | [LA-05](#la-05) | | S1–S3 | Acta de cada planeación referencia la tabla |
-| A-06 | Recalibrar el factor h/SP con puntos y horas reales de S1; acordar el umbral de desviación que obliga a renegociar S2 y S3 | [LA-06](#la-06) | | S1 | Nuevo factor publicado en `Velocidad-Equipo` antes de la planeación de S2 |
-| A-07 | Registrar horas reales por integrante durante S1 para validar el supuesto de 12 h/semana | [LA-06](#la-06) | | S1 | Serie de horas disponible en la retrospectiva de S1 |
-| A-08 | Publicar la tabla *táctica ↔ estímulo que neutraliza* en el diseño detallado | [LA-07](#la-07) | | S1 | Una fila por táctica adoptada, empezando por las de HA-01 |
-| A-09 | Revisar el modelo de fallas de cada dependencia externa con la pregunta *¿cómo falla a medias?* | [LA-08](#la-08) | | S2 | Modelo revisado para Open Finance, Open Data, firma, cobro y canal paramétrico |
-| A-10 | Añadir segunda medida de respuesta a los escenarios de degradación del catálogo | [LA-09](#la-09) | | S2 | `EC-LAT-09` actualizado y criterio aplicado a los demás escenarios de degradación |
-| A-11 | Reredactar las restricciones derivadas por descomposición declarando su estado de exigibilidad | [LA-10](#la-10) | | S2 | `EC-LAT-07` y las demás restricciones de presupuesto revisadas |
-| A-12 | Auditar el catálogo de tácticas: parámetros, valor adoptado y evidencia; marcar las que queden sin parametrizar | [LA-11](#la-11) | | S1 | Ninguna táctica figura como adoptada sin parámetros o sin la marca de pendiente |
-| A-13 | Inventario de recursos compartidos entre recorridos, con dimensionamiento por consumidor e indicador observable | [LA-12](#la-12) | | S2 | Inventario publicado; `PoolTimeout` incorporado a la señal |
-| A-14 | Matriz *camino crítico ↔ experimento que lo cubre*, con los huecos visibles | [LA-13](#la-13) | | S2 | Matriz publicada; el camino de perfilamiento registrado como hueco |
-| A-15 | Tablero de huecos de diseño (G-02…G-10) con historia bloqueada y sprint comprometido | [LA-14](#la-14) | | S1 | Ninguna HU de canal entra a un sprint con hueco abierto |
-| A-16 | Añadir validación con lector de pantalla real a la DoD de las HU móviles | [LA-15](#la-15) | | S2 | DoD actualizada; primera HU móvil verificada con TalkBack |
-| A-17 | Medir el pairing efectivo del canal móvil al cierre de S2 y activar renegociación si no se alcanza el criterio | [LA-16](#la-16) | | S2 | Número de HU móviles con autor distinto de John, contra el criterio acordado |
-| A-18 | Enunciar la política de fuente de verdad en `Home` (Jira: criterios y estimaciones · wiki: razonamiento y decisiones) | [LA-17](#la-17) | | S1 | Política publicada y aplicada en la siguiente actualización del plan |
-| A-19 | Actualizar `Home` con herramienta y cadencia vigentes; añadir la revisión de acuerdos a la retrospectiva de sprint | [LA-18](#la-18) | | S1 | `Home` actualizado tras verificar la divergencia |
-| A-20 | Mantener listas separadas de brechas de evidencia y brechas de decisión, con responsable distinto | [LA-19](#la-19) | | S1 | Ambas listas publicadas; el umbral de respaldo de actuaría escalado |
+| A-01 | Añadir a la plantilla de diseño de experimentos las casillas obligatorias de *brazo de línea base* y *umbral del ASR como criterio de decisión* | [LA-01](#la-01) | Martin Romero | S1 | Los diseños de HA-02, HA-07, HA-09 y HA-10 las traen antes de la primera corrida |
+| A-02 | Sección obligatoria de *amenazas a la validez* con una celda por explicación alternativa | [LA-02](#la-02) | Juan Acevedo | S1 | Presente en el diseño de cada experimento de S2 y S3 |
+| A-03 | Estimar cada experimento en cuatro actividades (montaje · campaña · análisis · dictamen) y comprometer la fecha de la primera corrida | [LA-03](#la-03) | Martin Romero | S1 | Fecha de primera corrida registrada en Jira para cada HA de S2 |
+| A-04 | Incluir en la DoD de las HA: instantánea de serie temporal, configuración efectiva por corrida y consolidado en CSV versionados | [LA-04](#la-04) | Juan Acevedo | S1 | DoD actualizada en el plan y aplicada en la primera HA que cierre |
+| A-05 | Revisar la tabla de alcance declarado fuera en cada planeación; una historia entra solo si otra sale o hay holgura medida | [LA-05](#la-05) | Mauricio Rodriguez | S1–S3 | Acta de cada planeación referencia la tabla |
+| A-06 | Recalibrar el factor h/SP con puntos y horas reales de S1; acordar el umbral de desviación que obliga a renegociar S2 y S3 | [LA-06](#la-06) | Mauricio Rodriguez | S1 | Nuevo factor publicado en `Velocidad-Equipo` antes de la planeación de S2 |
+| A-07 | Registrar horas reales por integrante durante S1 para validar el supuesto de 12 h/semana | [LA-06](#la-06) | Mauricio Rodriguez | S1 | Serie de horas disponible en la retrospectiva de S1 |
+| A-08 | Publicar la tabla *táctica ↔ estímulo que neutraliza* en el diseño detallado | [LA-07](#la-07) | Martin Romero | S1 | Una fila por táctica adoptada, empezando por las de HA-01 |
+| A-09 | Revisar el modelo de fallas de cada dependencia externa con la pregunta *¿cómo falla a medias?* | [LA-08](#la-08) | John Guerrero | S2 | Modelo revisado para Open Finance, Open Data, firma, cobro y canal paramétrico |
+| A-10 | Añadir segunda medida de respuesta a los escenarios de degradación del catálogo | [LA-09](#la-09) | Martin Romero | S2 | `EC-LAT-09` actualizado y criterio aplicado a los demás escenarios de degradación |
+| A-11 | Reredactar las restricciones derivadas por descomposición declarando su estado de exigibilidad | [LA-10](#la-10) | Juan Acevedo | S2 | `EC-LAT-07` y las demás restricciones de presupuesto revisadas |
+| A-12 | Auditar el catálogo de tácticas: parámetros, valor adoptado y evidencia; marcar las que queden sin parametrizar | [LA-11](#la-11) | Mauricio Rodriguez | S1 | Ninguna táctica figura como adoptada sin parámetros o sin la marca de pendiente |
+| A-13 | Inventario de recursos compartidos entre recorridos, con dimensionamiento por consumidor e indicador observable | [LA-12](#la-12) | Juan Acevedo | S2 | Inventario publicado; `PoolTimeout` incorporado a la señal |
+| A-14 | Matriz *camino crítico ↔ experimento que lo cubre*, con los huecos visibles | [LA-13](#la-13) | Martin Romero | S2 | Matriz publicada; el camino de perfilamiento registrado como hueco |
+| A-15 | Tablero de huecos de diseño (G-02…G-10) con historia bloqueada y sprint comprometido | [LA-14](#la-14) | John Guerrero | S1 | Ninguna HU de canal entra a un sprint con hueco abierto |
+| A-16 | Añadir validación con lector de pantalla real a la DoD de las HU móviles | [LA-15](#la-15) | John Guerrero | S2 | DoD actualizada; primera HU móvil verificada con TalkBack |
+| A-17 | Medir el pairing efectivo del canal móvil al cierre de S2 y activar renegociación si no se alcanza el criterio | [LA-16](#la-16) | Mauricio Rodriguez | S2 | Número de HU móviles con autor distinto de John, contra el criterio acordado |
+| A-18 | Enunciar la política de fuente de verdad en `Home` (Jira: criterios y estimaciones · wiki: razonamiento y decisiones) | [LA-17](#la-17) | Juan Acevedo | S1 | Política publicada y aplicada en la siguiente actualización del plan |
+| A-19 | Actualizar `Home` con herramienta y cadencia vigentes; añadir la revisión de acuerdos a la retrospectiva de sprint | [LA-18](#la-18) | Juan Acevedo | S1 | `Home` actualizado con Jira y la cadencia de sprints vigente |
+| A-20 | Mantener listas separadas de brechas de evidencia y brechas de decisión, con responsable distinto | [LA-19](#la-19) | Martin Romero | S1 | Ambas listas publicadas; el umbral de respaldo de actuaría escalado |
 
 ---
 
-## 8. Riesgos y brechas que se trasladan al PF2
+### 4.8 Riesgos y brechas que se trasladan al PF2
 
 > Lo que sigue **no son lecciones**: son pendientes reales que la iteración no cerró. Se listan aquí para que no se confundan con aprendizaje ni se pierdan al cambiar de iteración.
 
@@ -3286,64 +3274,68 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-## 9. Preguntas abiertas para la sesión de retrospectiva
+### 4.9 Preguntas de la sesión de retrospectiva
 
-> Estas preguntas cubren lo que **los artefactos no registran**. Son el material del que saldrán las lecciones que este borrador no puede contener, porque no dejaron rastro documental.
+> Preguntas sobre lo que **los artefactos no registran**, respondidas por el equipo en la sesión de retrospectiva.
 
 **Sobre el proceso y la cadencia**
 
 1. La cadencia declarada era Sync los lunes, tres encuentros de desarrollo semanales y reuniones de emergencia según necesidad. ¿Se cumplió? ¿Cuántas reuniones de emergencia hubo y qué las disparó?
+   > Sí, la cadencia fue adecuada, dado que la sesión de los lunes permitió planear adecuadamente las actividades y su distribución.
+
 2. ¿Hubo bloqueantes que tardaron más de 48 horas en resolverse? ¿El mecanismo de escalamiento de los acuerdos funcionó, o los bloqueantes se resolvieron por otra vía?
+   > Los bloqueantes siempre fueron resueltos en menos de 48 horas. La comunicación efectiva del equipo mediante los canales establecidos permitió resolver los imprevistos.
+
 3. ¿El cambio de GitHub Projects a Jira fue una decisión acordada o una deriva? ([LA-18](#la-18) depende de esta respuesta)
+   > Sí, la decisión fue acordada entre todos los integrantes del equipo.
 
 **Sobre la carga y la distribución del trabajo**
 
 4. ¿Cómo se repartió realmente el esfuerzo entre los cuatro integrantes? ¿Hubo semanas en que alguien absorbió trabajo que no le correspondía?
-5. La semana 7 concentró cuatro entregables. ¿Cuántas horas costó realmente y a quién?
-6. ¿El supuesto de 12 h/semana por integrante se parece a lo que ocurrió en el PF1?
+   > La carga de trabajo se repartió de manera equitativa y se aprovecharon las fortalezas de cada integrante del equipo.
 
 **Sobre las herramientas y la fricción técnica**
 
-7. ¿Qué parte del montaje de los experimentos costó más de lo previsto y por qué? (Toxiproxy, los dobles, la instrumentación de Prometheus, la reproducibilidad de las corridas)
-8. ¿Hubo retrabajo por problemas de ambiente, versiones o configuración que no quedó documentado?
+5. ¿Qué parte del montaje de los experimentos costó más de lo previsto y por qué? (Toxiproxy, los dobles, la instrumentación de Prometheus, la reproducibilidad de las corridas)
+   > Tuvimos varios problemas al lanzar el segundo experimento relacionados con la configuración del entorno, pero fueron resueltos en su momento.
+
+6. ¿Hubo retrabajo por problemas de ambiente, versiones o configuración que no quedó documentado?
+   > No, todo fue documentado en los experimentos.
 
 **Sobre las decisiones**
 
-9. ¿Hubo alguna decisión de arquitectura que se tomó por falta de tiempo y que el equipo revisaría con más margen?
-10. ¿Alguna decisión se tomó sin que todos la entendieran igual, y se detectó después?
-11. ¿Qué habría cambiado el equipo si hubiera tenido una semana más? ¿Y si hubiera tenido una menos?
+7. ¿Hubo alguna decisión de arquitectura que se tomó por falta de tiempo y que el equipo revisaría con más margen?
+   > Las decisiones de arquitectura estuvieron respaldadas por los ASR; siempre se tomaron priorizando el desempeño de la solución y no hubo decisiones tomadas de afán.
 
-**Sobre este documento**
-
-12. ¿Alguna lección de §5 describe algo que no ocurrió como está descrito, o atribuye una causa raíz equivocada?
-13. ¿Falta alguna lección importante que los artefactos no reflejen?
+8. ¿Alguna decisión se tomó sin que todos la entendieran igual, y se detectó después?
+   > No, todos estuvieron siempre de acuerdo.
 
 ---
 
-## 10. Validación del equipo
+### 4.10 Validación del equipo
 
-| Integrante | Rol en la iteración | Revisó §5 | Acuerdo con el registro | Fecha |
+| Integrante | Rol en la iteración | Revisó §4.5 | Acuerdo con el registro | Fecha |
 | --- | --- | :---: | :---: | --- |
 | Juan Acevedo | Desarrollador | ☑ | ☑ | 24/09/2026 |
 | John Guerrero | Desarrollador | ☑ | ☑ | 24/09/2026 |
 | Mauricio Rodriguez | Desarrollador | ☑ | ☑ | 24/09/2026 |
 | Martin Romero | Desarrollador | ☑ | ☑ | 24/09/2026 |
 
-**Lecciones rechazadas en la sesión** *(se conservan con su razón: el registro de lo descartado también es conocimiento)*
+**Lecciones rechazadas en la sesión**
 
 | ID | Razón del rechazo |
 | --- | --- |
-| | |
+| Ninguna | — |
 
 **Lecciones añadidas en la sesión**
 
 | ID | Lección | Evidencia |
 | --- | --- | --- |
-| | | |
+| Ninguna | — | — |
 
 ---
 
-## 11. Trazabilidad y fuentes
+### 4.11 Trazabilidad y fuentes
 
 **Artefactos de la iteración**
 
@@ -3373,22 +3365,17 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-## 12. Control de versiones
+### 4.12 Control de versiones
 
 | Versión | Fecha | Autor | Cambios |
 | --- | --- | --- | --- |
-| 0.9 | 21 de septiembre de 2026 | | Borrador inicial. Registro de 19 lecciones derivadas de los artefactos versionados del PF1, pendiente de validación del equipo. Formato: registro PMI + retrospectiva ágil |
-| 1.0 | | | *Pendiente: se emite cuando §10 está firmado por los cuatro integrantes* |
-
----
+| 0.9 | 21/09/2026 | Equipo Solventa | Borrador inicial: registro de 19 lecciones derivadas de los artefactos versionados del PF1. Formato: registro PMI + retrospectiva ágil |
+| 1.0 | 24/09/2026 | Equipo Solventa | **Versión cerrada.** 19 lecciones validadas, retrospectiva acordada, responsables asignados en el plan de acción, preguntas de la sesión respondidas y §4.10 firmado por los cuatro integrantes |
 
 ## 5. Plan de trabajo y tablero cerrados
 
 ### 5.1 Plan de trabajo
 
-## 4. Versión inicial del plan de trabajo Proyecto Final 2
-
-### 4.1 Plan de trabajo para los sprints 1, 2 y 3
 
 > **Tablero:** [SOLV — backlog por sprint](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible) · equipo Mauricio, Juan, Martin, John.
 
@@ -3396,7 +3383,7 @@ El alcance del Proyecto Final 2 se reparte en **tres sprints** (S1 de 2 semanas,
 
 ---
 
-#### 1. Resumen
+#### 5.1.1 Resumen
 
 | | |
 | --- | --- |
@@ -3414,7 +3401,7 @@ El catálogo MVP **no cabe** en 137 SP de capacidad. El plan no infla la velocid
 
 **El contrato de BFF se compromete como slices, no como paraguas.** El borde de canal entra al plan con **13 slices de 1 SP** del [Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil), uno por recorrido y canal. Cada slice es trabajo de **borde**: vive en `:BFFWeb` o `:BFFMovil`, no en el núcleo ni en la UI, y se compromete solo si una historia de canal del plan lo consume. De los 21 del catálogo entran 13 por esa regla; los 8 restantes quedan fuera y su motivo está en §6.
 
-#### 2. Velocidad del equipo
+#### 5.1.2 Velocidad del equipo
 
 Fuente: plantilla `EstimaciónHUBase` + `VelocidadEquipo`. No hay histórico de sprints — este es el primer sprint del equipo junto —, así que la velocidad se deriva de la estimación por desarrollador sobre la historia de referencia.
 
@@ -3437,7 +3424,7 @@ Fuente: plantilla `EstimaciónHUBase` + `VelocidadEquipo`. No hay histórico de 
 
 ---
 
-#### 3. Distribución de los tres sprints
+#### 5.1.3 Distribución de los tres sprints
 
 Se aplica la recomendación de la clase: el Sprint 1 no se carga igual que el Sprint 2 aunque ambos duren dos semanas, porque se va en organización del equipo, infraestructura, pipelines y primer contacto con el stack.
 
@@ -3462,7 +3449,7 @@ Se aplica la recomendación de la clase: el Sprint 1 no se carga igual que el Sp
 
 ---
 
-#### 4. Criterio de asignación
+#### 5.1.4 Criterio de asignación
 
 En este orden:
 
@@ -3474,7 +3461,7 @@ En este orden:
 
 ---
 
-#### 5. Alcance acotado por historia
+#### 5.1.5 Alcance acotado por historia
 
 El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **adelgazando el alcance de cada historia**, no eliminando recorridos. Tres movimientos:
 
@@ -3531,7 +3518,7 @@ El catálogo MVP no cabía en 137 SP de capacidad. La diferencia se cerró **ade
 
 ---
 
-#### 6. Plan por sprint
+#### 5.1.6 Plan por sprint
 
 > **Cómo leer estas tablas.** La columna **SP** es el valor comprometido, el mismo que está cargado en el tablero. La columna **Nivel de dependencia** dice qué tan abajo en la cadena está la historia: las de nivel 1 no dependen de ninguna otra y arrancan primero; una de nivel 3 necesita que las de nivel 1 y 2 estén terminadas. No es prioridad de negocio ni orden de ejecución dentro del sprint — eso está en §9.
 
@@ -3658,7 +3645,7 @@ Estas 117 SP no son deuda oculta: son historias `mvp` que el equipo **decide no 
 
 ---
 
-#### 7. Evidencia de los ASR por sprint
+#### 5.1.7 Evidencia de los ASR por sprint
 
 Las HA no consumen velocidad de producto. Cada una se ejecuta como experimento sobre las HU que ya están en el sprint; el esfuerzo (45 SP de HA-01–HA-11) es diseño, corrida, análisis y nota de arquitectura, y se reparte entre los cuatro integrantes fuera del compromiso de producto.
 
@@ -3674,7 +3661,7 @@ Las HA no consumen velocidad de producto. Cada una se ejecuta como experimento s
 
 ---
 
-#### 8. Estrategia de canal móvil
+#### 5.1.8 Estrategia de canal móvil
 
 El canal móvil tiene **bus factor 1** (John es el único con Kotlin/Jetpack y Swift). Dejarlo para el final es el patrón que hace que los equipos no cierren el Proyecto Final 2, así que el plan lo ataca desde el Sprint 1:
 
@@ -3700,7 +3687,7 @@ Primer arranque  Idioma y región (HU-94) → Onboarding (HU-45) | Login (HU-90)
 
 ---
 
-#### 9. Arranque del backlog del Sprint 1
+#### 5.1.9 Arranque del backlog del Sprint 1
 
 **Los criterios de aceptación definitivos viven en Jira.** Cada una de las 58 historias comprometidas tiene en su descripción: aceptación en viñetas, Gherkin con camino feliz y alterno, dependencias y bloque *Fuera*; las de canal traen además navegación, prototipo, enlace de Figma e imagen. La tabla siguiente es el resumen de arranque del Sprint 1.
 
@@ -3741,7 +3728,7 @@ HU-70 ──▶ HU-71 ──┬──▶ HU-78 ──▶ HU-89
 
 ---
 
-#### 10. Internacionalización (HU-94)
+#### 5.1.10 Internacionalización (HU-94)
 
 | | Alcance comprometido |
 | --- | --- |
@@ -3754,7 +3741,7 @@ HU-70 ──▶ HU-71 ──┬──▶ HU-78 ──▶ HU-89
 
 ---
 
-#### 11. Restricciones de alcance
+#### 5.1.11 Restricciones de alcance
 
 Reglas vigentes para todo el plan; cualquier otra mención en el tablero o la wiki se lee contra esta lista.
 

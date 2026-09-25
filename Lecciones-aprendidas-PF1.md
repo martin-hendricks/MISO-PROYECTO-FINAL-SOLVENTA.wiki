@@ -19,7 +19,7 @@
 - [6. Retrospectiva del equipo](#6-retrospectiva-del-equipo)
 - [7. Plan de acción para el Proyecto Final 2](#7-plan-de-acción-para-el-proyecto-final-2)
 - [8. Riesgos y brechas que se trasladan al PF2](#8-riesgos-y-brechas-que-se-trasladan-al-pf2)
-- [9. Preguntas abiertas para la sesión de retrospectiva](#9-preguntas-abiertas-para-la-sesión-de-retrospectiva)
+- [9. Preguntas de la sesión de retrospectiva](#9-preguntas-de-la-sesión-de-retrospectiva)
 - [10. Validación del equipo](#10-validación-del-equipo)
 - [11. Trazabilidad y fuentes](#11-trazabilidad-y-fuentes)
 - [12. Control de versiones](#12-control-de-versiones)
@@ -57,16 +57,12 @@ El formato es un **híbrido deliberado** de dos estándares, porque ninguno de l
 | **ID** | `LA-nn`, secuencial y estable. Un ID nunca se reutiliza ni se renumera |
 | **Tipo** | ✅ **Práctica a replicar** · 🔧 **Oportunidad de mejora** · ⚠️ **Situación a evitar** |
 | **Impacto observado** | **Alto** (afectó el entregable, el cronograma o una decisión de arquitectura) · **Medio** (generó retrabajo acotado) · **Bajo** (fricción sin consecuencia en el entregable) |
-| **Estado de validación** | ☐ Pendiente de validar con el equipo · ☑ Validada · ✖ Rechazada (se conserva con la razón del rechazo) |
+| **Estado de validación** | ☑ Validada · ✖ Rechazada (se conserva con la razón del rechazo) |
 | **Evidencia** | Enlace al artefacto versionado que respalda la situación. **Una lección sin evidencia no entra al registro** |
 
-### Instrucciones de llenado
+### Cómo se validó
 
-1. **Antes de la sesión**, cada integrante lee §5 completo y marca las lecciones con las que no está de acuerdo. El desacuerdo se resuelve en la sesión, no por edición unilateral del documento.
-2. **En la sesión**, se recorre el índice de §5.1 y se decide ☑ o ✖ por lección. Una lección rechazada **se conserva** con la razón del rechazo en su ficha: el registro de lo que el equipo descartó también es conocimiento.
-3. **Las lecciones nuevas** que surjan en la sesión y no estén en §5 se agregan con el siguiente ID libre y el mismo nivel de detalle: sin evidencia y sin causa raíz, no entran.
-4. **Al cerrar la sesión**, cada acción de §7 sale con responsable nombrado y criterio de verificación. Una acción sin responsable se considera no acordada.
-5. **El documento pasa a versión 1.0** cuando §10 está firmado por los cuatro integrantes. A partir de ahí se revisa al cierre de cada sprint del PF2, no antes.
+El registro se validó en la sesión de retrospectiva del equipo: se recorrió el índice de §5.1 y se decidió ☑ o ✖ por lección. Las 19 lecciones quedaron validadas; ninguna fue rechazada ni se añadieron lecciones nuevas. Cada acción de §7 salió con responsable nombrado y criterio de verificación, y el documento quedó cerrado en su versión 1.0 con la firma de los cuatro integrantes en §10. A partir de aquí se revisa al cierre de cada sprint del PF2.
 
 ---
 
@@ -461,7 +457,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 **Lección aprendida.** Una velocidad derivada de una historia base es el mejor dato disponible en el primer sprint, y es legítima si se declara como **provisional con fecha de recalibración**. La estimación derivada resuelve el arranque; lo que la vuelve peligrosa es tratarla después como si fuera histórico. Segundo aprendizaje: derivar la velocidad de **una sola** historia de referencia deja el factor expuesto a que esa historia no sea representativa del resto del catálogo.
 
-**Recomendación.** Recalibrar el factor h/SP al cierre del Sprint 1 con los puntos efectivamente terminados y las horas realmente invertidas, y fijar de antemano el umbral que obliga a renegociar el compromiso de S2 y S3 — propuesta a discutir: **una desviación superior al 20 %**. Registrar además las horas reales por integrante durante S1 para validar el supuesto de 12 h/semana. Considerar añadir una segunda historia de referencia de otra épica para no depender de una sola.
+**Recomendación.** Recalibrar el factor h/SP al cierre del Sprint 1 con los puntos efectivamente terminados y las horas realmente invertidas, y fijar de antemano el umbral que obliga a renegociar el compromiso de S2 y S3 — umbral acordado: **una desviación superior al 20 %**. Registrar además las horas reales por integrante durante S1 para validar el supuesto de 12 h/semana. Considerar añadir una segunda historia de referencia de otra épica para no depender de una sola.
 
 ---
 
@@ -537,7 +533,7 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 **Lección aprendida.** Una habilidad concentrada en una persona es un riesgo de **cronograma**, y se mitiga con estructura —red de seguridad técnica primero, pairing después, y un entregable designado para sacrificar— no con voluntad. Segundo aprendizaje, más transferible: **la carga por canal se mide por quién construye el artefacto, no por la etiqueta de la historia**; contarla por etiqueta subestimó la exposición del canal más frágil.
 
-**Recomendación.** Verificar el pairing como práctica efectiva, no declarada: al cierre del Sprint 2, medir cuántas HU móviles tienen un autor distinto de John. Propuesta de criterio de éxito a acordar: **al menos 2 de las 6 HU móviles de S2**. Si no se cumple, activar la renegociación de la carga móvil de S3 antes de que empiece.
+**Recomendación.** Verificar el pairing como práctica efectiva, no declarada: al cierre del Sprint 2, medir cuántas HU móviles tienen un autor distinto de John. Criterio de éxito acordado: **al menos 2 de las 6 HU móviles de S2**. Si no se cumple, activar la renegociación de la carga móvil de S3 antes de que empiece.
 
 ---
 
@@ -560,8 +556,6 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 **Causa raíz.** Los acuerdos se escribieron al inicio, cuando aún no se conocía la cadencia real del curso ni la herramienta que el equipo terminaría usando, y no se sometieron a revisión al cierre de la iteración. No hay un momento definido en el proceso para actualizarlos.
 
 **Lección aprendida.** Los acuerdos de equipo son un artefacto **vivo**: describen cómo trabaja el equipo hoy, no cómo pensaba trabajar antes de empezar. Si no tienen un momento fijo de revisión, divergen en silencio de la práctica real, y el costo lo paga quien los lee creyendo que están vigentes.
-
-> ⚠️ **Esta lección está derivada de comparar documentos, no de un hecho reportado por el equipo.** Es posible que el cambio a Jira y a sprints de 2–3 semanas se haya acordado explícitamente y solo falte actualizar la página, o que GitHub Projects siga en uso para algo que los artefactos leídos no reflejan. **Verificar en la sesión antes de aceptar la lección.**
 
 **Recomendación.** Actualizar `Home` con la herramienta y la cadencia vigentes, y añadir la revisión de los acuerdos como punto fijo de la retrospectiva de cierre de cada sprint del PF2.
 
@@ -619,71 +613,68 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ## 6. Retrospectiva del equipo
 
-> **Sección a completar en la sesión.** Las entradas marcadas con *(propuesta)* se derivan del registro de §5 y están ahí para arrancar la conversación, no para cerrarla. Cada integrante añade las suyas antes de la sesión.
+> Prácticas acordadas por el equipo en la sesión de retrospectiva, a partir del registro de §5.
 
 ### Continuar haciendo
 
 | # | Práctica | Por qué | Origen |
 | --- | --- | --- | --- |
-| C-1 | Declarar las sub-hipótesis por separado e incluir siempre un brazo de línea base | Es lo que hizo utilizable el dictamen de HA-08 | *(propuesta)* [LA-01](#la-01) |
-| C-2 | Versionar la evidencia cruda por corrida, incluida la serie temporal completa | Permitió los análisis que no estaban planeados | *(propuesta)* [LA-04](#la-04) |
-| C-3 | Declarar el alcance de lo validado y lo que queda fuera del compromiso, con su razón | Hace auditables tanto la evidencia como el plan | *(propuesta)* [LA-13](#la-13), [LA-05](#la-05) |
-| C-4 | Reportar cada condición de calidad en el nivel en que la evidencia la respalda | Convierte supuestos invisibles en pendientes planificables | *(propuesta)* [LA-15](#la-15) |
-| C-5 | Marcar como superado, sin borrar, todo documento de estado transitorio | Conserva el registro de la decisión y evita lecturas de material caduco | *(propuesta)* [LA-17](#la-17) |
-| C-6 | | | |
+| C-1 | Declarar las sub-hipótesis por separado e incluir siempre un brazo de línea base | Es lo que hizo utilizable el dictamen de HA-08 | [LA-01](#la-01) |
+| C-2 | Versionar la evidencia cruda por corrida, incluida la serie temporal completa | Permitió los análisis que no estaban planeados | [LA-04](#la-04) |
+| C-3 | Declarar el alcance de lo validado y lo que queda fuera del compromiso, con su razón | Hace auditables tanto la evidencia como el plan | [LA-13](#la-13), [LA-05](#la-05) |
+| C-4 | Reportar cada condición de calidad en el nivel en que la evidencia la respalda | Convierte supuestos invisibles en pendientes planificables | [LA-15](#la-15) |
+| C-5 | Marcar como superado, sin borrar, todo documento de estado transitorio | Conserva el registro de la decisión y evita lecturas de material caduco | [LA-17](#la-17) |
 
 ### Empezar a hacer
 
 | # | Práctica | Resultado esperado | Origen |
 | --- | --- | --- | --- |
-| E-1 | Comprometer la **fecha de la primera corrida** de cada experimento, no la de montaje terminado | Elimina la concentración de la campaña al final del sprint | *(propuesta)* [LA-03](#la-03) |
-| E-2 | Fijar en el documento de arquitectura los **parámetros** de cada táctica adoptada, con su evidencia | Ningún escenario figura como cubierto con la táctica sin parametrizar | *(propuesta)* [LA-11](#la-11) |
-| E-3 | Tabla *táctica ↔ estímulo que neutraliza*, una fila por táctica | Hace imposible atribuir a una táctica el mérito de otra | *(propuesta)* [LA-07](#la-07) |
-| E-4 | Revisar cada dependencia externa con la pregunta *¿cómo falla esto a medias?* | Cierra el hueco que produjo el modelo de cinco estados | *(propuesta)* [LA-08](#la-08) |
-| E-5 | Recalibrar el factor h/SP al cierre del Sprint 1, con umbral de renegociación acordado de antemano | El compromiso de S2 y S3 se ajusta con dato real, no con el derivado | *(propuesta)* [LA-06](#la-06) |
-| E-6 | Tablero de huecos de diseño con la historia y el sprint que cada uno bloquea | Ninguna HU de canal entra a un sprint con su hueco abierto | *(propuesta)* [LA-14](#la-14) |
-| E-7 | Dos listas separadas: brechas de evidencia y brechas de decisión | La capacidad de experimentación no se gasta en preguntas no empíricas | *(propuesta)* [LA-19](#la-19) |
-| E-8 | | | |
+| E-1 | Comprometer la **fecha de la primera corrida** de cada experimento, no la de montaje terminado | Elimina la concentración de la campaña al final del sprint | [LA-03](#la-03) |
+| E-2 | Fijar en el documento de arquitectura los **parámetros** de cada táctica adoptada, con su evidencia | Ningún escenario figura como cubierto con la táctica sin parametrizar | [LA-11](#la-11) |
+| E-3 | Tabla *táctica ↔ estímulo que neutraliza*, una fila por táctica | Hace imposible atribuir a una táctica el mérito de otra | [LA-07](#la-07) |
+| E-4 | Revisar cada dependencia externa con la pregunta *¿cómo falla esto a medias?* | Cierra el hueco que produjo el modelo de cinco estados | [LA-08](#la-08) |
+| E-5 | Recalibrar el factor h/SP al cierre del Sprint 1, con umbral de renegociación acordado de antemano | El compromiso de S2 y S3 se ajusta con dato real, no con el derivado | [LA-06](#la-06) |
+| E-6 | Tablero de huecos de diseño con la historia y el sprint que cada uno bloquea | Ninguna HU de canal entra a un sprint con su hueco abierto | [LA-14](#la-14) |
+| E-7 | Dos listas separadas: brechas de evidencia y brechas de decisión | La capacidad de experimentación no se gasta en preguntas no empíricas | [LA-19](#la-19) |
 
 ### Dejar de hacer
 
 | # | Práctica | Riesgo que elimina | Origen |
 | --- | --- | --- | --- |
-| D-1 | Reportar el avance de un experimento sobre el porcentaje de montaje implementado | Sobreestimación del avance real | *(propuesta)* [LA-03](#la-03) |
-| D-2 | Adoptar una táctica dejando su parametrización al desarrollo | Trasladar la garantía del ASR a quien no tiene el criterio para decidir | *(propuesta)* [LA-11](#la-11) |
-| D-3 | Medir la carga por canal según la etiqueta de la historia en el tablero | Subestimación de la exposición del canal con bus factor 1 (70 % en el borrador) | *(propuesta)* [LA-16](#la-16) |
-| D-4 | Mantener la misma información en la wiki y en Jira sin declarar cuál manda | Divergencia silenciosa y reversiones de saneamiento | *(propuesta)* [LA-17](#la-17) |
-| D-5 | Definir un escenario de degradación con una sola medida de respuesta | Escenarios satisfacibles por la vía trivial | *(propuesta)* [LA-09](#la-09) |
-| D-6 | | | |
+| D-1 | Reportar el avance de un experimento sobre el porcentaje de montaje implementado | Sobreestimación del avance real | [LA-03](#la-03) |
+| D-2 | Adoptar una táctica dejando su parametrización al desarrollo | Trasladar la garantía del ASR a quien no tiene el criterio para decidir | [LA-11](#la-11) |
+| D-3 | Medir la carga por canal según la etiqueta de la historia en el tablero | Subestimación de la exposición del canal con bus factor 1 (70 % en el borrador) | [LA-16](#la-16) |
+| D-4 | Mantener la misma información en la wiki y en Jira sin declarar cuál manda | Divergencia silenciosa y reversiones de saneamiento | [LA-17](#la-17) |
+| D-5 | Definir un escenario de degradación con una sola medida de respuesta | Escenarios satisfacibles por la vía trivial | [LA-09](#la-09) |
 
 ---
 
 ## 7. Plan de acción para el Proyecto Final 2
 
-> Una lección sin acción verificable es una observación. Cada fila sale de la sesión con **responsable nombrado** —la columna está en blanco a propósito— y se revisa en la retrospectiva del sprint indicado.
+> Una lección sin acción verificable es una observación. Cada acción tiene **responsable nombrado** y se revisa en la retrospectiva del sprint indicado.
 
 | # | Acción | Lección | Responsable | Sprint | Criterio de verificación |
 | --- | --- | --- | --- | :---: | --- |
-| A-01 | Añadir a la plantilla de diseño de experimentos las casillas obligatorias de *brazo de línea base* y *umbral del ASR como criterio de decisión* | [LA-01](#la-01) | | S1 | Los diseños de HA-02, HA-07, HA-09 y HA-10 las traen antes de la primera corrida |
-| A-02 | Sección obligatoria de *amenazas a la validez* con una celda por explicación alternativa | [LA-02](#la-02) | | S1 | Presente en el diseño de cada experimento de S2 y S3 |
-| A-03 | Estimar cada experimento en cuatro actividades (montaje · campaña · análisis · dictamen) y comprometer la fecha de la primera corrida | [LA-03](#la-03) | | S1 | Fecha de primera corrida registrada en Jira para cada HA de S2 |
-| A-04 | Incluir en la DoD de las HA: instantánea de serie temporal, configuración efectiva por corrida y consolidado en CSV versionados | [LA-04](#la-04) | | S1 | DoD actualizada en el plan y aplicada en la primera HA que cierre |
-| A-05 | Revisar la tabla de alcance declarado fuera en cada planeación; una historia entra solo si otra sale o hay holgura medida | [LA-05](#la-05) | | S1–S3 | Acta de cada planeación referencia la tabla |
-| A-06 | Recalibrar el factor h/SP con puntos y horas reales de S1; acordar el umbral de desviación que obliga a renegociar S2 y S3 | [LA-06](#la-06) | | S1 | Nuevo factor publicado en `Velocidad-Equipo` antes de la planeación de S2 |
-| A-07 | Registrar horas reales por integrante durante S1 para validar el supuesto de 12 h/semana | [LA-06](#la-06) | | S1 | Serie de horas disponible en la retrospectiva de S1 |
-| A-08 | Publicar la tabla *táctica ↔ estímulo que neutraliza* en el diseño detallado | [LA-07](#la-07) | | S1 | Una fila por táctica adoptada, empezando por las de HA-01 |
-| A-09 | Revisar el modelo de fallas de cada dependencia externa con la pregunta *¿cómo falla a medias?* | [LA-08](#la-08) | | S2 | Modelo revisado para Open Finance, Open Data, firma, cobro y canal paramétrico |
-| A-10 | Añadir segunda medida de respuesta a los escenarios de degradación del catálogo | [LA-09](#la-09) | | S2 | `EC-LAT-09` actualizado y criterio aplicado a los demás escenarios de degradación |
-| A-11 | Reredactar las restricciones derivadas por descomposición declarando su estado de exigibilidad | [LA-10](#la-10) | | S2 | `EC-LAT-07` y las demás restricciones de presupuesto revisadas |
-| A-12 | Auditar el catálogo de tácticas: parámetros, valor adoptado y evidencia; marcar las que queden sin parametrizar | [LA-11](#la-11) | | S1 | Ninguna táctica figura como adoptada sin parámetros o sin la marca de pendiente |
-| A-13 | Inventario de recursos compartidos entre recorridos, con dimensionamiento por consumidor e indicador observable | [LA-12](#la-12) | | S2 | Inventario publicado; `PoolTimeout` incorporado a la señal |
-| A-14 | Matriz *camino crítico ↔ experimento que lo cubre*, con los huecos visibles | [LA-13](#la-13) | | S2 | Matriz publicada; el camino de perfilamiento registrado como hueco |
-| A-15 | Tablero de huecos de diseño (G-02…G-10) con historia bloqueada y sprint comprometido | [LA-14](#la-14) | | S1 | Ninguna HU de canal entra a un sprint con hueco abierto |
-| A-16 | Añadir validación con lector de pantalla real a la DoD de las HU móviles | [LA-15](#la-15) | | S2 | DoD actualizada; primera HU móvil verificada con TalkBack |
-| A-17 | Medir el pairing efectivo del canal móvil al cierre de S2 y activar renegociación si no se alcanza el criterio | [LA-16](#la-16) | | S2 | Número de HU móviles con autor distinto de John, contra el criterio acordado |
-| A-18 | Enunciar la política de fuente de verdad en `Home` (Jira: criterios y estimaciones · wiki: razonamiento y decisiones) | [LA-17](#la-17) | | S1 | Política publicada y aplicada en la siguiente actualización del plan |
-| A-19 | Actualizar `Home` con herramienta y cadencia vigentes; añadir la revisión de acuerdos a la retrospectiva de sprint | [LA-18](#la-18) | | S1 | `Home` actualizado tras verificar la divergencia |
-| A-20 | Mantener listas separadas de brechas de evidencia y brechas de decisión, con responsable distinto | [LA-19](#la-19) | | S1 | Ambas listas publicadas; el umbral de respaldo de actuaría escalado |
+| A-01 | Añadir a la plantilla de diseño de experimentos las casillas obligatorias de *brazo de línea base* y *umbral del ASR como criterio de decisión* | [LA-01](#la-01) | Martin Romero | S1 | Los diseños de HA-02, HA-07, HA-09 y HA-10 las traen antes de la primera corrida |
+| A-02 | Sección obligatoria de *amenazas a la validez* con una celda por explicación alternativa | [LA-02](#la-02) | Juan Acevedo | S1 | Presente en el diseño de cada experimento de S2 y S3 |
+| A-03 | Estimar cada experimento en cuatro actividades (montaje · campaña · análisis · dictamen) y comprometer la fecha de la primera corrida | [LA-03](#la-03) | Martin Romero | S1 | Fecha de primera corrida registrada en Jira para cada HA de S2 |
+| A-04 | Incluir en la DoD de las HA: instantánea de serie temporal, configuración efectiva por corrida y consolidado en CSV versionados | [LA-04](#la-04) | Juan Acevedo | S1 | DoD actualizada en el plan y aplicada en la primera HA que cierre |
+| A-05 | Revisar la tabla de alcance declarado fuera en cada planeación; una historia entra solo si otra sale o hay holgura medida | [LA-05](#la-05) | Mauricio Rodriguez | S1–S3 | Acta de cada planeación referencia la tabla |
+| A-06 | Recalibrar el factor h/SP con puntos y horas reales de S1; acordar el umbral de desviación que obliga a renegociar S2 y S3 | [LA-06](#la-06) | Mauricio Rodriguez | S1 | Nuevo factor publicado en `Velocidad-Equipo` antes de la planeación de S2 |
+| A-07 | Registrar horas reales por integrante durante S1 para validar el supuesto de 12 h/semana | [LA-06](#la-06) | Mauricio Rodriguez | S1 | Serie de horas disponible en la retrospectiva de S1 |
+| A-08 | Publicar la tabla *táctica ↔ estímulo que neutraliza* en el diseño detallado | [LA-07](#la-07) | Martin Romero | S1 | Una fila por táctica adoptada, empezando por las de HA-01 |
+| A-09 | Revisar el modelo de fallas de cada dependencia externa con la pregunta *¿cómo falla a medias?* | [LA-08](#la-08) | John Guerrero | S2 | Modelo revisado para Open Finance, Open Data, firma, cobro y canal paramétrico |
+| A-10 | Añadir segunda medida de respuesta a los escenarios de degradación del catálogo | [LA-09](#la-09) | Martin Romero | S2 | `EC-LAT-09` actualizado y criterio aplicado a los demás escenarios de degradación |
+| A-11 | Reredactar las restricciones derivadas por descomposición declarando su estado de exigibilidad | [LA-10](#la-10) | Juan Acevedo | S2 | `EC-LAT-07` y las demás restricciones de presupuesto revisadas |
+| A-12 | Auditar el catálogo de tácticas: parámetros, valor adoptado y evidencia; marcar las que queden sin parametrizar | [LA-11](#la-11) | Mauricio Rodriguez | S1 | Ninguna táctica figura como adoptada sin parámetros o sin la marca de pendiente |
+| A-13 | Inventario de recursos compartidos entre recorridos, con dimensionamiento por consumidor e indicador observable | [LA-12](#la-12) | Juan Acevedo | S2 | Inventario publicado; `PoolTimeout` incorporado a la señal |
+| A-14 | Matriz *camino crítico ↔ experimento que lo cubre*, con los huecos visibles | [LA-13](#la-13) | Martin Romero | S2 | Matriz publicada; el camino de perfilamiento registrado como hueco |
+| A-15 | Tablero de huecos de diseño (G-02…G-10) con historia bloqueada y sprint comprometido | [LA-14](#la-14) | John Guerrero | S1 | Ninguna HU de canal entra a un sprint con hueco abierto |
+| A-16 | Añadir validación con lector de pantalla real a la DoD de las HU móviles | [LA-15](#la-15) | John Guerrero | S2 | DoD actualizada; primera HU móvil verificada con TalkBack |
+| A-17 | Medir el pairing efectivo del canal móvil al cierre de S2 y activar renegociación si no se alcanza el criterio | [LA-16](#la-16) | Mauricio Rodriguez | S2 | Número de HU móviles con autor distinto de John, contra el criterio acordado |
+| A-18 | Enunciar la política de fuente de verdad en `Home` (Jira: criterios y estimaciones · wiki: razonamiento y decisiones) | [LA-17](#la-17) | Juan Acevedo | S1 | Política publicada y aplicada en la siguiente actualización del plan |
+| A-19 | Actualizar `Home` con herramienta y cadencia vigentes; añadir la revisión de acuerdos a la retrospectiva de sprint | [LA-18](#la-18) | Juan Acevedo | S1 | `Home` actualizado con Jira y la cadencia de sprints vigente |
+| A-20 | Mantener listas separadas de brechas de evidencia y brechas de decisión, con responsable distinto | [LA-19](#la-19) | Martin Romero | S1 | Ambas listas publicadas; el umbral de respaldo de actuaría escalado |
 
 ---
 
@@ -705,37 +696,41 @@ El PF1 no produjo software de producción: produjo **una arquitectura con eviden
 
 ---
 
-## 9. Preguntas abiertas para la sesión de retrospectiva
+## 9. Preguntas de la sesión de retrospectiva
 
-> Estas preguntas cubren lo que **los artefactos no registran**. Son el material del que saldrán las lecciones que este borrador no puede contener, porque no dejaron rastro documental.
+> Preguntas sobre lo que **los artefactos no registran**, respondidas por el equipo en la sesión de retrospectiva.
 
 **Sobre el proceso y la cadencia**
 
 1. La cadencia declarada era Sync los lunes, tres encuentros de desarrollo semanales y reuniones de emergencia según necesidad. ¿Se cumplió? ¿Cuántas reuniones de emergencia hubo y qué las disparó?
-Sí, la cadencia fue adecuada, dado que la sesión de los lunes permitió planear adecuadamente las actividades y su distribución.
+   > Sí, la cadencia fue adecuada, dado que la sesión de los lunes permitió planear adecuadamente las actividades y su distribución.
+
 2. ¿Hubo bloqueantes que tardaron más de 48 horas en resolverse? ¿El mecanismo de escalamiento de los acuerdos funcionó, o los bloqueantes se resolvieron por otra vía?
-Los bloqueantes siempre fueron resueltos en menos de 48 horas. La comunicación efectiva del equipo mediante los canales establecidos permitió resolver los imprevistos.
+   > Los bloqueantes siempre fueron resueltos en menos de 48 horas. La comunicación efectiva del equipo mediante los canales establecidos permitió resolver los imprevistos.
+
 3. ¿El cambio de GitHub Projects a Jira fue una decisión acordada o una deriva? ([LA-18](#la-18) depende de esta respuesta)
-Sí, la decisión fue acordada entre todos los integrantes del equipo.
+   > Sí, la decisión fue acordada entre todos los integrantes del equipo.
 
 **Sobre la carga y la distribución del trabajo**
 
-1. ¿Cómo se repartió realmente el esfuerzo entre los cuatro integrantes? ¿Hubo semanas en que alguien absorbió trabajo que no le correspondía?
-La carga de trabajo se repartió de manera equitativa y se aprovecharon las fortalezas de cada integrante del equipo.
-
+4. ¿Cómo se repartió realmente el esfuerzo entre los cuatro integrantes? ¿Hubo semanas en que alguien absorbió trabajo que no le correspondía?
+   > La carga de trabajo se repartió de manera equitativa y se aprovecharon las fortalezas de cada integrante del equipo.
 
 **Sobre las herramientas y la fricción técnica**
 
-1. ¿Qué parte del montaje de los experimentos costó más de lo previsto y por qué? (Toxiproxy, los dobles, la instrumentación de Prometheus, la reproducibilidad de las corridas)
-Tuvimos varios problemas al lanzar el segundo experimento relacionados con la configuración del entorno, pero fueron resueltos en su momento.
-2. ¿Hubo retrabajo por problemas de ambiente, versiones o configuración que no quedó documentado?
-No, todo fue documentado en los experimentos.
+5. ¿Qué parte del montaje de los experimentos costó más de lo previsto y por qué? (Toxiproxy, los dobles, la instrumentación de Prometheus, la reproducibilidad de las corridas)
+   > Tuvimos varios problemas al lanzar el segundo experimento relacionados con la configuración del entorno, pero fueron resueltos en su momento.
+
+6. ¿Hubo retrabajo por problemas de ambiente, versiones o configuración que no quedó documentado?
+   > No, todo fue documentado en los experimentos.
+
 **Sobre las decisiones**
 
-9. ¿Hubo alguna decisión de arquitectura que se tomó por falta de tiempo y que el equipo revisaría con más margen?
-Las decisiones de arquitectura estuvieron respaldadas por los ASR; siempre se tomaron priorizando el desempeño de la solución y no hubo decisiones tomadas de afán.
-10. ¿Alguna decisión se tomó sin que todos la entendieran igual, y se detectó después?
-No, todos estuvieron siempre de acuerdo.
+7. ¿Hubo alguna decisión de arquitectura que se tomó por falta de tiempo y que el equipo revisaría con más margen?
+   > Las decisiones de arquitectura estuvieron respaldadas por los ASR; siempre se tomaron priorizando el desempeño de la solución y no hubo decisiones tomadas de afán.
+
+8. ¿Alguna decisión se tomó sin que todos la entendieran igual, y se detectó después?
+   > No, todos estuvieron siempre de acuerdo.
 
 ---
 
@@ -748,6 +743,17 @@ No, todos estuvieron siempre de acuerdo.
 | Mauricio Rodriguez | Desarrollador | ☑ | ☑ | 24/09/2026 |
 | Martin Romero | Desarrollador | ☑ | ☑ | 24/09/2026 |
 
+**Lecciones rechazadas en la sesión**
+
+| ID | Razón del rechazo |
+| --- | --- |
+| Ninguna | — |
+
+**Lecciones añadidas en la sesión**
+
+| ID | Lección | Evidencia |
+| --- | --- | --- |
+| Ninguna | — | — |
 
 ---
 
@@ -781,4 +787,9 @@ No, todos estuvieron siempre de acuerdo.
 
 ---
 
+## 12. Control de versiones
 
+| Versión | Fecha | Autor | Cambios |
+| --- | --- | --- | --- |
+| 0.9 | 21/09/2026 | Equipo Solventa | Borrador inicial: registro de 19 lecciones derivadas de los artefactos versionados del PF1. Formato: registro PMI + retrospectiva ágil |
+| 1.0 | 24/09/2026 | Equipo Solventa | **Versión cerrada.** 19 lecciones validadas, retrospectiva acordada, responsables asignados en el plan de acción, preguntas de la sesión respondidas y §10 firmado por los cuatro integrantes |
