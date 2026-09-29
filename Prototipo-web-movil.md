@@ -116,7 +116,7 @@ App Android (Compose / M3) a 390. Bottom **NavigationBar** de cuatro tabs. Permi
 | Flujo | Abrir prototipo | Qué demuestra |
 | --- | --- | --- |
 | **S7 · Solventa app** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-812&starting-point-node-id=209-812&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Splash → idioma → onboarding \| login → habeas data → Inicio. Tabs Inicio · Pólizas · Siniestros · Perfil. |
-| **S7 · i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Alta Android en cuatro pasos: idioma → registro → [`prueba-de-vida`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-904) → consentimiento. El Play que abre `idioma-region` sigue rotulado paso 1 de 3. Perfil sheet = Close. |
+| **S7 · i18n · primer arranque** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1019&starting-point-node-id=209-1019&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Alta Android en cuatro pasos: idioma (1 de 4) → registro (2 de 4) → [`prueba-de-vida`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-904) (3 de 4) → consentimiento (4 de 4). Perfil sheet = Close. |
 | **S7 · Ubicación JIT** | [Abrir prototipo](https://www.figma.com/proto/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?page-id=209%3A810&node-id=209-1029&starting-point-node-id=209-1029&scaling=scale-down&content-scaling=fixed&hotspot-hints=1) | Diálogo de sistema mock. Permitir → evidencia con GPS. No permitir → `evidencia-geo-denegada`. |
 
 Mapa de navegación: [Solventa — Mobile Navigation Map](https://www.figma.com/design/8nbXOjX41qyJsbxfmn5rsG/Solventa-%E2%80%94-Mobile-Navigation-Map--L1---gaps-?node-id=0-1).
@@ -436,7 +436,7 @@ La rúbrica de la Semana 8, §3.c, pide la guía de usuario junto con la present
 - Campana in-app. El push de Android es permiso JIT y bandeja del sistema, no un destino.
 - Código Angular / Compose (este entregable es el prototipo navegable en Figma). Se construye en el Proyecto Final 2: ver [Plan de trabajo PF2](Plan-de-trabajo-PF2-Solventa).
 - Validación de accesibilidad en código (axe / TalkBack) sobre el canal implementado: el prototipo **especifica** las condiciones, no las valida en ejecución.
-- El Play que empieza en Splash sigue el recorrido de validación y deja `idioma-region` como paso 1 de 3. Las vistas §5.2 están en la misma página, en la fila de [`prueba-de-vida`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-904), y sus capturas están en la [sección 3](#vistas-52-en-s7). Web no tiene esas pantallas.
+- El Play que empieza en Splash sigue el recorrido de validación. El alta Android está numerada de 1 a 4 (idioma, registro, prueba de vida, consentimiento). Las vistas §5.2 están en la misma página, en la fila de [`prueba-de-vida`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=264-904), y sus capturas están en la [sección 3](#vistas-52-en-s7). Web no tiene esas pantallas y su alta sigue en 3 pasos.
 
 ---
 
