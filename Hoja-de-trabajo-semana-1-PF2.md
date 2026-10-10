@@ -246,15 +246,15 @@ Adicionalmente, en cada repositorio se habilita el borrado automático de ramas 
 
 ### 2.1 Burndown chart (5 puntos)
 
-<img width="1118" height="527" alt="Burndown-chart" src="https://github.com/user-attachments/assets/9686e8aa-692a-4787-81b1-e36e1d6ecace" />
+<img width="100%" alt="Burndown-chart" src="https://github.com/user-attachments/assets/9686e8aa-692a-4787-81b1-e36e1d6ecace" />
 
 ### 2.2 Velocity chart (5 puntos)
 
-<img width="2200" height="1240" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/866632df-016e-457a-bd03-541fa0dd458a" />
+<img width="100%" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/866632df-016e-457a-bd03-541fa0dd458a" />
 
 ### 2.3 Value chart (5 puntos)
 
-<img width="2200" height="1240" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/e0d90a7f-e071-408e-b84c-862f1c4a1127" />
+<img width="100%" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/e0d90a7f-e071-408e-b84c-862f1c4a1127" />
 
 ---
 
