@@ -239,29 +239,6 @@ Adicionalmente, en cada repositorio se habilita el borrado automático de ramas 
 
 > **Integración y liberación.** Con GitFlow, una historia se considera integrada cuando llega a **`develop`** por PR revisado; llega a `main` al cierre del sprint con la `release/*`.
 
-#### 1.4.9 Evidencias
-
-*Pendiente:* capturas de las reglas de protección de `main` y `develop` en cada repositorio, del primer PR fusionado en `develop` y del tag `v0.1.0` al cierre del Sprint 1.
-
-### 1.5 Ejecución de pruebas (10 puntos)
-
-- [ ] Suites de pruebas automatizadas vinculadas al pipeline
-- [ ] Cobertura reportada
-- [ ] Evidencia de ejecución (logs / reportes)
-
-*Pendiente de documentar. Ver [Estrategia de pruebas](Estrategia-de-pruebas).*
-
-### 1.6 Peer review (opcional)
-
-*Pendiente de documentar.*
-
-### 1.7 Revisión automática de código (opcional)
-
-- [ ] Herramienta de análisis estático (linter / SonarQube / similar)
-- [ ] Reglas de calidad configuradas
-- [ ] Evidencia de ejecución
-
-*Pendiente de documentar.*
 
 ---
 
@@ -269,15 +246,15 @@ Adicionalmente, en cada repositorio se habilita el borrado automático de ramas 
 
 ### 2.1 Burndown chart (5 puntos)
 
-*Pendiente de generar al cierre de la semana 1.*
+<img width="1118" height="527" alt="Burndown-chart" src="https://github.com/user-attachments/assets/9686e8aa-692a-4787-81b1-e36e1d6ecace" />
 
 ### 2.2 Velocity chart (5 puntos)
 
-*Pendiente de generar. Ver referencia histórica en [Velocidad de Equipo](Velocidad-Equipo).*
+<img width="2200" height="1240" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/866632df-016e-457a-bd03-541fa0dd458a" />
 
 ### 2.3 Value chart (5 puntos)
 
-*Pendiente de generar.*
+<img width="2200" height="1240" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/e0d90a7f-e071-408e-b84c-862f1c4a1127" />
 
 ---
 
