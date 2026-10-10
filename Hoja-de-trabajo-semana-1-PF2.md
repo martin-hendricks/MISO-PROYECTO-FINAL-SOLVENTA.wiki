@@ -59,12 +59,6 @@
 
 ### 1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)
 
-- [x] Estrategia de ramas: **GitFlow**, según [acuerdos del equipo](Home#-acuerdos-del-equipo)
-- [x] Política de nombres de rama
-- [x] Reglas de protección de `main` y `develop`
-- [x] Estrategia de versionamiento (SemVer + tags)
-- [ ] Evidencia: capturas de las reglas de protección y del primer tag por repositorio
-
 #### 1.4.1 Estrategia: GitFlow
 
 El equipo trabaja con **GitFlow**, como fija el acuerdo de gestión de código y ramas de la [página de inicio](Home#-acuerdos-del-equipo): todo desarrollo nuevo sale de `develop` y vuelve a `develop` por Pull Request. La misma estrategia aplica a todos los repositorios del equipo (web, móvil y backend).
