@@ -43,11 +43,10 @@
 
 ### 1.2 Sprint Backlog y asignación por integrante (10 puntos)
 
-- [ ] Historias del Sprint 1 cargadas en el tablero (Jira / GitHub Projects)
-- [ ] Asignación de historias/tareas por integrante del equipo
-- [ ] Estimación de esfuerzo por historia
+Historias del Sprint 1 cargadas en el tablero
+https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog
 
-*Pendiente de documentar. Ver [HU refinadas para el Sprint 1](Hoja-de-trabajo-semana-8#2-historias-de-usuario-detalladas-del-sprint-1-del-proyecto-2).*
+
 
 ### 1.3 Commits / pull requests (15 puntos)
 
