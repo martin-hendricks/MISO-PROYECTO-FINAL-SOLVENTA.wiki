@@ -23,6 +23,7 @@
       - [1.1.6 Infraestructura como código (Terraform)](#116-infraestructura-como-código-terraform)
       - [1.1.7 Contenedores (Docker) y registro de imágenes (ECR)](#117-contenedores-docker-y-registro-de-imágenes-ecr)
       - [1.1.8 Despliegue continuo: estado y plan](#118-despliegue-continuo-estado-y-plan)
+      - [1.1.9 Manejo de secretos](#119-manejo-de-secretos)
     - [1.2 Sprint Backlog y asignación por integrante (10 puntos)](#12-sprint-backlog-y-asignación-por-integrante-10-puntos)
     - [1.3 Commits / pull requests (15 puntos)](#13-commits--pull-requests-15-puntos)
     - [1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)
@@ -59,6 +60,7 @@
 | Etapas: build, pruebas, cobertura, empaquetado | ✅ Automatizadas en cada Pull Request |
 | Etapas: análisis estático y despliegue | ⏳ Planeadas; ver [1.1.8](#118-despliegue-continuo-estado-y-plan) |
 | Contenedores y registro de imágenes | ✅ Imágenes Docker por componente y repositorios ECR definidos; ver [1.1.7](#117-contenedores-docker-y-registro-de-imágenes-ecr) |
+| Manejo de secretos | ✅ Secrets Manager, KMS y External Secrets definidos como código; ver [1.1.9](#119-manejo-de-secretos) |
 | Infraestructura como código | ✅ Terraform y Helm versionados; ver [1.1.6](#116-infraestructura-como-código-terraform) |
 | Evidencia de ejecuciones exitosas | ✅ Ver la pestaña [Actions](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions) del repositorio |
 
@@ -298,14 +300,145 @@ Automatizar esta publicación desde GitHub Actions es el siguiente paso del pipe
 
 En la semana 1 el pipeline cubre la **integración continua** y la **entrega de artefactos** (APK e imágenes construidas y probadas). El **despliegue automático a un ambiente se esta trabajando sobre ECR**. La infraestructura ya está descrita como código (`infra/terraform` para AWS e `infra/k8s` con el chart de Helm de los microservicios).
 
+**Estrategia de entrega y despliegue**
+
+El despliegue se hace desde GitHub Actions hacia el clúster de EKS, con las imágenes en ECR y el chart de Helm de `infra/k8s`. La estrategia se apoya en cuatro reglas:
+
+- **La imagen se construye una sola vez.** La misma imagen que pasó las pruebas es la que se despliega; entre ambientes se promueve la imagen, no se reconstruye.
+- **Cada despliegue referencia el SHA del commit.** La etiqueta `sha-<commit>` identifica una imagen única; `develop` y el número de versión son etiquetas de lectura que se mueven.
+- **Sin llaves de AWS en el repositorio.** GitHub Actions asume un rol de IAM por OIDC, con credenciales temporales y permisos limitados a publicar en ECR y desplegar en el namespace `solventa`.
+- **Solo se despliega lo que cambió.** El pipeline reutiliza la selección de servicios de `backend-unit-tests.yml` para construir y desplegar únicamente los componentes modificados.
+
+```mermaid
+flowchart LR
+  MERGE["Merge a develop"] --> CI["Pruebas unitarias y cobertura"]
+  CI --> BUILD["Construir imagen runtime"]
+  BUILD --> PUSH["Publicar en ECR: develop + sha"]
+  PUSH --> SCAN["Análisis de vulnerabilidades de ECR"]
+  SCAN --> DEPLOY["helm upgrade --install con el sha"]
+  DEPLOY --> CHECK["Verificar rollout y salud"]
+  CHECK -->|falla| ROLLBACK["Rollback automático de Helm"]
+  TAG["Tag vX.Y.Z en main"] --> PROMO["Etiquetar la misma imagen con la versión"]
+  PROMO --> APROB["Aprobación manual"]
+  APROB --> DEPLOY
+```
+
+| Etapa | Qué hace | Con qué |
+| --- | --- | --- |
+| Autenticación | Asume el rol de despliegue con credenciales temporales | `aws-actions/configure-aws-credentials` con OIDC |
+| Construcción | Construye la etapa `runtime` de cada servicio modificado | `docker build --target runtime` |
+| Publicación | Publica la imagen con las etiquetas `develop` y `sha-<commit>` | `aws-actions/amazon-ecr-login` y `docker push` |
+| Análisis de la imagen | ECR analiza la imagen al recibirla; el pipeline consulta el resultado y se detiene ante vulnerabilidades críticas | `scan_on_push` del módulo `ecr` |
+| Despliegue | Actualiza el release del componente fijando la etiqueta de la imagen | `helm upgrade --install --atomic --set imagen.tag=sha-<commit>` |
+| Verificación | Espera a que los pods nuevos estén listos | Sondas `startup`, `readiness` y `liveness` del chart |
+| Reversión | Si el despliegue no queda saludable dentro del tiempo límite, Helm vuelve a la versión anterior | `--atomic --timeout` |
+
+**Despliegue de un componente.** El pipeline ejecuta por cada servicio modificado el mismo comando que hoy se usa a mano, agregando la etiqueta de la imagen:
+
+```bash
+aws eks update-kubeconfig --name <cluster> --region us-east-1
+
+helm upgrade --install ms-cotizacion infra/k8s/charts/microservicio \
+  --namespace solventa \
+  --values infra/k8s/values/ms-cotizacion.yaml \
+  --set imagen.tag=sha-$SHA \
+  --atomic --timeout 5m
+```
+
+**Actualización sin interrupción.** El chart despliega cada componente como un `Deployment` con actualización gradual (*rolling update*): Kubernetes crea los pods nuevos, espera a que respondan la sonda de disponibilidad y solo entonces retira los anteriores. El `PodDisruptionBudget` del chart mantiene un mínimo de réplicas atendiendo durante el cambio.
+
+**Disparadores por rama**
+
+| Evento | Entrega | Despliegue |
+| --- | --- | --- |
+| PR hacia `develop` | Ninguna; solo integración continua | Ninguno |
+| Merge a `develop` | Imagen en ECR con `develop` + `sha-<commit>` | Automático al ambiente de desarrollo |
+| Tag `vX.Y.Z` en `main` | La imagen ya publicada recibe la etiqueta de la versión | Con aprobación manual, mediante un *environment* de GitHub |
+
+El despliegue desde `develop` es automático (despliegue continuo) y el de una versión requiere aprobación (entrega continua), de modo que lo que se muestra en la revisión del sprint siempre es una versión decidida por el equipo.
+
+**Reversión manual.** Como cada despliegue queda asociado a un SHA, volver a una versión anterior es ejecutar el mismo workflow con el SHA anterior, o `helm rollback <componente>` sobre el clúster.
+
+**Qué falta para ponerla en marcha**
+
 | Brecha | Plan |
 | --- | --- |
-| Publicación de imágenes | Publicar en ECR desde `develop` con etiqueta `develop` + SHA |
-| Despliegue a un ambiente | Desplegar en el clúster de desarrollo al fusionar en `develop` |
+| Rol de despliegue | Crear en Terraform el proveedor OIDC de GitHub y el rol de IAM con permiso de publicación en ECR y acceso al clúster |
+| Publicación de imágenes | Workflow que publique en ECR desde `develop` con etiqueta `develop` + SHA, extendido a todos los servicios con `Dockerfile` |
+| Despliegue a un ambiente | Workflow que ejecute `helm upgrade` al fusionar en `develop` y, con aprobación, al etiquetar una versión |
+| Valores de Helm | Reemplazar los marcadores de `infra/k8s/values/` (cuenta de AWS, endpoints) con las salidas de Terraform antes de desplegar |
 | Validación de infraestructura | `terraform plan` en los PR que cambien `infra/` |
 | Análisis estático | Agregar ruff (backend), ESLint (web) y lint de Android como jobs del PR |
 | Pruebas como requisito de fusión | Marcar como requeridos los checks de pruebas unitarias y E2E |
 | Liberación por versión | Publicar artefactos versionados al etiquetar `main` |
+
+#### 1.1.9 Manejo de secretos
+
+Ninguna credencial vive en el código ni en los manifiestos. Cada secreto se guarda en el servicio propio del nivel donde se usa, y los componentes lo reciben en tiempo de ejecución:
+
+| Nivel | Dónde se guardan | Qué contiene hoy | Quién lo lee |
+| --- | --- | --- | --- |
+| Pipeline | *Secrets* de GitHub Actions | `CODECOV_TOKEN`, el único secreto del repositorio | Los workflows de backend, web y móvil al publicar la cobertura |
+| Infraestructura | AWS Secrets Manager, creado con el módulo `secrets` de Terraform | 10 secretos: 3 de bases de datos y 7 de proveedores externos | El clúster de EKS |
+| Clúster | `Secret` de Kubernetes, sincronizado por External Secrets Operator | Copia de los secretos que cada componente declara | Los pods, como variables de entorno |
+| Desarrollo local | `docker-compose.yml` de cada servicio | Credenciales de prueba de PostgreSQL, sin valor fuera del equipo local | El desarrollador |
+
+**Secretos en AWS**
+
+| Aspecto | Configuración |
+| --- | --- |
+| Nombre | `solventa-<ambiente>-<recurso>-credentials`; por ejemplo, `solventa-minimo-polizas-db-credentials` |
+| Bases de datos | `polizas-db`, `siniestros-db` y `compartida-db`, cada uno con usuario, contraseña, host, puerto y nombre de la base |
+| Proveedores externos | `open_finance`, `open_data`, `kyc_aml`, `pasarela_pago`, `firma_electronica`, `telemetria_iot` y `reaseguro_acord` |
+| Generación | Terraform genera la contraseña maestra de cada base de datos y el token de Redis con `random_password`; nadie las define a mano |
+| Cifrado | En reposo, con una llave de KMS dedicada a los secretos y con rotación anual de la llave activada |
+| Borrado | Ventana de recuperación configurable (`secrets_recovery_window_in_days`) antes de la eliminación definitiva |
+| Exposición en Terraform | Las variables y salidas con credenciales están marcadas `sensitive`, por lo que no aparecen en la salida de `plan` ni de `apply` |
+
+**Del secreto al contenedor**
+
+```mermaid
+flowchart LR
+  TF["Terraform: genera la contraseña"] --> SM["AWS Secrets Manager, cifrado con KMS"]
+  SM --> ESO["External Secrets Operator"]
+  ESO --> KS["Secret de Kubernetes"]
+  KS --> POD["Pod: variables de entorno"]
+  IRSA["Rol de IAM de la cuenta de servicio"] -.-> ESO
+```
+
+1. Terraform crea el secreto en Secrets Manager al aprovisionar la base de datos.
+2. El `ClusterSecretStore` (`infra/k8s/platform/clustersecretstore.yaml`) conecta el clúster con Secrets Manager. El operador se autentica con el rol de IAM de su cuenta de servicio (IRSA), sin llaves de acceso.
+3. Cada componente declara en su archivo de valores qué secretos necesita, y el chart genera un `ExternalSecret` por cada uno:
+
+   ```yaml
+   externalSecrets:
+     habilitado: true
+     secretStoreRef: solventa-secretstore
+     remoteSecrets:
+       - nombreRemoto: solventa-minimo-open_finance-credentials
+         nombreLocal: ms-cotizacion-open-finance
+         claves:
+           - clientId
+           - clientSecret
+   ```
+
+4. El operador copia el valor a un `Secret` de Kubernetes y lo vuelve a sincronizar cada hora.
+5. El chart inyecta ese `Secret` al contenedor como variables de entorno. Cuando cambia la lista de secretos de un componente, el chart reinicia sus pods para que tomen el cambio.
+
+**Acceso a servicios de AWS sin secretos.** Los componentes que usan S3 o MSK (`ms-siniestros`, `ms-parametrico`, `ms-pagos`, `analitica` y `notificaciones`) no reciben llaves: cada uno tiene un rol de IAM propio, con permisos mínimos, ligado a su cuenta de servicio de Kubernetes. Los nodos descargan las imágenes de ECR con el rol del nodo. El despliegue desde GitHub Actions seguirá el mismo criterio con OIDC ([1.1.8](#118-despliegue-continuo-estado-y-plan)).
+
+**Protección en el repositorio.** El `.gitignore` excluye los archivos `.env*`, el estado de Terraform (`*.tfstate`) y los almacenes de llaves de Android (`*.keystore`). Los archivos de valores de Helm solo contienen el nombre del secreto, nunca su valor.
+
+**Pendientes**
+
+| Brecha | Plan |
+| --- | --- |
+| Permiso del operador | Limitar el rol de External Secrets a los secretos `solventa-*`; hoy puede leer cualquier secreto de la cuenta |
+| Estado de Terraform | Mover el estado a un backend remoto cifrado (S3); hoy es local y contiene las contraseñas generadas |
+| Variables de Terraform | Agregar `*.tfvars` al `.gitignore` para que un archivo con valores reales no llegue al repositorio |
+| Secretos de proveedores externos | Se crean vacíos; su valor se carga en Secrets Manager después del aprovisionamiento |
+| Rotación de credenciales | Definir la rotación de las contraseñas de base de datos |
+| Detección de secretos | Agregar un análisis de secretos al pipeline del PR |
 
 ### 1.2 Sprint Backlog y asignación por integrante (10 puntos)
 
