@@ -20,8 +20,9 @@
       - [1.1.3 Etapas del pipeline](#113-etapas-del-pipeline)
       - [1.1.4 Parámetros de configuración](#114-parámetros-de-configuración)
       - [1.1.5 Puertas de calidad](#115-puertas-de-calidad)
-      - [1.1.6 Evidencia de ejecución](#116-evidencia-de-ejecución)
-      - [1.1.7 Despliegue continuo: estado y plan](#117-despliegue-continuo-estado-y-plan)
+      - [1.1.6 Infraestructura como código (Terraform)](#116-infraestructura-como-código-terraform)
+      - [1.1.7 Contenedores (Docker) y registro de imágenes (ECR)](#117-contenedores-docker-y-registro-de-imágenes-ecr)
+      - [1.1.8 Despliegue continuo: estado y plan](#118-despliegue-continuo-estado-y-plan)
     - [1.2 Sprint Backlog y asignación por integrante (10 puntos)](#12-sprint-backlog-y-asignación-por-integrante-10-puntos)
     - [1.3 Commits / pull requests (15 puntos)](#13-commits--pull-requests-15-puntos)
     - [1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)
@@ -54,8 +55,10 @@
 | Herramienta de CI/CD seleccionada | ✅ GitHub Actions + Codecov |
 | Pipelines por componente (web, móvil, backend/BFF) | ✅ Siete workflows en `.github/workflows/` |
 | Etapas: build, pruebas, cobertura, empaquetado | ✅ Automatizadas en cada Pull Request |
-| Etapas: análisis estático y despliegue | ⏳ Planeadas; ver [1.1.7](#117-despliegue-continuo-estado-y-plan) |
-| Evidencia de ejecuciones exitosas | ✅ Ver [1.1.6](#116-evidencia-de-ejecución) |
+| Etapas: análisis estático y despliegue | ⏳ Planeadas; ver [1.1.8](#118-despliegue-continuo-estado-y-plan) |
+| Contenedores y registro de imágenes | ✅ Imágenes Docker por componente y repositorios ECR definidos; ver [1.1.7](#117-contenedores-docker-y-registro-de-imágenes-ecr) |
+| Infraestructura como código | ✅ Terraform y Helm versionados; ver [1.1.6](#116-infraestructura-como-código-terraform) |
+| Evidencia de ejecuciones exitosas | ✅ Ver la pestaña [Actions](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions) del repositorio |
 
 #### 1.1.1 Herramienta y alcance
 
@@ -65,14 +68,28 @@ Todo el código está en un **monorepo** ([MISO-PROYECTO-FINAL-SOLVENTA](https:/
 
 #### 1.1.2 Pipelines por componente
 
+Los siete workflows se agrupan por propósito: políticas del repositorio, pruebas y empaquetado.
+
+**Workflows de políticas**
+
 | Workflow | Componente | Se dispara con | Qué hace |
 | --- | --- | --- | --- |
-| [`branch-flow-policy.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/branch-flow-policy.yml) | Todo el repositorio | PR hacia `develop`, `main` o `release/**` | Valida que la rama origen sea la permitida para la rama destino (GitFlow, [§1.4](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)) |
+| [`branch-flow-policy.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/branch-flow-policy.yml) | Todo el repositorio | PR hacia `develop`, `main` o `release/**` | Valida que la rama origen sea la permitida para la rama destino (GitFlow, [1.4](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)) |
+
+**Workflows de pruebas**
+
+| Workflow | Componente | Se dispara con | Qué hace |
+| --- | --- | --- | --- |
 | [`backend-unit-tests.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/backend-unit-tests.yml) | Backend y BFF | Push a `develop`, `main`, `feature/**`, `release/**`, `hotfix/**` y PR, con cambios en `apps/backend/**` | Selecciona los servicios modificados, instala cada uno en su entorno, ejecuta PyTest con cobertura y publica JUnit y cobertura |
-| [`docker-images.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/docker-images.yml) | Backend (arquetipos) | Push y PR con cambios en `ms-arquetipo` o `bff-arquetipo` | Construye la imagen de pruebas, ejecuta las pruebas dentro del contenedor y construye la imagen de ejecución |
 | [`web-pr.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/web-pr.yml) | Web | PR (apertura, nuevos commits y fusión) con cambios en `apps/web/**` | Pruebas unitarias con cobertura; luego construye la imagen nginx del portal y ejecuta las pruebas E2E contra ella |
 | [`mobile-pr.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-pr.yml) | Móvil | PR con cambios en `apps/mobile/Solventa/**` | Compila y ejecuta las pruebas unitarias con cobertura JaCoCo |
 | [`mobile-e2e.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-e2e.yml) | Móvil | PR fusionado en `develop` | Pruebas instrumentadas en un emulador Android (API 34) |
+
+**Workflows de empaquetado**
+
+| Workflow | Componente | Se dispara con | Qué hace |
+| --- | --- | --- | --- |
+| [`docker-images.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/docker-images.yml) | Backend (arquetipos) | Push y PR con cambios en `ms-arquetipo` o `bff-arquetipo` | Construye la imagen de pruebas, ejecuta las pruebas dentro del contenedor y construye la imagen de ejecución |
 | [`mobile-apk.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-apk.yml) | Móvil | Push a `develop` o `main` | Compila el APK de depuración y lo publica como artefacto descargable |
 
 #### 1.1.3 Etapas del pipeline
@@ -130,32 +147,159 @@ El resultado del pipeline condiciona la fusión mediante *rulesets* del reposito
 
 La política de ramas rechaza automáticamente un PR cuya rama origen no corresponda: `develop` solo recibe `feature/*`, `release/*` y `hotfix/*`; `main` solo recibe `release/*` y `hotfix/*`; `release/*` solo recibe `bugfix/*`.
 
-#### 1.1.6 Evidencia de ejecución
+#### 1.1.6 Infraestructura como código (Terraform)
 
-Ejecuciones registradas en [Actions](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions) al 10 de octubre de 2026:
+La infraestructura de AWS sobre la que se desplegará Solventa está definida con **Terraform** en [`infra/terraform`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/develop/infra/terraform), alineada con la [vista de despliegue](Hoja-de-trabajo-semana-8#113-vista-de-despliegue--aws) del documento de arquitectura. Cubre el **ambiente mínimo de producto** (HU-78): un ambiente que se levanta, se usa para evidenciar y se destruye, de modo que siempre se parte de una infraestructura idéntica y reproducible.
 
-| Workflow | Ejecuciones | Resultado | Ejemplo |
-| --- | :---: | --- | --- |
-| Backend unit tests | 69 | 69 exitosas | [#69](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38095706380) |
-| Web | 17 | 17 exitosas | [#17](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38095706421) |
-| Mobile | 13 | 13 exitosas | [#13](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38080287868) |
-| Docker images | 10 | 10 exitosas | [#8](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38082008310) |
-| Mobile APK | 3 | 3 exitosas | [#3](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38016873767) |
-| Mobile E2E | 4 | 2 exitosas, 2 fallidas | [#4](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38016874171) |
-| Branch flow policy | 103 | Incluye rechazos esperados de ramas no permitidas | [#103](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38095706378) |
+**Estructura**
 
-Las dos ejecuciones más recientes de *Mobile E2E* fallaron y están pendientes de corrección. Como este workflow corre después de la fusión, no bloquea la integración.
+```
+infra/terraform/
+├── README.md                # uso, costo y verificación
+├── PLAN.md                  # decisiones y trazabilidad contra el diagrama de despliegue
+├── environments/
+│   └── minimo/              # ambiente mínimo: composición de los módulos
+│       ├── main.tf          # instancia y conecta los módulos
+│       ├── variables.tf     # 61 variables (región, tamaños, banderas de costo)
+│       ├── outputs.tf       # 21 salidas (endpoints, ARN, nombres)
+│       ├── providers.tf     # AWS (región principal y us-east-1) y Helm
+│       ├── versions.tf      # versiones de Terraform y de los providers
+│       ├── backend.tf.example
+│       └── terraform.tfvars.example
+└── modules/                 # un módulo por servicio de la arquitectura
+```
 
-<!-- TODO: agregar captura de la pestaña Actions y del reporte de Codecov -->
+Los 17 módulos se agrupan por capa:
 
-#### 1.1.7 Despliegue continuo: estado y plan
+| Capa | Módulos | Qué crean |
+| --- | --- | --- |
+| Base | `network`, `security_groups`, `kms`, `secrets` | VPC y subredes en dos zonas, grupos de seguridad por nivel, llaves de cifrado y Secrets Manager |
+| Datos | `rds_polizas`, `rds_siniestros`, `rds_compartida`, `elasticache`, `msk` | Tres instancias PostgreSQL (pólizas con réplica de lectura, siniestros con respaldo Multi-AZ, y una compartida para los demás esquemas), Redis y Kafka |
+| Cómputo | `eks`, `eks_addons`, `ecr`, `irsa_aplicacion` | Clúster EKS con dos grupos de nodos, complementos del clúster, un repositorio de imágenes por microservicio y un rol IAM por servicio |
+| Borde y almacenamiento | `alb`, `edge`, `s3_evidencias` | Balanceador interno, API Gateway, WAF, CloudFront, hosting de la SPA y bucket de evidencias |
+| Observabilidad | `observability` | Grupos de logs, alarmas y tablero de CloudWatch |
+
+**Configuración**
+
+| Aspecto | Valor |
+| --- | --- |
+| Versiones | Terraform ≥ 1.5.0; providers AWS `~> 5.0`, Helm `~> 2.12`, Random `~> 3.6` y TLS ≥ 4.0 |
+| Parametrización | Cada ambiente se ajusta con `terraform.tfvars`, a partir de `terraform.tfvars.example` |
+| Estado | Local (`.tfstate` fuera del repositorio por `.gitignore`); `backend.tf.example` documenta la migración a S3 si el equipo necesita compartirlo |
+| Nombres y etiquetas | `solventa-<ambiente>-<recurso>`, con las etiquetas `Project`, `Environment` y `ManagedBy = "terraform"` en todos los recursos |
+| Seguridad | Cifrado en reposo con llaves propias (KMS); credenciales generadas por Terraform y guardadas en Secrets Manager, sin contraseñas en el código |
+| Costo | Variables para reducir el gasto en pruebas: un solo NAT, menos brokers de Kafka, instancias y nodos más pequeños |
+| Destrucción | Sin protección de borrado ni *snapshot* final en el ambiente mínimo, para que `terraform destroy` deje la cuenta limpia |
+
+**Frontera con Kubernetes.** Terraform crea la plataforma: red, clúster, complementos, repositorios de imágenes, bases de datos, caché, bus de eventos y borde. Los despliegues de los microservicios no están en Terraform: viven en [`infra/k8s`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/develop/infra/k8s) como un chart de Helm genérico con un archivo de valores por componente. Así, publicar una nueva versión de un microservicio no exige reaplicar la infraestructura, y el autoescalado se ajusta en Kubernetes.
+
+**Uso**
+
+```bash
+cd infra/terraform/environments/minimo
+
+cp terraform.tfvars.example terraform.tfvars   # ajustar valores
+terraform init
+terraform plan
+terraform apply
+
+terraform destroy                              # deja la cuenta limpia
+```
+
+**Verificación.** El código se valida con `terraform fmt -check -recursive` y `terraform validate`. Hoy Terraform se ejecuta de forma manual; su integración al pipeline está en el plan de [1.1.8](#118-despliegue-continuo-estado-y-plan).
+
+#### 1.1.7 Contenedores (Docker) y registro de imágenes (ECR)
+
+Cada componente desplegable se empaqueta como una **imagen Docker**. La imagen es la unidad que viaja por el pipeline: se construye y se prueba en integración continua, se almacena en **Amazon ECR** y es lo que el clúster EKS ejecuta.
+
+**Patrón de imagen del backend**
+
+Los microservicios y los BFF comparten un mismo `Dockerfile` de tres etapas, definido en los arquetipos (`ms-arquetipo` y `bff-arquetipo`) y copiado por cada servicio nuevo:
+
+| Etapa | Contenido | Uso |
+| --- | --- | --- |
+| `base` | `python:3.12.7-slim-bookworm`, `pyproject.toml` y el código de `app/` | Capa común de las otras dos etapas |
+| `test` | Dependencias de prueba y carpeta `tests/`; su comando ejecuta PyTest con cobertura | Probar el servicio dentro del mismo contenedor que se va a ejecutar |
+| `runtime` | Solo dependencias de ejecución; usuario sin privilegios; arranca `uvicorn` | Imagen que se publica y se despliega |
+
+```bash
+docker build --target test -t ms-cotizacion:test apps/backend/ms-cotizacion
+docker run --rm ms-cotizacion:test                    # ejecuta las pruebas
+
+docker build --target runtime -t ms-cotizacion:runtime apps/backend/ms-cotizacion
+```
+
+Decisiones del patrón:
+
+- **Versión fija de la imagen base** (`3.12.7-slim-bookworm`), para que la construcción sea reproducible.
+- **Dependencias fijadas** con `requirements.lock` en los arquetipos.
+- **Usuario sin privilegios** en la etapa `runtime`; el chart de Helm exige además `runAsNonRoot` y sistema de archivos de solo lectura.
+- **`.dockerignore`** que excluye entornos virtuales, cachés, reportes y archivos `.env`.
+- **Los BFF se construyen desde `apps/backend`** como contexto (`-f <servicio>/Dockerfile`), porque su `Dockerfile` copia rutas relativas a esa carpeta.
+
+**Estado por componente**
+
+| Componente | `Dockerfile` | Contexto de construcción | Puerto | Entorno local (`docker-compose.yml`) |
+| --- | :---: | --- | :---: | --- |
+| `ms-arquetipo` | ✅ | `apps/backend/ms-arquetipo` | 8080 | Servicio + PostgreSQL 16.4 |
+| `bff-arquetipo` | ✅ | `apps/backend` | 8080 | BFF + microservicio de ejemplo + PostgreSQL |
+| `ms-cotizacion` | ✅ | `apps/backend/ms-cotizacion` | 8000 | Servicio + PostgreSQL 16.4 |
+| `api-socios` | ✅ | `apps/backend` | 8080 | API + `ms-cotizacion` + PostgreSQL |
+| Portal web | ✅ | `apps/web` | 80 | Portal servido por nginx en el puerto 8080 |
+| `bff-web`, `bff-movil` | ⏳ | — | — | Se ejecutan con `uvicorn`; su imagen se crea a partir de `bff-arquetipo` |
+| Demás microservicios | ⏳ | — | — | Se crean a partir de `ms-arquetipo` cuando entra su primera historia |
+
+La imagen del **portal web** tiene dos etapas: `node:22.22.3-bookworm` compila la aplicación Angular y `nginx:1.27-alpine` sirve el resultado. Es la misma imagen contra la que el pipeline ejecuta las pruebas E2E.
+
+**Entorno local.** Cada servicio con `Dockerfile` trae un `docker-compose.yml` que levanta la etapa `runtime` junto con sus dependencias. La base de datos se inicializa con los scripts de la carpeta `db/` del servicio y la aplicación espera a que PostgreSQL esté saludable antes de arrancar:
+
+```bash
+cd apps/backend/ms-cotizacion
+docker compose up --build
+```
+
+**Docker en el pipeline.** El workflow `docker-images.yml` construye la etapa `test` de los arquetipos, ejecuta las pruebas dentro del contenedor, construye la etapa `runtime` y registra las versiones de Python y de las dependencias instaladas. El workflow `web-pr.yml` construye la imagen del portal y la usa como ambiente de las pruebas E2E.
+
+**Configuración de ECR**
+
+Los repositorios de imágenes se crean con el módulo `ecr` de Terraform ([1.1.6](#116-infraestructura-como-código-terraform)):
+
+| Aspecto | Configuración |
+| --- | --- |
+| Repositorios | Uno por componente desplegable, 14 en total: nueve microservicios (`ms-*`), `bff-web`, `bff-movil`, `api-socios`, `analitica` y `notificaciones` |
+| Nombre | `solventa-<ambiente>-<componente>`; por ejemplo, `solventa-minimo-ms-cotizacion` |
+| Análisis de vulnerabilidades | Activado en cada publicación (`scan_on_push`) |
+| Cifrado | En reposo, con una llave propia de KMS |
+| Retención | Se conservan las 10 imágenes etiquetadas más recientes; las imágenes sin etiqueta expiran a los 7 días |
+| Etiquetas | Mutables, para poder mover la etiqueta `develop`; cada despliegue referencia el SHA del commit |
+| Lectura desde el clúster | Los nodos de EKS tienen la política `AmazonEC2ContainerRegistryReadOnly`, por lo que descargan imágenes sin credenciales en los manifiestos |
+| Salida | `ecr_repository_urls` entrega la URL de cada repositorio para el pipeline y para Helm |
+
+Cada archivo de valores de Helm en `infra/k8s/values/` ya apunta a su repositorio (`<cuenta>.dkr.ecr.us-east-1.amazonaws.com/solventa-minimo-<componente>`) y deja la etiqueta de la imagen vacía, porque la fija el pipeline en cada despliegue.
+
+**Publicación de una imagen.** Con el ambiente creado, una imagen se publica con las etiquetas definidas en la [estrategia de versionamiento](#145-estrategia-de-versionamiento):
+
+```bash
+REGISTRO=<cuenta>.dkr.ecr.us-east-1.amazonaws.com
+REPO=$REGISTRO/solventa-minimo-ms-cotizacion
+SHA=$(git rev-parse --short HEAD)
+
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $REGISTRO
+
+docker build --target runtime -t $REPO:develop -t $REPO:sha-$SHA apps/backend/ms-cotizacion
+docker push --all-tags $REPO
+```
+
+Automatizar esta publicación desde GitHub Actions es el siguiente paso del pipeline y está en el plan de [1.1.8](#118-despliegue-continuo-estado-y-plan). Requiere un rol de IAM que GitHub Actions asuma por OIDC, sin llaves de AWS guardadas en el repositorio.
+
+#### 1.1.8 Despliegue continuo: estado y plan
 
 En la semana 1 el pipeline cubre la **integración continua** y la **entrega de artefactos** (APK e imágenes construidas y probadas). El **despliegue automático a un ambiente se esta trabajando sobre ECR**. La infraestructura ya está descrita como código (`infra/terraform` para AWS e `infra/k8s` con el chart de Helm de los microservicios).
 
 | Brecha | Plan |
 | --- | --- |
 | Publicación de imágenes | Publicar en ECR desde `develop` con etiqueta `develop` + SHA |
-| Despliegue a un ambiente | Desplegar en el clúster de desarrollo al fusionar en `develop` (depende de HU-78, red y clúster) |
+| Despliegue a un ambiente | Desplegar en el clúster de desarrollo al fusionar en `develop` |
 | Validación de infraestructura | `terraform plan` en los PR que cambien `infra/` |
 | Análisis estático | Agregar ruff (backend), ESLint (web) y lint de Android como jobs del PR |
 | Pruebas como requisito de fusión | Marcar como requeridos los checks de pruebas unitarias y E2E |
