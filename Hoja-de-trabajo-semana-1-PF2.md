@@ -11,35 +11,155 @@
 
 ## Índice
 
-1. [Configuración del ambiente de trabajo DevOps (55 puntos)](#1-configuración-del-ambiente-de-trabajo-devops-55-puntos)
-   - [1.1 Parametrización de integración continua / despliegue continuo (10 puntos)](#11-parametrización-de-integración-continua--despliegue-continuo-10-puntos)
-   - [1.2 Sprint Backlog y asignación por integrante (10 puntos)](#12-sprint-backlog-y-asignación-por-integrante-10-puntos)
-   - [1.3 Commits / pull requests (15 puntos)](#13-commits--pull-requests-15-puntos)
-   - [1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)
-   - [1.5 Ejecución de pruebas (10 puntos)](#15-ejecución-de-pruebas-10-puntos)
-   - [1.6 Peer review (opcional)](#16-peer-review-opcional)
-   - [1.7 Revisión automática de código (opcional)](#17-revisión-automática-de-código-opcional)
-2. [Evidencias de avance semanal (15 puntos)](#2-evidencias-de-avance-semanal-15-puntos)
-   - [2.1 Burndown chart (5 puntos)](#21-burndown-chart-5-puntos)
-   - [2.2 Velocity chart (5 puntos)](#22-velocity-chart-5-puntos)
-   - [2.3 Value chart (5 puntos)](#23-value-chart-5-puntos)
-3. [Tablero del Proyecto (15 puntos)](#3-tablero-del-proyecto-15-puntos)
-4. [Video con evidencias (15 puntos)](#4-video-con-evidencias-15-puntos)
+- [Hoja de trabajo semana 1 — Proyecto Final 2](#hoja-de-trabajo-semana-1--proyecto-final-2)
+  - [Índice](#índice)
+  - [1. Configuración del ambiente de trabajo DevOps](#1-configuración-del-ambiente-de-trabajo-devops)
+    - [1.1 Parametrización de integración continua / despliegue continuo](#11-parametrización-de-integración-continua--despliegue-continuo)
+      - [1.1.1 Herramienta y alcance](#111-herramienta-y-alcance)
+      - [1.1.2 Pipelines por componente](#112-pipelines-por-componente)
+      - [1.1.3 Etapas del pipeline](#113-etapas-del-pipeline)
+      - [1.1.4 Parámetros de configuración](#114-parámetros-de-configuración)
+      - [1.1.5 Puertas de calidad](#115-puertas-de-calidad)
+      - [1.1.6 Evidencia de ejecución](#116-evidencia-de-ejecución)
+      - [1.1.7 Despliegue continuo: estado y plan](#117-despliegue-continuo-estado-y-plan)
+    - [1.2 Sprint Backlog y asignación por integrante (10 puntos)](#12-sprint-backlog-y-asignación-por-integrante-10-puntos)
+    - [1.3 Commits / pull requests (15 puntos)](#13-commits--pull-requests-15-puntos)
+    - [1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)
+      - [1.4.1 Estrategia: GitFlow](#141-estrategia-gitflow)
+      - [1.4.2 Ramas y su propósito](#142-ramas-y-su-propósito)
+      - [1.4.3 Política de nombres de rama](#143-política-de-nombres-de-rama)
+      - [1.4.4 Flujo de trabajo paso a paso](#144-flujo-de-trabajo-paso-a-paso)
+      - [1.4.5 Estrategia de versionamiento](#145-estrategia-de-versionamiento)
+      - [1.4.6 Relación entre ramas, pipeline y ambientes](#146-relación-entre-ramas-pipeline-y-ambientes)
+      - [1.4.7 Reglas de protección de ramas](#147-reglas-de-protección-de-ramas)
+      - [1.4.8 Buenas prácticas acordadas](#148-buenas-prácticas-acordadas)
+  - [2. Evidencias de avance semanal (15 puntos)](#2-evidencias-de-avance-semanal-15-puntos)
+    - [2.1 Burndown chart (5 puntos)](#21-burndown-chart-5-puntos)
+    - [2.2 Velocity chart (5 puntos)](#22-velocity-chart-5-puntos)
+    - [2.3 Value chart (5 puntos)](#23-value-chart-5-puntos)
+  - [3. Tablero del Proyecto (15 puntos)](#3-tablero-del-proyecto-15-puntos)
+  - [4. Video con evidencias (15 puntos)](#4-video-con-evidencias-15-puntos)
+  - [Control de versiones](#control-de-versiones)
 
 ---
 
-## 1. Configuración del ambiente de trabajo DevOps (55 puntos)
+## 1. Configuración del ambiente de trabajo DevOps 
 
 > Descripción general del ambiente DevOps montado para el Sprint 1 del PF2: repositorios, pipelines, ramas y responsables.
 
-### 1.1 Parametrización de integración continua / despliegue continuo (10 puntos)
+### 1.1 Parametrización de integración continua / despliegue continuo 
 
-- [ ] Herramienta de CI/CD seleccionada (ej. GitHub Actions)
-- [ ] Pipelines configurados por componente (web, móvil, backend/BFF)
-- [ ] Etapas del pipeline: build, pruebas, análisis estático, despliegue
-- [ ] Evidencia de al menos una ejecución exitosa del pipeline
+| Criterio | Estado al cierre de la semana 1 |
+| --- | --- |
+| Herramienta de CI/CD seleccionada | ✅ GitHub Actions + Codecov |
+| Pipelines por componente (web, móvil, backend/BFF) | ✅ Siete workflows en `.github/workflows/` |
+| Etapas: build, pruebas, cobertura, empaquetado | ✅ Automatizadas en cada Pull Request |
+| Etapas: análisis estático y despliegue | ⏳ Planeadas; ver [1.1.7](#117-despliegue-continuo-estado-y-plan) |
+| Evidencia de ejecuciones exitosas | ✅ Ver [1.1.6](#116-evidencia-de-ejecución) |
 
-*Pendiente de documentar.*
+#### 1.1.1 Herramienta y alcance
+
+El equipo usa **GitHub Actions** como motor de integración continua y **Codecov** como servicio de cobertura. Se eligió GitHub Actions porque el código, los Pull Requests y las reglas de rama ya viven en GitHub, lo que permite que el resultado del pipeline sea una condición de fusión sin integrar otra herramienta.
+
+Todo el código está en un **monorepo** ([MISO-PROYECTO-FINAL-SOLVENTA](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA)) con tres componentes: `apps/web` (Angular), `apps/mobile/Solventa` (Android) y `apps/backend` (microservicios y BFF en FastAPI). Cada componente tiene su propio pipeline y cada pipeline se dispara **solo cuando cambian archivos de su carpeta** (filtro `paths`), de modo que un cambio en web no ejecuta las pruebas de móvil ni de backend.
+
+#### 1.1.2 Pipelines por componente
+
+| Workflow | Componente | Se dispara con | Qué hace |
+| --- | --- | --- | --- |
+| [`branch-flow-policy.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/branch-flow-policy.yml) | Todo el repositorio | PR hacia `develop`, `main` o `release/**` | Valida que la rama origen sea la permitida para la rama destino (GitFlow, [§1.4](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)) |
+| [`backend-unit-tests.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/backend-unit-tests.yml) | Backend y BFF | Push a `develop`, `main`, `feature/**`, `release/**`, `hotfix/**` y PR, con cambios en `apps/backend/**` | Selecciona los servicios modificados, instala cada uno en su entorno, ejecuta PyTest con cobertura y publica JUnit y cobertura |
+| [`docker-images.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/docker-images.yml) | Backend (arquetipos) | Push y PR con cambios en `ms-arquetipo` o `bff-arquetipo` | Construye la imagen de pruebas, ejecuta las pruebas dentro del contenedor y construye la imagen de ejecución |
+| [`web-pr.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/web-pr.yml) | Web | PR (apertura, nuevos commits y fusión) con cambios en `apps/web/**` | Pruebas unitarias con cobertura; luego construye la imagen nginx del portal y ejecuta las pruebas E2E contra ella |
+| [`mobile-pr.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-pr.yml) | Móvil | PR con cambios en `apps/mobile/Solventa/**` | Compila y ejecuta las pruebas unitarias con cobertura JaCoCo |
+| [`mobile-e2e.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-e2e.yml) | Móvil | PR fusionado en `develop` | Pruebas instrumentadas en un emulador Android (API 34) |
+| [`mobile-apk.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-apk.yml) | Móvil | Push a `develop` o `main` | Compila el APK de depuración y lo publica como artefacto descargable |
+
+#### 1.1.3 Etapas del pipeline
+
+```mermaid
+flowchart LR
+    PR[Pull Request] --> POL[Política de ramas]
+    PR --> BE[Backend: selección de servicios]
+    PR --> WEB[Web: pruebas unitarias]
+    PR --> MOB[Móvil: pruebas unitarias]
+    BE --> BET[PyTest + cobertura]
+    BET --> COV[Codecov ≥ 80 %]
+    WEB --> WEBE[Imagen nginx + E2E]
+    WEB --> COV
+    MOB --> COV
+    POL --> GATE{Checks requeridos + 1 aprobación}
+    COV --> GATE
+    GATE --> DEV[Fusión en develop]
+    DEV --> APK[APK de depuración]
+    DEV --> ME2E[E2E móvil en emulador]
+```
+
+| Etapa | Backend / BFF | Web | Móvil |
+| --- | --- | --- | --- |
+| **Preparación** | Python 3.12; entorno virtual por servicio | Node 22.22.3, pnpm con `--frozen-lockfile`, Chrome | JDK 25 (Temurin), caché de Gradle, licencias del SDK |
+| **Build** | Instalación del paquete e importación de `app.main` | `ng build` dentro de la imagen Docker del portal | Compilación Gradle del módulo `app` |
+| **Pruebas unitarias** | PyTest, excluyendo los marcadores `integration` y `contract` | Karma + Jasmine en Chrome sin interfaz | JUnit (`createDebugUnitTestCoverageReport`) |
+| **Cobertura** | `pytest-cov` → Codecov, bandera `backend` | lcov → Codecov, bandera `web` | JaCoCo → Codecov, bandera `mobile` |
+| **Pruebas E2E** | — | Cucumber + Playwright contra la imagen nginx | Pruebas instrumentadas en emulador, después de la fusión |
+| **Empaquetado** | Imágenes Docker de los arquetipos (prueba y ejecución) | Imagen nginx con el *build* de producción | APK de depuración |
+| **Artefactos** | Reportes JUnit y de cobertura | Reporte de cobertura | Reporte de cobertura (14 días) y APK (14 días) |
+
+#### 1.1.4 Parámetros de configuración
+
+| Parámetro | Valor | Dónde se define |
+| --- | --- | --- |
+| Ejecutor | `ubuntu-latest` (ejecutores de GitHub) | Cada workflow |
+| Filtro por carpeta | `apps/backend/**`, `apps/web/**`, `apps/mobile/Solventa/**` | Clave `paths` de cada workflow |
+| Selección de servicios backend | Solo los servicios con cambios; `bff-web` y `bff-movil` se ejecutan siempre en cada push a `develop`, `main`, `release/**` y `hotfix/**` | `apps/backend/scripts/select_services.py` |
+| Regla de pruebas backend | No se permite `sleep()` en pruebas unitarias; el job falla si lo detecta | `backend-unit-tests.yml` |
+| Cobertura mínima | 80 % por proyecto, por componente y sobre el código nuevo del PR | [`codecov.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/codecov.yml) |
+| Umbral local web | 100 % en sentencias, ramas, funciones y líneas | `apps/web/angular.json` |
+| Secretos | `CODECOV_TOKEN` en GitHub Secrets; el secreto de firma de tokens usa un valor de prueba solo dentro del job | *Settings → Secrets and variables* |
+| Permisos del token | `permissions: {}` en la política de ramas y `contents: read` en imágenes Docker | Cada workflow |
+
+#### 1.1.5 Puertas de calidad
+
+El resultado del pipeline condiciona la fusión mediante *rulesets* del repositorio:
+
+| Rama | Requisitos para fusionar |
+| --- | --- |
+| `develop` | Pull Request, 1 aprobación, checks `validate-source-branch` y `codecov/patch` en verde; sin *force push* ni borrado |
+| `main` | Pull Request, 1 aprobación, check `validate-source-branch` en verde; sin *force push* ni borrado |
+| `release/**` | Pull Request, 1 aprobación, check `validate-source-branch` en verde |
+
+La política de ramas rechaza automáticamente un PR cuya rama origen no corresponda: `develop` solo recibe `feature/*`, `release/*` y `hotfix/*`; `main` solo recibe `release/*` y `hotfix/*`; `release/*` solo recibe `bugfix/*`.
+
+#### 1.1.6 Evidencia de ejecución
+
+Ejecuciones registradas en [Actions](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions) al 10 de octubre de 2026:
+
+| Workflow | Ejecuciones | Resultado | Ejemplo |
+| --- | :---: | --- | --- |
+| Backend unit tests | 69 | 69 exitosas | [#69](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38095706380) |
+| Web | 17 | 17 exitosas | [#17](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38095706421) |
+| Mobile | 13 | 13 exitosas | [#13](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38080287868) |
+| Docker images | 10 | 10 exitosas | [#8](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38082008310) |
+| Mobile APK | 3 | 3 exitosas | [#3](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38016873767) |
+| Mobile E2E | 4 | 2 exitosas, 2 fallidas | [#4](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38016874171) |
+| Branch flow policy | 103 | Incluye rechazos esperados de ramas no permitidas | [#103](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions/runs/38095706378) |
+
+Las dos ejecuciones más recientes de *Mobile E2E* fallaron y están pendientes de corrección. Como este workflow corre después de la fusión, no bloquea la integración.
+
+<!-- TODO: agregar captura de la pestaña Actions y del reporte de Codecov -->
+
+#### 1.1.7 Despliegue continuo: estado y plan
+
+En la semana 1 el pipeline cubre la **integración continua** y la **entrega de artefactos** (APK e imágenes construidas y probadas). El **despliegue automático a un ambiente se esta trabajando sobre ECR**. La infraestructura ya está descrita como código (`infra/terraform` para AWS e `infra/k8s` con el chart de Helm de los microservicios).
+
+| Brecha | Plan |
+| --- | --- |
+| Publicación de imágenes | Publicar en ECR desde `develop` con etiqueta `develop` + SHA |
+| Despliegue a un ambiente | Desplegar en el clúster de desarrollo al fusionar en `develop` (depende de HU-78, red y clúster) |
+| Validación de infraestructura | `terraform plan` en los PR que cambien `infra/` |
+| Análisis estático | Agregar ruff (backend), ESLint (web) y lint de Android como jobs del PR |
+| Pruebas como requisito de fusión | Marcar como requeridos los checks de pruebas unitarias y E2E |
+| Liberación por versión | Publicar artefactos versionados al etiquetar `main` |
 
 ### 1.2 Sprint Backlog y asignación por integrante (10 puntos)
 
