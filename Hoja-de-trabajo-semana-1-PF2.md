@@ -4,7 +4,7 @@
 | --- | --- |
 | **Proyecto** | Solventa — Aseguradora digital |
 | **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
-| **Versión** | 0.1 (borrador) |
+| **Versión** | 0.2 (borrador) |
 | **Insumos** | [Plan de trabajo PF2 (semana 7)](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2) · [Lecciones aprendidas PF1](Lecciones-aprendidas-PF1) · [Documento final de arquitectura (semana 8)](Hoja-de-trabajo-semana-8#1-documento-final-de-arquitectura-proyecto-i) |
 
 > **Estado: borrador.** Esta página recoge el esqueleto de entregables de la semana 1 del Proyecto Final 2 según la rúbrica. Cada sección se completa a medida que el equipo avanza en la construcción.
@@ -501,6 +501,83 @@ Adicionalmente, en cada repositorio se habilita el borrado automático de ramas 
 
 > **Integración y liberación.** Con GitFlow, una historia se considera integrada cuando llega a **`develop`** por PR revisado; llega a `main` al cierre del sprint con la `release/*`.
 
+### 1.6 Peer review (opcional)
+
+El acuerdo del equipo, publicado en [Home](Home#-acuerdos-del-equipo), exige que todo cambio entre por Pull Request y que lo apruebe al menos un integrante distinto del autor. La definición de hecho repite la misma condición: una historia pasa a *Hecho* cuando el código fue revisado por otro compañero, las pruebas pasaron y la documentación quedó actualizada. Nadie hace push directo a `develop` ni a `main`.
+
+La revisión ocurre en GitHub, sobre el Pull Request hacia `develop`. El autor describe el cambio, enlaza la historia de Jira, indica cómo se probó y adjunta capturas cuando hay interfaz. Solicita revisión a un compañero que no escribió el cambio. El revisor comprueba que el diff cumple la historia, que los checks del pipeline están en verde y que la rama mantiene un solo propósito. Con al menos una aprobación y los *status checks* en verde, el Pull Request se fusiona con *squash and merge* y se borra la rama. Si el revisor pide cambios, el autor corrige y sube commits nuevos; una aprobación previa se descarta y la revisión vuelve a empezar.
+
+```mermaid
+flowchart TD
+  A["Autor toma la historia en Jira<br/>y crea feature/* desde develop"] --> B["Abre Pull Request hacia develop<br/>con historia, pruebas y capturas"]
+  B --> C["Solicita revisión<br/>a un compañero distinto del autor"]
+  B --> D["GitHub Actions ejecuta<br/>pruebas, Codecov y política de ramas"]
+  C --> E{"¿El revisor aprueba?"}
+  D --> F{"¿Los checks están en verde?"}
+  E -->|Pide cambios| G["El autor corrige y sube commits.<br/>La aprobación anterior se descarta"]
+  G --> C
+  G --> D
+  F -->|No| G
+  E -->|Aprueba| H{"¿Hay al menos una aprobación<br/>y los checks en verde?"}
+  F -->|Sí| H
+  H -->|No| E
+  H -->|Sí| I["Squash and merge a develop<br/>y se borra la rama"]
+  I --> J["La historia pasa a Hecho<br/>cuando cumple la definición de hecho"]
+```
+
+El autor toma la historia en Jira y abre la rama `feature/*` desde `develop`. Al abrir el Pull Request quedan en paralelo la solicitud de revisión y GitHub Actions: pruebas, Codecov y la política de ramas de la [§1.7](#17-revisión-automática-de-código-opcional). Si el revisor pide cambios o algún check falla, el autor corrige y los dos caminos se vuelven a ejecutar. El merge ocurre cuando hay al menos una aprobación y los checks están en verde. La historia pasa a *Hecho* cuando, además, cumple la definición de hecho.
+
+La lectura del diff queda en el compañero. El pipeline informa el resultado de las pruebas y de la cobertura.
+
+### 1.7 Revisión automática de código (opcional)
+
+La revisión automática de cobertura corre en GitHub Actions y se publica en Codecov. La política está en [`codecov.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/codecov.yml) del repositorio [MISO-PROYECTO-FINAL-SOLVENTA](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA). El umbral es **80 %** para el proyecto y para el *patch* (el código nuevo o modificado del Pull Request), con un objetivo por plataforma mediante *flags*: `backend`, `web` y `mobile`. `carryforward: true` conserva la cobertura de las plataformas que el Pull Request no toca, de modo que un cambio de una sola plataforma mantiene el indicador de las demás.
+
+```mermaid
+flowchart TD
+  PR["Pull Request hacia develop, main, release/* o hotfix/*"] --> RUTAS{"Carpetas que cambian"}
+
+  RUTAS -->|apps/mobile| MUT["mobile-pr.yml<br/>JUnit: createDebugUnitTestCoverageReport"]
+  RUTAS -->|apps/web| WUT["web-pr.yml<br/>unitarias: pnpm test"]
+  RUTAS -->|apps/backend| BUT["backend-unit-tests.yml<br/>pytest unitario, sin integration ni contract"]
+
+  MUT --> MUP["JaCoCo report.xml<br/>flag mobile"]
+  WUT --> WUP["lcov.info<br/>flag web"]
+  WUT --> WE2E["E2E en el mismo PR<br/>Cucumber y Playwright contra la imagen nginx"]
+  BUT --> BUP["coverage.xml<br/>flag backend"]
+
+  MUP --> COV["Codecov<br/>codecov.yml"]
+  WUP --> COV
+  BUP --> COV
+
+  COV --> UMBRAL{"Patch y cobertura del flag<br/>en 80 % o más"}
+  COV -.-> CF["carryforward conserva<br/>la cobertura de las plataformas que el PR no toca"]
+
+  UMBRAL -->|Por debajo| ROJO["Check en rojo en el PR"]
+  UMBRAL -->|Cumple| VERDE["Check en verde en el PR"]
+
+  VERDE --> REV["Se espera la aprobación de un compañero"]
+  WE2E --> REV
+  REV --> MERGE["Squash and merge a develop"]
+  MERGE --> ME2E["mobile-e2e.yml<br/>emulador API 34, connectedDebugAndroidTest"]
+```
+
+Al abrirse o actualizarse un Pull Request hacia `develop`, `main`, `release/*` o `hotfix/*`, GitHub Actions mira qué carpetas cambiaron y dispara el pipeline de esa plataforma.
+
+En móvil, las unitarias generan el informe JaCoCo y lo suben con el flag `mobile`. En web, las unitarias suben `lcov.info` con el flag `web` y, si quedan en verde, Cucumber corre en el mismo Pull Request contra la imagen nginx. En backend, pytest ejecuta las pruebas unitarias y sube `coverage.xml` con el flag `backend`.
+
+Codecov aplica el 80 % al código nuevo del Pull Request y a la cobertura del flag de esa plataforma. Con `carryforward`, la cobertura de las plataformas que el cambio no toca se conserva. Por debajo del umbral el check queda en rojo. Si lo cumple, queda en verde y el Pull Request espera la aprobación de un compañero ([§1.6](#16-peer-review-opcional)). Después del merge a `develop`, el móvil ejecuta las pruebas instrumentadas en el emulador.
+
+| Plataforma | Workflow | Pruebas en el Pull Request | Informe que sube Codecov | Flag | Si falla la subida |
+| --- | --- | --- | --- | --- | --- |
+| Móvil | [`mobile-pr.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-pr.yml) | Unitarias JUnit: `./gradlew :app:createDebugUnitTestCoverageReport` | JaCoCo `report.xml` | `mobile` | El job falla (`fail_ci_if_error: true`) |
+| Móvil E2E | [`mobile-e2e.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/mobile-e2e.yml) | `connectedDebugAndroidTest` en emulador API 34, después del merge a `develop` | El workflow publica el reporte de la corrida | — | — |
+| Web | [`web-pr.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/web-pr.yml) | Unitarias (`pnpm test`) y luego E2E Cucumber/Playwright contra la imagen nginx | `apps/web/coverage/solventa-web/lcov.info` | `web` | El job de pruebas sigue; Codecov no tumba el workflow (`fail_ci_if_error: false`) |
+| Backend | [`backend-unit-tests.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/backend-unit-tests.yml) | `pytest` de los servicios tocados, con `-m "not integration and not contract"` y `--cov-report=xml` | `coverage.xml` bajo `apps/backend` | `backend` | Igual que web: la subida no tumba el job |
+
+`codecov.yml` excluye del cálculo móvil las pantallas Compose que cubren las pruebas en dispositivo: `MainActivity.kt`, `CustomerShell.kt`, `SplashScreen.kt`, `IdiomaRegionScreen.kt`, `IdiomaRegionSheet.kt` y `PerfilScreen.kt`.
+
+Codecov marca en el Pull Request las líneas del diff que quedan por debajo del umbral. La lectura del cambio sigue en la revisión por pares de la [§1.6](#16-peer-review-opcional).
 
 ---
 
@@ -544,3 +621,4 @@ Adicionalmente, en cada repositorio se habilita el borrado automático de ramas 
 | Versión | Fecha | Cambios | Autor |
 | --- | --- | --- | --- |
 | 0.1 | 2026-10-09 | Creación del borrador con la estructura de títulos de la rúbrica de la semana 1 del PF2 | Juan Acevedo |
+| 0.2 | 2026-10-10 | Proceso de peer review (§1.6) y de revisión automática con Codecov (§1.7), con diagramas de flujo | John Guerrero |
