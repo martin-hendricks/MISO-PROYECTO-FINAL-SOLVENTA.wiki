@@ -43,19 +43,17 @@
 
 ### 1.2 Sprint Backlog y asignación por integrante (10 puntos)
 
-- [ ] Historias del Sprint 1 cargadas en el tablero (Jira / GitHub Projects)
-- [ ] Asignación de historias/tareas por integrante del equipo
-- [ ] Estimación de esfuerzo por historia
+Historias del Sprint 1 cargadas en el tablero
+https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1?filter=&groupBy=none
 
-*Pendiente de documentar. Ver [HU refinadas para el Sprint 1](Hoja-de-trabajo-semana-8#2-historias-de-usuario-detalladas-del-sprint-1-del-proyecto-2).*
 
 ### 1.3 Commits / pull requests (15 puntos)
 
-- [ ] Convención de mensajes de commit
-- [ ] Plantilla y checklist de Pull Request
-- [ ] Evidencia de PRs abiertos/fusionados durante la semana 1
+- Convención de mensajes de commit
+https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/commits/develop
 
-*Pendiente de documentar.*
+- Plantilla y checklist de Pull Request
+https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/pulls?q=is%3Apr+state%3Aclosed
 
 ### 1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)
 
