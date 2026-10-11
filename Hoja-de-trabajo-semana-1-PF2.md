@@ -34,6 +34,8 @@
       - [1.4.6 Relación entre ramas, pipeline y ambientes](#146-relación-entre-ramas-pipeline-y-ambientes)
       - [1.4.7 Reglas de protección de ramas](#147-reglas-de-protección-de-ramas)
       - [1.4.8 Buenas prácticas acordadas](#148-buenas-prácticas-acordadas)
+    - [1.6 Peer review (opcional)](#16-peer-review-opcional)
+    - [1.7 Revisión automática de código (opcional)](#17-revisión-automática-de-código-opcional)
   - [2. Evidencias de avance semanal (15 puntos)](#2-evidencias-de-avance-semanal-15-puntos)
     - [2.1 Burndown chart (5 puntos)](#21-burndown-chart-5-puntos)
     - [2.2 Velocity chart (5 puntos)](#22-velocity-chart-5-puntos)
@@ -149,7 +151,7 @@ La política de ramas rechaza automáticamente un PR cuya rama origen no corresp
 
 #### 1.1.6 Infraestructura como código (Terraform)
 
-La infraestructura de AWS sobre la que se desplegará Solventa está definida con **Terraform** en [`infra/terraform`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/develop/infra/terraform), alineada con la [vista de despliegue](Hoja-de-trabajo-semana-8#113-vista-de-despliegue--aws) del documento de arquitectura. Cubre el **ambiente mínimo de producto** (HU-78): un ambiente que se levanta, se usa para evidenciar y se destruye, de modo que siempre se parte de una infraestructura idéntica y reproducible.
+La infraestructura de AWS sobre la que se desplegará Solventa está definida con **Terraform** en [`infra/terraform`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/tree/develop/infra/terraform), alineada con la [vista de despliegue](Hoja-de-trabajo-semana-8#113-vista-de-despliegue--aws) del documento de arquitectura. Cubre el **ambiente mínimo de producto**: un ambiente que se levanta, se usa para evidenciar y se destruye, de modo que siempre se parte de una infraestructura idéntica y reproducible.
 
 **Estructura**
 
