@@ -4,7 +4,7 @@
 | --- | --- |
 | **Proyecto** | Solventa — Aseguradora digital |
 | **Elaboración** | Juan Acevedo, John Guerrero, Mauricio Rodriguez, Martin Romero |
-| **Versión** | 0.2 (borrador) |
+| **Versión** | 0.2 |
 | **Insumos** | [Plan de trabajo PF2 (semana 7)](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2) · [Lecciones aprendidas PF1](Lecciones-aprendidas-PF1) · [Documento final de arquitectura (semana 8)](Hoja-de-trabajo-semana-8#1-documento-final-de-arquitectura-proyecto-i) |
 
 > **Estado: borrador.** Esta página recoge el esqueleto de entregables de la semana 1 del Proyecto Final 2 según la rúbrica. Cada sección se completa a medida que el equipo avanza en la construcción.
@@ -730,24 +730,6 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 <img width="100%" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/e0d90a7f-e071-408e-b84c-862f1c4a1127" />
 
----
-
-## 3. Tablero del Proyecto (15 puntos)
-
-- [ ] Enlace al tablero actualizado con el estado de la semana 1
-- [ ] Columnas reflejan el flujo de trabajo acordado (Pull System)
-
-*Pendiente de documentar. Ver tablero en Jira: [SA — entregables](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SA/boards/2?filter=&groupBy=none).*
-
----
-
-## 4. Video con evidencias (15 puntos)
-
-- [ ] Guion del video
-- [ ] Grabación con evidencias de los puntos anteriores
-- [ ] Enlace al video publicado
-
-*Pendiente de documentar.*
 
 ---
 
