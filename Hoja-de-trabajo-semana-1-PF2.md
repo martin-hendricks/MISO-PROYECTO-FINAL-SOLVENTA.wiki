@@ -88,17 +88,17 @@ gitGraph
    branch develop
    checkout develop
    commit id: "ci: pipeline base"
-   branch feature/SOLV-123-descripcion
-   checkout feature/SOLV-123-descripcion
+   branch feature/HU-123-descripcion
+   checkout feature/HU-123-descripcion
    commit id: "feat: cambio A"
    commit id: "test: pruebas A"
    checkout develop
-   merge feature/SOLV-123-descripcion
-   branch feature/SOLV-124-descripcion
-   checkout feature/SOLV-124-descripcion
+   merge feature/HU-123-descripcion
+   branch feature/HU-124-descripcion
+   checkout feature/HU-124-descripcion
    commit id: "feat: cambio B"
    checkout develop
-   merge feature/SOLV-124-descripcion
+   merge feature/HU-124-descripcion
    branch release/0.1.0
    checkout release/0.1.0
    commit id: "fix: estabilizacion"
@@ -118,22 +118,22 @@ gitGraph
 
 #### 1.4.3 Política de nombres de rama
 
-**Formato:** `<tipo>/<clave-jira>-<descripcion-corta>`
+**Formato:** `<tipo>/<clave-HU>-<descripcion-corta>`
 
 | Regla | Detalle |
 | --- | --- |
 | Tipo | `feature`, `bugfix`, `release` o `hotfix` |
-| Clave Jira | Clave de la historia en el proyecto **SOLV** (ej. `SOLV-123`). Enlaza la rama con la tarjeta del [tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible) y con el sprint backlog de la [§1.2](#12-sprint-backlog-y-asignación-por-integrante-10-puntos). |
+| Clave HU | Identificador de la historia de usuario en el backlog refinado (ej. `HU-123`), no el número de ticket de Jira. Enlaza la rama con la historia del [sprint backlog](#12-sprint-backlog-y-asignación-por-integrante-10-puntos) y con su tarjeta correspondiente en el [tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible). |
 | Descripción | Minúsculas, en *kebab-case*, sin tildes ni ñ, máximo 5 palabras |
-| `release` y `hotfix` | Llevan el número de versión en lugar de la clave Jira: `release/0.1.0`, `hotfix/0.1.1` |
+| `release` y `hotfix` | Llevan el número de versión en lugar de la clave HU: `release/0.1.0`, `hotfix/0.1.1` |
 
 | Correcto | Incorrecto | Por qué |
 | --- | --- | --- |
-| `feature/SOLV-123-registro-usuario` | `feature/registro` | Sin clave Jira no hay trazabilidad con la historia |
-| `feature/SOLV-124-consulta-poliza` | `Feature/SOLV-124_ConsultaPoliza` | Mayúsculas y `_` rompen la convención |
-| `bugfix/SOLV-125-validacion-formulario` | `fix-formulario` | Falta tipo con `/` y clave |
+| `feature/HU-123-registro-usuario` | `feature/registro` | Sin clave HU no hay trazabilidad con la historia |
+| `feature/HU-124-consulta-poliza` | `Feature/HU-124_ConsultaPoliza` | Mayúsculas y `_` rompen la convención |
+| `bugfix/HU-125-validacion-formulario` | `fix-formulario` | Falta tipo con `/` y clave |
 | `release/0.1.0` | `release/sprint-1` | La rama de release se nombra por versión, no por sprint |
-| `hotfix/0.1.1` | `hotfix/SOLV-126` | El hotfix se nombra por la versión que produce |
+| `hotfix/0.1.1` | `hotfix/HU-126` | El hotfix se nombra por la versión que produce |
 
 #### 1.4.4 Flujo de trabajo paso a paso
 
@@ -144,9 +144,9 @@ gitGraph
    ```bash
    git checkout develop
    git pull origin develop
-   git checkout -b feature/SOLV-123-descripcion-corta
+   git checkout -b feature/HU-123-descripcion-corta
    ```
-3. Hacer commits pequeños con la convención de mensajes de la [§1.3](#13-commits--pull-requests-15-puntos) (Conventional Commits con la clave Jira).
+3. Hacer commits pequeños con la convención de mensajes de la [§1.3](#13-commits--pull-requests-15-puntos) (Conventional Commits con la clave HU).
 4. Mantener la rama al día con `develop` (`git pull --rebase origin develop` o merge de `develop`) al menos una vez al día para evitar conflictos grandes.
 5. Abrir Pull Request **hacia `develop`** con la plantilla del repositorio. El PR dispara el pipeline de la [§1.1](#11-parametrización-de-integración-continua--despliegue-continuo-10-puntos): build, pruebas unitarias, cobertura y análisis estático.
 6. Revisión por al menos un integrante distinto al autor (CODEOWNERS sugiere el revisor).
@@ -235,7 +235,7 @@ Adicionalmente, en cada repositorio se habilita el borrado automático de ramas 
 - **Un propósito por rama:** no se mezclan funcionalidades con refactors ni con cambios de infraestructura.
 - **`develop` siempre en verde:** si el pipeline falla en `develop`, arreglarlo es la prioridad del equipo antes de fusionar nada más.
 - **Sin secretos en el repositorio:** credenciales en GitHub Secrets o AWS SSM Parameter Store; nunca en código ni en `.env` versionados.
-- **El PR describe el porqué:** enlace a la historia de Jira, qué cambia, cómo se probó y capturas cuando hay cambios de UI.
+- **El PR describe el porqué:** enlace a la historia (HU) y a su tarjeta de Jira, qué cambia, cómo se probó y capturas cuando hay cambios de UI.
 
 > **Integración y liberación.** Con GitFlow, una historia se considera integrada cuando llega a **`develop`** por PR revisado; llega a `main` al cierre del sprint con la `release/*`.
 
