@@ -264,6 +264,33 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 2</strong></summary>
+
+- [Hoja de trabajo semana 2](Hoja-de-trabajo-semana-2-PF2)
+
+### 1. Configuración del ambiente de trabajo DevOps (55 puntos)
+- [Parametrización de integración continua / despliegue continuo (10 pts)](Hoja-de-trabajo-semana-2-PF2#11-parametrización-de-integración-continua--despliegue-continuo-10-puntos)
+- [Sprint Backlog y asignación por integrante (10 pts)](Hoja-de-trabajo-semana-2-PF2#12-sprint-backlog-y-asignación-por-integrante-10-puntos)
+- [Commits / pull requests (15 pts)](Hoja-de-trabajo-semana-2-PF2#13-commits--pull-requests-15-puntos)
+- [Flujo de trabajo y estrategia de versionamiento (10 pts)](Hoja-de-trabajo-semana-2-PF2#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)
+- [Ejecución de pruebas (10 pts)](Hoja-de-trabajo-semana-2-PF2#15-ejecución-de-pruebas-10-puntos)
+- [Peer review (opcional)](Hoja-de-trabajo-semana-2-PF2#16-peer-review-opcional)
+- [Revisión automática de código (opcional)](Hoja-de-trabajo-semana-2-PF2#17-revisión-automática-de-código-opcional)
+
+### 2. Evidencias de avance semanal (15 puntos)
+- [Burndown chart (5 pts)](Hoja-de-trabajo-semana-2-PF2#21-burndown-chart-5-puntos)
+- [Velocity chart (5 pts)](Hoja-de-trabajo-semana-2-PF2#22-velocity-chart-5-puntos)
+- [Value chart (5 pts)](Hoja-de-trabajo-semana-2-PF2#23-value-chart-5-puntos)
+
+### 3. Tablero del Proyecto (15 puntos)
+- [Tablero del Proyecto](Hoja-de-trabajo-semana-2-PF2#3-tablero-del-proyecto-15-puntos)
+
+### 4. Video con evidencias (15 puntos)
+- [Video con evidencias](Hoja-de-trabajo-semana-2-PF2#4-video-con-evidencias-15-puntos)
+
+</details>
+
 ---
 
 ### 📎 Documentos
