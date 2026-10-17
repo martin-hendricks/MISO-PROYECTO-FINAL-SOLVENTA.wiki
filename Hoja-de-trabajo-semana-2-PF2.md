@@ -721,23 +721,21 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ### 2.1 Burndown chart
 
-<img width="100%" alt="Burndown-chart" src="https://github.com/user-attachments/assets/9686e8aa-692a-4787-81b1-e36e1d6ecace" />
 
 ### 2.2 Velocity chart
-
-<img width="100%" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/866632df-016e-457a-bd03-541fa0dd458a" />
+<img width="2200" height="1240" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/08206220-8b47-4aec-8933-8ce24e224a78" />
 
 ### 2.3 Value chart
 
-<img width="100%" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/e0d90a7f-e071-408e-b84c-862f1c4a1127" />
+<img width="2200" height="1240" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/fabb921a-febb-45d9-8dba-59cbbcf0814f" />
 
 ### 2.4 Release burndown chart
 
-> Pendiente: agregar la gráfica del release burndown del release en curso, exportada desde Jira.
+<img width="2200" height="1240" alt="Release-Burndown-Chart-Solventa" src="https://github.com/user-attachments/assets/2c96aaeb-e099-457f-ba4c-67454b80fbbd" />
 
 ### 2.5 Code coverage chart
 
-> Pendiente: agregar la gráfica de cobertura de código de Codecov por flag (`mobile`, `web`, `backend`), según la configuración de la [§1.7](#17-revisión-automática-de-código-opcional).
+> Pendiente: 
 
 ---
 
