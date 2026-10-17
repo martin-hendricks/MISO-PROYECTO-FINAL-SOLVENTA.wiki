@@ -67,6 +67,7 @@
 | Manejo de secretos | ✅ Secrets Manager, KMS y External Secrets definidos como código; ver [1.1.9](#119-manejo-de-secretos) |
 | Infraestructura como código | ✅ Terraform y Helm versionados; ver [1.1.6](#116-infraestructura-como-código-terraform) |
 | Evidencia de ejecuciones exitosas | ✅ Ver la pestaña [Actions](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/actions) del repositorio |
+| APK instalable de la app Android | ✅ [Página de instalación en Bitrise](https://app.bitrise.io/installable-artifacts/d6c783da-3962-4ae9-8a59-846684950c8b/public-install-page/d70a1e19af2d2f62d471db8ac62e56e3) |
 
 #### 1.1.1 Herramienta y alcance
 
