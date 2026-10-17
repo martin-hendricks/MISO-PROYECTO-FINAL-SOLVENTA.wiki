@@ -41,6 +41,8 @@
     - [2.1 Burndown chart](#21-burndown-chart)
     - [2.2 Velocity chart](#22-velocity-chart)
     - [2.3 Value chart](#23-value-chart)
+    - [2.4 Release burndown chart](#24-release-burndown-chart)
+    - [2.5 Code coverage chart](#25-code-coverage-chart)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -728,6 +730,13 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 <img width="100%" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/e0d90a7f-e071-408e-b84c-862f1c4a1127" />
 
+### 2.4 Release burndown chart
+
+> Pendiente: agregar la gráfica del release burndown del release en curso, exportada desde Jira.
+
+### 2.5 Code coverage chart
+
+> Pendiente: agregar la gráfica de cobertura de código de Codecov por flag (`mobile`, `web`, `backend`), según la configuración de la [§1.7](#17-revisión-automática-de-código-opcional).
 
 ---
 
@@ -738,3 +747,4 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 | 0.1 | 2026-10-09 | Creación del borrador con la estructura de títulos de la rúbrica de la semana 1 del PF2 | Juan Acevedo |
 | 0.2 | 2026-10-10 | Proceso de peer review (§1.6) y de revisión automática con Codecov (§1.7), con diagramas de flujo | John Guerrero |
 | 0.3 | 2026-10-15 | Creación de la hoja de trabajo de la semana 2 del PF2 a partir de la semana 1 | Mauricio Rodriguez |
+| 0.4 | 2026-10-17 | Release burndown chart (§2.4) y code coverage chart (§2.5) en las evidencias de avance semanal | Mauricio Rodriguez |

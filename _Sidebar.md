@@ -281,6 +281,8 @@
 - [Burndown chart](Hoja-de-trabajo-semana-2-PF2#21-burndown-chart)
 - [Velocity chart](Hoja-de-trabajo-semana-2-PF2#22-velocity-chart)
 - [Value chart](Hoja-de-trabajo-semana-2-PF2#23-value-chart)
+- [Release burndown chart](Hoja-de-trabajo-semana-2-PF2#24-release-burndown-chart)
+- [Code coverage chart](Hoja-de-trabajo-semana-2-PF2#25-code-coverage-chart)
 
 </details>
 
