@@ -43,6 +43,7 @@
     - [2.3 Value chart](#23-value-chart)
     - [2.4 Release burndown chart](#24-release-burndown-chart)
     - [2.5 Code coverage chart](#25-code-coverage-chart)
+  - [Retrospectiva sprint 1](#retrospectiva-sprint-1)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -740,6 +741,23 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ---
 
+## Retrospectiva sprint 1
+
+### Lo que salió bien
+
+- Se finalizó con todas las funcionalidades esperadas en el sprint 1 sin ningún retraso.
+- El code coverage de cada uno de los componentes superó el 80 %, que era el esperado para este primer sprint.
+
+### Lo que salió mal
+
+- No todos los servicios de backend estaban disponibles para ser consumidos por el frontend, por lo que los desarrollos tenían cierto grado de incertidumbre en su correcto funcionamiento al momento de la integración.
+
+### Acciones de mejora
+
+- Mejorar los flujos de automatización para que tomen menos tiempo y sean más granulares (Build, Test, Deploy).
+
+---
+
 ## Control de versiones
 
 | Versión | Fecha | Cambios | Autor |
@@ -748,3 +766,4 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 | 0.2 | 2026-10-10 | Proceso de peer review (§1.6) y de revisión automática con Codecov (§1.7), con diagramas de flujo | John Guerrero |
 | 0.3 | 2026-10-15 | Creación de la hoja de trabajo de la semana 2 del PF2 a partir de la semana 1 | Mauricio Rodriguez |
 | 0.4 | 2026-10-17 | Release burndown chart (§2.4) y code coverage chart (§2.5) en las evidencias de avance semanal | Mauricio Rodriguez |
+| 0.5 | 2026-10-17 | Retrospectiva del sprint 1 | Mauricio Rodriguez |

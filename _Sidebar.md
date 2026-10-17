@@ -284,6 +284,9 @@
 - [Release burndown chart](Hoja-de-trabajo-semana-2-PF2#24-release-burndown-chart)
 - [Code coverage chart](Hoja-de-trabajo-semana-2-PF2#25-code-coverage-chart)
 
+### Retrospectiva sprint 1
+- [Retrospectiva sprint 1](Hoja-de-trabajo-semana-2-PF2#retrospectiva-sprint-1)
+
 </details>
 
 ---
