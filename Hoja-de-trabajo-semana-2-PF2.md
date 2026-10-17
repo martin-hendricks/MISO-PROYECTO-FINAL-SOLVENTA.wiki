@@ -453,7 +453,7 @@ https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/
 ### 1.3 Commits / pull requests
 
 - Convención de mensajes de commit
-https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/commits/develop
+https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/commits/develop?since=2026-10-04&until=2026-10-12
 
 - Plantilla y checklist de Pull Request
 https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/pulls?q=is%3Apr+state%3Aclosed
