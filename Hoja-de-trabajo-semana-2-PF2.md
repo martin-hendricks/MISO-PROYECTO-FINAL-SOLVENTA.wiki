@@ -43,7 +43,10 @@
     - [2.3 Value chart](#23-value-chart)
     - [2.4 Release burndown chart](#24-release-burndown-chart)
     - [2.5 Code coverage chart](#25-code-coverage-chart)
-  - [Retrospectiva sprint 1](#retrospectiva-sprint-1)
+  - [3. Retrospectiva sprint 1](#3-retrospectiva-sprint-1)
+    - [3.1 Lo que salió bien](#31-lo-que-salió-bien)
+    - [3.2 Lo que salió mal](#32-lo-que-salió-mal)
+    - [3.3 Acciones de mejora](#33-acciones-de-mejora)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -739,18 +742,18 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ---
 
-## Retrospectiva sprint 1
+## 3. Retrospectiva sprint 1
 
-### Lo que salió bien
+### 3.1 Lo que salió bien
 
 - Se finalizó con todas las funcionalidades esperadas en el sprint 1 sin ningún retraso.
 - El code coverage de cada uno de los componentes superó el 80 %, que era el esperado para este primer sprint.
 
-### Lo que salió mal
+### 3.2 Lo que salió mal
 
 - No todos los servicios de backend estaban disponibles para ser consumidos por el frontend, por lo que los desarrollos tenían cierto grado de incertidumbre en su correcto funcionamiento al momento de la integración.
 
-### Acciones de mejora
+### 3.3 Acciones de mejora
 
 - Mejorar los flujos de automatización para que tomen menos tiempo y sean más granulares (Build, Test, Deploy).
 
