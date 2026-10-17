@@ -721,17 +721,17 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ### 2.1 Burndown chart
 
-
 ### 2.2 Velocity chart
-<img width="2200" height="1240" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/08206220-8b47-4aec-8933-8ce24e224a78" />
+
+<img width="100%" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/08206220-8b47-4aec-8933-8ce24e224a78" />
 
 ### 2.3 Value chart
 
-<img width="2200" height="1240" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/fabb921a-febb-45d9-8dba-59cbbcf0814f" />
+<img width="100%" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/fabb921a-febb-45d9-8dba-59cbbcf0814f" />
 
 ### 2.4 Release burndown chart
 
-<img width="2200" height="1240" alt="Release-Burndown-Chart-Solventa" src="https://github.com/user-attachments/assets/2c96aaeb-e099-457f-ba4c-67454b80fbbd" />
+<img width="100%" alt="Release-Burndown-Chart-Solventa" src="https://github.com/user-attachments/assets/2c96aaeb-e099-457f-ba4c-67454b80fbbd" />
 
 ### 2.5 Code coverage chart
 
