@@ -24,9 +24,9 @@
       - [1.1.7 Contenedores (Docker) y registro de imágenes (ECR)](#117-contenedores-docker-y-registro-de-imágenes-ecr)
       - [1.1.8 Despliegue continuo: estado y plan](#118-despliegue-continuo-estado-y-plan)
       - [1.1.9 Manejo de secretos](#119-manejo-de-secretos)
-    - [1.2 Sprint Backlog y asignación por integrante (10 puntos)](#12-sprint-backlog-y-asignación-por-integrante-10-puntos)
-    - [1.3 Commits / pull requests (15 puntos)](#13-commits--pull-requests-15-puntos)
-    - [1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)
+    - [1.2 Sprint Backlog y asignación por integrante](#12-sprint-backlog-y-asignación-por-integrante)
+    - [1.3 Commits / pull requests](#13-commits--pull-requests)
+    - [1.4 Flujo de trabajo y estrategia de versionamiento](#14-flujo-de-trabajo-y-estrategia-de-versionamiento)
       - [1.4.1 Estrategia: GitFlow](#141-estrategia-gitflow)
       - [1.4.2 Ramas y su propósito](#142-ramas-y-su-propósito)
       - [1.4.3 Política de nombres de rama](#143-política-de-nombres-de-rama)
@@ -37,12 +37,10 @@
       - [1.4.8 Buenas prácticas acordadas](#148-buenas-prácticas-acordadas)
     - [1.6 Peer review (opcional)](#16-peer-review-opcional)
     - [1.7 Revisión automática de código (opcional)](#17-revisión-automática-de-código-opcional)
-  - [2. Evidencias de avance semanal (15 puntos)](#2-evidencias-de-avance-semanal-15-puntos)
-    - [2.1 Burndown chart (5 puntos)](#21-burndown-chart-5-puntos)
-    - [2.2 Velocity chart (5 puntos)](#22-velocity-chart-5-puntos)
-    - [2.3 Value chart (5 puntos)](#23-value-chart-5-puntos)
-  - [3. Tablero del Proyecto (15 puntos)](#3-tablero-del-proyecto-15-puntos)
-  - [4. Video con evidencias (15 puntos)](#4-video-con-evidencias-15-puntos)
+  - [2. Evidencias de avance semanal](#2-evidencias-de-avance-semanal)
+    - [2.1 Burndown chart](#21-burndown-chart)
+    - [2.2 Velocity chart](#22-velocity-chart)
+    - [2.3 Value chart](#23-value-chart)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -78,7 +76,7 @@ Los siete workflows se agrupan por propósito: políticas del repositorio, prueb
 
 | Workflow | Componente | Se dispara con | Qué hace |
 | --- | --- | --- | --- |
-| [`branch-flow-policy.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/branch-flow-policy.yml) | Todo el repositorio | PR hacia `develop`, `main` o `release/**` | Valida que la rama origen sea la permitida para la rama destino (GitFlow, [1.4](#14-flujo-de-trabajo-y-estrategia-de-versionamiento-10-puntos)) |
+| [`branch-flow-policy.yml`](https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/blob/develop/.github/workflows/branch-flow-policy.yml) | Todo el repositorio | PR hacia `develop`, `main` o `release/**` | Valida que la rama origen sea la permitida para la rama destino (GitFlow, [1.4](#14-flujo-de-trabajo-y-estrategia-de-versionamiento)) |
 
 **Workflows de pruebas**
 
@@ -440,13 +438,13 @@ flowchart LR
 | Rotación de credenciales | Definir la rotación de las contraseñas de base de datos |
 | Detección de secretos | Agregar un análisis de secretos al pipeline del PR |
 
-### 1.2 Sprint Backlog y asignación por integrante (10 puntos)
+### 1.2 Sprint Backlog y asignación por integrante
 
 Historias del Sprint 1 cargadas en el tablero
 https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1?filter=&groupBy=none
 
 
-### 1.3 Commits / pull requests (15 puntos)
+### 1.3 Commits / pull requests
 
 - Convención de mensajes de commit
 https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/commits/develop
@@ -454,7 +452,7 @@ https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/commits/develop
 - Plantilla y checklist de Pull Request
 https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/pulls?q=is%3Apr+state%3Aclosed
 
-### 1.4 Flujo de trabajo y estrategia de versionamiento (10 puntos)
+### 1.4 Flujo de trabajo y estrategia de versionamiento
 
 #### 1.4.1 Estrategia: GitFlow
 
@@ -520,7 +518,7 @@ gitGraph
 | Regla | Detalle |
 | --- | --- |
 | Tipo | `feature`, `bugfix`, `release` o `hotfix` |
-| Clave HU | Identificador de la historia de usuario en el backlog refinado (ej. `HU-123`), no el número de ticket de Jira. Enlaza la rama con la historia del [sprint backlog](#12-sprint-backlog-y-asignación-por-integrante-10-puntos) y con su tarjeta correspondiente en el [tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible). |
+| Clave HU | Identificador de la historia de usuario en el backlog refinado (ej. `HU-123`), no el número de ticket de Jira. Enlaza la rama con la historia del [sprint backlog](#12-sprint-backlog-y-asignación-por-integrante) y con su tarjeta correspondiente en el [tablero](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible). |
 | Descripción | Minúsculas, en *kebab-case*, sin tildes ni ñ, máximo 5 palabras |
 | `release` y `hotfix` | Llevan el número de versión en lugar de la clave HU: `release/0.1.0`, `hotfix/0.1.1` |
 
@@ -543,9 +541,9 @@ gitGraph
    git pull origin develop
    git checkout -b feature/HU-123-descripcion-corta
    ```
-3. Hacer commits pequeños con la convención de mensajes de la [§1.3](#13-commits--pull-requests-15-puntos) (Conventional Commits con la clave HU).
+3. Hacer commits pequeños con la convención de mensajes de la [§1.3](#13-commits--pull-requests) (Conventional Commits con la clave HU).
 4. Mantener la rama al día con `develop` (`git pull --rebase origin develop` o merge de `develop`) al menos una vez al día para evitar conflictos grandes.
-5. Abrir Pull Request **hacia `develop`** con la plantilla del repositorio. El PR dispara el pipeline de la [§1.1](#11-parametrización-de-integración-continua--despliegue-continuo-10-puntos): build, pruebas unitarias, cobertura y análisis estático.
+5. Abrir Pull Request **hacia `develop`** con la plantilla del repositorio. El PR dispara el pipeline de la [§1.1](#11-parametrización-de-integración-continua--despliegue-continuo): build, pruebas unitarias, cobertura y análisis estático.
 6. Revisión por al menos un integrante distinto al autor (CODEOWNERS sugiere el revisor).
 7. Con CI en verde y aprobación: **squash and merge** a `develop` y borrar la rama.
 8. Mover la historia a *Hecho* solo si cumple la DoD.
@@ -591,7 +589,7 @@ Se usa **versionamiento semántico** ([SemVer 2.0.0](https://semver.org/lang/es/
 - Versiones previas para validación desde `release/*` usan sufijo de pre-release: `v0.2.0-rc.1`.
 - **Imágenes Docker:** se publican con el tag de la versión (`0.1.0`) y con el SHA corto del commit (`sha-1a2b3c4`); las construidas desde `develop` se etiquetan `develop` + SHA, nunca con número de versión.
 - **App Android:** `versionName` = versión SemVer; `versionCode` = entero creciente calculado como `MAJOR*10000 + MINOR*100 + PATCH` (ej. `0.2.1` → `201`).
-- Cada liberación actualiza `CHANGELOG.md` agrupando los cambios por tipo (*Added*, *Changed*, *Fixed*), alimentado por los mensajes de commit de la [§1.3](#13-commits--pull-requests-15-puntos).
+- Cada liberación actualiza `CHANGELOG.md` agrupando los cambios por tipo (*Added*, *Changed*, *Fixed*), alimentado por los mensajes de commit de la [§1.3](#13-commits--pull-requests).
 
 #### 1.4.6 Relación entre ramas, pipeline y ambientes
 
@@ -603,7 +601,7 @@ Se usa **versionamiento semántico** ([SemVer 2.0.0](https://semver.org/lang/es/
 | PR `release/*` → `main` | Pipeline completo + pruebas de integración/E2E | Ambiente de validación previo a la demo |
 | Tag `vX.Y.Z` en `main` | Construcción y publicación de artefactos versionados (imágenes, APK, *build* web) | Ambiente de demostración del sprint |
 
-El detalle de cada workflow de GitHub Actions se documenta en la [§1.1](#11-parametrización-de-integración-continua--despliegue-continuo-10-puntos).
+El detalle de cada workflow de GitHub Actions se documenta en la [§1.1](#11-parametrización-de-integración-continua--despliegue-continuo).
 
 #### 1.4.7 Reglas de protección de ramas
 
@@ -716,17 +714,17 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ---
 
-## 2. Evidencias de avance semanal (15 puntos)
+## 2. Evidencias de avance semanal
 
-### 2.1 Burndown chart (5 puntos)
+### 2.1 Burndown chart
 
 <img width="100%" alt="Burndown-chart" src="https://github.com/user-attachments/assets/9686e8aa-692a-4787-81b1-e36e1d6ecace" />
 
-### 2.2 Velocity chart (5 puntos)
+### 2.2 Velocity chart
 
 <img width="100%" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/866632df-016e-457a-bd03-541fa0dd458a" />
 
-### 2.3 Value chart (5 puntos)
+### 2.3 Value chart
 
 <img width="100%" alt="Business-Value-Chart-Solventa" src="https://github.com/user-attachments/assets/e0d90a7f-e071-408e-b84c-862f1c4a1127" />
 
