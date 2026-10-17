@@ -739,7 +739,8 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ### 2.5 Code coverage chart
 
-> Pendiente: 
+
+<img width="1260" height="773" alt="Captura de pantalla 2026-10-17 140048" src="https://github.com/user-attachments/assets/2fa86799-b636-4240-bea9-0b0f7d12e05c" />
 
 ---
 
