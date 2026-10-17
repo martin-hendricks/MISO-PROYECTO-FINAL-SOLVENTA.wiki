@@ -749,10 +749,12 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 - Se finalizó con todas las funcionalidades esperadas en el sprint 1 sin ningún retraso.
 - El code coverage de cada uno de los componentes superó el 80 %, que era el esperado para este primer sprint.
+- Los flujos de automatización para el build, test y deploy se implementaron y probaron durante el sprint, permitiendo una mayor confianza en la calidad del software.
 
 ### 3.2 Lo que salió mal
 
 - No todos los servicios de backend estaban disponibles para ser consumidos por el frontend, por lo que los desarrollos tenían cierto grado de incertidumbre en su correcto funcionamiento al momento de la integración.
+- Codecov estuvo fallando por un tiempo, bloqueando la revisión automática de código.
 
 ### 3.3 Acciones de mejora
 
