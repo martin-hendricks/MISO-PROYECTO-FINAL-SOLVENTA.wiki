@@ -270,22 +270,42 @@
 - [Hoja de trabajo semana 2](Hoja-de-trabajo-semana-2-PF2)
 
 ### 1. Configuración del ambiente de trabajo DevOps
-- [Parametrización de integración continua / despliegue continuo](Hoja-de-trabajo-semana-2-PF2#11-parametrización-de-integración-continua--despliegue-continuo)
-- [Sprint Backlog y asignación por integrante](Hoja-de-trabajo-semana-2-PF2#12-sprint-backlog-y-asignación-por-integrante)
-- [Commits / pull requests](Hoja-de-trabajo-semana-2-PF2#13-commits--pull-requests)
-- [Flujo de trabajo y estrategia de versionamiento](Hoja-de-trabajo-semana-2-PF2#14-flujo-de-trabajo-y-estrategia-de-versionamiento)
-- [Peer review (opcional)](Hoja-de-trabajo-semana-2-PF2#16-peer-review-opcional)
-- [Revisión automática de código (opcional)](Hoja-de-trabajo-semana-2-PF2#17-revisión-automática-de-código-opcional)
+- [1.1 Parametrización de integración continua / despliegue continuo](Hoja-de-trabajo-semana-2-PF2#11-parametrización-de-integración-continua--despliegue-continuo)
+  - [1.1.1 Herramienta y alcance](Hoja-de-trabajo-semana-2-PF2#111-herramienta-y-alcance)
+  - [1.1.2 Pipelines por componente](Hoja-de-trabajo-semana-2-PF2#112-pipelines-por-componente)
+  - [1.1.3 Etapas del pipeline](Hoja-de-trabajo-semana-2-PF2#113-etapas-del-pipeline)
+  - [1.1.4 Parámetros de configuración](Hoja-de-trabajo-semana-2-PF2#114-parámetros-de-configuración)
+  - [1.1.5 Puertas de calidad](Hoja-de-trabajo-semana-2-PF2#115-puertas-de-calidad)
+  - [1.1.6 Infraestructura como código (Terraform)](Hoja-de-trabajo-semana-2-PF2#116-infraestructura-como-código-terraform)
+  - [1.1.7 Contenedores (Docker) y registro de imágenes (ECR)](Hoja-de-trabajo-semana-2-PF2#117-contenedores-docker-y-registro-de-imágenes-ecr)
+  - [1.1.8 Despliegue continuo: estado y plan](Hoja-de-trabajo-semana-2-PF2#118-despliegue-continuo-estado-y-plan)
+  - [1.1.9 Manejo de secretos](Hoja-de-trabajo-semana-2-PF2#119-manejo-de-secretos)
+- [1.2 Sprint Backlog y asignación por integrante](Hoja-de-trabajo-semana-2-PF2#12-sprint-backlog-y-asignación-por-integrante)
+- [1.3 Commits / pull requests](Hoja-de-trabajo-semana-2-PF2#13-commits--pull-requests)
+- [1.4 Flujo de trabajo y estrategia de versionamiento](Hoja-de-trabajo-semana-2-PF2#14-flujo-de-trabajo-y-estrategia-de-versionamiento)
+  - [1.4.1 Estrategia: GitFlow](Hoja-de-trabajo-semana-2-PF2#141-estrategia-gitflow)
+  - [1.4.2 Ramas y su propósito](Hoja-de-trabajo-semana-2-PF2#142-ramas-y-su-propósito)
+  - [1.4.3 Política de nombres de rama](Hoja-de-trabajo-semana-2-PF2#143-política-de-nombres-de-rama)
+  - [1.4.4 Flujo de trabajo paso a paso](Hoja-de-trabajo-semana-2-PF2#144-flujo-de-trabajo-paso-a-paso)
+  - [1.4.5 Estrategia de versionamiento](Hoja-de-trabajo-semana-2-PF2#145-estrategia-de-versionamiento)
+  - [1.4.6 Relación entre ramas, pipeline y ambientes](Hoja-de-trabajo-semana-2-PF2#146-relación-entre-ramas-pipeline-y-ambientes)
+  - [1.4.7 Reglas de protección de ramas](Hoja-de-trabajo-semana-2-PF2#147-reglas-de-protección-de-ramas)
+  - [1.4.8 Buenas prácticas acordadas](Hoja-de-trabajo-semana-2-PF2#148-buenas-prácticas-acordadas)
+- [1.6 Peer review (opcional)](Hoja-de-trabajo-semana-2-PF2#16-peer-review-opcional)
+- [1.7 Revisión automática de código (opcional)](Hoja-de-trabajo-semana-2-PF2#17-revisión-automática-de-código-opcional)
 
 ### 2. Evidencias de avance semanal
-- [Burndown chart](Hoja-de-trabajo-semana-2-PF2#21-burndown-chart)
-- [Velocity chart](Hoja-de-trabajo-semana-2-PF2#22-velocity-chart)
-- [Value chart](Hoja-de-trabajo-semana-2-PF2#23-value-chart)
-- [Release burndown chart](Hoja-de-trabajo-semana-2-PF2#24-release-burndown-chart)
-- [Code coverage chart](Hoja-de-trabajo-semana-2-PF2#25-code-coverage-chart)
+- [2.1 Burndown chart](Hoja-de-trabajo-semana-2-PF2#21-burndown-chart)
+- [2.2 Velocity chart](Hoja-de-trabajo-semana-2-PF2#22-velocity-chart)
+- [2.3 Value chart](Hoja-de-trabajo-semana-2-PF2#23-value-chart)
+- [2.4 Release burndown chart](Hoja-de-trabajo-semana-2-PF2#24-release-burndown-chart)
+- [2.5 Code coverage chart](Hoja-de-trabajo-semana-2-PF2#25-code-coverage-chart)
 
 ### 3. Retrospectiva sprint 1
 - [Retrospectiva sprint 1](Hoja-de-trabajo-semana-2-PF2#3-retrospectiva-sprint-1)
+  - [3.1 Lo que salió bien](Hoja-de-trabajo-semana-2-PF2#31-lo-que-salió-bien)
+  - [3.2 Lo que salió mal](Hoja-de-trabajo-semana-2-PF2#32-lo-que-salió-mal)
+  - [3.3 Acciones de mejora](Hoja-de-trabajo-semana-2-PF2#33-acciones-de-mejora)
 
 </details>
 
