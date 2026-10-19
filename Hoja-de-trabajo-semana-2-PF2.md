@@ -725,6 +725,9 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ### 2.1 Burndown chart
 
+<img width="1096" height="583" alt="Captura de pantalla 2026-10-18 202856" src="https://github.com/user-attachments/assets/ee6b9c79-1d46-43c7-aef3-73edbc4807dd" />
+
+
 ### 2.2 Velocity chart
 
 <img width="100%" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/08206220-8b47-4aec-8933-8ce24e224a78" />
@@ -749,14 +752,20 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 - Se finalizó con todas las funcionalidades esperadas en el sprint 1 sin ningún retraso.
 - El code coverage de cada uno de los componentes superó el 80 %, que era el esperado para este primer sprint.
+- Los flujos de automatización para el build, test y deploy se implementaron y probaron durante el sprint, permitiendo una mayor confianza en la calidad del software.
 
 ### 3.2 Lo que salió mal
 
 - No todos los servicios de backend estaban disponibles para ser consumidos por el frontend, por lo que los desarrollos tenían cierto grado de incertidumbre en su correcto funcionamiento al momento de la integración.
+- Codecov estuvo fallando por un tiempo, bloqueando la revisión automática de código.
+- Inicialmente no se contempló dejar la infraestructura con el menor costo posible; el dimensionamiento quedó elevado respecto a lo que realmente se necesitaba para el sprint. Durante el sprint se fue iterando sobre este punto para evitar sobrecostos en la construcción, aunque aún queda margen de ajuste de cara a las pruebas que validan los atributos de calidad.
+- Se creía tener todas las actividades planeadas y cubiertas desde la planeación del sprint, pero en la ejecución y evaluación continua fue necesario detallar con mayor profundidad las actividades de frontend y mobile, para asegurar que el compromiso de cobertura end-to-end (360°) quedara realmente garantizado.
 
 ### 3.3 Acciones de mejora
 
 - Mejorar los flujos de automatización para que tomen menos tiempo y sean más granulares (Build, Test, Deploy).
+- Ajustar el dimensionamiento de la infraestructura hacia un esquema de menor costo una vez se definan y ejecuten las pruebas de validación de los atributos de calidad, evitando mantener recursos elevados más allá de lo necesario para la construcción.
+- Detallar con mayor granularidad las actividades de frontend y mobile en la planeación de cada sprint, de modo que el alcance 360° (backend, frontend y mobile) quede explícitamente comprometido y no se identifique solo durante la ejecución.
 
 ---
 
@@ -769,3 +778,4 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 | 0.3 | 2026-10-15 | Creación de la hoja de trabajo de la semana 2 del PF2 a partir de la semana 1 | Mauricio Rodriguez |
 | 0.4 | 2026-10-17 | Release burndown chart (§2.4) y code coverage chart (§2.5) en las evidencias de avance semanal | Mauricio Rodriguez |
 | 0.5 | 2026-10-17 | Retrospectiva del sprint 1 | Mauricio Rodriguez |
+| 0.6 | 2026-10-18 | Se amplía la retrospectiva (§3.2 y §3.3) con hallazgos sobre dimensionamiento de infraestructura y necesidad de mayor detalle en actividades de frontend y mobile para el aseguramiento 360° | Juan Acevedo |
