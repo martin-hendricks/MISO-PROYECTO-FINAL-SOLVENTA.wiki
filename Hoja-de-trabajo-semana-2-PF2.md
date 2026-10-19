@@ -725,6 +725,9 @@ Codecov marca en el Pull Request las líneas del diff que quedan por debajo del 
 
 ### 2.1 Burndown chart
 
+<img width="1096" height="583" alt="Captura de pantalla 2026-10-18 202856" src="https://github.com/user-attachments/assets/ee6b9c79-1d46-43c7-aef3-73edbc4807dd" />
+
+
 ### 2.2 Velocity chart
 
 <img width="100%" alt="Velocity-Chart-Solventa" src="https://github.com/user-attachments/assets/08206220-8b47-4aec-8933-8ce24e224a78" />
