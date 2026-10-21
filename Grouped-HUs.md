@@ -127,12 +127,14 @@ Característica: Cotización en la app
 
 **Como** nuevo cliente en la app, **quiero** registrarme con datos y documento y otorgar o revocar el consentimiento, **para** que la cuenta quede asociada a la póliza.
 
-El alta pide foto de una cara del documento y no usa OCR. El consentimiento de habeas data es auditable. La prueba de vida (HU-48) no es hija de este padre.
+El alta pide foto de una cara del documento y no usa OCR. Después de esa foto y antes del consentimiento, un stub de prueba de vida devuelve ok o no. El consentimiento de habeas data es auditable.
 
 **Vistas**
 
 [![Onboarding](files/figma/hu-45-onboarding-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=4-6)
 [![Consentimiento Android](files/figma/hu-46-consentimiento-datos-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=4-49)
+
+TASK-48 (prueba de vida) no tiene PNG.
 
 **Aceptación**
 
@@ -143,6 +145,12 @@ Característica: Alta y consentimiento en la app
     Dado un cliente nuevo
     Cuando envía datos y la foto de una cara del documento
     Entonces la cuenta queda creada sin OCR
+
+  Escenario: Prueba de vida
+    Dado un cliente nuevo
+    Cuando envía la foto del documento y el selfie
+    Entonces el stub devuelve ok
+    Y el flujo sigue al consentimiento
 
   Escenario: Otorgar consentimiento
     Cuando otorga el tratamiento de datos
@@ -159,6 +167,7 @@ Característica: Alta y consentimiento en la app
 | --- | --- | --- | --- | --- |
 | SOLV-138 | TASK-45 | Onboarding con datos y documento | Sprint 2 · Tarea · sin SP | Sigue enlazada a HU-145 |
 | SOLV-139 | TASK-46 | Consentimiento de datos | Sprint 2 · Tarea · sin SP | Sigue enlazada a HU-145 |
+| SOLV-141 | TASK-48 | Onboarding con prueba de vida (stub) | Sprint 2 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-145. El Parent del épico no se toca. |
 
 ### HU-156 · Alta y consentimiento en el portal — 2 SP · SOLV-255 · SCRUM Sprint 2
 
@@ -202,7 +211,7 @@ Las 24 SP de núcleo, perfilamiento, JWT y E2E no cambian. Los 31 SP de canal qu
 
 **Como** cliente en la app, **quiero** abrir el aviso con evidencia y ver que quedó recibido, **para** no repetir el reporte.
 
-El formulario pide la póliza vigente y, en el momento de la foto, el permiso de cámara. La ubicación es opcional. La confirmación muestra el `siniestroId`.
+El formulario pide la póliza vigente y, en el momento de la foto, el permiso de cámara. En ese mismo paso caben un video corto, el recibo o el daño extra, y un soporte escaneado con recorte que queda adjunto al aviso. La ubicación es opcional. La confirmación muestra el `siniestroId`.
 
 **Vistas**
 
@@ -214,6 +223,8 @@ El formulario pide la póliza vigente y, en el momento de la foto, el permiso de
 [![Permiso de ubicación](files/figma/hu-24-permiso-ubicacion-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=66-592)
 [![Ubicación denegada](files/figma/hu-24-evidencia-geo-denegada-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=66-599)
 
+TASK-38, TASK-42 y TASK-43 no tienen PNG.
+
 **Aceptación**
 
 ```gherkin
@@ -224,6 +235,11 @@ Característica: Aviso de siniestro en la app
     Cuando envía el formulario con una foto
     Entonces el permiso de cámara se pide en ese momento
     Y la confirmación muestra el siniestroId
+
+  Escenario: Evidencia del aviso
+    Dado el paso de la foto
+    Cuando adjunta un video corto, el recibo o daño extra, y un soporte escaneado con recorte
+    Entonces esos archivos quedan en el aviso
 
   Escenario: Ubicación opcional
     Cuando niega el permiso de ubicación
@@ -237,6 +253,9 @@ Característica: Aviso de siniestro en la app
 | SOLV-221 | TASK-97 | Confirmación de aviso de siniestro (Android) | Sprint 3 · Tarea · sin SP | Sigue enlazada a HU-150 |
 | SOLV-116 | TASK-23 | Una foto del siniestro | Sprint 3 · Tarea · sin SP | Sigue enlazada a HU-150 |
 | SOLV-117 | TASK-24 | Geoetiquetar evidencia | Sprint 3 · Tarea · sin SP | Sigue enlazada a HU-150 |
+| SOLV-131 | TASK-38 | Recibo / daño extra | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-150. El Parent del épico no se toca. |
+| SOLV-135 | TASK-42 | Escaneo de documentos | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-150. El Parent del épico no se toca. |
+| SOLV-136 | TASK-43 | Carga de soporte digitalizado | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-150. El Parent del épico no se toca. |
 
 ### HU-157 · Aviso de siniestro en el portal y back-office — 6 SP · SOLV-256 · SCRUM Sprint 3
 
@@ -329,7 +348,7 @@ Característica: Aceptar, emitir y consultar en el portal
 
 **Como** cliente en la app, **quiero** aceptar la oferta, ver la póliza emitida o el rechazo con motivo, y consultar la cobertura, **para** cerrar el recorrido en el teléfono.
 
-Durante la emisión no hay navegación. El rechazo no muestra número de póliza. La consulta es de solo lectura.
+Durante la emisión no hay navegación. El rechazo no muestra número de póliza. La consulta es de solo lectura. Sin red, las mismas vistas de Pólizas muestran la cobertura y la credencial en caché. Al volver la red, la app sincroniza y muestra el aviso.
 
 **Vistas**
 
@@ -338,6 +357,8 @@ Durante la emisión no hay navegación. El rechazo no muestra número de póliza
 [![Suscripción rechazada](files/figma/hu-99-suscripcion-rechazada-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=4-287)
 [![Lista de pólizas](files/figma/hu-47-lista-polizas-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=5-239)
 [![Detalle de póliza](files/figma/hu-18-detalle-poliza-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=5-297)
+
+TASK-51 y TASK-52 no tienen PNG.
 
 **Aceptación**
 
@@ -354,6 +375,13 @@ Característica: Aceptar, emitir y consultar en la app
     Cuando abre una póliza
     Entonces ve coberturas, vigencia y estado
     Y no puede renovar, modificar ni cancelar
+
+  Escenario: Sin red
+    Dado las mismas vistas de Pólizas
+    Cuando no hay red
+    Entonces ve la cobertura y la credencial en caché
+    Y al volver la red la app sincroniza y muestra el aviso
+    Y no puede renovar, modificar ni cancelar
 ```
 
 | Jira | TASK | Resumen | Dónde está | Acción |
@@ -361,6 +389,8 @@ Característica: Aceptar, emitir y consultar en la app
 | SOLV-113 | TASK-20 | UI móvil aceptar y póliza | Sprint 3 · Tarea · sin SP | El enlace Relates pasa de HU-149 a HU-158 |
 | SOLV-223 | TASK-99 | UI de suscripción rechazada (Android) | Sprint 3 · Tarea · sin SP | El enlace Relates pasa de HU-149 a HU-158 |
 | SOLV-140 | TASK-47 | Consulta de póliza (payload ligero) | Sprint 3 · Tarea · sin SP | El enlace Relates pasa de HU-149 a HU-158 |
+| SOLV-144 | TASK-51 | Billetera offline | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-158. El Parent del épico no se toca. |
+| SOLV-145 | TASK-52 | Sincronizar billetera al recuperar red | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-158. El Parent del épico no se toca. |
 
 ### HU-154 · Renovar y cancelar en back-office — 2 SP · SOLV-249 · editar
 
@@ -430,6 +460,10 @@ Característica: Avisos de vigencia en la app
     Dado una renovación ya vigente
     Entonces ve que quedó vigente
     Y no ejecuta el comando del operador
+
+  Escenario: Push de vigencia
+    Dado el aviso de vencimiento o de renovación
+    Entonces también puede llegar como push
 ```
 
 | Jira | TASK | Resumen | Dónde está | Acción |
@@ -441,13 +475,13 @@ Característica: Avisos de vigencia en la app
 
 **Como** cliente en la app, **quiero** ver la lista de avisos y abrir el detalle, **para** saber en qué va el caso sin llamar a soporte.
 
-El estado lo lee del núcleo. HU-30 (máquina de estados, 3 SP) no es hija. Sigue estimada en el Sprint 3.
+El estado lo lee del núcleo. HU-30 (máquina de estados, 3 SP) no es hija. Sigue estimada en el Sprint 3. Desde la lista se abre un catálogo stub de prestadores en el mapa, ordenado por distancia, y el pedido de asistencia con la ubicación actual. No hay rastreo en segundo plano. Si niega la ubicación, el mapa y el pedido no abren. El estado del caso también puede llegar como push.
 
 **Vistas**
 
 [![Lista Android](files/figma/hu-31-lista-siniestros-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=6-324)
 
-TASK-98 (detalle Android) no tiene PNG.
+TASK-98 (detalle Android) no tiene PNG. TASK-39, TASK-40 y TASK-41 no tienen PNG.
 
 **Aceptación**
 
@@ -458,13 +492,27 @@ Característica: Lista de siniestros en la app
     Dado avisos del núcleo
     Cuando abre la lista y un detalle
     Entonces ve el estado del caso
+    Y el estado también puede llegar como push
     Y no aprueba ni paga
+
+  Escenario: Prestadores y asistencia
+    Dado la lista de siniestros
+    Cuando abre el mapa
+    Entonces ve el catálogo stub ordenado por distancia
+    Y puede pedir asistencia con la ubicación actual
+
+  Escenario: Ubicación denegada
+    Cuando niega el permiso de ubicación
+    Entonces el mapa y el pedido no abren
 ```
 
 | Jira | TASK | Resumen | Dónde está | Acción |
 | --- | --- | --- | --- | --- |
 | SOLV-124 | TASK-31 | Lista de siniestros (Android) | Sprint 3 · Tarea · sin SP | Sigue enlazada a HU-151 |
 | SOLV-222 | TASK-98 | Detalle de siniestro (Android) | Sprint 3 · Tarea · sin SP | Sigue enlazada a HU-151 |
+| SOLV-132 | TASK-39 | Mapa de prestadores (stub) | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-151. El Parent del épico no se toca. |
+| SOLV-133 | TASK-40 | Prestadores cercanos | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-151. El Parent del épico no se toca. |
+| SOLV-134 | TASK-41 | Asistencia en sitio (stub) | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-151. El Parent del épico no se toca. |
 
 ### HU-160 · Lista de siniestros en el portal — 1 SP · SOLV-259 · SCRUM Sprint 3
 
@@ -516,6 +564,7 @@ Característica: Pago paramétrico en la app
     Dado un pago que Solventa ya guardó
     Cuando abre el resumen
     Entonces ve el aviso del pago
+    Y el aviso del pago también puede llegar como push
     Y no ve el mensaje del tercero
 ```
 
@@ -599,16 +648,21 @@ Característica: Oferta de vida hipotecario en el portal
 | SOLV-229 | TASK-105 | Oferta vida hipotecario web (cliente) | Sprint 3 · Tarea · sin SP | El enlace Relates pasa de HU-153 a HU-162 |
 | SOLV-151 | TASK-58 | UI web perfil y oferta | Sprint 3 · Tarea · sin SP | El enlace Relates pasa de HU-153 a HU-162 |
 
-### HU-148 · Sesión en la app — 2 SP · SOLV-253 · sin cambio de alcance
+### HU-148 · Sesión en la app — 2 SP · SOLV-253 · editar
 
-**Como** cliente recurrente, **quiero** entrar a la app con correo y contraseña, **para** abrir la cuenta sin un segundo registro y sin biometría.
+**Como** cliente recurrente, **quiero** entrar con correo y contraseña, y con huella o rostro cuando el dispositivo puede, **para** abrir la cuenta sin un segundo registro.
 
-Un solo padre. El login web HU-103 se queda en el Sprint 1, con sus 3 SP. JWT y roles (HU-74, HU-75, HU-76) no son hijas.
+Un solo padre. El login web HU-103 se queda en el Sprint 1, con sus 3 SP. JWT y roles (HU-74, HU-75, HU-76) no son hijas. Si la biometría falla o el dispositivo no puede usarla, correo y contraseña siguen. El login no pide foto de documento. El tab Perfil muestra la identidad y abre el consentimiento que ya existe, y cerrar sesión vuelve a Login. Después del ingreso, Inicio muestra la oferta vigente, el atajo a la póliza, el siniestro en curso y la card de vida hipotecario cuando hay originación. Nueva cotización queda debajo de Aceptar oferta.
 
 **Vistas**
 
 [![Login](files/figma/hu-90-login-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=4-23)
 [![Login con error](files/figma/hu-90-login-error-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=53-525)
+[![Hub Perfil](files/figma/hu-91-hub-perfil-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=6-559)
+[![Cerrar sesión](files/figma/hu-91-overlay-cerrar-sesion-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=54-768)
+[![Inicio Android](files/figma/hu-96-inicio-android.png)](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=4-138)
+
+TASK-49 y TASK-50 no tienen PNG.
 
 **Aceptación**
 
@@ -619,16 +673,38 @@ Característica: Sesión en la app
     Dado un cliente que ya tiene cuenta
     Cuando ingresa correo y contraseña válidos
     Entonces abre Inicio
-    Y no hay foto de documento ni biometría
+    Y no hay foto de documento
+
+  Escenario: Huella o rostro
+    Dado el mismo login
+    Cuando el dispositivo ofrece huella o rostro
+    Entonces abre Inicio
+    Y si falla, o el dispositivo no puede usarla, correo y contraseña siguen
 
   Escenario: Error en la misma pantalla
     Dado credenciales inválidas
     Entonces el error es un estado del login, no otra ruta
+
+  Escenario: Perfil y cierre
+    Dado el tab Perfil
+    Cuando confirma Cerrar sesión
+    Entonces vuelve a Login
+    Y la fila de consentimiento abre la pantalla ya existente
+
+  Escenario: Inicio
+    Dado una sesión abierta
+    Cuando abre Inicio
+    Entonces ve la oferta vigente, el atajo a la póliza y el siniestro en curso
+    Y Nueva cotización queda debajo de Aceptar oferta
 ```
 
 | Jira | TASK | Resumen | Dónde está | Acción |
 | --- | --- | --- | --- | --- |
 | SOLV-215 | TASK-90 | Login con correo y contraseña | Sprint 3 · Tarea · sin SP | Sigue enlazada a HU-148 |
+| SOLV-142 | TASK-49 | Autenticación biométrica | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-148. El Parent del épico no se toca. |
+| SOLV-143 | TASK-50 | Fallback de biometría | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-148. El Parent del épico no se toca. |
+| SOLV-216 | TASK-91 | Hub Perfil y cierre de sesión | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-148. El Parent del épico no se toca. |
+| SOLV-220 | TASK-96 | Inicio del cliente (Android) | Sprint 3 · Tarea · sin SP | Pasa a Tarea sin SP y Relates solo a HU-148. El Parent del épico no se toca. |
 
 ---
 
@@ -700,3 +776,5 @@ El Sprint 1 no cede ni recibe puntos. En los sprints 2 y 3 los puntos de canal q
 | | | | **130** |
 
 Las Tareas siguen sin estimación. Esos puntos no se vuelven a poner en la hija ni se suman otra vez al padre. Si se dejaran en la Tarea y además en el padre, el sprint 2 o el 3 pasarían de 35 o de 55 y el total dejaría de ser 130.
+
+Estas once Historias salen del backlog con 50 SP (5 en el Sprint 2 vía HU-145 y 45 en el Sprint 3) y esos puntos no se suman al padre ni a la Tarea. HU-91 sale del backlog con 3 SP y esos puntos tampoco se suman al padre ni a la Tarea. HU-96 sale del backlog con 3 SP y esos puntos tampoco se suman al padre ni a la Tarea.
