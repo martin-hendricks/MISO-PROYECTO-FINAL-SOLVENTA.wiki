@@ -326,6 +326,23 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 4</strong></summary>
+
+- [Hoja de trabajo semana 4](Hoja-de-trabajo-semana-4-PF2)
+
+### 1. Configuración del ambiente de trabajo DevOps
+- [bff-web end-to-end y despliegue extendido](Hoja-de-trabajo-semana-4-PF2#11-parametrización-de-integración-continua--despliegue-continuo)
+- [Sprint Backlog y asignación por integrante](Hoja-de-trabajo-semana-4-PF2#12-sprint-backlog-y-asignación-por-integrante)
+- [Commits / pull requests](Hoja-de-trabajo-semana-4-PF2#13-commits--pull-requests)
+
+### 2. Evidencias de avance semanal
+- [Burndown chart](Hoja-de-trabajo-semana-4-PF2#21-burndown-chart)
+- [Velocity chart](Hoja-de-trabajo-semana-4-PF2#22-velocity-chart)
+- [Value chart](Hoja-de-trabajo-semana-4-PF2#23-value-chart)
+
+</details>
+
 ---
 
 ### 📎 Documentos
