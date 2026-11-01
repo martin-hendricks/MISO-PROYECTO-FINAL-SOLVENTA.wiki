@@ -29,6 +29,7 @@
     - [2.2 Release burndown chart](#22-release-burndown-chart)
     - [2.3 Velocity chart](#23-velocity-chart)
     - [2.4 Value chart](#24-value-chart)
+    - [2.5 Code coverage chart](#25-code-coverage-chart)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -141,6 +142,12 @@ Sprints 1 y 2 cerrados: 75 puntos de historia completados.
 Valor de negocio acumulado: 53 de 53 puntos entregados al cierre del Sprint 2.
 
 <img width="100%" alt="Business-Value-Chart-Solventa-Sprint-2" src="images/value-chart-sprint-2.png" />
+
+### 2.5 Code coverage chart
+
+Cobertura de código al cierre del Sprint 2: 96,47 % (10.530 de 10.915 líneas cubiertas).
+
+<img width="100%" alt="Code-Coverage-Chart-Solventa-Sprint-2" src="images/Code-coverage-chart-sprint-2.jpeg" />
 
 ---
 
