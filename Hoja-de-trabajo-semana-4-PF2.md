@@ -168,9 +168,9 @@ Cobertura de código al cierre del Sprint 2: 96,47 % (10.530 de 10.915 líneas c
 
 #### Lo que salió mal
 
-- El Sprint Backlog de la semana aún no estaba consolidado con el corte real del tablero de Jira.
-- El pipeline todavía no cuenta con aprobación manual para los despliegues a `main`.
-- Persisten pendientes de análisis estático en los pipelines y de validación de infraestructura mediante `terraform plan` en los Pull Requests.
+- El ajuste de los Dockerfiles y de los recursos (CPU/memoria) de cada contenedor no se hizo en paralelo a medida que se construían los microservicios, sino que quedó como trabajo de cierre de sprint: varios servicios llegaron a la semana 4 sin su dimensionamiento de recursos afinado para desplegarse.
+- La infraestructura (archivos de valores de Helm, entradas del ALB) no estaba alineada con el total de microservicios ya construidos en código: el job discover de deploy.yml solo despliega un servicio si existe su archivo de valores, y varios de los que ya estaban listos en código llegaron a la semana 3 sin ese archivo, teniendo que incorporarse recién en la semana 4.
+- Esto se suma al sobredimensionamiento de infraestructura ya identificado en la retrospectiva del sprint 1, que seguía sin ajustarse del todo: el equipo construía microservicios más rápido de lo que alineaba su infraestructura y recursos de despliegue.
 
 #### Acciones de mejora
 
