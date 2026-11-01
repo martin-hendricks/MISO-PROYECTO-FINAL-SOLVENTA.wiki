@@ -26,8 +26,9 @@
     - [1.7 Revisión automática de código (opcional)](#17-revisión-automática-de-código-opcional)
   - [2. Evidencias de avance semanal](#2-evidencias-de-avance-semanal)
     - [2.1 Burndown chart](#21-burndown-chart)
-    - [2.2 Velocity chart](#22-velocity-chart)
-    - [2.3 Value chart](#23-value-chart)
+    - [2.2 Release burndown chart](#22-release-burndown-chart)
+    - [2.3 Velocity chart](#23-velocity-chart)
+    - [2.4 Value chart](#24-value-chart)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -115,19 +116,31 @@ Sin cambios respecto a [§1.7 de la semana 2](Hoja-de-trabajo-semana-2-PF2#17-re
 
 ## 2. Evidencias de avance semanal
 
-> ⏳ **Pendiente.** Las imágenes de los charts de la semana 4 se cargarán manualmente en `images/charts/` (siguiendo el patrón `*-chart-semana-4.png`) y esta sección se actualizará con las cifras del corte real.
+Corte al cierre de la semana 4 (semana 2 del Sprint 2, 1 de noviembre de 2026).
 
 ### 2.1 Burndown chart
 
-<!-- <img width="100%" alt="Burndown-Chart-Solventa-Sprint-2" src="images/charts/burndown-chart-semana-4.png" /> -->
+Trabajo restante del Sprint 2. El sprint cerró con los 35 puntos de historia completados.
 
-### 2.2 Velocity chart
+<img width="100%" alt="Burndown-Chart-Solventa-Sprint-2" src="images/Burndown-chart-sprint-2.png" />
 
-<!-- <img width="100%" alt="Velocity-Chart-Solventa-Semana-4" src="images/charts/velocity-chart-semana-4.png" /> -->
+### 2.2 Release burndown chart
 
-### 2.3 Value chart
+Puntos de historia restantes del release: 55 después del cierre de los Sprints 1 y 2.
 
-<!-- <img width="100%" alt="Business-Value-Chart-Solventa-Semana-4" src="images/charts/business-value-chart-semana-4.png" /> -->
+<img width="100%" alt="Release-Burndown-Chart-Solventa-Sprint-2" src="images/release-burndown-chart-sprint-2.png" />
+
+### 2.3 Velocity chart
+
+Sprints 1 y 2 cerrados: 75 puntos de historia completados.
+
+<img width="100%" alt="Velocity-Chart-Solventa-Sprint-2" src="images/velocity-chart-sprint-2.png" />
+
+### 2.4 Value chart
+
+Valor de negocio acumulado: 53 de 53 puntos entregados al cierre del Sprint 2.
+
+<img width="100%" alt="Business-Value-Chart-Solventa-Sprint-2" src="images/value-chart-sprint-2.png" />
 
 ---
 
