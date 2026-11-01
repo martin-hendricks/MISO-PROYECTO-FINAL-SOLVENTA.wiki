@@ -30,6 +30,10 @@
     - [2.3 Velocity chart](#23-velocity-chart)
     - [2.4 Value chart](#24-value-chart)
     - [2.5 Code coverage chart](#25-code-coverage-chart)
+    - [2.6 Retrospectiva](#26-retrospectiva)
+      - [Lo que salió bien](#lo-que-salió-bien)
+      - [Lo que salió mal](#lo-que-salió-mal)
+      - [Acciones de mejora](#acciones-de-mejora)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -149,7 +153,35 @@ Cobertura de código al cierre del Sprint 2: 96,47 % (10.530 de 10.915 líneas c
 
 <img width="100%" alt="Code-Coverage-Chart-Solventa-Sprint-2" src="images/Code-coverage-chart-sprint-2.jpeg" />
 
+### 2.6 Retrospectiva
+
+#### Lo que salió bien
+
+- Se cerraron los flujos de punta a punta del portal web (registro, consentimiento, cotización, emisión con firma real y consulta de pólizas) apoyados en los contratos de los BFF definidos al inicio del sprint, lo que redujo la incertidumbre de integración identificada en el sprint 1.
+- La cobertura de pruebas se mantuvo alta: el frontend web conserva el 100 % y los microservicios incorporan pruebas por cada regla de negocio nueva, escritas antes de la implementación.
+- Los ajustes de dimensionamiento de infraestructura planteados en la retrospectiva anterior se ejecutaron (hotfixes de cuota de vCPU, tamaño de node groups y ambiente mínimo de ms-perfilamiento), bajando costos sin afectar los despliegues.
+- Las migraciones de base de datos quedaron automatizadas en el despliegue (`run-migrations.sh` con registro en `schema_migrations`), por lo que los cambios de esquema se aplican de forma controlada en cada ambiente.
+- Se completaron los 35 puntos de historia comprometidos para el Sprint 2.
+- `bff-web` quedó desplegado y conectado end-to-end, centralizando el tráfico de la SPA.
+- El despliegue continuo se extendió al resto de microservicios.
+- Se mantuvo una cobertura de código de 96,47 % al cierre del sprint.
+
+#### Lo que salió mal
+
+- El Sprint Backlog de la semana aún no estaba consolidado con el corte real del tablero de Jira.
+- El pipeline todavía no cuenta con aprobación manual para los despliegues a `main`.
+- Persisten pendientes de análisis estático en los pipelines y de validación de infraestructura mediante `terraform plan` en los Pull Requests.
+
+#### Acciones de mejora
+
+- Actualizar el Sprint Backlog al cierre de cada semana con los estados, responsables y evidencias del tablero de Jira.
+- Configurar un *gate* de aprobación manual antes de desplegar a producción desde `main`.
+- Incorporar análisis estático y validación de infraestructura en el pipeline de Pull Requests.
+- Mantener el seguimiento semanal de cobertura y revisar los módulos que concentran las líneas no cubiertas.
+
 ---
+
+
 
 ## Control de versiones
 
