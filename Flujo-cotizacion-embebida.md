@@ -6,7 +6,7 @@ La cotización del socio por `api-socios` no cambia en este flujo.
 
 ## Decisiones
 
-- Open Finance es un stub detrás de CacheOF (Redis). `ms-cotizacion` lee el factor de riesgo de la caché, llama al stub si no hay valor, y ante timeout o fallo usa el factor de respaldo y aun así cotiza.
+- Open Finance es un stub detrás de CacheOF (Redis). `ms-cotizacion` le envía el documento de identidad del usuario (cédula). El stub responde `true` o `false`. En esta versión responde siempre `true`. Ese valor fijo es el que se cambiará después para probar el proyecto. Ante timeout o fallo, la cotización sigue y aun así hay oferta.
 - Número de tarjeta, vencimiento y código de seguridad se quedan en el dispositivo. Ambos BFF siguen enviando `token_medio_pago = stub-medio-pago` a `ms-pagos`. Cualquier token distinto de `tok_rechazo` es `APROBADO`. No se persisten datos de tarjeta. `ms-pagos` guarda el string que recibe como `token_referencia`.
 - La idoneidad es gastos mensuales dividido entre ingresos mensuales, comparado con `porcentaje_maximo` de una `regla_rating` versionada. El cliente no edita ese porcentaje.
 - Las reglas de rating quedan fijas en el backend (`ms-cotizacion`). La app Android no las edita: no hay pantalla, formulario ni llamada para cambiar `porcentaje_maximo`, la fórmula o la versión. El cliente solo envía ingresos y gastos; el servidor aplica la regla vigente.
@@ -18,7 +18,7 @@ La cotización del socio por `api-socios` no cambia en este flujo.
 | Paso | Web | Android | Servidor |
 | --- | --- | --- | --- |
 | Registro | `/registro` y luego consentimiento. Campos: nombre, apellidos, documento, correo, contrasena | Onboarding en `CustomerShell`. Los mismos campos más pruebaDeVida y tipoDocumento | `bff-web` y `bff-movil` `POST /registro` crean el usuario en `ms-identidad` |
-| Cotización | La pantalla de oferta enlaza a `/emision?cotizacion=` | `CotizacionScreen` y luego `VerOfertaScreen` | `ms-cotizacion` cotiza con `regla_rating.formula` (`base`, `gastos_fijos`, `moneda`, `insumos_requeridos`) y el factor de Open Finance |
+| Cotización | La pantalla de oferta enlaza a `/emision?cotizacion=` | `CotizacionScreen` y luego `VerOfertaScreen` | `ms-cotizacion` cotiza con `regla_rating.formula` (`base`, `gastos_fijos`, `moneda`, `insumos_requeridos`). El stub de Open Finance aún no recibe la cédula ni responde `true` o `false` |
 | Aceptar y pagar | `POST /polizas` en `bff-web` acepta, cobra y emite en una sola llamada. `/emision` muestra el progreso y la Póliza emitida. No hay formulario de tarjeta | `POST /cotizaciones/{id}/aceptacion` hace lo mismo con `TOKEN_MEDIO_PAGO` | `ms-pagos` `POST /v1/pagos/primas`; `ms-polizas` emite solo si ese pago es `APROBADO` para la misma oferta |
 | Éxito paramétrico | No hay pantalla | `ParametricoScreen`: recibo, volver, descargar. Sin checkbox | Pago paramétrico en `ms-siniestros`, no en `ms-pagos` |
 | Renovación | Nada en el resumen del cliente | Solo avisos de vigencia | Renovación R6 de back-office. No hay campo de opt-in del cliente |
@@ -57,7 +57,7 @@ Evaluación en `ms-cotizacion`, antes de persistir la oferta:
 
 - `ratio = gastos_mensuales / ingresos_mensuales`.
 - Si `ratio > porcentaje_maximo`, error de negocio. No hay oferta.
-- Si no, corre el camino de prima que ya existe, incluido CacheOF y el stub de Open Finance.
+- Si no, corre el camino de prima que ya existe. `ms-cotizacion` consulta CacheOF con el documento del usuario y, si no hay valor, llama al stub de Open Finance con esa cédula. El stub responde `true` o `false` y hoy está fijo en `true`.
 
 La `regla_rating` es fija en `ms-cotizacion`. Las cotizaciones usan la versión vigente del backend. Cambiar `porcentaje_maximo` inserta una versión nueva y solo ocurre en el backend, desde el control de back-office web. La app Android no lee la regla para editarla ni publica versiones.
 
@@ -92,12 +92,13 @@ sequenceDiagram
         BFF-->>Client: Error
         Client-->>Customer: Show the error
     else Within the rule
-        Cot->>Cache: Read risk factor
+        Cot->>Cache: Lookup by documento
         alt Cache miss
-            Cache->>OF: Stub factor
-            OF-->>Cache: Factor or failure
+            Cache->>OF: Citizen id
+            Note over OF: Fixed response is true
+            OF-->>Cache: true
         end
-        Cache-->>Cot: Factor or fallback
+        Cache-->>Cot: true or fallback on timeout
         Cot-->>BFF: Oferta and Prima
         BFF-->>Client: Oferta
         Customer->>Client: Accept
@@ -151,8 +152,8 @@ Container(bffm, "bff-movil", "FastAPI", "Registro, accept cotización")
 
 Container(id, "ms-identidad", "FastAPI", "User plus monthly amounts")
 Container(cot, "ms-cotizacion", "FastAPI", "Suitability ratio and prima")
-Container(cache, "CacheOF", "Redis", "Risk factor in front of the stub")
-Container(of, "Open Finance stub", "Adapter", "Factor only")
+Container(cache, "CacheOF", "Redis", "Boolean per citizen id, in front of the stub")
+Container(of, "Open Finance stub", "Adapter", "Citizen id in; true or false; fixed true")
 Container(pay, "ms-pagos", "FastAPI", "PasarelaStub")
 Container(pol, "ms-polizas", "FastAPI", "Emit and renovacion_automatica")
 Container(sin, "ms-siniestros", "FastAPI", "Parametric payout")
@@ -167,8 +168,8 @@ Rel(bffw, id, "Create user")
 Rel(bffm, id, "Create user")
 Rel(bffw, cot, "Quote")
 Rel(bffm, cot, "Quote")
-Rel(cot, cache, "Read factor")
-Rel(cache, of, "Miss")
+Rel(cot, cache, "Lookup by documento")
+Rel(cache, of, "Miss: citizen id, boolean")
 Rel(bffw, pay, "stub-medio-pago")
 Rel(bffm, pay, "stub-medio-pago")
 Rel(bffw, pol, "Emit and preference")
@@ -183,6 +184,7 @@ Rel(web, sin, "New summary, via BFF")
 classDiagram
 class Usuario {
   usuario_id
+  documento
   ingresos_mensuales
   gastos_mensuales
 }
@@ -221,7 +223,9 @@ PagoParametrico --> Poliza : summary sets the same flag
 
 - El registro web y Android exige los dos montos, rechaza un ingreso que no sea mayor que cero, y `ms-identidad` los devuelve para ese usuario.
 - Una cotización cuyo ratio de gasto supera el `porcentaje_maximo` vigente devuelve error y no crea oferta.
+- La cotización envía el documento del usuario al stub de Open Finance. El stub responde `true` o `false`, y en esta versión responde siempre `true`.
 - Una cotización dentro de la regla sigue devolviendo oferta cuando el stub de Open Finance hace timeout.
+- Cambiar el `true` fijo del stub es la forma de probar el proyecto más adelante. No se reemplaza el stub por Open Finance real.
 - Publicar un porcentaje nuevo en el backend cambia la siguiente cotización y deja igual la oferta anterior.
 - La app Android no crea ni modifica `regla_rating`. La idoneidad usa la regla fija de `ms-cotizacion`.
 - Confirmar la pantalla de tarjeta no envía el número, el vencimiento ni el código de seguridad a ninguno de los dos BFF.
@@ -231,7 +235,8 @@ PagoParametrico --> Poliza : summary sets the same flag
 
 ## Fuera de alcance
 
-- Reemplazar CacheOF, el stub de Open Finance o la decisión de `ms-suscripcion`.
+- Reemplazar CacheOF o el stub de Open Finance por la integración real. Cambiar el booleano fijo del stub queda para las pruebas.
+- Cambiar la decisión de `ms-suscripcion`.
 - Una pasarela de tarjeta real. `PasarelaStub` se queda.
 - Volver a pedir ingresos en la pantalla de cotización.
 - Tratar un pago paramétrico como cobro de prima.
