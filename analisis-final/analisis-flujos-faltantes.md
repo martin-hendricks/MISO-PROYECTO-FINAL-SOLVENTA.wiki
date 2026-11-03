@@ -62,6 +62,40 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 
 ### R1 · Cotización embebida (PDF §5.1-1)
 
+**Flujo (según el análisis):**
+
+```mermaid
+flowchart TD
+    subgraph S["👤 Socio / Cliente"]
+        A1["Consulta catálogo"]
+        A2["Envía datos de riesgo"]
+        A9["Ve la oferta web y Android<br/>HU-7, 10, 11, 113"]
+    end
+    subgraph G["🔌 api-socios / BFF"]
+        B1["Publica catálogo<br/>HU-1, HU-2"]
+        B2["Autentica socio y aplica cuota<br/>N1, HU-81"]
+        B3["Reenvía solicitud con Idempotency-Key<br/>portal/app ✅ · vía api-socios ❌ N2"]
+    end
+    subgraph C["⚙️ ms-cotizacion"]
+        C1["Recibe la solicitud<br/>HU-3"]
+        C2["Busca perfil en CacheOF<br/>N9 · HA-07"]
+        C3["Adaptador Open Finance stub<br/>timeout + valor de respaldo · HU-5"]
+        C4["Calcula prima con regla versionada<br/>HU-4 · HA-26"]
+        C5["Devuelve oferta en firme<br/>HU-6"]
+    end
+    A1 --> B1 --> A2 --> B2 --> B3 --> C1 --> C2 --> C3 --> C4 --> C5 --> A9
+    class A1,A2 neutral
+    class B1,C1,C3,C4,C5,A9 ok
+    class B3 part
+    class B2,C2 miss
+    classDef ok fill:#C8E6C9,stroke:#2E7D32,color:#1B1B1B
+    classDef part fill:#FFF9C4,stroke:#F9A825,color:#1B1B1B
+    classDef miss fill:#FFCDD2,stroke:#C62828,color:#1B1B1B
+    classDef neutral fill:#ECEFF1,stroke:#607D8B,color:#1B1B1B
+```
+
+<sub>🟩 hecho · 🟨 parcial o mock · 🟥 falta · ⬜ paso neutro</sub>
+
 **Exige el PDF:** "un socio solicita una cotización desde su app; Solventa combina reglas de rating y señales de Open Finance y devuelve un precio en tiempo real."
 
 | HU Jira | Título | Jira | Código en `develop` | Veredicto |
@@ -112,6 +146,48 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 
 ### R2 · Suscripción y emisión (PDF §5.1-2)
 
+**Flujo (según el análisis):**
+
+```mermaid
+flowchart TD
+    subgraph CL["👤 Cliente"]
+        A1["Acepta la oferta<br/>web ✅ HU-19, 114, 149 · Android ❌ HU-20, 158"]
+        A8["Ve la póliza<br/>web /emision ✅ · emision/:id placeholder · Android ❌"]
+        AR["Ve el rechazo<br/>web ✅ HU-112 · Android 🟡 HU-99"]
+    end
+    subgraph CO["⚙️ ms-cotizacion"]
+        B1["Registra la aceptación<br/>HU-12"]
+    end
+    subgraph SU["⚙️ ms-suscripcion"]
+        C1["Decisión automática con regla vigente<br/>HU-13"]
+        C2["Guarda la regla aplicada<br/>sin score de entrada · HU-14, HA-22"]
+        C3{"¿Aceptada?"}
+    end
+    subgraph PA["💳 ms-pagos"]
+        D1["Cobra la prima, idempotente<br/>HU-15"]
+        D2["Pasa por ColaPagos<br/>N14"]
+    end
+    subgraph PO["📄 ms-polizas"]
+        E1["Verifica el cobro contra ms-pagos"]
+        E2["Firma stub síncrona<br/>HU-17 · debería ser asíncrona N13"]
+        E3["Emite la póliza<br/>HU-16"]
+        E4["Publica 'póliza emitida' en BusEventos<br/>N12"]
+    end
+    A1 --> B1 --> C1 --> C2 --> C3
+    C3 -- no --> AR
+    C3 -- sí --> D1 --> D2 --> E1 --> E2 --> E3 --> E4 --> A8
+    class B1,C1,D1,E1,E3 ok
+    class A1,A8,AR,C2,E2 part
+    class D2,E4 miss
+    class C3 neutral
+    classDef ok fill:#C8E6C9,stroke:#2E7D32,color:#1B1B1B
+    classDef part fill:#FFF9C4,stroke:#F9A825,color:#1B1B1B
+    classDef miss fill:#FFCDD2,stroke:#C62828,color:#1B1B1B
+    classDef neutral fill:#ECEFF1,stroke:#607D8B,color:#1B1B1B
+```
+
+<sub>🟩 hecho · 🟨 parcial o mock · 🟥 falta · ⬜ paso neutro</sub>
+
 **Exige el PDF:** "el cliente acepta; se ejecuta la suscripción automática, se cobra la prima, se firma y se emite la póliza."
 
 | HU Jira | Título | Jira | Código en `develop` | Veredicto |
@@ -157,6 +233,50 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 ---
 
 ### R3a · Siniestro asistido (PDF §5.1-3 + §5.2 cámara/geo/escaneo)
+
+**Flujo (según el análisis):**
+
+```mermaid
+flowchart TD
+    subgraph CL["📱 Cliente (app / portal)"]
+        A1["Reporta el siniestro<br/>HU-22, 116, 150, 157"]
+        A2["Foto con permiso JIT y geoetiqueta<br/>HU-23, 24, 101 · web HU-100"]
+        A3["Conserva evidencia sin red<br/>HU-25"]
+        A8["Recibe push del estado<br/>N7, N20"]
+        A9["Lista y detalle de siniestros<br/>Android mock HU-31, 97, 98 · web placeholder"]
+    end
+    subgraph BF["🔌 BFF"]
+        B1["bff-movil responde fijo SIN-441<br/>mock"]
+    end
+    subgraph SI["⚙️ ms-siniestros"]
+        C1["Registra el siniestro<br/>N5"]
+        C2["Guarda evidencia en S3<br/>N6"]
+        C3["Motor de fraude retiene antes de pagar<br/>N15 · HA-24"]
+        C9["Cambia el estado del siniestro<br/>HU-30"]
+    end
+    subgraph BO["🧑‍💼 Back-office (operador)"]
+        D1["Cola de avisos<br/>HU-26 · sección avisos placeholder"]
+        D2{"Decisión"}
+        D3["Envía a perito<br/>HU-28"]
+        D4["Rechaza con motivo<br/>HU-27 · hoy queda igual que aprobar"]
+        D5["Paga desembolso stub idempotente<br/>HU-29"]
+    end
+    A1 --> A2 --> A3 --> B1 --> C1 --> C2 --> C3 --> D1 --> D2
+    D2 -- enrutar --> D3
+    D2 -- rechazar --> D4 --> C9
+    D2 -- aprobar bajo monto --> D5 --> C9
+    C9 --> A8 --> A9
+    class C9 ok
+    class B1,D1,D4,A9 part
+    class A1,A2,A3,C1,C2,C3,D3,D5,A8 miss
+    class D2 neutral
+    classDef ok fill:#C8E6C9,stroke:#2E7D32,color:#1B1B1B
+    classDef part fill:#FFF9C4,stroke:#F9A825,color:#1B1B1B
+    classDef miss fill:#FFCDD2,stroke:#C62828,color:#1B1B1B
+    classDef neutral fill:#ECEFF1,stroke:#607D8B,color:#1B1B1B
+```
+
+<sub>🟩 hecho · 🟨 parcial o mock · 🟥 falta · ⬜ paso neutro</sub>
 
 **Exige el PDF:** "el cliente reporta un siniestro; se evalúa, se aprueba y se paga o se enruta a un perito." §5.2 móvil: "captura de fotos/video … con geoetiquetado", "escaneo de documentos".
 
@@ -205,6 +325,44 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 
 ### R3b · Siniestro paramétrico automático (PDF §5.1-4 + §5.2 push)
 
+**Flujo (según el análisis):**
+
+```mermaid
+flowchart TD
+    subgraph PR["🌦️ Proveedor de telemetría"]
+        A1["Evento externo<br/>retraso de vuelo, clima"]
+    end
+    subgraph EV["📨 Canal de eventos"]
+        B1["AdaptadorTelemetria → TopicoTelemetria<br/>con contrapresión · N16, HA-11"]
+    end
+    subgraph SI["⚙️ ms-siniestros (hoy) · ms-parametrico (vacío)"]
+        C1["Recibe el evento por POST HTTP<br/>HU-32"]
+        C2["Evalúa el umbral; la vigencia llega en el body<br/>HU-33"]
+        C3{"¿Umbral cumplido?"}
+        C4["Descarta el evento"]
+        C5["Desembolso stub idempotente por evento<br/>HU-34"]
+    end
+    subgraph NO["🔔 Notificaciones"]
+        D1["Push de pago automático<br/>HU-35, N20"]
+    end
+    subgraph CL["👤 Cliente"]
+        E1["Ve el pago en app y portal<br/>HU-36, 37, 152, 161"]
+    end
+    A1 --> B1 --> C1 --> C2 --> C3
+    C3 -- no --> C4
+    C3 -- sí --> C5 --> D1 --> E1
+    class C5 ok
+    class C1,C2 part
+    class B1,D1,E1 miss
+    class A1,C3,C4 neutral
+    classDef ok fill:#C8E6C9,stroke:#2E7D32,color:#1B1B1B
+    classDef part fill:#FFF9C4,stroke:#F9A825,color:#1B1B1B
+    classDef miss fill:#FFCDD2,stroke:#C62828,color:#1B1B1B
+    classDef neutral fill:#ECEFF1,stroke:#607D8B,color:#1B1B1B
+```
+
+<sub>🟩 hecho · 🟨 parcial o mock · 🟥 falta · ⬜ paso neutro</sub>
+
 **Exige el PDF:** "un evento externo (retraso de vuelo, evento climático) dispara el pago sin intervención humana." §5.2: "aviso de pago paramétrico automático".
 
 | HU Jira | Título | Jira | Código en `develop` | Veredicto |
@@ -236,6 +394,44 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 ---
 
 ### R4 · Identidad y acceso (transversal, PDF §5.2 onboarding/biometría/offline)
+
+**Flujo (según el análisis):**
+
+```mermaid
+flowchart TD
+    subgraph CL["👤 Cliente"]
+        A1["Splash e idioma/región<br/>Android HU-95, 94 ✅ · web HU-108 🟡"]
+        A2{"¿Tiene cuenta?"}
+        A3["Registro con datos y documento<br/>Android HU-45 · web HU-102"]
+        A4["Consentimiento de datos<br/>HU-46, 115"]
+        A5["Prueba de vida stub sin backend<br/>HU-48"]
+        A6["Login<br/>Android HU-90 🟡 · web HU-103 ✅"]
+        A7["Biometría y fallback<br/>HU-49, 50"]
+        A8["Inicio<br/>web HU-109 ✅ · Android mock HU-96"]
+        A9["Perfil y cierre de sesión<br/>Android HU-91 · web placeholder HU-106"]
+        A10["Billetera de pólizas offline<br/>HU-51, 52"]
+    end
+    subgraph BF["🔌 BFF"]
+        B1["Sesión: ingreso, refresh, salida"]
+    end
+    subgraph ID["⚙️ ms-identidad"]
+        C1["Autentica al usuario"]
+    end
+    A1 --> A2
+    A2 -- no --> A3 --> A4 --> A5 --> A6
+    A2 -- sí --> A6
+    A6 --> B1 --> C1 --> A7 --> A8 --> A9 --> A10
+    class A1,A3,A4,B1,C1 ok
+    class A5,A6,A7,A8,A9 part
+    class A10 miss
+    class A2 neutral
+    classDef ok fill:#C8E6C9,stroke:#2E7D32,color:#1B1B1B
+    classDef part fill:#FFF9C4,stroke:#F9A825,color:#1B1B1B
+    classDef miss fill:#FFCDD2,stroke:#C62828,color:#1B1B1B
+    classDef neutral fill:#ECEFF1,stroke:#607D8B,color:#1B1B1B
+```
+
+<sub>🟩 hecho · 🟨 parcial o mock · 🟥 falta · ⬜ paso neutro</sub>
 
 **Exige el PDF §5.2 (móvil):** "verificación de identidad (selfie/prueba de vida) y acceso con huella o rostro", "Billetera de pólizas y modo offline".
 
@@ -275,6 +471,47 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 
 ### R5 · Perfilamiento y oferta de vida hipotecario (PDF §5.1-5)
 
+**Flujo (según el análisis):**
+
+```mermaid
+flowchart TD
+    subgraph BA["🏦 Banco aliado / Cliente"]
+        A1["Origina un crédito de vivienda"]
+    end
+    subgraph PE["⚙️ ms-perfilamiento"]
+        B1["Verifica consentimiento vigente<br/>HU-53"]
+        B2{"¿Vigente?"}
+        B3["Rechaza el perfilamiento"]
+        B4["Busca en CacheOD / CacheOF<br/>N17"]
+        B5["Adaptador Open Finance stub<br/>HU-54"]
+        B6["Adaptador Open Data stub<br/>HU-54"]
+        B7["Degrada si un proveedor excede el timeout<br/>HU-56"]
+        B8["Calcula riesgo y oferta explicable<br/>HU-55 · factores fijos en bff-movil"]
+    end
+    subgraph CO["⚙️ ms-cotizacion"]
+        C1["Respeta la revocación del consentimiento<br/>N18 · HA-21"]
+    end
+    subgraph CA["📱 Canal"]
+        D1["Muestra la oferta<br/>web placeholder HU-58, 105, 162 · Android HU-57, 153"]
+    end
+    A1 --> B1 --> B2
+    B2 -- no --> B3
+    B2 -- sí --> B4
+    B4 --> B5 & B6
+    B5 & B6 --> B7 --> B8 --> D1
+    B1 -. "revocación no propagada" .-> C1
+    class B1,B5,B6,B7 ok
+    class B8 part
+    class B4,C1,D1 miss
+    class A1,B2,B3 neutral
+    classDef ok fill:#C8E6C9,stroke:#2E7D32,color:#1B1B1B
+    classDef part fill:#FFF9C4,stroke:#F9A825,color:#1B1B1B
+    classDef miss fill:#FFCDD2,stroke:#C62828,color:#1B1B1B
+    classDef neutral fill:#ECEFF1,stroke:#607D8B,color:#1B1B1B
+```
+
+<sub>🟩 hecho · 🟨 parcial o mock · 🟥 falta · ⬜ paso neutro</sub>
+
 **Exige el PDF:** "enriquece el perfil del cliente con Open Data y Open Finance, calcula un riesgo individualizado y genera —en el mismo flujo— una oferta … personalizada, competitiva y explicable."
 
 | HU Jira | Título | Jira | Código en `develop` | Veredicto |
@@ -310,6 +547,46 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 ---
 
 ### R6 · Gestión del ciclo de vida (PDF §5.1-6 + §5.2 push vencimiento)
+
+**Flujo (según el análisis):**
+
+```mermaid
+flowchart TD
+    subgraph BO["🧑‍💼 Back-office (operador)"]
+        A1["Selecciona la póliza<br/>sección polizas placeholder · N4"]
+        A2{"Operación"}
+        A3["Renovar<br/>HU-59 · 501 sin polizaId, ramo fijo"]
+        A4["Modificar coberturas<br/>HU-60"]
+        A5["Cancelar<br/>HU-61"]
+        A6["Reporte al regulador y reaseguradora<br/>HU-62, 63"]
+    end
+    subgraph PO["📄 ms-polizas"]
+        B1["Aplica renovación / coberturas / cancelación"]
+        B2["Publica el evento de la póliza<br/>N12"]
+    end
+    subgraph NO["🔔 Notificaciones"]
+        C1["Aviso de vencimiento o renovación<br/>HU-64, 65, 119, 120, 159 · N20"]
+    end
+    subgraph CL["👤 Cliente"]
+        D1["Ve el aviso en app y portal"]
+    end
+    A1 --> A2
+    A2 -- renovar --> A3 --> B1
+    A2 -- modificar --> A4 --> B1
+    A2 -- cancelar --> A5 --> B1
+    A2 -- reportar --> A6
+    B1 --> B2 --> C1 --> D1
+    class B1 ok
+    class A1,A3,A4,A5 part
+    class A6,B2,C1,D1 miss
+    class A2 neutral
+    classDef ok fill:#C8E6C9,stroke:#2E7D32,color:#1B1B1B
+    classDef part fill:#FFF9C4,stroke:#F9A825,color:#1B1B1B
+    classDef miss fill:#FFCDD2,stroke:#C62828,color:#1B1B1B
+    classDef neutral fill:#ECEFF1,stroke:#607D8B,color:#1B1B1B
+```
+
+<sub>🟩 hecho · 🟨 parcial o mock · 🟥 falta · ⬜ paso neutro</sub>
 
 **Exige el PDF:** "renovaciones, modificaciones, cancelaciones, reportes al regulador y a reaseguradoras."
 
