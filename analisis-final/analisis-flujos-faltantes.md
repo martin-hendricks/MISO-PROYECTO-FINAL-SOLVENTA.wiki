@@ -75,12 +75,12 @@ sequenceDiagram
     S->>G: Consulta catálogo
     G-->>S: ✅ Catálogo publicado (HU-1, HU-2)
     S->>G: Solicita cotización con datos de riesgo
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     Note over G: ❌ Autenticar socio y aplicar cuota (N1, HU-81)
     end
     G->>C: 🟡 Reenvía con Idempotency-Key (portal/app ✅, vía api-socios ❌ N2)
     Note over C: ✅ Recibe la solicitud (HU-3)
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     C->>K: ❌ Busca perfil en caché (N9, HA-07)
     end
     C->>OF: ✅ Pide factor de riesgo (stub, HU-5)
@@ -90,7 +90,7 @@ sequenceDiagram
     G-->>S: ✅ Ve la oferta web y Android (HU-7, 10, 11, 113)
 ```
 
-<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja = tramo que no existe en el código</sub>
+<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja tenue = tramo que no existe en el código</sub>
 
 **Exige el PDF:** "un socio solicita una cotización desde su app; Solventa combina reglas de rating y señales de Open Finance y devuelve un precio en tiempo real."
 
@@ -163,21 +163,21 @@ sequenceDiagram
     else Aceptada
         SU-->>CO: ✅ Aceptada
         CO->>PA: ✅ Cobra la prima, idempotente (HU-15)
-        rect rgb(255, 205, 210)
+        rect rgba(229, 57, 53, 0.12)
         Note over PA: ❌ Pasar por ColaPagos (N14)
         end
         CO->>PO: ✅ Solicita emisión
         PO->>PA: ✅ Verifica el cobro
         Note over PO: 🟡 Firma stub síncrona (HU-17), debería ser asíncrona (N13)
         Note over PO: ✅ Emite la póliza (HU-16)
-        rect rgb(255, 205, 210)
+        rect rgba(229, 57, 53, 0.12)
         PO->>BUS: ❌ Publica póliza emitida (N12)
         end
         PO-->>CL: 🟡 Ve la póliza (web /emision ✅, emision/:id placeholder, Android ❌)
     end
 ```
 
-<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja = tramo que no existe en el código</sub>
+<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja tenue = tramo que no existe en el código</sub>
 
 **Exige el PDF:** "el cliente acepta; se ejecuta la suscripción automática, se cobra la prima, se firma y se emite la póliza."
 
@@ -235,13 +235,13 @@ sequenceDiagram
     participant SI as ms-siniestros
     actor OP as Operador back-office
     participant NO as Notificaciones
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     CL->>CL: ❌ Foto con permiso JIT y geoetiqueta (HU-23, 24, 101, web HU-100)
     CL->>CL: ❌ Conserva evidencia sin red (HU-25)
     end
     CL->>BF: ❌ Reporta el siniestro (HU-22, 116, 150, 157)
     BF-->>CL: 🟡 bff-movil responde fijo SIN-441 (mock)
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     BF->>SI: ❌ Registra el siniestro (N5)
     Note over SI: ❌ Guarda evidencia en S3 (N6)
     Note over SI: ❌ Motor de fraude retiene antes de pagar (N15, HA-24)
@@ -260,7 +260,7 @@ sequenceDiagram
     CL->>BF: 🟡 Lista y detalle (Android mock HU-31/97/98, web placeholder)
 ```
 
-<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja = tramo que no existe en el código</sub>
+<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja tenue = tramo que no existe en el código</sub>
 
 **Exige el PDF:** "el cliente reporta un siniestro; se evalúa, se aprueba y se paga o se enruta a un perito." §5.2 móvil: "captura de fotos/video … con geoetiquetado", "escaneo de documentos".
 
@@ -319,7 +319,7 @@ sequenceDiagram
     participant SI as ms-siniestros (hoy) / ms-parametrico (vacío)
     participant NO as Notificaciones
     actor CL as Cliente
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     PR->>EV: ❌ Evento por TopicoTelemetria con contrapresión (N16, HA-11)
     end
     PR->>SI: 🟡 Hoy llega por POST HTTP (HU-32)
@@ -334,7 +334,7 @@ sequenceDiagram
     end
 ```
 
-<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja = tramo que no existe en el código</sub>
+<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja tenue = tramo que no existe en el código</sub>
 
 **Exige el PDF:** "un evento externo (retraso de vuelo, evento climático) dispara el pago sin intervención humana." §5.2: "aviso de pago paramétrico automático".
 
@@ -390,12 +390,12 @@ sequenceDiagram
     CL->>CL: 🟡 Biometría y fallback (HU-49, 50)
     CL->>BF: 🟡 Inicio (web HU-109 ✅, Android mock HU-96)
     CL->>BF: 🟡 Perfil y cierre de sesión (Android HU-91, web placeholder HU-106)
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     CL->>CL: ❌ Billetera de pólizas offline y sincronización (HU-51, 52)
     end
 ```
 
-<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja = tramo que no existe en el código</sub>
+<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja tenue = tramo que no existe en el código</sub>
 
 **Exige el PDF §5.2 (móvil):** "verificación de identidad (selfie/prueba de vida) y acceso con huella o rostro", "Billetera de pólizas y modo offline".
 
@@ -452,7 +452,7 @@ sequenceDiagram
     alt Sin consentimiento vigente
         PE-->>BA: Rechaza el perfilamiento
     else Consentimiento vigente
-        rect rgb(255, 205, 210)
+        rect rgba(229, 57, 53, 0.12)
         PE->>K: ❌ Busca perfil en caché (N17)
         end
         par Fan-out paralelo
@@ -464,12 +464,12 @@ sequenceDiagram
         Note over PE: 🟡 Riesgo y oferta explicable (HU-55, factores fijos en bff-movil)
         PE-->>CA: ❌ Muestra la oferta (web placeholder HU-58/105/162, Android HU-57/153)
     end
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     PE->>CO: ❌ Propaga la revocación del consentimiento (N18, HA-21)
     end
 ```
 
-<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja = tramo que no existe en el código</sub>
+<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja tenue = tramo que no existe en el código</sub>
 
 **Exige el PDF:** "enriquece el perfil del cliente con Open Data y Open Finance, calcula un riesgo individualizado y genera —en el mismo flujo— una oferta … personalizada, competitiva y explicable."
 
@@ -527,13 +527,13 @@ sequenceDiagram
         OP->>OP: ❌ Reporte al regulador y reaseguradora (HU-62, 63)
     end
     Note over PO: ✅ Aplica renovación, coberturas o cancelación
-    rect rgb(255, 205, 210)
+    rect rgba(229, 57, 53, 0.12)
     PO->>NO: ❌ Publica el evento de la póliza (N12)
     NO-->>CL: ❌ Aviso de vencimiento o renovación (HU-64, 65, 119, 120, 159, N20)
     end
 ```
 
-<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja = tramo que no existe en el código</sub>
+<sub>✅ hecho · 🟡 parcial o mock · ❌ falta · franja roja tenue = tramo que no existe en el código</sub>
 
 **Exige el PDF:** "renovaciones, modificaciones, cancelaciones, reportes al regulador y a reaseguradoras."
 
