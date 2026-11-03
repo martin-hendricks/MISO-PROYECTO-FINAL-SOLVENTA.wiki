@@ -34,6 +34,7 @@ Leyenda de los bloques *Inconsistencias Jira ↔ código*:
 - **[E] Arquitectura vs. código**: difiere de la vista de componentes aprobada.
 - **[F] E2E vs. código**: escenario E2E `@pendiente` frente a una tarjeta cerrada, o escenario sin código detrás.
 - **[crear HU]**: falta en el código y **ninguna tarjeta de Jira lo cubre**. Hay que crear la HU en la épica del flujo. Consolidado en la sección 4.1.
+| T9 | Las HA de Jira (etiqueta `ha`) son 24: HA-01..11, HA-13 y HA-21..31. **HA-12 y HA-14..20 no existen en Jira** (claves SOLV-194 y SOLV-196..202 no aparecen). Cada recorrido trae su bloque *Atributos de calidad (HA) vinculados*, armado con los vínculos HA → HU de Jira. | Jira `issuelinks` |
 | T8 | 15 ramas remotas **no mergeadas** a `develop`. | `git branch -r --no-merged origin/develop` |
 
 Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-261`, `feature/android-hu-150-aviso-siniestro-app`, `feature/android-hu-152-pago-parametrico-app`, `feature/android-hu-153-oferta-vida-hipotecario`, `feature/android-hu-159-avisos-vigencia-app`, `feature/android-hu-76-validar-jwt-movil`, `feature/backend-hu-88-dobles-integracion`, `feature/bff-cotizacion-multiramo`, `feature/inicio-cliente-sin-mock`, `feature/ms-identidad-login-real`, `feature/sesion-valida-rol-contra-dominio-correo`, `feature/codecov-empty-upload-backend-docs`, `feature/fix-urls-entre-microservicios`, `docs/odd-despliegue-urls`, `release/0.2.0`.
@@ -95,6 +96,18 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [crear HU] | — | **Cotización del socio a través de `api-socios`**: el PDF exige que "un socio solicita una cotización desde su app"; `api-socios` solo publica catálogo. HU-3 cubre la recepción en el núcleo (`ms-cotizacion`), no el canal del socio. |
 | [crear HU] | — | Tarjeta para la rama `feature/bff-cotizacion-multiramo` (trabajo sin HU asociada). |
 
+**Atributos de calidad (HA) vinculados (R1):** la HA define la táctica; si no está en el código y ninguna HU la cubre, se marca [crear HU].
+
+| HA (Jira) | HU vinculadas | Táctica que exige la HA | Evidencia en `develop` / `infra` | Veredicto | Cubre |
+| --- | --- | --- | --- | --- | --- |
+| HA-01 SOLV-183 / HA-02 SOLV-184 | HU-1..6, 79, 89 | p95 ≤ 250 ms / p99 ≤ 500 ms; aislamiento, límites de concurrencia y elasticidad | HPA `infra/k8s/values/ms-cotizacion.yaml:72-74` (1–20 réplicas, CPU 55 %). Sin prueba de carga de producto (solo k6 de `experiments/ha-01-*`) | 🟡 sin medición | HU-79 (Por hacer, sin sprint) |
+| HA-07 SOLV-189 | HU-5, 88 | Completar la cotización con valor de respaldo **tomado del caché de perfil** (`:CacheOF`) | ElastiCache creado (`infra/terraform/environments/minimo/main.tf:190`; `REDIS_CACHE_OF_HOST` en `infra/k8s/values/ms-cotizacion.yaml:129` con TODO); **ningún servicio lee `REDIS_*`**. HU-5 excluyó la caché a propósito ("eso es HA-07", hoja línea 3479) | ❌ | **[crear HU] N9** |
+| HA-09 SOLV-191 / HA-10 SOLV-192 | HU-3..6, 78, 79, 89 | 500 → 50.000 cot/min; capacidad ampliada ≤ 60 s | HPA presente (ver fila anterior); sin evidencia medida | 🟡 sin medición | HU-79 |
+| HA-25 SOLV-207 | HU-1 | Puntos de extensión por ramo (producto, rating, suscripción) | No se encontró en `ms-cotizacion/app/domain` un mecanismo de extensión por ramo. Existe la rama sin mergear `feature/bff-cotizacion-multiramo` (no revisada) | ❌ | **[crear HU] N10** |
+| HA-26 SOLV-208 | HU-4 | Reglas de precio externalizadas y versionadas | Regla de rating persistida con `version` (`ms-cotizacion/app/infrastructure/sql.py:59`); la oferta guarda `version_regla` (`domain/oferta.py:18,46`) | ✅ | HU-4 |
+| HA-29 SOLV-211 | HU-2 | Alta de socio por configuración declarativa, sin tocar código | `api-socios` no tiene catálogo ni configuración por socio (`api-socios/app/config.py` solo URLs y timeouts) | ❌ | **[crear HU] N11** |
+| HA-13 SOLV-195 | HU-81 | Cuota y bulkhead por socio | Sin control de cuota en `api-socios` (`odd/plan-trabajo-socios.md`: el rate limit no se lee) | ❌ | HU-81 (post-MVP) |
+
 ---
 
 ### R2 · Suscripción y emisión (PDF §5.1-2)
@@ -132,6 +145,14 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [C] | HU-158 SOLV-257 | *Aceptar, emitir y consultar en la app* está en E6; corresponde a E2. |
 | [F] | HU-19, 114, 149, 112 | Cerradas, pero `accept-and-issue`, `advisor-issuance`, `policies` y `rejected` siguen `@pendiente`. |
 | [crear HU] | — | **Sección `polizas` del back-office** (administración de pólizas, PDF §5.2 web): es placeholder y ninguna HU la cubre (HU-118 es la lista del cliente). |
+
+**Atributos de calidad (HA) vinculados (R2):** la HA define la táctica; si no está en el código y ninguna HU la cubre, se marca [crear HU].
+
+| HA (Jira) | HU vinculadas | Táctica que exige la HA | Evidencia en `develop` / `infra` | Veredicto | Cubre |
+| --- | --- | --- | --- | --- | --- |
+| HA-05 SOLV-187 / HA-06 SOLV-188 | HU-12, 13, 15, 16, 17, 89 | p95 ≤ 1,5 s / p99 ≤ 3 s aceptación → póliza **sin pasos síncronos innecesarios**. La arquitectura aprobada (hoja §1.1.2.1) saca firma y notificación del camino crítico vía `:BusEventos` y pone `:ColaPagos` entre pagos y el flujo asíncrono | Firma síncrona dentro de la emisión (`ms-polizas/app/application/casos_uso.py:65`). Seis servicios escriben en su tabla `outbox` pero **no hay publicador a Kafka** (no aparece `kafka` ni `producer`); MSK sí existe (`infra/terraform/modules/msk`). No existe `:ColaPagos` | ❌ | **[crear HU] N12** (publicador del outbox, transversal), **N13** (firma y notificación asíncronas), **N14** (`:ColaPagos`) |
+| HA-22 SOLV-204 | HU-14 | 100 % de decisiones reconstruibles con versión de regla, **señales de entrada** y resultado, de forma inmutable | `Suscripcion` guarda copia textual de la regla (`ms-suscripcion/app/domain/modelos.py:46-48`), pero **no persiste el `score` de entrada** ni la versión de la regla | 🟡 | HU-14 (Por hacer): completar su alcance |
+| HA-27 SOLV-209 | HU-13 | Política de aceptación externalizada y versionada | Regla vigente leída de BD (`ms-suscripcion/app/application/casos_uso.py:28`); versionado sin verificar | 🟡 | HU-13 |
 
 ---
 
@@ -172,6 +193,14 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [crear HU] | — | **Recepción y almacenamiento de evidencia en el núcleo**: HU-23/24/100/101 son de canal; no hay HU de núcleo. |
 | [crear HU] | — | **Notificación push del estado del siniestro** (PDF §5.2: "estado del siniestro"): HU-35 es paramétrico y HU-64/65 son vigencia. |
 
+**Atributos de calidad (HA) vinculados (R3a):** la HA define la táctica; si no está en el código y ninguna HU la cubre, se marca [crear HU].
+
+| HA (Jira) | HU vinculadas | Táctica que exige la HA | Evidencia en `develop` / `infra` | Veredicto | Cubre |
+| --- | --- | --- | --- | --- | --- |
+| HA-08 SOLV-190 | HU-30 | Modelo de lectura de siniestros (CQRS), p95 ≤ 150 ms | No implementado. El experimento **no confirmó** que CQRS sea necesario y refutó la caché (HD-08.3; hoja líneas 698 y 2664) | ➖ descartado por evidencia | — |
+| HA-24 SOLV-206 | HU-28, 30 | Motor de fraude que **retiene** el caso antes de pagar y conserva la traza | Sin código de fraude (`fraud` no aparece en `apps/backend`) | ❌ | **[crear HU] N15** |
+| Redundancia pasiva (arquitectura §1.1.3.3, `EC-DISP-06/07`; sin HA en Jira) | — | Standby Multi-AZ de `:DBSiniestros` | `infra/terraform/modules/rds_siniestros/main.tf:83` `multi_az = true` | ✅ infra | — |
+
 ---
 
 ### R3b · Siniestro paramétrico automático (PDF §5.1-4 + §5.2 push)
@@ -197,6 +226,12 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [C] | HU-152 SOLV-251 | *Pago paramétrico en la app* está en E2 (suscripción); corresponde a E3. |
 | [C] | HU-161 SOLV-260 | *Pago paramétrico en el portal* está en E6; corresponde a E3. |
 | [D] | HU-152 SOLV-251 | `feature/android-hu-152-pago-parametrico-app` sin mergear. |
+
+**Atributos de calidad (HA) vinculados (R3b):** la HA define la táctica; si no está en el código y ninguna HU la cubre, se marca [crear HU].
+
+| HA (Jira) | HU vinculadas | Táctica que exige la HA | Evidencia en `develop` / `infra` | Veredicto | Cubre |
+| --- | --- | --- | --- | --- | --- |
+| HA-11 SOLV-193 | HU-32 | `:AdaptadorTelemetria` → `:TopicoTelemetria` → `:MotorParametrico` con contrapresión: ≥ 1.000.000 eventos en 10 min sin pérdida | El evento entra por `POST` HTTP síncrono (`ms-siniestros rutas.py:25`); no hay tópico ni consumidor; `ms-parametrico` vacío. MSK existe en infra | ❌ | **[crear HU] N16** |
 
 ---
 
@@ -234,6 +269,8 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [crear HU] | — | Tarjeta para `feature/sesion-valida-rol-contra-dominio-correo` (validación de rol por dominio de correo): no corresponde a ninguna HU existente. |
 | [B] | HU-108 SOLV-232 | En curso, pero la rama `SOLV-232-idioma-region-web` ya está mergeada a `develop` (no figura en `--no-merged`); el E2E `language-region` sigue `@pendiente`. |
 
+**Atributos de calidad (HA) vinculados (R4):** ninguna HA de Jira está vinculada a las HU de este recorrido.
+
 ---
 
 ### R5 · Perfilamiento y oferta de vida hipotecario (PDF §5.1-5)
@@ -260,6 +297,15 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [A]* | HU-55 SOLV-148 | El núcleo calcula la oferta, pero los factores "explicables" que llegan al móvil están fijos en bff-movil. |
 | [E] | HU-53 | El consentimiento vive en `ms-perfilamiento`; `ms-consentimiento` está vacío. |
 | [D] | HU-162 SOLV-261, HU-153 SOLV-252 | `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-261` y `feature/android-hu-153-oferta-vida-hipotecario` sin mergear. |
+
+**Atributos de calidad (HA) vinculados (R5):** la HA define la táctica; si no está en el código y ninguna HU la cubre, se marca [crear HU].
+
+| HA (Jira) | HU vinculadas | Táctica que exige la HA | Evidencia en `develop` / `infra` | Veredicto | Cubre |
+| --- | --- | --- | --- | --- | --- |
+| HA-03 SOLV-185 / HA-04 SOLV-186 | HU-53..56, 89 | p95 ≤ 400 ms / p99 ≤ 800 ms con fan-out paralelo y `:CacheOD`/`:CacheOF` | Fan-out paralelo ✅ (`ms-perfilamiento/app/application/casos_uso.py:163`); timeout + `degradado=True` ✅ (`:73-112`); **caché ❌** (`REDIS_CACHE_OD_HOST` en `infra/k8s/values/ms-perfilamiento.yaml:121` sin uso) | 🟡 | **[crear HU] N17** |
+| HA-21 SOLV-203 | HU-53 | Revocación efectiva **en todas las capacidades consumidoras** en ≤ 5 min | En `ms-perfilamiento` es inmediata (lectura sin caché, `casos_uso.py:47-60`). `ms-cotizacion` recibe y guarda `consentimiento_id` (`casos_uso_cotizaciones.py:34`; `infrastructure/sql.py:42`) **sin verificar si sigue vigente**, y el evento `consentimiento_revocado` queda en el outbox sin publicarse | 🟡 | **[crear HU] N18** (depende de N12) |
+| HA-28 SOLV-210 | HU-5, 54, 88 | Proveedores tras adaptadores sustituibles | Puertos y adaptadores: `ms-perfilamiento/app/infrastructure/adaptadores.py:18,32`, `ms-cotizacion/app/infrastructure/adaptador_perfil_stub.py:8`, `ms-pagos/app/ports/externos.py:17` | ✅ | HU-5 / HU-54 |
+| HA-30 SOLV-212 | HU-54, 55 | Modelo canónico detrás de los adaptadores | Los adaptadores devuelven atributos al caso de uso; no se verificó si hay un modelo canónico explícito | sin verificar | HU-54 / HU-55 |
 
 ---
 
@@ -290,6 +336,8 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [D] | HU-159 SOLV-258 | `feature/android-hu-159-avisos-vigencia-app` sin mergear. |
 | [F] | HU-62 / 63 | Existe `backoffice/reports.feature` sin ningún código de reportes detrás. |
 
+**Atributos de calidad (HA) vinculados (R6):** ninguna HA de Jira está vinculada a las HU de este recorrido.
+
 ---
 
 ### Plataforma (SOLV-93 E7)
@@ -311,6 +359,16 @@ Ramas remotas sin mergear: `feature/HU-162-oferta-vida-hipotecario-portal-SOLV-2
 | [B] | HU-83 SOLV-176 | Por hacer, pero el framework Cucumber web ya existe; falta la parte móvil. |
 | [D] | HU-76 SOLV-169 | `feature/android-hu-76-validar-jwt-movil` sin mergear. |
 | [D] | HU-88 SOLV-181 | Finalizada, pero `feature/backend-hu-88-dobles-integracion` sigue sin mergear (sin verificar si su contenido ya entró por otro PR). |
+
+**Atributos de calidad (HA) vinculados (Plataforma):** la HA define la táctica; si no está en el código y ninguna HU la cubre, se marca [crear HU].
+
+| HA (Jira) | HU vinculadas | Táctica que exige la HA | Evidencia en `develop` / `infra` | Veredicto | Cubre |
+| --- | --- | --- | --- | --- | --- |
+| HA-23 SOLV-205 | HU-74..77, 81 | Detectar y bloquear tráfico anómalo en ≤ 1 s | WAF con límite de tasa (`infra/terraform/environments/minimo/main.tf:343,362`); JWT y roles en los BFF (`bff-web/app/dependencies.py:56`, `bff-movil/app/dependencies.py:48`). Sin medición del bloqueo | 🟡 | HU-74..77, HU-81 |
+| HA-31 SOLV-213 | HU-72, 73, 88 | Versionamiento compatible de contratos | Prefijo `/v1/` en servicios y BFF; bff-movil sirve rutas con y sin `/v1/` (`cliente.py:100`) | 🟡 | HU-72 / HU-73 |
+| PDF §4 (sin HA propia; relacionado con HA-07 y HA-28) | — | Timeouts, **reintentos con backoff, circuit breaker** y degradación elegante: "no son opcionales" | Solo timeouts (`api-socios/app/aggregators/componer.py:18-21`) y la degradación de `ms-perfilamiento`; sin reintentos con backoff ni circuit breaker en ningún servicio | 🟡 | **[crear HU] N19** |
+| Arquitectura §1.1.2 `Dominio · Transversal` → Notificaciones (sin HA) | — | Servicio de notificaciones | No existe; el push del bff-movil es mock (`cliente.py:412-418`). Lo necesitan HU-35 (R3b), HU-64/65 (R6) y N7 (R3a) | ❌ | **[crear HU] N20** |
+| Arquitectura §1.1.2.1 `:BusEventos` (sin HA propia; lo exigen HA-05, HA-06 y HA-21) | — | Publicación de eventos de negocio | Outbox escrito en 6 servicios sin publicador (detalle en R2) | ❌ | **[crear HU] N12** |
 
 ---
 
@@ -337,13 +395,13 @@ Cada bloque es un flujo de punta a punta (núcleo → BFF → UI web/back-office
 
 | Bloque | Recorrido | Fase 1 · MVP (primero) | Fase 2 · Post-MVP (al final, mismo flujo) | Tamaño relativo |
 | --- | --- | --- | --- | --- |
-| B0 | R1 Cotización embebida | [crear HU] autenticación del socio y cotización vía `api-socios`; regularizar tarjetas [C] | HU-80 Panel de socios, HU-81 Aislamiento de cuota por socio (hoy en E7; flujo socio embebido = R1) | Pequeño |
-| B1 | R2 Suscripción y emisión | UI Android aceptar/póliza (HU-20, 158, 99, 47), `emision/:id` web, sección `polizas` back-office, cerrar HU-14 | HU-21 Pasarela de pago (adaptador real tras el puerto existente) | Medio |
-| B2 | R3a Siniestro asistido | Alta de siniestro en núcleo, evidencia foto/geo/web (HU-22..24, 100, 101), HU-25 sin red, aprobar ≠ rechazar, pago bajo monto (HU-29), perito (HU-28), quitar mocks bff-movil, vistas web, sección `avisos` | HU-38 Recibo/daño extra, HU-39 Mapa de prestadores, HU-40 Prestadores cercanos, HU-41 Asistencia en sitio, HU-42 Escaneo de documentos, HU-43 Carga de soporte digitalizado | **Grande** |
-| B3 | R3b Paramétrico | Consultar póliza/umbral real, avisos push (HU-35), vistas web y móvil (HU-36, 37, 152, 161), mergear `android-hu-152` | — (no tiene HU post-MVP) | Medio |
-| B4 | R5 Vida hipotecario | UI web y Android (HU-57, 58, 105, 153, 162), factores explicables reales, mergear ramas HU-162 y `android-hu-153`, cerrar HU-53..56 | — (no tiene HU post-MVP) | Medio |
+| B0 | R1 Cotización embebida | [crear HU] N1, N2, N3, N9 (`:CacheOF`), N10 (extensión por ramo), N11 (alta declarativa de socios); medir HA-01/02/09/10 con HU-79; regularizar tarjetas [C] | HU-80 Panel de socios, HU-81 Aislamiento de cuota por socio (hoy en E7; flujo socio embebido = R1) | Pequeño |
+| B1 | R2 Suscripción y emisión | UI Android aceptar/póliza (HU-20, 158, 99, 47), `emision/:id` web, sección `polizas` back-office (N4), cerrar HU-14 con el linaje completo de HA-22, [crear HU] N13 (firma/notificación asíncronas) y N14 (`:ColaPagos`) | HU-21 Pasarela de pago (adaptador real tras el puerto existente) | Medio |
+| B2 | R3a Siniestro asistido | Alta de siniestro en núcleo, evidencia foto/geo/web (HU-22..24, 100, 101), HU-25 sin red, aprobar ≠ rechazar, pago bajo monto (HU-29), perito (HU-28), quitar mocks bff-movil, vistas web, sección `avisos`, [crear HU] N5, N6, N7, N15 (fraude) | HU-38 Recibo/daño extra, HU-39 Mapa de prestadores, HU-40 Prestadores cercanos, HU-41 Asistencia en sitio, HU-42 Escaneo de documentos, HU-43 Carga de soporte digitalizado | **Grande** |
+| B3 | R3b Paramétrico | Consultar póliza/umbral real, avisos push (HU-35), vistas web y móvil (HU-36, 37, 152, 161), mergear `android-hu-152`, [crear HU] N16 (canal de telemetría) | — (no tiene HU post-MVP) | Medio |
+| B4 | R5 Vida hipotecario | UI web y Android (HU-57, 58, 105, 153, 162), factores explicables reales, mergear ramas HU-162 y `android-hu-153`, cerrar HU-53..56, [crear HU] N17 (`:CacheOD`) y N18 (propagar revocación) | — (no tiene HU post-MVP) | Medio |
 | B5 | R6 Ciclo de vida | Terminar renovar/cancelar (501 + ramo fijo), modificar (HU-60), reportes regulador/reaseguradora (HU-62, 63), avisos web/móvil (HU-64, 65, 119, 120, 159) | HU-66 Autoservicio web, HU-67 Orquestador maestro web, HU-68 Eventos para analítica, HU-69 Tableros y SLAs | Grande |
-| B6 | R4 Identidad + plataforma | Login real, inicio sin mock, perfil web (HU-106), consulta de póliza móvil (HU-47), JWT/roles móvil (HU-76, 77), E2E Android (HU-83), carga (HU-79) | HU-49 Biometría, HU-50 Fallback de biometría, HU-51 Billetera offline, HU-52 Sincronizar billetera, HU-48 backend de prueba de vida (Jira Finalizada como stub), HU-82 Monitores en vivo, HU-84 SAST en CI/CD | Medio |
+| B6 | R4 Identidad + plataforma | Login real, inicio sin mock, perfil web (HU-106), consulta de póliza móvil (HU-47), JWT/roles móvil (HU-76, 77), E2E Android (HU-83), carga (HU-79), N8, [crear HU] **N12 publicador del outbox (primero: lo necesitan B1, B4, B5)**, N19 (reintentos/circuit breaker), N20 (notificaciones) | HU-49 Biometría, HU-50 Fallback de biometría, HU-51 Billetera offline, HU-52 Sincronizar billetera, HU-48 backend de prueba de vida (Jira Finalizada como stub), HU-82 Monitores en vivo, HU-84 SAST en CI/CD | Medio |
 
 Notas:
 - HU-25 *Conservar evidencia sin red* está etiquetada **mvp** aunque no tiene sprint; por eso queda en Fase 1 de B2.
@@ -364,6 +422,20 @@ Todo esto falta en el código y **no tiene tarjeta**. Fase 1 (MVP) salvo que se 
 | N6 | B2 | E3 SOLV-89 | Recepción y almacenamiento de evidencia en el núcleo | PDF §5.2 "captura de fotos/video … como evidencia, con geoetiquetado" |
 | N7 | B2 | E3 SOLV-89 | Push de estado del siniestro | PDF §5.2 "Notificaciones push: … estado del siniestro" |
 | N8 | B6 | E4 SOLV-90 | Formalizar rama `feature/sesion-valida-rol-contra-dominio-correo` | Rama sin tarjeta |
+| N9 | B0 | E1 SOLV-87 | Caché de perfil Open Finance (`:CacheOF`, Redis) con valor de respaldo en `ms-cotizacion` | HA-07 SOLV-189 (`EC-LAT-09`) |
+| N10 | B0 | E1 SOLV-87 | Puntos de extensión por ramo (producto, rating, suscripción); revisar antes la rama `feature/bff-cotizacion-multiramo` (N3) | HA-25 SOLV-207 (`EC-MOD-01`) |
+| N11 | B0 | E1 SOLV-87 | Alta de socios por configuración declarativa en `api-socios` | HA-29 SOLV-211 (`EC-INT-01`) |
+| N12 | B6 | E7 SOLV-93 | Publicador del outbox hacia `:BusEventos` (MSK/Kafka) | HA-05, HA-06, HA-21; arquitectura §1.1.2.1 |
+| N13 | B1 | E2 SOLV-88 | Firma y notificación fuera del camino crítico de la emisión (asíncronas, por evento) | HA-05 SOLV-187 / HA-06 SOLV-188 (`EC-LAT-05/06`) |
+| N14 | B1 | E2 SOLV-88 | `:ColaPagos` entre `ms-pagos` y el flujo asíncrono | HA-06 SOLV-188; arquitectura §1.1.2.1 |
+| N15 | B2 | E3 SOLV-89 | Motor de fraude: retener el caso antes de pagar y conservar la traza | HA-24 SOLV-206 (`EC-SEG-08`) |
+| N16 | B3 | E3 SOLV-89 | Canal de telemetría con contrapresión: `:AdaptadorTelemetria` → `:TopicoTelemetria` → `:MotorParametrico` | HA-11 SOLV-193 (`EC-ESC-03`) |
+| N17 | B4 | E5 SOLV-91 | Caché `:CacheOD` / `:CacheOF` en `ms-perfilamiento` sin retrasar la revocación del consentimiento | HA-03 SOLV-185 / HA-04 SOLV-186 (`EC-LAT-03/04`); restricción HA-21 |
+| N18 | B4 | E5 SOLV-91 | Propagar la revocación del consentimiento a `ms-cotizacion` (verificar vigencia o consumir `consentimiento_revocado`) | HA-21 SOLV-203 (`EC-SEG-03`) |
+| N19 | B6 | E7 SOLV-93 | Reintentos con backoff y circuit breaker frente a terceros | PDF §4 "no son opcionales"; relacionado HA-07, HA-28 |
+| N20 | B6 | E7 SOLV-93 | Servicio de notificaciones (`Dominio · Transversal`) que consumen R3a, R3b y R6 | Arquitectura §1.1.2; PDF §5.2 notificaciones push |
+
+Orden de dependencia: **N12 va primero** (habilita N13, N18 y N20); N20 habilita N7, HU-35 y HU-64/65.
 
 No se proponen HU nuevas para lo que ya tiene tarjeta aunque esté incompleto (por ejemplo, el umbral paramétrico sin consultar la póliza es un ajuste de HU-33, y el backend de la prueba de vida es reabrir HU-48).
 
