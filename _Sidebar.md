@@ -343,6 +343,24 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 5</strong></summary>
+
+- [Hoja de trabajo semana 5](Hoja-de-trabajo-semana-5-PF2)
+
+### 1. Configuración del ambiente de trabajo DevOps
+- [Microservicios nuevos (R6) incorporados al despliegue continuo](Hoja-de-trabajo-semana-5-PF2#11-parametrización-de-integración-continua--despliegue-continuo)
+- [Sprint Backlog y asignación por integrante](Hoja-de-trabajo-semana-5-PF2#12-sprint-backlog-y-asignación-por-integrante)
+- [Commits / pull requests](Hoja-de-trabajo-semana-5-PF2#13-commits--pull-requests)
+
+### 2. Evidencias de avance semanal
+- [Burndown chart](Hoja-de-trabajo-semana-5-PF2#21-burndown-chart)
+- [Velocity chart](Hoja-de-trabajo-semana-5-PF2#23-velocity-chart)
+- [Value chart](Hoja-de-trabajo-semana-5-PF2#24-value-chart)
+- [Retrospectiva](Hoja-de-trabajo-semana-5-PF2#26-retrospectiva)
+
+</details>
+
 ---
 
 ### 📎 Documentos
