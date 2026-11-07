@@ -355,9 +355,8 @@
 
 ### 2. Evidencias de avance semanal
 - [Burndown chart](Hoja-de-trabajo-semana-5-PF2#21-burndown-chart)
-- [Velocity chart](Hoja-de-trabajo-semana-5-PF2#23-velocity-chart)
-- [Value chart](Hoja-de-trabajo-semana-5-PF2#24-value-chart)
-- [Retrospectiva](Hoja-de-trabajo-semana-5-PF2#26-retrospectiva)
+- [Velocity chart](Hoja-de-trabajo-semana-5-PF2#22-velocity-chart)
+- [Value chart](Hoja-de-trabajo-semana-5-PF2#23-value-chart)
 
 </details>
 

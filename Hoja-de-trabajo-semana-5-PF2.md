@@ -25,14 +25,8 @@
     - [1.7 Revisión automática de código (opcional)](#17-revisión-automática-de-código-opcional)
   - [2. Evidencias de avance semanal](#2-evidencias-de-avance-semanal)
     - [2.1 Burndown chart](#21-burndown-chart)
-    - [2.2 Release burndown chart](#22-release-burndown-chart)
-    - [2.3 Velocity chart](#23-velocity-chart)
-    - [2.4 Value chart](#24-value-chart)
-    - [2.5 Code coverage chart](#25-code-coverage-chart)
-    - [2.6 Retrospectiva](#26-retrospectiva)
-      - [Lo que salió bien](#lo-que-salió-bien)
-      - [Lo que salió mal](#lo-que-salió-mal)
-      - [Acciones de mejora](#acciones-de-mejora)
+    - [2.2 Velocity chart](#22-velocity-chart)
+    - [2.3 Value chart](#23-value-chart)
   - [Control de versiones](#control-de-versiones)
 
 ---
@@ -121,53 +115,17 @@ Sin cambios respecto a [§1.7 de la semana 2](Hoja-de-trabajo-semana-2-PF2#17-re
 
 ## 2. Evidencias de avance semanal
 
-Corte al cierre de la semana 5 (Sprint 3).
-
-> ⏳ **Gráficas pendientes de generar con el corte real del tablero de Jira y de Codecov al cierre del Sprint 3.**
-
 ### 2.1 Burndown chart
 
-⏳ Pendiente.
+⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 5 (Sprint 3).
 
-### 2.2 Release burndown chart
+### 2.2 Velocity chart
 
-⏳ Pendiente.
+⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 5 (Sprint 3).
 
-### 2.3 Velocity chart
+### 2.3 Value chart
 
-⏳ Pendiente.
-
-### 2.4 Value chart
-
-⏳ Pendiente.
-
-### 2.5 Code coverage chart
-
-⏳ Pendiente.
-
-### 2.6 Retrospectiva
-
-#### Lo que salió bien
-
-- Se cerró el recorrido R6 de punta a punta: ciclo de vida de pólizas (renovar, modificar coberturas, cancelar, autoservicio), avisos de vencimiento por web y móvil con notificaciones push reales (adaptador stub mientras no existan credenciales de FCM/APNs), y reportes al regulador y a la reaseguradora.
-- Se incorporaron tres microservicios nuevos (`notificaciones`, `outbox-relay`, `analitica`) siguiendo el mismo patrón hexagonal y de despliegue continuo ya validado, sin necesidad de tocar la lógica de `deploy.yml`.
-- Se reconcilió el alcance contra el trabajo ya mergeado en `develop` (PRs de renovar/cancelar, avisos de vigencia móvil y preferencia de renovación automática) antes de construir, evitando reimplementar funcionalidad existente.
-- Varios bugs reales se encontraron y corrigieron antes de llegar a producción: precedencia de rutas en FastAPI que devolvía 404 en dos BFF distintos, un cálculo de fecha en hora local en vez de UTC, el campo `estado` de una notificación que nunca reflejaba el resultado real del despacho, y el secreto de JWT deshabilitado en dos servicios nuevos.
-- Las pruebas de integración contra una base de datos Postgres real (no solo dobles en memoria) confirmaron el comportamiento del patrón *outbox* (`FOR UPDATE SKIP LOCKED`, atomicidad del lote) antes de desplegarlo.
-
-#### Lo que salió mal
-
-- Dos servicios nuevos (`notificaciones` y `analitica`) llegaron a la semana con el mismo error de configuración (`externalSecrets.habilitado: false`), repitiendo un problema que ya se había corregido una vez; la plantilla de valores de Helm para servicios nuevos no incorporó el ajuste como valor por defecto.
-- El back-office cambió de número de secciones dos veces en el mismo sprint (reportes, luego métricas) y en ambos casos aparecieron pruebas que seguían afirmando el número anterior de secciones, rompiendo escenarios ajenos al cambio.
-- Construir varias historias en paralelo sobre el mismo árbol de código (web, móvil, BFF) sigue generando puntos de colisión previsibles (`main.py`, `app.routes.ts`, archivos de i18n, navegación móvil) que se resuelven caso por caso en cada integración en lugar de prevenirse con anticipación.
-
-#### Acciones de mejora
-
-- Agregar `externalSecrets.habilitado: true` como valor por defecto en la plantilla de Helm (`infra/k8s/values/`) usada para dar de alta un microservicio nuevo, en vez de depender de que cada autor lo recuerde.
-- Cuando un cambio modifica el número de secciones o pasos de un flujo ya cubierto por pruebas, incluir en el mismo commit una búsqueda explícita de las aserciones que dependen de ese número.
-- Actualizar el Sprint Backlog al cierre de cada semana con los estados, responsables y evidencias del tablero de Jira.
-- Configurar un *gate* de aprobación manual antes de desplegar a producción desde `main`.
-- Incorporar análisis estático y validación de infraestructura en el pipeline de Pull Requests.
+⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 5 (Sprint 3).
 
 ---
 
@@ -175,4 +133,4 @@ Corte al cierre de la semana 5 (Sprint 3).
 
 | Versión | Fecha | Cambios | Autor |
 | --- | --- | --- | --- |
-| 0.1 | 2026-11-07 | Creación de la hoja de trabajo de la semana 5 del PF2 a partir de la semana 4: cierre del recorrido R6 y tres microservicios nuevos (`notificaciones`, `outbox-relay`, `analitica`) incorporados al despliegue continuo (§1.1); Sprint Backlog y evidencias de avance (§2) pendientes de corte real | Juan Acevedo |
+| 0.1 | 2026-11-07 | Creación de la hoja de trabajo de la semana 5 del PF2 a partir de la semana 4, alineada a la estructura de la semana 3: cierre del recorrido R6 y tres microservicios nuevos (`notificaciones`, `outbox-relay`, `analitica`) incorporados al despliegue continuo (§1.1); Sprint Backlog y evidencias de avance (§2) pendientes de corte real | Juan Acevedo |
