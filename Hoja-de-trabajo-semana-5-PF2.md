@@ -117,15 +117,21 @@ Sin cambios respecto a [§1.7 de la semana 2](Hoja-de-trabajo-semana-2-PF2#17-re
 
 ### 2.1 Burndown chart
 
-⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 5 (Sprint 3).
+![Burndown chart de inicio del Sprint 3](images/burndown-chart-inicio-sprint-3.png)
+
+*Figura 1. Burndown chart del Sprint 3 al corte de la semana 5 (2–8 de noviembre de 2026).*
 
 ### 2.2 Velocity chart
 
-⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 5 (Sprint 3).
+![Velocity chart de Solventa al inicio del Sprint 3](images/Velocity-Chart-Solventa-inicio-sprint-3.png)
+
+*Figura 2. Velocidad del equipo al corte de la semana 5: Sprints 1 y 2 cerrados y primera semana del Sprint 3.*
 
 ### 2.3 Value chart
 
-⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 5 (Sprint 3).
+![Business Value chart de Solventa al inicio del Sprint 3](images/Business-Value-Chart-Solventa-inicio-sprint-3.png)
+
+*Figura 3. Valor de negocio acumulado al corte de la semana 5: 68 de 68 puntos entregados.*
 
 ---
 
