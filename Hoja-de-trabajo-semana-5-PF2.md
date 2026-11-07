@@ -74,20 +74,31 @@ En el cierre de la [semana 4](Hoja-de-trabajo-semana-4-PF2#114-qué-sigue-pendie
 
 ### 1.2 Sprint Backlog y asignación por integrante
 
-Historias del Sprint 3 cargadas en el tablero: [SOLV — Backlog](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
+Historias del **SCRUM Sprint 3** (2 – 23 de noviembre de 2026) cargadas en el tablero: [SOLV — Backlog](https://uniandes-team-proyecto.atlassian.net/jira/software/projects/SOLV/boards/1/backlog?epics=visible)
 
-Corte al cierre de la semana 5 (Sprint 3, 2–8 de noviembre de 2026):
-
-> ⏳ **Pendiente de completar con el corte real del tablero de Jira.**
+Corte al cierre de la semana 5 (7 de noviembre de 2026):
 
 | Estado | Historias de usuario | Tareas |
 | --- | --- | --- |
-| Done | — | — |
-| In Review | — | — |
-| In Progress | — | — |
-| To Do | — | — |
+| Done | 8 | 8 |
+| In Review | 2 | 0 |
+| In Progress | 7 | 9 |
+| To Do | 9 | 26 |
+| **Total** | **26** | **43** |
 
-El detalle por integrante y la asignación completa se consultan directamente en el tablero de Jira enlazado arriba.
+Asignación por integrante (historias de usuario del sprint):
+
+| Integrante | Done | In Review | In Progress | To Do |
+| --- | --- | --- | --- | --- |
+| Alex Mauricio Rodriguez Sanchez | 3 | 1 | 1 | 0 |
+| John Edwin Guerrero Ayala | 3 | 0 | 2 | 6 |
+| Martin Ricardo Romero Ortiz | 1 | 1 | 1 | 2 |
+| Juan Camilo Acevedo Ospina | 1 | 0 | 2 | 1 |
+| Sin asignar | 0 | 0 | 1 | 0 |
+
+> ⚠️ **Brecha detectada entre el tablero y el código real.** Las tareas construidas en el Sprint 3 bajo el recorrido R6 (§1.1) — ciclo de vida de pólizas (HU-60), avisos de vencimiento (HU-64/65/119/120), reportes al regulador/reaseguradora (HU-62/63), autoservicio (HU-66), orquestador de avisos (HU-67) y analítica (HU-68/69) — ya están implementadas, probadas y desplegadas según el repositorio, pero en el tablero de Jira siguen en estado **To Do** y sin asignar (la mayoría ni siquiera figura en `SOLV`, sino duplicada en un proyecto aparte, `SOLVP`). El tablero no se actualizó al cierre del trabajo real; queda como acción de mejora en la retrospectiva mover estas historias/tareas a `Done` con su responsable real y reconciliar `SOLVP` contra `SOLV`.
+
+El detalle completo por integrante y el resto de tareas sin asignar (principalmente del backlog de siniestros y móvil, aún no iniciadas) se consultan directamente en el tablero de Jira enlazado arriba.
 
 ### 1.3 Commits / pull requests
 
@@ -139,4 +150,5 @@ Sin cambios respecto a [§1.7 de la semana 2](Hoja-de-trabajo-semana-2-PF2#17-re
 
 | Versión | Fecha | Cambios | Autor |
 | --- | --- | --- | --- |
-| 0.1 | 2026-11-07 | Creación de la hoja de trabajo de la semana 5 del PF2 a partir de la semana 4, alineada a la estructura de la semana 3: cierre del recorrido R6 y tres microservicios nuevos (`notificaciones`, `outbox-relay`, `analitica`) incorporados al despliegue continuo (§1.1); Sprint Backlog y evidencias de avance (§2) pendientes de corte real | Juan Acevedo |
+| 0.1 | 2026-11-07 | Creación de la hoja de trabajo de la semana 5 del PF2 a partir de la semana 4, alineada a la estructura de la semana 3: cierre del recorrido R6 y tres microservicios nuevos (`notificaciones`, `outbox-relay`, `analitica`) incorporados al despliegue continuo (§1.1); evidencias de avance (§2) pendientes de corte real | Juan Acevedo |
+| 0.2 | 2026-11-07 | Se diligencia el Sprint Backlog (§1.2) con el corte real del SCRUM Sprint 3 en Jira, incluida la asignación por integrante; se documenta la brecha encontrada entre el estado del tablero (historias de R6 en To Do) y el estado real del código (R6 ya implementado y desplegado) | Juan Acevedo |
