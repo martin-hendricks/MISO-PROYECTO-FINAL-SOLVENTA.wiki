@@ -41,7 +41,7 @@ Mismos tokens que HU-121. El cuerpo de entrada agrega el rol de escritorio.
 
 ## HU-123 · Alta móvil y prueba de vida
 
-La selfie se queda en el teléfono. El BFF guarda el resultado simulado.
+La foto se envía al stub de `bff-movil` ([Requerimiento prueba de vida](Requerimiento-prueba-de-vida)). `POST /registro` sigue guardando solo la cadena `pruebaDeVida` (`ok` o `no`), no el archivo.
 
 ```json
 {
