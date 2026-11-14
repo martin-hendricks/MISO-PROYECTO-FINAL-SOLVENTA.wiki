@@ -360,6 +360,30 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 6</strong></summary>
+
+- [Hoja de trabajo semana 6](Hoja-de-trabajo-semana-6-PF2)
+
+### 1. Avance en el ambiente de trabajo DevOps
+- [Cierre del circuito MSK, observabilidad y capacidad](Hoja-de-trabajo-semana-6-PF2#11-qué-cambió-desde-la-semana-5)
+- [Commits / pull requests](Hoja-de-trabajo-semana-6-PF2#12-commits--pull-requests)
+- [Flujo de trabajo y estrategia de versionamiento](Hoja-de-trabajo-semana-6-PF2#13-flujo-de-trabajo-y-estrategia-de-versionamiento)
+- [Ejecución de pruebas](Hoja-de-trabajo-semana-6-PF2#14-ejecución-de-pruebas)
+
+### 2. Evidencias de avance semanal
+- [Burndown chart](Hoja-de-trabajo-semana-6-PF2#21-burndown-chart)
+- [Velocity chart](Hoja-de-trabajo-semana-6-PF2#22-velocity-chart)
+- [Value chart](Hoja-de-trabajo-semana-6-PF2#23-value-chart)
+
+### 3. Tablero del Proyecto
+- [Corte del Sprint 3](Hoja-de-trabajo-semana-6-PF2#3-tablero-del-proyecto)
+
+### 4. Video con evidencias
+- [Video](Hoja-de-trabajo-semana-6-PF2#4-video-con-evidencias)
+
+</details>
+
 ---
 
 ### 📎 Documentos
