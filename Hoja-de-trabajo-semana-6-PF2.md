@@ -102,15 +102,18 @@ Sin cambios respecto a [§1.7 de la semana 2](Hoja-de-trabajo-semana-2-PF2#17-re
 
 ### 2.1 Burndown chart
 
-⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 6 (Sprint 3).
+<img width="1362" height="686" alt="Captura de pantalla 2026-11-13 204842" src="https://github.com/user-attachments/assets/cabf3e31-657a-4200-9e12-7efcce53b168" />
+
 
 ### 2.2 Velocity chart
 
-⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 6 (Sprint 3).
+<img width="2200" height="1240" alt="Velocity-Chart-Solventa-semana6" src="https://github.com/user-attachments/assets/9a679a05-2f97-4bc7-896a-15de68a6b955" />
+
 
 ### 2.3 Value chart
 
-⏳ Pendiente de generar con el corte real del tablero de Jira al cierre de la semana 6 (Sprint 3).
+
+<img width="2200" height="1240" alt="Business-Value-Chart-Solventa-semana6" src="https://github.com/user-attachments/assets/7e1ab57e-f864-414c-81ad-3146d5354306" />
 
 ---
 
