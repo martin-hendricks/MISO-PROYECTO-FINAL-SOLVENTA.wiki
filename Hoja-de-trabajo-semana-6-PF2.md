@@ -107,13 +107,13 @@ Sin cambios respecto a [§1.7 de la semana 2](Hoja-de-trabajo-semana-2-PF2#17-re
 
 ### 2.2 Velocity chart
 
-<img width="2200" height="1240" alt="Velocity-Chart-Solventa-semana6" src="https://github.com/user-attachments/assets/9a679a05-2f97-4bc7-896a-15de68a6b955" />
+<img width="900" alt="Velocity-Chart-Solventa-semana6" src="https://github.com/user-attachments/assets/9a679a05-2f97-4bc7-896a-15de68a6b955" />
 
 
 ### 2.3 Value chart
 
 
-<img width="2200" height="1240" alt="Business-Value-Chart-Solventa-semana6" src="https://github.com/user-attachments/assets/7e1ab57e-f864-414c-81ad-3146d5354306" />
+<img width="900" alt="Business-Value-Chart-Solventa-semana6" src="https://github.com/user-attachments/assets/7e1ab57e-f864-414c-81ad-3146d5354306" />
 
 ---
 
