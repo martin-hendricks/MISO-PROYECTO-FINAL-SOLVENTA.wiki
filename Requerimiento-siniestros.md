@@ -51,7 +51,7 @@ Este requerimiento fija el objetivo de MVP y el estado del código en la rama `d
 | HU-31 / HU-151 | Lista con el estado del núcleo, chips de filtro, FAB de reportar, fila que abre detalle o el pago automático. |
 | HU-98 | Detalle de solo lectura, los mismos datos que HU-111. |
 | HU-35 / HU-36 / HU-152 | Aviso in-app de indemnización. Al abrirlo se ve póliza, umbral y monto. También puede llegar como push. |
-| HU-39 / HU-40 / HU-41 | Mapa stub de prestadores, ordenado por distancia, y pedido de asistencia con la ubicación actual. Sin rastreo en segundo plano. Si niega la ubicación, el mapa y el pedido no abren. |
+| HU-39 / HU-40 / HU-41 | Mapa stub de prestadores, ordenado por distancia, y pedido de asistencia con la ubicación actual. Sin rastreo en segundo plano. Si niega la ubicación, el mapa y el pedido no abren. El catálogo por ramo, el mapa de Google y el modo cerca del siniestro están en [Requerimiento prestadores](Requerimiento-prestadores). |
 
 ### Back-office (operador, web)
 
@@ -699,7 +699,7 @@ Presupuesto de dependencia del enunciado: a lo sumo 120 ms por llamada externa y
 - `ms-parametrico`, tópico de telemetría y el volumen de HA-11 (1.000.000 de eventos en 10 min).
 - Motor de fraude de HA-24 más allá de la regla `sin_avisos_duplicados`.
 - FCM y un servicio de notificaciones con bus. El MVP publica el outbox hacia el aviso in-app stub.
-- Mapa de un proveedor cartográfico real y despacho a un taller. El catálogo y la asistencia siguen en stub.
+- Mapa de un proveedor cartográfico real y despacho a un taller. El catálogo y la asistencia siguen en stub en este documento; el mapa y el catálogo se especifican en [Requerimiento prestadores](Requerimiento-prestadores).
 - Rol o entidad de perito, y una bandeja propia del perito.
 - Cesión a reaseguradoras y reporte al regulador (HU-62, HU-63).
 - CQRS para la lectura del estado. HA-08 lo descartó.
