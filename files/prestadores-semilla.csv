@@ -1,61 +1,100 @@
-id,nombre,tipo,ramos,direccion,ciudad,barrio,lat,lng,telefono,horario
-PRE-BOG-01,Servicio Técnico Usaquén,servicio-tecnico,proteccion-dispositivo,Cra 7 #127-20,Bogotá,Usaquén,4.7021,-74.0308,601 555 0101,Lun–Vie 8:00–18:00
-PRE-BOG-02,Servicio Técnico Chapinero,servicio-tecnico,proteccion-dispositivo,Cll 53 #13-40,Bogotá,Chapinero,4.6432,-74.0631,601 555 0102,Lun–Vie 8:00–18:00
-PRE-BOG-03,Servicio Técnico Teusaquillo,servicio-tecnico,proteccion-dispositivo,Cll 26 #34-10,Bogotá,Teusaquillo,4.6315,-74.0844,601 555 0103,Lun–Sáb 9:00–17:00
-PRE-BOG-04,Servicio Técnico Suba,servicio-tecnico,proteccion-dispositivo,Av Suba #115-40,Bogotá,Suba,4.7388,-74.0862,601 555 0104,Lun–Vie 8:00–18:00
-PRE-BOG-05,Taller Moto Norte Usaquén,taller-motos,soat-motocicleta,Cll 134 #9-20,Bogotá,Usaquén,4.7104,-74.0340,601 555 0111,Lun–Sáb 7:00–19:00
-PRE-BOG-06,Taller Moto Chapinero,taller-motos,soat-motocicleta,Cra 13 #45-18,Bogotá,Chapinero,4.6355,-74.0655,601 555 0112,Lun–Sáb 7:00–19:00
-PRE-BOG-07,Taller Moto Kennedy,taller-motos,soat-motocicleta,Av 1 de Mayo #68-12,Bogotá,Kennedy,4.6248,-74.1480,601 555 0113,Lun–Sáb 7:00–19:00
-PRE-BOG-08,Taller Moto Fontibón,taller-motos,soat-motocicleta,Cll 17 #96-30,Bogotá,Fontibón,4.6682,-74.1405,601 555 0114,Lun–Vie 8:00–18:00
-PRE-BOG-09,Grúa Sabana Engativá,grua,soat-motocicleta,Av Calle 80 #96-15,Bogotá,Engativá,4.7055,-74.1102,601 555 0121,24 horas
-PRE-BOG-10,Grúa Sur Bosa,grua,soat-motocicleta,Av Bosa #65-40,Bogotá,Bosa,4.6122,-74.1875,601 555 0122,24 horas
-PRE-BOG-11,Grúa Puente Aranda,grua,soat-motocicleta,Cra 50 #8-22,Bogotá,Puente Aranda,4.6188,-74.1088,601 555 0123,24 horas
-PRE-BOG-12,IPS Urgencias Chapinero,ips-urgencias,soat-motocicleta|viaje,Cll 57 #10-30,Bogotá,Chapinero,4.6488,-74.0610,601 555 0131,24 horas
-PRE-BOG-13,IPS Urgencias Kennedy,ips-urgencias,soat-motocicleta|viaje,Cra 78 #38-15,Bogotá,Kennedy,4.6280,-74.1555,601 555 0132,24 horas
-PRE-BOG-14,IPS Urgencias Suba,ips-urgencias,soat-motocicleta|viaje,Cll 139 #91-20,Bogotá,Suba,4.7440,-74.0905,601 555 0133,24 horas
-PRE-BOG-15,IPS Urgencias Ciudad Bolívar,ips-urgencias,soat-motocicleta|viaje,Cra 18 #68 sur,Bogotá,Ciudad Bolívar,4.5488,-74.1520,601 555 0134,24 horas
-PRE-BOG-16,Asistencia al Viajero Chapinero,asistencia-viajero,viaje,Cra 11 #82-40,Bogotá,Chapinero,4.6660,-74.0548,601 555 0141,Lun–Dom 8:00–20:00
-PRE-BOG-17,Asistencia al Viajero Teusaquillo,asistencia-viajero,viaje,Cll 45 #22-10,Bogotá,Teusaquillo,4.6368,-74.0755,601 555 0142,Lun–Vie 8:00–18:00
-PRE-BOG-18,Punto El Dorado T1,punto-aeropuerto,clima-y-vuelos,Aeropuerto El Dorado terminal 1,Bogotá,Fontibón,4.7012,-74.1465,601 555 0151,24 horas
-PRE-BOG-19,Punto El Dorado T2,punto-aeropuerto,clima-y-vuelos,Aeropuerto El Dorado terminal 2,Bogotá,Fontibón,4.6935,-74.1388,601 555 0152,24 horas
-PRE-BOG-20,IPS Exámenes Usaquén,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 116 #7-15,Bogotá,Usaquén,4.6945,-74.0322,601 555 0161,Lun–Vie 7:00–16:00
-PRE-BOG-21,IPS Exámenes Teusaquillo,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 24 #39-50,Bogotá,Teusaquillo,4.6288,-74.0780,601 555 0162,Lun–Vie 7:00–16:00
-PRE-BOG-22,IPS Exámenes Engativá,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av 68 #80-20,Bogotá,Engativá,4.6988,-74.1022,601 555 0163,Lun–Sáb 7:00–13:00
-PRE-BOG-23,IPS Exámenes Bosa,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 65 sur #78-10,Bogotá,Bosa,4.6055,-74.1920,601 555 0164,Lun–Vie 7:00–16:00
-PRE-BOG-24,Funeraria Chapinero,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 7 #63-20,Bogotá,Chapinero,4.6510,-74.0590,601 555 0171,24 horas
-PRE-BOG-25,Funeraria Kennedy,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Primero de Mayo #42-10,Bogotá,Kennedy,4.6180,-74.1400,601 555 0172,24 horas
-PRE-BOG-26,Funeraria Ciudad Bolívar,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 70 sur #18-05,Bogotá,Ciudad Bolívar,4.5420,-74.1600,601 555 0173,24 horas
-PRE-BOG-27,Centro de Atención Chapinero,centro-atencion,pagos,Cra 13 #53-40,Bogotá,Chapinero,4.6405,-74.0668,601 555 0181,Lun–Vie 8:00–17:00
-PRE-BOG-28,Centro de Atención Suba,centro-atencion,pagos,Cll 127 #90-12,Bogotá,Suba,4.7350,-74.0800,601 555 0182,Lun–Vie 8:00–17:00
-PRE-BOG-29,Centro de Atención Kennedy,centro-atencion,pagos,Cra 80 #42-08,Bogotá,Kennedy,4.6215,-74.1588,601 555 0183,Lun–Vie 8:00–17:00
-PRE-BOG-30,Centro de Atención Puente Aranda,centro-atencion,pagos,Cll 13 #48-30,Bogotá,Puente Aranda,4.6140,-74.1044,601 555 0184,Lun–Vie 8:00–17:00
-PRE-MED-01,Servicio Técnico Laureles,servicio-tecnico,proteccion-dispositivo,Cll 33 #70-20,Medellín,Laureles,6.2448,-75.5912,604 555 0201,Lun–Vie 8:00–18:00
-PRE-MED-02,Servicio Técnico El Poblado,servicio-tecnico,proteccion-dispositivo,Cra 43A #6-15,Medellín,El Poblado,6.2084,-75.5670,604 555 0202,Lun–Vie 8:00–18:00
-PRE-MED-03,Servicio Técnico Robledo,servicio-tecnico,proteccion-dispositivo,Cll 65 #80-40,Medellín,Robledo,6.2710,-75.5925,604 555 0203,Lun–Sáb 9:00–17:00
-PRE-MED-04,Taller Moto Belén,taller-motos,soat-motocicleta,Cra 76 #30-12,Medellín,Belén,6.2305,-75.5908,604 555 0211,Lun–Sáb 7:00–19:00
-PRE-MED-05,Taller Moto Aranjuez,taller-motos,soat-motocicleta,Cll 92 #51-08,Medellín,Aranjuez,6.2728,-75.5555,604 555 0212,Lun–Sáb 7:00–19:00
-PRE-MED-06,Taller Moto Guayabal,taller-motos,soat-motocicleta,Av Guayabal #45-20,Medellín,Guayabal,6.2162,-75.5860,604 555 0213,Lun–Vie 8:00–18:00
-PRE-MED-07,Grúa Laureles,grua,soat-motocicleta,Cll 44 #76-30,Medellín,Laureles,6.2410,-75.5980,604 555 0221,24 horas
-PRE-MED-08,IPS Urgencias El Poblado,ips-urgencias,soat-motocicleta|viaje,Cll 10 #43-22,Medellín,El Poblado,6.2115,-75.5722,604 555 0231,24 horas
-PRE-MED-09,IPS Urgencias Robledo,ips-urgencias,soat-motocicleta|viaje,Cra 80 #65-18,Medellín,Robledo,6.2680,-75.5888,604 555 0232,24 horas
-PRE-MED-10,IPS Urgencias La Candelaria,ips-urgencias,soat-motocicleta|viaje,Cra 52 #50-10,Medellín,La Candelaria,6.2472,-75.5655,604 555 0233,24 horas
-PRE-MED-11,Asistencia al Viajero Laureles,asistencia-viajero,viaje,Cll 37 #74-05,Medellín,Laureles,6.2388,-75.5944,604 555 0241,Lun–Dom 8:00–20:00
-PRE-MED-12,Punto Olaya Herrera,punto-aeropuerto,clima-y-vuelos,Aeropuerto Olaya Herrera sala 1,Medellín,Guayabal,6.2195,-75.5905,604 555 0251,24 horas
-PRE-MED-13,Punto Olaya Herrera Sur,punto-aeropuerto,clima-y-vuelos,Aeropuerto Olaya Herrera sala 2,Medellín,Guayabal,6.2148,-75.5872,604 555 0252,24 horas
-PRE-MED-14,IPS Exámenes Laureles,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 70 #44-12,Medellín,Laureles,6.2460,-75.5855,604 555 0261,Lun–Vie 7:00–16:00
-PRE-MED-15,IPS Exámenes Belén,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 30 #76-40,Medellín,Belén,6.2260,-75.5960,604 555 0262,Lun–Vie 7:00–16:00
-PRE-MED-16,Funeraria Aranjuez,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 94 #48-06,Medellín,Aranjuez,6.2755,-75.5520,604 555 0271,24 horas
-PRE-MED-17,Funeraria Guayabal,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 52 #12-30,Medellín,Guayabal,6.2125,-75.5810,604 555 0272,24 horas
-PRE-MED-18,Centro de Atención La Candelaria,centro-atencion,pagos,Cll 50 #46-20,Medellín,La Candelaria,6.2490,-75.5688,604 555 0281,Lun–Vie 8:00–17:00
-PRE-MED-19,Centro de Atención El Poblado,centro-atencion,pagos,Cra 37 #8-15,Medellín,El Poblado,6.2055,-75.5640,604 555 0282,Lun–Vie 8:00–17:00
-PRE-MED-20,Centro de Atención Robledo,centro-atencion,pagos,Cll 78 #65-10,Medellín,Robledo,6.2742,-75.5815,604 555 0283,Lun–Vie 8:00–17:00
-PRE-CHI-01,Servicio Técnico Sabana Centro,servicio-tecnico,proteccion-dispositivo,Cra 9 #10-15,Chía,Centro,4.8622,-74.0574,601 555 3001,Lun–Vie 8:00–18:00
-PRE-CHI-02,Servicio Técnico Fonquetá,servicio-tecnico,proteccion-dispositivo,Vía Fonquetá km 2,Chía,Fonquetá,4.8760,-74.0695,601 555 3002,Lun–Vie 8:00–18:00
-PRE-CHI-03,Servicio Técnico La Balsa,servicio-tecnico,proteccion-dispositivo,Cll 2 #5-40,Chía,La Balsa,4.8510,-74.0412,601 555 3003,Lun–Sáb 9:00–17:00
-PRE-CHI-04,IPS Exámenes Centro,ips-examenes,soat-motocicleta|viaje|microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 10 #12-30,Chía,Centro,4.8605,-74.0558,601 555 3010,24 horas
-PRE-CHI-05,IPS Exámenes Samaria,ips-examenes,soat-motocicleta|viaje|microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 8 #4-20,Chía,Samaria,4.8548,-74.0638,601 555 3011,Lun–Vie 7:00–16:00
-PRE-CHI-06,IPS Exámenes Cerca de Piedra,ips-examenes,soat-motocicleta|viaje|microseguro-de-vida|vida-crediticia|vida-hipotecario,Vereda Cerca de Piedra,Chía,Cerca de Piedra,4.8692,-74.0460,601 555 3012,Lun–Vie 7:00–16:00
-PRE-CHI-07,Centro de Atención Centro,centro-atencion,pagos,Cra 8 #11-05,Chía,Centro,4.8630,-74.0590,601 555 3020,Lun–Vie 8:00–17:00
-PRE-CHI-08,Centro de Atención Bojacá,centro-atencion,pagos,Vía Chía-Bojacá km 3,Chía,Bojacá,4.8460,-74.0985,601 555 3021,Lun–Vie 8:00–17:00
-PRE-CHI-09,Centro de Atención Fonquetá,centro-atencion,pagos,Cll 15 #2-10,Chía,Fonquetá,4.8735,-74.0720,601 555 3022,Lun–Vie 8:00–17:00
-PRE-CHI-10,Funeraria Sabana,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 5 #6-18,Chía,La Balsa,4.8495,-74.0388,601 555 3030,Lun–Sáb 8:00–16:00
+id,nombre,tipo,ramos,direccion,ciudad,pais,barrio,lat,lng,telefono,horario
+PRE-BOG-01,Servicio Técnico Usaquén,servicio-tecnico,proteccion-dispositivo,Cra 7 #127-20,Bogotá,CO,Usaquén,4.7021,-74.0308,601 555 0101,Lun–Vie 8:00–18:00
+PRE-BOG-02,Servicio Técnico Chapinero,servicio-tecnico,proteccion-dispositivo,Cll 53 #13-40,Bogotá,CO,Chapinero,4.6432,-74.0631,601 555 0102,Lun–Vie 8:00–18:00
+PRE-BOG-03,Servicio Técnico Teusaquillo,servicio-tecnico,proteccion-dispositivo,Cll 26 #34-10,Bogotá,CO,Teusaquillo,4.6315,-74.0844,601 555 0103,Lun–Sáb 9:00–17:00
+PRE-BOG-04,Servicio Técnico Suba,servicio-tecnico,proteccion-dispositivo,Av Suba #115-40,Bogotá,CO,Suba,4.7388,-74.0862,601 555 0104,Lun–Vie 8:00–18:00
+PRE-BOG-05,Taller Moto Norte Usaquén,taller-motos,soat-motocicleta,Cll 134 #9-20,Bogotá,CO,Usaquén,4.7104,-74.0340,601 555 0111,Lun–Sáb 7:00–19:00
+PRE-BOG-06,Taller Moto Chapinero,taller-motos,soat-motocicleta,Cra 13 #45-18,Bogotá,CO,Chapinero,4.6355,-74.0655,601 555 0112,Lun–Sáb 7:00–19:00
+PRE-BOG-07,Taller Moto Kennedy,taller-motos,soat-motocicleta,Av 1 de Mayo #68-12,Bogotá,CO,Kennedy,4.6248,-74.1480,601 555 0113,Lun–Sáb 7:00–19:00
+PRE-BOG-08,Taller Moto Fontibón,taller-motos,soat-motocicleta,Cll 17 #96-30,Bogotá,CO,Fontibón,4.6682,-74.1405,601 555 0114,Lun–Vie 8:00–18:00
+PRE-BOG-09,Grúa Sabana Engativá,grua,soat-motocicleta,Av Calle 80 #96-15,Bogotá,CO,Engativá,4.7055,-74.1102,601 555 0121,24 horas
+PRE-BOG-10,Grúa Sur Bosa,grua,soat-motocicleta,Av Bosa #65-40,Bogotá,CO,Bosa,4.6122,-74.1875,601 555 0122,24 horas
+PRE-BOG-11,Grúa Puente Aranda,grua,soat-motocicleta,Cra 50 #8-22,Bogotá,CO,Puente Aranda,4.6188,-74.1088,601 555 0123,24 horas
+PRE-BOG-12,IPS Urgencias Chapinero,ips-urgencias,soat-motocicleta|viaje,Cll 57 #10-30,Bogotá,CO,Chapinero,4.6488,-74.0610,601 555 0131,24 horas
+PRE-BOG-13,IPS Urgencias Kennedy,ips-urgencias,soat-motocicleta|viaje,Cra 78 #38-15,Bogotá,CO,Kennedy,4.6280,-74.1555,601 555 0132,24 horas
+PRE-BOG-14,IPS Urgencias Suba,ips-urgencias,soat-motocicleta|viaje,Cll 139 #91-20,Bogotá,CO,Suba,4.7440,-74.0905,601 555 0133,24 horas
+PRE-BOG-15,IPS Urgencias Ciudad Bolívar,ips-urgencias,soat-motocicleta|viaje,Cra 18 #68 sur,Bogotá,CO,Ciudad Bolívar,4.5488,-74.1520,601 555 0134,24 horas
+PRE-BOG-16,Asistencia al Viajero Chapinero,asistencia-viajero,viaje,Cra 11 #82-40,Bogotá,CO,Chapinero,4.6660,-74.0548,601 555 0141,Lun–Dom 8:00–20:00
+PRE-BOG-17,Asistencia al Viajero Teusaquillo,asistencia-viajero,viaje,Cll 45 #22-10,Bogotá,CO,Teusaquillo,4.6368,-74.0755,601 555 0142,Lun–Vie 8:00–18:00
+PRE-BOG-18,Punto El Dorado T1,punto-aeropuerto,clima-y-vuelos,Aeropuerto El Dorado terminal 1,Bogotá,CO,Fontibón,4.7012,-74.1465,601 555 0151,24 horas
+PRE-BOG-19,Punto El Dorado T2,punto-aeropuerto,clima-y-vuelos,Aeropuerto El Dorado terminal 2,Bogotá,CO,Fontibón,4.6935,-74.1388,601 555 0152,24 horas
+PRE-BOG-20,IPS Exámenes Usaquén,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 116 #7-15,Bogotá,CO,Usaquén,4.6945,-74.0322,601 555 0161,Lun–Vie 7:00–16:00
+PRE-BOG-21,IPS Exámenes Teusaquillo,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 24 #39-50,Bogotá,CO,Teusaquillo,4.6288,-74.0780,601 555 0162,Lun–Vie 7:00–16:00
+PRE-BOG-22,IPS Exámenes Engativá,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av 68 #80-20,Bogotá,CO,Engativá,4.6988,-74.1022,601 555 0163,Lun–Sáb 7:00–13:00
+PRE-BOG-23,IPS Exámenes Bosa,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 65 sur #78-10,Bogotá,CO,Bosa,4.6055,-74.1920,601 555 0164,Lun–Vie 7:00–16:00
+PRE-BOG-24,Funeraria Chapinero,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 7 #63-20,Bogotá,CO,Chapinero,4.6510,-74.0590,601 555 0171,24 horas
+PRE-BOG-25,Funeraria Kennedy,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Primero de Mayo #42-10,Bogotá,CO,Kennedy,4.6180,-74.1400,601 555 0172,24 horas
+PRE-BOG-26,Funeraria Ciudad Bolívar,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 70 sur #18-05,Bogotá,CO,Ciudad Bolívar,4.5420,-74.1600,601 555 0173,24 horas
+PRE-BOG-27,Centro de Atención Chapinero,centro-atencion,pagos,Cra 13 #53-40,Bogotá,CO,Chapinero,4.6405,-74.0668,601 555 0181,Lun–Vie 8:00–17:00
+PRE-BOG-28,Centro de Atención Suba,centro-atencion,pagos,Cll 127 #90-12,Bogotá,CO,Suba,4.7350,-74.0800,601 555 0182,Lun–Vie 8:00–17:00
+PRE-BOG-29,Centro de Atención Kennedy,centro-atencion,pagos,Cra 80 #42-08,Bogotá,CO,Kennedy,4.6215,-74.1588,601 555 0183,Lun–Vie 8:00–17:00
+PRE-BOG-30,Centro de Atención Puente Aranda,centro-atencion,pagos,Cll 13 #48-30,Bogotá,CO,Puente Aranda,4.6140,-74.1044,601 555 0184,Lun–Vie 8:00–17:00
+PRE-MED-01,Servicio Técnico Laureles,servicio-tecnico,proteccion-dispositivo,Cll 33 #70-20,Medellín,CO,Laureles,6.2448,-75.5912,604 555 0201,Lun–Vie 8:00–18:00
+PRE-MED-02,Servicio Técnico El Poblado,servicio-tecnico,proteccion-dispositivo,Cra 43A #6-15,Medellín,CO,El Poblado,6.2084,-75.5670,604 555 0202,Lun–Vie 8:00–18:00
+PRE-MED-03,Servicio Técnico Robledo,servicio-tecnico,proteccion-dispositivo,Cll 65 #80-40,Medellín,CO,Robledo,6.2710,-75.5925,604 555 0203,Lun–Sáb 9:00–17:00
+PRE-MED-04,Taller Moto Belén,taller-motos,soat-motocicleta,Cra 76 #30-12,Medellín,CO,Belén,6.2305,-75.5908,604 555 0211,Lun–Sáb 7:00–19:00
+PRE-MED-05,Taller Moto Aranjuez,taller-motos,soat-motocicleta,Cll 92 #51-08,Medellín,CO,Aranjuez,6.2728,-75.5555,604 555 0212,Lun–Sáb 7:00–19:00
+PRE-MED-06,Taller Moto Guayabal,taller-motos,soat-motocicleta,Av Guayabal #45-20,Medellín,CO,Guayabal,6.2162,-75.5860,604 555 0213,Lun–Vie 8:00–18:00
+PRE-MED-07,Grúa Laureles,grua,soat-motocicleta,Cll 44 #76-30,Medellín,CO,Laureles,6.2410,-75.5980,604 555 0221,24 horas
+PRE-MED-08,IPS Urgencias El Poblado,ips-urgencias,soat-motocicleta|viaje,Cll 10 #43-22,Medellín,CO,El Poblado,6.2115,-75.5722,604 555 0231,24 horas
+PRE-MED-09,IPS Urgencias Robledo,ips-urgencias,soat-motocicleta|viaje,Cra 80 #65-18,Medellín,CO,Robledo,6.2680,-75.5888,604 555 0232,24 horas
+PRE-MED-10,IPS Urgencias La Candelaria,ips-urgencias,soat-motocicleta|viaje,Cra 52 #50-10,Medellín,CO,La Candelaria,6.2472,-75.5655,604 555 0233,24 horas
+PRE-MED-11,Asistencia al Viajero Laureles,asistencia-viajero,viaje,Cll 37 #74-05,Medellín,CO,Laureles,6.2388,-75.5944,604 555 0241,Lun–Dom 8:00–20:00
+PRE-MED-12,Punto Olaya Herrera,punto-aeropuerto,clima-y-vuelos,Aeropuerto Olaya Herrera sala 1,Medellín,CO,Guayabal,6.2195,-75.5905,604 555 0251,24 horas
+PRE-MED-13,Punto Olaya Herrera Sur,punto-aeropuerto,clima-y-vuelos,Aeropuerto Olaya Herrera sala 2,Medellín,CO,Guayabal,6.2148,-75.5872,604 555 0252,24 horas
+PRE-MED-14,IPS Exámenes Laureles,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 70 #44-12,Medellín,CO,Laureles,6.2460,-75.5855,604 555 0261,Lun–Vie 7:00–16:00
+PRE-MED-15,IPS Exámenes Belén,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 30 #76-40,Medellín,CO,Belén,6.2260,-75.5960,604 555 0262,Lun–Vie 7:00–16:00
+PRE-MED-16,Funeraria Aranjuez,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 94 #48-06,Medellín,CO,Aranjuez,6.2755,-75.5520,604 555 0271,24 horas
+PRE-MED-17,Funeraria Guayabal,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 52 #12-30,Medellín,CO,Guayabal,6.2125,-75.5810,604 555 0272,24 horas
+PRE-MED-18,Centro de Atención La Candelaria,centro-atencion,pagos,Cll 50 #46-20,Medellín,CO,La Candelaria,6.2490,-75.5688,604 555 0281,Lun–Vie 8:00–17:00
+PRE-MED-19,Centro de Atención El Poblado,centro-atencion,pagos,Cra 37 #8-15,Medellín,CO,El Poblado,6.2055,-75.5640,604 555 0282,Lun–Vie 8:00–17:00
+PRE-MED-20,Centro de Atención Robledo,centro-atencion,pagos,Cll 78 #65-10,Medellín,CO,Robledo,6.2742,-75.5815,604 555 0283,Lun–Vie 8:00–17:00
+PRE-CHI-01,Servicio Técnico Sabana Centro,servicio-tecnico,proteccion-dispositivo,Cra 9 #10-15,Chía,CO,Centro,4.8622,-74.0574,601 555 3001,Lun–Vie 8:00–18:00
+PRE-CHI-02,Servicio Técnico Fonquetá,servicio-tecnico,proteccion-dispositivo,Vía Fonquetá km 2,Chía,CO,Fonquetá,4.8760,-74.0695,601 555 3002,Lun–Vie 8:00–18:00
+PRE-CHI-03,Servicio Técnico La Balsa,servicio-tecnico,proteccion-dispositivo,Cll 2 #5-40,Chía,CO,La Balsa,4.8510,-74.0412,601 555 3003,Lun–Sáb 9:00–17:00
+PRE-CHI-04,IPS Exámenes Centro,ips-examenes,soat-motocicleta|viaje|microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 10 #12-30,Chía,CO,Centro,4.8605,-74.0558,601 555 3010,24 horas
+PRE-CHI-05,IPS Exámenes Samaria,ips-examenes,soat-motocicleta|viaje|microseguro-de-vida|vida-crediticia|vida-hipotecario,Cll 8 #4-20,Chía,CO,Samaria,4.8548,-74.0638,601 555 3011,Lun–Vie 7:00–16:00
+PRE-CHI-06,IPS Exámenes Cerca de Piedra,ips-examenes,soat-motocicleta|viaje|microseguro-de-vida|vida-crediticia|vida-hipotecario,Vereda Cerca de Piedra,Chía,CO,Cerca de Piedra,4.8692,-74.0460,601 555 3012,Lun–Vie 7:00–16:00
+PRE-CHI-07,Centro de Atención Centro,centro-atencion,pagos,Cra 8 #11-05,Chía,CO,Centro,4.8630,-74.0590,601 555 3020,Lun–Vie 8:00–17:00
+PRE-CHI-08,Centro de Atención Bojacá,centro-atencion,pagos,Vía Chía-Bojacá km 3,Chía,CO,Bojacá,4.8460,-74.0985,601 555 3021,Lun–Vie 8:00–17:00
+PRE-CHI-09,Centro de Atención Fonquetá,centro-atencion,pagos,Cll 15 #2-10,Chía,CO,Fonquetá,4.8735,-74.0720,601 555 3022,Lun–Vie 8:00–17:00
+PRE-CHI-10,Funeraria Sabana,funeraria,microseguro-de-vida|vida-crediticia|vida-hipotecario,Cra 5 #6-18,Chía,CO,La Balsa,4.8495,-74.0388,601 555 3030,Lun–Sáb 8:00–16:00
+PRE-CDMX-01,Servicio Técnico Polanco,servicio-tecnico,proteccion-dispositivo,Av Presidente Masaryk 120,Ciudad de México,MX,Polanco,19.4318,-99.1952,55 5555 0101,Lun–Vie 9:00–18:00
+PRE-CDMX-02,IPS Urgencias Roma Norte,ips-urgencias,viaje,Av Álvaro Obregón 85,Ciudad de México,MX,Roma Norte,19.4190,-99.1615,55 5555 0102,24 horas
+PRE-CDMX-03,IPS Exámenes Del Valle,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Insurgentes Sur 1100,Ciudad de México,MX,Del Valle,19.3795,-99.1772,55 5555 0103,Lun–Vie 7:00–15:00
+PRE-CDMX-04,Centro de Atención Coyoacán,centro-atencion,pagos,Av Miguel Ángel de Quevedo 400,Ciudad de México,MX,Coyoacán,19.3455,-99.1720,55 5555 0104,Lun–Vie 9:00–17:00
+PRE-CDMX-05,Punto AICM T1,punto-aeropuerto,clima-y-vuelos,Aeropuerto Internacional terminal 1,Ciudad de México,MX,Venustiano Carranza,19.4361,-99.0719,55 5555 0105,24 horas
+PRE-GDL-01,Servicio Técnico Providencia,servicio-tecnico,proteccion-dispositivo,Av Pablo Neruda 2800,Guadalajara,MX,Providencia,20.6935,-103.3925,33 5555 0201,Lun–Vie 9:00–18:00
+PRE-GDL-02,IPS Urgencias Americana,ips-urgencias,viaje,Av Chapultepec 210,Guadalajara,MX,Americana,20.6712,-103.3680,33 5555 0202,24 horas
+PRE-GDL-03,IPS Exámenes Centro Guadalajara,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Juárez 450,Guadalajara,MX,Centro,20.6748,-103.3530,33 5555 0203,Lun–Vie 7:00–15:00
+PRE-GDL-04,Centro de Atención Chapalita,centro-atencion,pagos,Av Guadalupe 1200,Guadalajara,MX,Chapalita,20.6650,-103.4020,33 5555 0204,Lun–Vie 9:00–17:00
+PRE-MTY-01,Servicio Técnico San Jerónimo,servicio-tecnico,proteccion-dispositivo,Av San Jerónimo 900,Monterrey,MX,San Jerónimo,25.6765,-100.3645,81 5555 0301,Lun–Vie 9:00–18:00
+PRE-MTY-02,IPS Urgencias Obispado,ips-urgencias,viaje,Av Hidalgo 2400,Monterrey,MX,Obispado,25.6752,-100.3398,81 5555 0302,24 horas
+PRE-MTY-03,IPS Exámenes Centro Monterrey,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Constitución 300,Monterrey,MX,Centro,25.6698,-100.3095,81 5555 0303,Lun–Vie 7:00–15:00
+PRE-MTY-04,Centro de Atención Contry,centro-atencion,pagos,Av Revolución 3800,Monterrey,MX,Contry,25.6310,-100.2810,81 5555 0304,Lun–Vie 9:00–17:00
+PRE-SCL-01,Servicio Técnico Providencia,servicio-tecnico,proteccion-dispositivo,Av Providencia 1650,Santiago,CL,Providencia,-33.4310,-70.6105,+56 2 5555 0101,Lun–Vie 9:00–18:00
+PRE-SCL-02,IPS Urgencias Las Condes,ips-urgencias,viaje,Av Apoquindo 4500,Santiago,CL,Las Condes,-33.4152,-70.5835,+56 2 5555 0102,24 horas
+PRE-SCL-03,IPS Exámenes Ñuñoa,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Irarrázaval 3200,Santiago,CL,Ñuñoa,-33.4565,-70.5975,+56 2 5555 0103,Lun–Vie 7:30–15:30
+PRE-SCL-04,Centro de Atención Santiago Centro,centro-atencion,pagos,Paseo Ahumada 250,Santiago,CL,Santiago Centro,-33.4405,-70.6505,+56 2 5555 0104,Lun–Vie 9:00–17:00
+PRE-SCL-05,Punto Arturo Merino Benítez,punto-aeropuerto,clima-y-vuelos,Aeropuerto Arturo Merino Benítez terminal 2,Santiago,CL,Pudahuel,-33.3930,-70.7858,+56 2 5555 0105,24 horas
+PRE-VAP-01,Servicio Técnico Plan de Valparaíso,servicio-tecnico,proteccion-dispositivo,Av Pedro Montt 1800,Valparaíso,CL,Plan,-33.0462,-71.6195,+56 32 555 0201,Lun–Vie 9:00–18:00
+PRE-VAP-02,IPS Urgencias Playa Ancha,ips-urgencias,viaje,Av Playa Ancha 400,Valparaíso,CL,Playa Ancha,-33.0300,-71.6385,+56 32 555 0202,24 horas
+PRE-VAP-03,IPS Exámenes Cerro Alegre,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Calle Templeman 150,Valparaíso,CL,Cerro Alegre,-33.0430,-71.6270,+56 32 555 0203,Lun–Vie 7:30–15:30
+PRE-VAP-04,Centro de Atención Barón,centro-atencion,pagos,Av Argentina 50,Valparaíso,CL,Barón,-33.0405,-71.6010,+56 32 555 0204,Lun–Vie 9:00–17:00
+PRE-CCP-01,Servicio Técnico Concepción Centro,servicio-tecnico,proteccion-dispositivo,Calle Barros Arana 800,Concepción,CL,Centro,-36.8275,-73.0505,+56 41 555 0301,Lun–Vie 9:00–18:00
+PRE-CCP-02,IPS Urgencias Pedro de Valdivia,ips-urgencias,viaje,Av Pedro de Valdivia 1200,Concepción,CL,Pedro de Valdivia,-36.8450,-73.0630,+56 41 555 0302,24 horas
+PRE-CCP-03,IPS Exámenes Barrio Universitario,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Chacabuco 1500,Concepción,CL,Barrio Universitario,-36.8292,-73.0365,+56 41 555 0303,Lun–Vie 7:30–15:30
+PRE-CCP-04,Centro de Atención Lorenzo Arenas,centro-atencion,pagos,Av Los Carrera 300,Concepción,CL,Lorenzo Arenas,-36.8055,-73.0550,+56 41 555 0304,Lun–Vie 9:00–17:00
+PRE-LIM-01,Servicio Técnico Miraflores,servicio-tecnico,proteccion-dispositivo,Av Larco 700,Lima,PE,Miraflores,-12.1215,-77.0300,01 555 0101,Lun–Vie 9:00–18:00
+PRE-LIM-02,IPS Urgencias San Isidro,ips-urgencias,viaje,Av Javier Prado Oeste 1200,Lima,PE,San Isidro,-12.0972,-77.0365,01 555 0102,24 horas
+PRE-LIM-03,IPS Exámenes Surco,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Primavera 900,Lima,PE,Santiago de Surco,-12.1395,-76.9955,01 555 0103,Lun–Vie 7:00–15:00
+PRE-LIM-04,Centro de Atención Cercado,centro-atencion,pagos,Jr de la Unión 500,Lima,PE,Cercado de Lima,-12.0465,-77.0305,01 555 0104,Lun–Vie 9:00–17:00
+PRE-LIM-05,Punto Jorge Chávez,punto-aeropuerto,clima-y-vuelos,Aeropuerto Jorge Chávez sala nacional,Lima,PE,Callao,-12.0219,-77.1143,01 555 0105,24 horas
+PRE-AQP-01,Servicio Técnico Cercado Arequipa,servicio-tecnico,proteccion-dispositivo,Calle Mercaderes 200,Arequipa,PE,Cercado,-16.3992,-71.5365,054 555 0201,Lun–Vie 9:00–18:00
+PRE-AQP-02,IPS Urgencias Yanahuara,ips-urgencias,viaje,Av Ejército 300,Arequipa,PE,Yanahuara,-16.3885,-71.5455,054 555 0202,24 horas
+PRE-AQP-03,IPS Exámenes Cayma,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av Cayma 500,Arequipa,PE,Cayma,-16.3705,-71.5450,054 555 0203,Lun–Vie 7:00–15:00
+PRE-AQP-04,Centro de Atención Cerro Colorado,centro-atencion,pagos,Av Aviación 600,Arequipa,PE,Cerro Colorado,-16.3725,-71.5655,054 555 0204,Lun–Vie 9:00–17:00
+PRE-TRU-01,Servicio Técnico Centro Trujillo,servicio-tecnico,proteccion-dispositivo,Jr Pizarro 400,Trujillo,PE,Centro,-8.1118,-79.0285,044 555 0301,Lun–Vie 9:00–18:00
+PRE-TRU-02,IPS Urgencias California,ips-urgencias,viaje,Av Larco 1100,Trujillo,PE,California,-8.1005,-79.0405,044 555 0302,24 horas
+PRE-TRU-03,IPS Exámenes Primavera,ips-examenes,microseguro-de-vida|vida-crediticia|vida-hipotecario,Av América Norte 800,Trujillo,PE,Primavera,-8.1052,-79.0175,044 555 0303,Lun–Vie 7:00–15:00
+PRE-TRU-04,Centro de Atención El Golf,centro-atencion,pagos,Av Juan Pablo II 1500,Trujillo,PE,El Golf,-8.1340,-79.0400,044 555 0304,Lun–Vie 9:00–17:00
