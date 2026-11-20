@@ -2,7 +2,7 @@
 
 **Seguros digitales para el cliente asegurado — navegador**
 
-Guía de usuario de la Semana 8 (rúbrica Proyecto Final 1, §3.c). Explica el prototipo final del canal web, **Screens · S7 validación**.
+Guía de usuario de la Semana 8 (rúbrica Proyecto Final 1, §3.c). Explica el prototipo final del canal web, **Screens · S7 validación**. El portal ya construido está en el [manual del producto](Manual-Usuario-Producto-Web). El portal ya construido está en el [manual del producto](Manual-Usuario-Producto-Web).
 
 | | Detalle |
 | --- | --- |

@@ -11,7 +11,7 @@ Hoy `GET /cliente/prestadores` de `bff-movil` responde dos filas fijas, `PR-1` y
 - El dueño del catálogo es `ms-siniestros`. Tres tablas nuevas: `prestador`, `prestador_ramo` y `ciudad_prestador`. No se crea otro microservicio.
 - `prestador` guarda `id` (`PRE-…`), `nombre`, `tipo`, `direccion`, `ciudad`, `pais`, `barrio`, `lat`, `lng`, `telefono`, `horario`, `estado` (`activo` o `inactivo`) y la auditoría de alta y de cambio. `pais` es el código ISO de dos letras: `CO`, `MX`, `CL` o `PE`.
 - `ciudad_prestador` es el catálogo de ciudades: `pais`, `nombre`, `lat`, `lng` del centro, `zoom` inicial y `orden`. La pareja `pais` y `ciudad` del prestador debe existir en esta tabla; si no, 422 `ciudad_desconocida`. El operador no crea ciudades; entran por la semilla.
-- `prestador_ramo` es N:M. La clave de ramo es el código con guion de `parametro_ramo` y de `bff-web/app/ramos.py`: `proteccion-dispositivo`, `soat-motocicleta`, `microseguro-de-vida`, `clima-y-vuelos`, `vida-hipotecario`, `pagos`, `viaje`, `vida-crediticia`. Un ramo desconocido responde 422 `ramo_desconocido`.
+- `prestador_ramo` es N:M. La clave de ramo es el código con guion de `bff-web/app/ramos.py`, que `ms-siniestros` valida contra su propia lista `RAMOS_PRESTADOR` (no lee `parametro_ramo`): `proteccion-dispositivo`, `soat-motocicleta`, `microseguro-de-vida`, `clima-y-vuelos`, `vida-hipotecario`, `pagos`, `viaje`, `vida-crediticia`. Un ramo desconocido responde 422 `ramo_desconocido`.
 - Un prestador atiende varios ramos. Una IPS de urgencias atiende `soat-motocicleta` y `viaje`. El tipo describe el local; los ramos describen qué póliza lo cubre.
 - La distancia se calcula con haversine en SQL. No hay PostGIS. El radio por defecto es 10 km y el máximo es 50 km. El resultado llega ordenado por `distanciaKm`.
 - Dos modos, la misma consulta del núcleo:
@@ -126,20 +126,20 @@ flowchart LR
 
 ## Requisitos funcionales
 
-[SOLV-30](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-30), [SOLV-31](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-31) y [SOLV-32](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-32) (HU-39, HU-40, HU-41) cubren el mapa, la cercanía y la asistencia en Android. Dejan de leer el stub `PR-1` / `PR-2`. El mapa web, el modo del siniestro y el alta del catálogo son historias nuevas.
+[SOLV-132](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-132), [SOLV-133](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-133) y [SOLV-134](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-134) (HU-39, HU-40, HU-41) cubren el mapa, la cercanía y la asistencia en Android. Dejan de leer el stub `PR-1` / `PR-2`. El mapa web, el modo del siniestro y el alta del catálogo son historias nuevas.
 
 ### App Android
 
 | Historia | Comportamiento |
 | --- | --- |
-| [SOLV-30](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-30) Mapa | Google Maps navegable: arrastre, pellizco, doble toque y botones de zoom, entre el zoom 5 y el 18. El color del marcador distingue el tipo y la leyenda escribe el tipo en texto. |
-| [SOLV-30](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-30) Agrupamiento | Hasta el zoom 13, los prestadores cercanos se ven como un marcador con número. Desde el zoom 14 cada uno es un marcador propio. Tocar un grupo acerca la cámara. |
-| [SOLV-30](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-30) Tarjeta | Tocar un marcador abre la tarjeta flotante sobre la barra inferior, con **Cómo llegar**, **Llamar** y **Pedir asistencia**. Hoy el toque abre la ficha directamente; pasa a abrir la tarjeta. |
-| [SOLV-31](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-31) Ciudades | Chips con las ciudades del país de `Region`. Elegir una mueve la cámara a su centro. |
-| [SOLV-31](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-31) Cerca de mí | El FAB **Prestadores** de la lista de siniestros abre este mapa. Pide la ubicación al abrir y arranca en la persona. Al detenerse la cámara, carga el área visible. Los chips de ramo filtran y vuelven a pedir al núcleo. |
-| [SOLV-31](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-31) Sin permiso | Si niega la ubicación, la cámara arranca en la primera ciudad del país, con su chip marcado. La lista no dice "cerca de ti". |
+| [SOLV-132](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-132) Mapa | Google Maps navegable: arrastre, pellizco, doble toque y botones de zoom, entre el zoom 5 y el 18. El color del marcador distingue el tipo y la leyenda escribe el tipo en texto. |
+| [SOLV-132](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-132) Agrupamiento | Hasta el zoom 13, los prestadores cercanos se ven como un marcador con número. Desde el zoom 14 cada uno es un marcador propio. Tocar un grupo acerca la cámara. |
+| [SOLV-132](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-132) Tarjeta | Tocar un marcador abre la tarjeta flotante sobre la barra inferior, con **Cómo llegar**, **Llamar** y **Pedir asistencia**. Hoy el toque abre la ficha directamente; pasa a abrir la tarjeta. |
+| [SOLV-133](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-133) Ciudades | Chips con las ciudades del país de `Region`. Elegir una mueve la cámara a su centro. |
+| [SOLV-133](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-133) Cerca de mí | El FAB **Prestadores** de la lista de siniestros abre este mapa. Pide la ubicación al abrir y arranca en la persona. Al detenerse la cámara, carga el área visible. Los chips de ramo filtran y vuelven a pedir al núcleo. |
+| [SOLV-133](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-133) Sin permiso | Si niega la ubicación, la cámara arranca en la primera ciudad del país, con su chip marcado. La lista no dice "cerca de ti". |
 | [crear HU] Cerca del siniestro | Desde el detalle, el mapa se centra en la geoetiqueta y el ramo queda fijo. Sin geoetiqueta, ofrece cerca de mí. |
-| [SOLV-32](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-32) Asistencia | La ficha envía `prestadorId` de la fila real con la ubicación actual. La respuesta sigue siendo `asistenciaId` y `estado = registrada`. |
+| [SOLV-134](https://uniandes-team-proyecto.atlassian.net/browse/SOLV-134) Asistencia | La ficha envía `prestadorId` de la fila real con la ubicación actual. La respuesta sigue siendo `asistenciaId` y `estado = registrada`. |
 
 ### Portal cliente (web)
 
@@ -167,7 +167,7 @@ flowchart LR
 | [crear HU] Catálogo | `ms-siniestros` persiste `prestador`, `prestador_ramo` y `ciudad_prestador`. `GET /v1/prestadores` filtra por radio o por área visible, calcula `distanciaKm` y ordena. |
 | [crear HU] Ciudades | `GET /v1/prestadores/ciudades?pais` devuelve las ciudades del país con prestadores activos. Reemplaza las listas fijas de Bogotá, Medellín y Chía del código. |
 | [crear HU] Cliente | `bff-web` y `bff-movil` reemplazan el stub. El cliente solo recibe `activo`. |
-| [crear HU] Semilla | El CSV de este requerimiento alimenta `db/08_ms_siniestros_prestadores.sql`. Escribir ese script en el repositorio de código queda fuera de este documento. |
+| [crear HU] Semilla | El CSV de este requerimiento alimenta `apps/backend/ms-siniestros/db/08_ms_siniestros_prestadores.sql` (las 60 filas de Colombia) y `db/09_ms_siniestros_prestadores_paises.sql` (catálogo de ciudades, `pais` y las 39 filas de México, Chile y Perú). |
 
 ## Vistas
 
@@ -269,9 +269,9 @@ Prefijo de cliente en `bff-web`: `/v1/cliente`. `bff-movil` publica la misma rut
 | `GET /v1/cliente/prestadores/ciudades?pais` | `cliente` | `{pais, ciudades: [{nombre, lat, lng, zoom, prestadores}]}`. Solo ciudades con prestadores `activo`, en el orden del catálogo. |
 | `GET /v1/cliente/prestadores?lat&lng&ramo&pais&ciudad&radioKm` | `cliente` | `{prestadores: [{id, nombre, tipo, ramos, direccion, ciudad, pais, barrio, lat, lng, telefono, horario, distanciaKm}], truncado}`. Solo `activo`. |
 | `GET /v1/cliente/prestadores?norte&sur&este&oeste&ramo&lat&lng` | `cliente` | La misma respuesta, para el área visible del mapa. `lat` y `lng` son opcionales y solo sirven para `distanciaKm`. |
-| `GET /v1/cliente/siniestros/{id}/prestadores?norte&sur&este&oeste` | `cliente` | El BFF lee geo y ramo del aviso y llama al núcleo. Sin rectángulo usa 10 km alrededor del aviso. 404 si el aviso es de otro cliente o no existe. |
+| `GET /v1/cliente/siniestros/{id}/prestadores?norte&sur&este&oeste` | `cliente` | El BFF reenvía a `GET /v1/siniestros/{id}/prestadores` del núcleo, que lee geo y ramo del aviso. Sin rectángulo usa 10 km alrededor del aviso. 404 si el aviso es de otro cliente o no existe. |
 
-`radioKm` ausente vale 10. Por encima de 50 el BFF lo recorta a 50. Sin `lat` y `lng` ni rectángulo, `pais` y `ciudad` son obligatorios y `distanciaKm` viene `null`.
+`radioKm` ausente vale 10. Por encima de 50 el BFF lo recorta a 50. Sin `lat` y `lng` ni rectángulo, `ciudad` es obligatoria y `distanciaKm` viene `null`; si falta `pais` vale `CO`, así las llamadas de antes siguen funcionando.
 
 El rectángulo usa grados. Con rectángulo se ignoran `radioKm` y `ciudad`, y el orden es por distancia si hay origen y por nombre si no. Un rectángulo que cruza el antimeridiano (`oeste > este`) responde 422 `area_invalida`; ninguna ciudad del catálogo lo necesita. El tope es 500 filas; si hay más, `truncado` vale `true`.
 

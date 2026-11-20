@@ -2,7 +2,7 @@
 
 **Seguros digitales para el cliente asegurado — Android**
 
-Guía de usuario de la Semana 8 (rúbrica Proyecto Final 1, §3.c). Explica el prototipo final de la app, **Screens · S7 validación**, a 390 px.
+Guía de usuario de la Semana 8 (rúbrica Proyecto Final 1, §3.c). Explica el prototipo final de la app, **Screens · S7 validación**, a 390 px. La app ya construida está en el [manual del producto](Manual-Usuario-Producto-Movil).
 
 | | Detalle |
 | --- | --- |

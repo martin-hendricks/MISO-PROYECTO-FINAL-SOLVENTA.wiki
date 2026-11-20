@@ -2,7 +2,7 @@
 
 **Herramienta de escritorio para asesor y operador**
 
-Guía de usuario de la Semana 8 (rúbrica Proyecto Final 1, §3.c). Explica el prototipo **Back-office · Asesor / Operador**, solo a 1440 px.
+Guía de usuario de la Semana 8 (rúbrica Proyecto Final 1, §3.c). Explica el prototipo **Back-office · Asesor / Operador**, solo a 1440 px. La herramienta ya construida está en el [manual del producto](Manual-Usuario-Producto-Backoffice). La herramienta ya construida está en el [manual del producto](Manual-Usuario-Producto-Backoffice).
 
 | | Detalle |
 | --- | --- |

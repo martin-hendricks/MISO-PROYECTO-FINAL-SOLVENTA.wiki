@@ -215,6 +215,11 @@
 - [Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
 - [Manual de usuario · Back-office · Asesor / Operador](Manual-Usuario-Backoffice)
 
+#### Manuales del producto (vistas del E2E)
+- [Portal web](Manual-Usuario-Producto-Web)
+- [App Android](Manual-Usuario-Producto-Movil)
+- [Back-office](Manual-Usuario-Producto-Backoffice)
+
 ### 4. Documento de lecciones aprendidas
 - [Lecciones aprendidas · Proyecto Final 1](Lecciones-aprendidas-PF1)
   - [Contexto de la iteración](Lecciones-aprendidas-PF1#3-contexto-de-la-iteración)
@@ -392,9 +397,13 @@
 - [📋 Backlog refinado · Semana 3](Backlog-refinado-semana-3)
 - [📋 Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil)
 - [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
+- [♿ Accesibilidad y localización · app móvil](Accesibilidad-y-localizacion-movil)
 - [🎨 Documentación Técnica UX/UI](Documentacion-Tecnica-UX-UI)
 - [📖 Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web)
 - [📖 Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
 - [📖 Manual de usuario · Back-office](Manual-Usuario-Backoffice)
+- [📖 Manual del producto · Portal web](Manual-Usuario-Producto-Web)
+- [📖 Manual del producto · App Android](Manual-Usuario-Producto-Movil)
+- [📖 Manual del producto · Back-office](Manual-Usuario-Producto-Backoffice)
 - [📝 Lecciones aprendidas · Proyecto Final 1](Lecciones-aprendidas-PF1)
 - [🗓 Plan de trabajo · Proyecto Final 2](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
