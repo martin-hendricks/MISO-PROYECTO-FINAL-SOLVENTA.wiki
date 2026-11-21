@@ -14,7 +14,7 @@ Tres capas. Las dos primeras se corren desde `apps/web`. La tercera no se ha hec
 | E2E con axe | La página real en un navegador (Playwright) con `@axe-core/playwright`. Las respuestas del BFF están simuladas en el navegador, así que no hace falta el backend | `BASE_URL=http://localhost:8080 pnpm e2e`. El step `the current page has no accessibility violations` falla el escenario si axe reporta una violación. |
 | Manual | Lector de pantalla, solo teclado de punta a punta y zoom del navegador | Pendiente: ninguna persona ha hecho esta pasada en el portal web. |
 
-El step de axe está en 14 archivos `.feature`: acceso (inicio de sesión y registro), cotizar, firma del asesor, cancelación de póliza, billetera, notificaciones, consentimiento de perfil, clientes del operador, prestadores del back-office, socios, prestadores cerca del siniestro, mapa de prestadores del cliente e idioma y región.
+El step de axe está en 17 archivos `.feature`: acceso (inicio de sesión y registro), cotizar, firma del asesor, cancelación de póliza, billetera, notificaciones, consentimiento de perfil, clientes del operador, prestadores del back-office, socios, prestadores cerca del siniestro, mapa de prestadores del cliente, idioma y región, y tres escenarios que terminan en la pantalla de emisión (inicio, navegación y consentimiento revocado).
 
 El e2e corre contra el build de producción servido como estático, igual que en CI. Contra el servidor de desarrollo de Angular la suite se vuelve inestable y da tiempos de espera.
 
@@ -57,9 +57,15 @@ Páginas con violaciones:
 ### Conclusiones
 
 1. Las siete páginas de `main` con violaciones, sin contar emisión, quedan limpias en `develop`. El cambio viene del shell del portal con `<main>` y `<nav>` y de los dos planes de accesibilidad.
-2. Queda un solo foco: el flujo de emisión del cliente, que vive fuera del shell. No tiene `<main>`, tiene contenido fuera de landmarks y sus estados de revocada, expirada, error y enlace inválido usan `<h2>` sin `<h1>`.
+2. Quedaba un solo foco: el flujo de emisión del cliente, que vive fuera del shell. No tenía `<main>`, tenía contenido fuera de landmarks y sus estados de expirada, revocada y error no tenían ningún encabezado (el de enlace inválido usaba `<h2>`). Se cerró después de esta medición; ver la sección siguiente.
 3. No hay violaciones serias ni críticas en ninguna de las dos ramas. Todo lo detectado es `moderate`.
 4. `develop` audita más del doble de páginas que `main`. El 4% no compara pantallas idénticas; la tabla por página sí.
+
+### Actualización: pantalla de emisión (PR #223)
+
+El PR #223 se mergeó a `develop` después de la medición anterior. La vista de emisión quedó con `<main>` y con un `<h1>` en todos sus estados: los de expirada, revocada y error recibieron un título nuevo, y el de enlace inválido pasó de `<h2>` a `<h1>`. Tres escenarios que terminan en esa pantalla ahora ejecutan axe y pasan.
+
+Verificación hecha antes del merge: pruebas unitarias en verde con cobertura del 100%, esos tres escenarios con axe en verde y 25 de 25 escenarios de los flujos de portal del cliente, suscripción y cotización. **No se repitió el barrido completo sobre `develop`**, así que la tabla de arriba sigue siendo la foto del 2026-11-21 y no incluye este cambio.
 
 ## Límites de la medición
 
@@ -71,7 +77,8 @@ Páginas con violaciones:
 
 ## Pendiente
 
-- Corregir `/emision`: `<main>`, `<h1>` en todos los estados y step de axe en sus escenarios.
+- Repetir el barrido completo sobre `develop` para confirmar que `/emision` quedó limpia y que no hay violaciones nuevas.
+- Que producto revise los títulos nuevos de emisión: «Oferta vencida», «Autorización revocada» y «No pudimos emitir tu póliza».
 - Pasada manual con lector de pantalla y solo teclado.
 - Auditar contraste, `prefers-reduced-motion` y `prefers-contrast` con el sistema de diseño.
 - Incorporar el barrido de axe al CI para que audite la página final de cada escenario y no solo los 14 archivos con el step.
