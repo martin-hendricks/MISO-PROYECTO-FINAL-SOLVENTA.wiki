@@ -219,6 +219,7 @@
 - [Portal web](Manual-Usuario-Producto-Web)
 - [App Android](Manual-Usuario-Producto-Movil)
 - [Back-office](Manual-Usuario-Producto-Backoffice)
+- [Socios de distribución](Manual-Usuario-Socios)
 
 ### 4. Documento de lecciones aprendidas
 - [Lecciones aprendidas · Proyecto Final 1](Lecciones-aprendidas-PF1)
@@ -407,5 +408,6 @@
 - [📖 Manual del producto · Portal web](Manual-Usuario-Producto-Web)
 - [📖 Manual del producto · App Android](Manual-Usuario-Producto-Movil)
 - [📖 Manual del producto · Back-office](Manual-Usuario-Producto-Backoffice)
+- [📖 Manual del producto · Socios de distribución](Manual-Usuario-Socios)
 - [📝 Lecciones aprendidas · Proyecto Final 1](Lecciones-aprendidas-PF1)
 - [🗓 Plan de trabajo · Proyecto Final 2](Hoja-de-trabajo-semana-7#4-versión-inicial-del-plan-de-trabajo-proyecto-final-2)
