@@ -398,6 +398,7 @@
 - [📋 Backlog BFF · Web / Móvil y back-office](Backlog-BFF-web-movil)
 - [🖥 Prototipo web/móvil · Cliente y back-office](Prototipo-web-movil)
 - [♿ Accesibilidad y localización · app móvil](Accesibilidad-y-localizacion-movil)
+- [♿ Accesibilidad · portal web y back-office](Accesibilidad-web)
 - [🎨 Documentación Técnica UX/UI](Documentacion-Tecnica-UX-UI)
 - [📖 Manual de usuario · Cliente web](Manual-Usuario-Cliente-Web)
 - [📖 Manual de usuario · Cliente móvil](Manual-Usuario-Cliente-Movil)
