@@ -197,7 +197,7 @@ Pares Light/Dark del DS (fill `primary` → texto `on-primary`; nunca texto prim
 
 Inspección sobre **S7** (no el tablero S6): [Screens · S7 validación · web](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=174-382) · [Screens · S7 validación · Android](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=209-810). Tokens del DS: [Web a11y `60:2`](https://www.figma.com/design/07wURlQHlfUpAGMWcBgOBq/Solventa-%E2%80%94-Web-Customer-Experience?node-id=60-2) · [Android a11y `126:2`](https://www.figma.com/design/i1gPKcr57WER11B8lDM8fz/Solventa-%E2%80%94-Design-System?node-id=126-2).
 
-Inspección WCAG 2.2 A–AA sobre las páginas Figma S7 (contraste de tokens, hit targets, estado no solo por color) y matriz de las 10 heurísticas de Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente). `axe-core` y TalkBack quedan para el canal en código (PF2): un prototipo Figma no tiene DOM. La medición de la app Android compilada está en [Accesibilidad y localización · app móvil](Accesibilidad-y-localizacion-movil).
+Inspección WCAG 2.2 A–AA sobre las páginas Figma S7 (contraste de tokens, hit targets, estado no solo por color) y matriz de las 10 heurísticas de Nielsen: [Cumplimiento Axe y Nielsen · prototipo cliente](Cumplimiento-axe-nielsen-prototipo-cliente). `axe-core` y TalkBack quedan para el canal en código (PF2): un prototipo Figma no tiene DOM. La medición de la app Android compilada está en [Accesibilidad · app móvil](Accesibilidad-movil) y [Localización · app móvil](Localizacion-movil).
 
 ### Internacionalización y localización
 
