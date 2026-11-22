@@ -390,6 +390,38 @@
 
 </details>
 
+<details>
+<summary><strong>📅 Semana 7</strong></summary>
+
+- [Hoja de trabajo semana 7](Hoja-de-trabajo-semana-7-PF2)
+
+### 1. Evidencias de avance DevOps
+- [Commits / pull request](Hoja-de-trabajo-semana-7-PF2#11-commits--pull-request)
+- [Flujo de trabajo y estrategia de versionamiento](Hoja-de-trabajo-semana-7-PF2#12-flujo-de-trabajo-y-estrategia-de-versionamiento)
+- [Ejecución de pruebas](Hoja-de-trabajo-semana-7-PF2#13-ejecución-de-pruebas)
+- [Peer review](Hoja-de-trabajo-semana-7-PF2#14-peer-review)
+- [Revisión automática de código](Hoja-de-trabajo-semana-7-PF2#15-revisión-automática-de-código)
+
+### 2. Evidencias de cierre sprint
+- [Burndown chart](Hoja-de-trabajo-semana-7-PF2#21-burndown-chart)
+- [Velocity chart](Hoja-de-trabajo-semana-7-PF2#22-velocity-chart)
+- [Value chart](Hoja-de-trabajo-semana-7-PF2#23-value-chart)
+- [Release burndown chart](Hoja-de-trabajo-semana-7-PF2#24-release-burndown-chart)
+- [Code coverage chart](Hoja-de-trabajo-semana-7-PF2#25-code-coverage-chart)
+- [Retrospectiva](Hoja-de-trabajo-semana-7-PF2#26-retrospectiva)
+
+### 3. Documentación del producto final
+- [Documentación técnica del producto](Hoja-de-trabajo-semana-7-PF2#31-documentación-técnica-del-producto)
+- [Instructivo de usuario para el uso del producto](Hoja-de-trabajo-semana-7-PF2#32-instructivo-de-usuario-para-el-uso-del-producto)
+
+### 4. Tablero del Proyecto
+- [Cierre del Sprint 3](Hoja-de-trabajo-semana-7-PF2#4-tablero-del-proyecto)
+
+### 5. Video con evidencias
+- [Video](Hoja-de-trabajo-semana-7-PF2#5-video-con-evidencias-incluido-funcionalidad)
+
+</details>
+
 ---
 
 ### 📎 Documentos
