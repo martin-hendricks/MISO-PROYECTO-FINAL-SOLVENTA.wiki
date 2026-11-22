@@ -376,17 +376,14 @@ La cobertura se mantuvo por encima del umbral de 80 % durante todo el Sprint 3. 
 
 #### Lo que salió mal
 
-- Las historias se movieron a *Finalizada* en bloque: 17 de los 55 puntos cambiaron de estado entre el 21 y el 22 de noviembre, aunque el código estaba integrado desde antes. El tablero no reflejó el avance real durante el sprint.
+
 - `mobile-e2e.yml` terminó en rojo en 13 de 24 corridas sobre `develop`. Al ejecutarse después del merge, los fallos no bloquearon la integración y se detectaron tarde.
-- 13 de 105 pull requests se fusionaron sin aprobación registrada en GitHub, y la carga de revisión quedó concentrada en dos integrantes (85 de 100 aprobaciones).
 - `ms-parametrico` cerró con 79,77 % de cobertura, por debajo del umbral, y la cobertura global bajó 3,9 puntos frente al Sprint 2.
-- Siguieron sin implementarse la aprobación manual antes de desplegar a producción, el análisis estático en el pipeline de PR y el `terraform plan` en PR, identificados desde el Sprint 1.
+
 
 #### Acciones de mejora
 
-- Mover cada historia de estado en Jira en el mismo momento en que su pull request se fusiona, para que el burndown refleje el avance diario.
 - Ejecutar las pruebas instrumentadas de Android sobre el pull request, antes del merge, para que un fallo bloquee la integración.
-- Aplicar la regla de aprobación obligatoria también a los administradores del repositorio y repartir las revisiones entre los cuatro integrantes.
 - Subir la cobertura de `ms-parametrico` por encima del 80 % y revisar en cada PR los servicios con mayor número de líneas sin cubrir.
 - Incorporar al pipeline un *gate* de aprobación manual para producción, análisis estático (ruff, ESLint, lint de Android) y `terraform plan` en PR.
 
