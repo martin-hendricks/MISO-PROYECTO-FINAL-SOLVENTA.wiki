@@ -406,16 +406,20 @@ La documentación técnica principal es [Documentación Técnica UX/UI](Document
 | [4. Flujos de navegación](Documentacion-Tecnica-UX-UI#4-flujos-de-navegación) | Recorridos entre pantallas de cada canal |
 | [5. Consideraciones técnicas](Documentacion-Tecnica-UX-UI#5-consideraciones-técnicas) | Decisiones de implementación de la interfaz |
 
-Documentación técnica complementaria en la wiki:
+Documentación técnica complementaria: diseño final de arquitectura aprobado, en la [Hoja de trabajo semana 8](Hoja-de-trabajo-semana-8).
 
-| Documento | Contenido |
+| Sección | Contenido |
 | --- | --- |
-| [Visión de arquitectura](Vision-de-arquitectura) | Contexto, drivers y decisiones de arquitectura |
-| [Diagramas de arquitectura](Diagramas-arquitectura-semana-4) | Vistas funcional, de despliegue y de información |
-| [Tácticas y patrones](Tacticas-y-patrones) | Tácticas de arquitectura y patrones aplicados |
-| [Contratos BFF](Contratos-BFF) | Contratos de `bff-web` y `bff-movil` con los canales |
-| [Estrategia de pruebas](Estrategia-de-pruebas) | Niveles de prueba, herramientas y criterios |
-| [Accesibilidad web](Accesibilidad-web) · [Accesibilidad y localización móvil](Accesibilidad-y-localizacion-movil) | Cumplimiento de accesibilidad e internacionalización |
+| [1.1.1 Modelo de contexto](Hoja-de-trabajo-semana-8#111-modelo-de-contexto) | Actores y sistemas externos con los que interactúa Solventa |
+| [1.1.2 Vista funcional](Hoja-de-trabajo-semana-8#112-vista-funcional--modelo-de-componentes) | Modelo de componentes, tácticas por atributo de calidad y razonamiento de las decisiones |
+| [1.1.3 Vista de despliegue](Hoja-de-trabajo-semana-8#113-vista-de-despliegue--aws) | Asignación de componentes a la infraestructura en AWS |
+| [1.1.4 Vista de información](Hoja-de-trabajo-semana-8#114-vista-de-información) | Modelo de datos, flujo de control y estrategia de replicación |
+| [1.1.5 Arquitectura del portal web](Hoja-de-trabajo-semana-8#115-arquitectura-del-portal-web-mvvm) | Arquitectura MVVM del portal web |
+| [1.1.6 Arquitectura del cliente móvil](Hoja-de-trabajo-semana-8#116-arquitectura-del-cliente-móvil-android) | Arquitectura de la app Android |
+| [1.2 Diseño detallado de arquitectura](Hoja-de-trabajo-semana-8#12-diseño-detallado-de-arquitectura) | Marco conceptual, modelos de referencia, estilos arquitectónicos y tácticas |
+| [1.2.7 Patrones de diseño](Hoja-de-trabajo-semana-8#127-patrones-de-diseño-que-aterrizan-las-tácticas) | Patrones que aterrizan las tácticas, incluido BFF |
+| [1.2.8 Trade-offs asumidos](Hoja-de-trabajo-semana-8#128-trade-offs-asumidos) | Compromisos aceptados en el diseño |
+| [1.3 Resultados finales de experimentación](Hoja-de-trabajo-semana-8#13-resultados-finales-de-experimentación) | Evidencias de los experimentos y validación de las hipótesis de diseño |
 
 ### 3.2 Instructivo de usuario para el uso del producto
 
