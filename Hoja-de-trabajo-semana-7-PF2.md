@@ -418,6 +418,20 @@ Documentación técnica complementaria: diseño final de arquitectura aprobado, 
 | [1.2.8 Trade-offs asumidos](Hoja-de-trabajo-semana-8#128-trade-offs-asumidos) | Compromisos aceptados en el diseño |
 | [1.3 Resultados finales de experimentación](Hoja-de-trabajo-semana-8#13-resultados-finales-de-experimentación) | Evidencias de los experimentos y validación de las hipótesis de diseño |
 
+Internacionalización y localización por canal:
+
+| Documento | Contenido |
+| --- | --- |
+| [Internacionalización · portal web](Internacionalizacion-web) | Locales `es-CO`, `es-MX`, `es-CL` y `es-PE` con ngx-translate, formato de moneda y fecha, y sus pruebas |
+| [Localización · app móvil](Localizacion-movil) | Idioma y formato regional de la app Android y qué miden sus pruebas |
+
+Análisis de accesibilidad por canal:
+
+| Documento | Contenido |
+| --- | --- |
+| [Accesibilidad · portal web y back-office](Accesibilidad-web) | Cómo se prueba la accesibilidad del portal web compilado (cliente y back-office) y qué miden esas pruebas |
+| [Accesibilidad · app móvil](Accesibilidad-movil) | Cómo se prueba la accesibilidad de la app Android compilada y qué mide esa suite en `develop` |
+
 ### 3.2 Instructivo de usuario para el uso del producto
 
 Los instructivos están organizados por canal. Los manuales del producto describen la aplicación construida con capturas reales; los manuales de prototipo documentan el diseño en Figma.
@@ -431,13 +445,6 @@ Los instructivos están organizados por canal. Los manuales del producto describ
 | [Back-office](Manual-Usuario-Producto-Backoffice) | Asesor y operador | Acceso por rol, permisos, clientes y push, cotizar para un cliente, renovar, modificar o cancelar, prestadores y avisos |
 | [Socios de distribución](Manual-Usuario-Socios) | Operador de Solventa y socio aliado | Alta, rotación y revocación de socios en el back-office; consulta del catálogo, cotización, reconsulta y originación hipotecaria por API |
 
-**Manuales del prototipo**
-
-| Manual | Usuario | Contenido |
-| --- | --- | --- |
-| [Portal web](Manual-Usuario-Cliente-Web) | Persona asegurada en navegador | Navegación, registro e inicio de sesión, cotización, emisión, pólizas, siniestros, pagos, crédito, perfil y accesibilidad |
-| [App móvil](Manual-Usuario-Cliente-Movil) | Persona asegurada en teléfono | Permisos, navegación, registro, cotización, emisión, pólizas, siniestros, pagos, crédito, perfil y accesibilidad |
-| [Back-office](Manual-Usuario-Backoffice) | Asesor y operador | Navegación, inicio de sesión, gestión de clientes, cotización y emisión, renovación y cancelación, cola de avisos y pagos |
 
 ---
 
