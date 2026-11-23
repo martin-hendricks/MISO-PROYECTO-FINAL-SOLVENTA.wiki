@@ -75,10 +75,4 @@ Verificación hecha antes del merge: pruebas unitarias en verde con cobertura de
 - El e2e corre sin clave de Google Maps, así que las vistas de prestadores se auditan en su variante sin mapa. El caso con mapa y pin arrastrable no lo cubre ningún test.
 - El formulario de prestador y la vista del mapa del cliente no tienen prueba unitaria de vista; se verifican con axe y revisando la plantilla.
 
-## Pendiente
 
-- Repetir el barrido completo sobre `develop` para confirmar que `/emision` quedó limpia y que no hay violaciones nuevas.
-- Que producto revise los títulos nuevos de emisión: «Oferta vencida», «Autorización revocada» y «No pudimos emitir tu póliza».
-- Pasada manual con lector de pantalla y solo teclado.
-- Auditar contraste, `prefers-reduced-motion` y `prefers-contrast` con el sistema de diseño.
-- Incorporar el barrido de axe al CI para que audite la página final de cada escenario y no solo los 14 archivos con el step.
