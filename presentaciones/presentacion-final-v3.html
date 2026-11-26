@@ -10,6 +10,10 @@
 <script>
   // Enlaces de la demo. Reemplazar cuando la app quede publicada en AWS.
   const LINKS = {
+    accWeb: 'https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Accesibilidad-web',
+    accMovil: 'https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Accesibilidad-movil',
+    i18nWeb: 'https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Internacionalizacion-web',
+    l10nMovil: 'https://github.com/martin-hendricks/MISO-PROYECTO-FINAL-SOLVENTA/wiki/Localizacion-movil',
     webCliente: 'URL_AWS_WEB/login',
     webBackoffice: 'URL_AWS_WEB/cms/login',
     apiCatalogo: 'URL_AWS_ALB/v1/catalogo',
@@ -392,7 +396,7 @@
         <div class="ag"><span class="t">01</span><div><h3>Negocio y arquitectura</h3><p>Problema, recorridos y arquitectura</p></div></div>
         <div class="ag"><span class="t">02</span><div><h3>Despliegue y evidencia</h3><p>Plataforma y decisiones validadas con experimentos</p></div></div>
         <div class="ag"><span class="t">03</span><div><h3>Evolución del producto</h3><p>Lo que aportó cada uno de los tres sprints</p></div></div>
-        <div class="ag"><span class="t">04</span><div><h3>Calidad, métricas y aprendizajes</h3><p>DevOps, resultados acumulados y retrospectivas</p></div></div>
+        <div class="ag"><span class="t">04</span><div><h3>Calidad, métricas y aprendizajes</h3><p>DevOps, accesibilidad e i18n, resultados y retrospectivas</p></div></div>
         <div class="ag demo"><span class="t">05</span><div><h3>Demo del producto terminado</h3><p>Socios · portal cliente · app Android · back-office</p></div></div>
         <div class="ag"><span class="t">06</span><div><h3>Cierre y preguntas</h3><p>Retroalimentación</p></div></div>
       </div>
@@ -615,6 +619,41 @@
     </div>
     <div class="foot"><span>Solventa · Calidad</span><span class="pg"></span></div>
     <div class="notes">Inventario de pruebas en develop al cierre del Sprint 3. En el Sprint 1 la política de ramas dependía de la revisión manual; en el Sprint 3 la valida un workflow que corrió 206 veces. 92 de 105 PR del Sprint 3 tienen aprobación registrada.</div>
+  </section>
+
+  <!-- 15b · Accesibilidad e internacionalización -->
+  <section class="slide" data-time="1:15" data-who="Martín">
+    <div class="kicker">Calidad <span class="tag">Accesibilidad · i18n</span></div>
+    <h2>Accesible y en cuatro países, <span class="em">medido en cada canal</span></h2>
+    <div class="body">
+      <div class="grid g3">
+        <div class="card">
+          <span class="pill ok">Portal web · axe</span>
+          <div class="num">60 % <small>→</small> 4 %</div>
+          <p class="small">Escenarios E2E con violaciones de axe: <b>18 de 30</b> en <code>main</code> frente a <b>3 de 71</b> en <code>develop</code>, sobre 29 páginas. Todas <code>moderate</code>, ninguna seria ni crítica. El último foco (emisión) se cerró en el PR #223.</p>
+        </div>
+        <div class="card">
+          <span class="pill ok">App Android</span>
+          <div class="num">0 <small>→</small> 23</div>
+          <p class="small">Clases instrumentadas con <code>enableAccessibilityChecks()</code> (PR #173). Contraste ≥ 4.5:1 (WCAG 2.2 AA), toque ≥ 48 dp, encabezados, roles y fuente al 200 %.</p>
+        </div>
+        <div class="card">
+          <span class="pill accent">i18n · web y móvil</span>
+          <div class="num">4</div>
+          <p class="small">Locales <code>es-CO</code>, <code>es-MX</code>, <code>es-CL</code>, <code>es-PE</code>. Cada país con su moneda y formato: <code>$48.900</code> COP en Colombia, <code>$1,234.56 MXN</code> en México, <code>S/ 48.90 PEN</code> en Perú. Una prueba exige paridad de claves entre catálogos.</p>
+        </div>
+      </div>
+      <div class="links" style="margin-top:24px">
+        <a class="btn" href="../files/accesibilidad/reporte-e2e-axe-main.pdf" target="_blank" rel="noopener">Reporte main · 30 escenarios</a>
+        <a class="btn" href="../files/accesibilidad/reporte-e2e-axe-develop.pdf" target="_blank" rel="noopener">Reporte develop · 71 escenarios</a>
+        <a class="btn ghost" data-link="accWeb" target="_blank" rel="noopener">Accesibilidad web</a>
+        <a class="btn ghost" data-link="accMovil" target="_blank" rel="noopener">Accesibilidad móvil</a>
+        <a class="btn ghost" data-link="i18nWeb" target="_blank" rel="noopener">Internacionalización web</a>
+        <a class="btn ghost" data-link="l10nMovil" target="_blank" rel="noopener">Localización móvil</a>
+      </div>
+    </div>
+    <div class="foot"><span>Solventa · Accesibilidad e i18n</span><span class="pg"></span></div>
+    <div class="notes">Comparación del 2026-11-21 entre main (release 0.2.0) y develop con la misma suite E2E y axe: main 30 de 30 escenarios en verde, develop 71 de 71 en verde (reportes Cucumber). En Android la puerta del Accessibility Test Framework pasó de cero a 23 clases de pantalla. La i18n usa ngx-translate en web y recursos por país en Android, con montos y fechas formateados por el canal.</div>
   </section>
 
   <!-- 16 · Métricas acumuladas -->
